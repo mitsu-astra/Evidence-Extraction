@@ -941,7 +941,7 @@ def _ensure_rag_loaded():
     global _rag_loaded, _vectorize_and_store, _rag_ask
     if not _rag_loaded:
         print("[*] Loading RAG engine...")
-        from rag_engine import vectorize_and_store, ask as rag_ask
+        from backend.rag.rag_engine import vectorize_and_store, ask as rag_ask
         _vectorize_and_store = vectorize_and_store
         _rag_ask = rag_ask
         _rag_loaded = True
@@ -1342,7 +1342,7 @@ def _warmup_models():
     analysis / RAG query doesn't pay a cold-start penalty."""
     try:
         _ensure_rag_loaded()
-        from rag_engine import _get_embed_model
+        from backend.rag.rag_engine import _get_embed_model
         _get_embed_model()
         print("[+] Embedding model pre-warmed successfully.")
     except Exception as e:

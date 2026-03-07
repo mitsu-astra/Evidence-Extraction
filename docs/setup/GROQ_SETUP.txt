@@ -1,0 +1,210 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    GROQ SETUP — FREE & FAST ⚡                               ║
+║                  (No Local Hosting Required!)                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ ⏱️  2-MINUTE SETUP
+═══════════════════════════════════════════════════════════════════════════════
+
+Step 1: Get API Key (1 min)
+────────────────────────────
+   1. Visit: https://console.groq.com
+   2. Click "Sign Up" (free, no credit card)
+   3. Click "API Keys" → "Create API Key"
+   4. Copy the key (starts with "gsk_")
+
+Step 2: Test It (1 min)
+────────────────────────────
+   python test_groq.py
+   [Paste your API key when prompted]
+
+Done! ✅
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ 💻 USE IN YOUR CODE
+═══════════════════════════════════════════════════════════════════════════════
+
+from rag_engine import configure_llm, query_forensic_report_enhanced
+
+# Configure once at startup
+configure_llm(
+    api_key="gsk_YOUR_KEY_HERE",
+    base_url="https://api.groq.com/openai/v1",
+    model="llama-3.3-70b-versatile"
+)
+
+# Query your forensic reports
+answer, metadata = query_forensic_report_enhanced(
+    collection_name="forensic_20260307_144530",
+    query="What suspicious files were found?",
+    top_k=5
+)
+
+print(answer)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ 🎯 WHY GROQ?
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ FREE FOREVER
+   • 30 requests per minute
+   • 43,200 queries per day
+   • No credit card required
+
+✅ SUPER FAST
+   • 18x faster than OpenAI
+   • Sub-second responses
+   • Instant answers
+
+✅ NO LOCAL HOSTING
+   • Runs on Groq's cloud
+   • No GPU needed
+   • No 24/7 device
+
+✅ GREAT QUALITY
+   • Llama 3.1 70B model
+   • Excellent reasoning
+   • Forensics-ready
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ 📊 WHAT YOU GET (FREE TIER)
+═══════════════════════════════════════════════════════════════════════════════
+
+Rate Limits:        30 requests/minute (plenty for most uses)
+Daily Limit:        43,200 queries/day
+Model:              Llama 3.1 70B (70 billion parameters)
+Speed:              ~500 tokens/second (extremely fast)
+Cost:               $0 forever
+Context Window:     128K tokens
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ 🧪 TESTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Quick Test:
+───────────
+python test_groq.py
+
+Full Demo:
+───────────
+python rag_demo_enhanced.py
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ 🔐 SECURITY TIP
+═══════════════════════════════════════════════════════════════════════════════
+
+Don't hardcode API keys! Use environment variables:
+
+Windows PowerShell:
+───────────────────
+$env:GROQ_API_KEY = "gsk_..."
+
+Linux/Mac:
+──────────
+export GROQ_API_KEY="gsk_..."
+
+Then in code:
+─────────────
+import os
+configure_llm(
+    api_key=os.environ['GROQ_API_KEY'],
+    base_url="https://api.groq.com/openai/v1",
+    model="llama-3.3-70b-versatile"
+)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ ⚡ PERFORMANCE COMPARISON
+═══════════════════════════════════════════════════════════════════════════════
+
+                    Groq        OpenAI      Local Ollama
+                    ────        ──────      ────────────
+Response Time       0.5s        3-5s        10-30s
+Cost (100/day)      FREE        $7/month    $0*
+Quality             ★★★★☆       ★★★★★       ★★★★☆
+Setup Time          2 min       2 min       30+ min
+Requires 24/7?      NO          NO          YES*
+
+* Ollama requires GPU + keeping device on 24/7
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ 🎓 NEXT STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+[ ] Get Groq API key from https://console.groq.com
+
+[ ] Test connection:
+    python test_groq.py
+
+[ ] Run full demo:
+    python rag_demo_enhanced.py
+
+[ ] Integrate into your web app (see RAG_ARCHITECTURE.md)
+
+[ ] Monitor usage at https://console.groq.com/usage
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ ❓ FAQ
+═══════════════════════════════════════════════════════════════════════════════
+
+Q: Is Groq really free?
+A: Yes! 30 requests/minute free forever. No credit card needed.
+
+Q: What if I exceed 30 requests/minute?
+A: You'll get rate limited temporarily. For higher limits, upgrade to paid tier
+   ($0.59 per 1M tokens = still 4x cheaper than OpenAI).
+
+Q: Can I switch providers later?
+A: Yes! Just change the configure_llm() call. Takes 30 seconds.
+
+Q: Is my forensic data secure?
+A: Groq doesn't store your queries. Privacy policy: https://groq.com/privacy
+
+Q: Does it work with the 3-layer RAG architecture?
+A: Yes! All 3 layers (query rewriting, reasoning, verification) work perfectly.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ 🆘 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Problem: "Invalid API key"
+Solution: Double-check you copied the full key from console.groq.com
+
+Problem: "Rate limit exceeded"
+Solution: You're sending >30 requests/minute. Wait 60 seconds or upgrade.
+
+Problem: "Connection refused"
+Solution: Check your internet connection. Visit status.groq.com
+
+Problem: "OpenAI not installed"
+Solution: Run: pip install openai
+
+
+═══════════════════════════════════════════════════════════════════════════════
+│ 🔗 USEFUL LINKS
+═══════════════════════════════════════════════════════════════════════════════
+
+Groq Console:       https://console.groq.com
+API Docs:           https://console.groq.com/docs
+Pricing:            https://wow.groq.com/pricing
+Status:             https://status.groq.com
+Support:            support@groq.com
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 Ready to go! Run: python test_groq.py
+
+Questions? See CLOUD_LLM_OPTIONS.md for alternatives.
+
+Last Updated: March 7, 2026

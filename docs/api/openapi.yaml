@@ -1,0 +1,1022 @@
+openapi: 3.0.3
+
+info:
+  title: Forensic Analysis Platform API
+  description: |
+    **Digital Forensics Analysis & AI-Powered Evidence Extraction Platform**
+    
+    This API provides endpoints for:
+    - Uploading and analyzing disk images (E01, RAW, DD formats)
+    - RAG-powered chatbot for querying forensic evidence
+    - Export reports to PDF/DOCX formats
+    - Authentication and user management (KMIT custom auth)
+    - Cloud storage integration (Supabase)
+    
+    ## Key Features
+    - **Forensic Analysis**: Extract file metadata, detect suspicious files, generate timelines
+    - **AI-Powered RAG**: Query evidence using natural language with LLM-powered answers
+    - **Multi-Format Export**: Generate professional reports in PDF or DOCX
+    - **Authentication**: KMIT email-based authentication with auto-generated passwords
+    - **Cloud Storage**: Save and retrieve analysis reports from Supabase
+    
+    ## Technology Stack
+    - Backend: Python Flask
+    - Forensics: pytsk3, pyewf
+    - AI: ChromaDB (vector DB), Groq/OpenAI (LLM)
+    - Storage: Supabase PostgreSQL
+    
+  version: 1.0.0
+  contact:
+    name: Forensic Analysis Platform
+    email: support@forensics-platform.com
+  license:
+    name: Proprietary
+    
+servers:
+  - url: http://localhost:5000
+    description: Local development server
+  - url: http://127.0.0.1:5000
+    description: Local development server (IPv4)
+
+tags:
+  - name: Analysis
+    description: Forensic image analysis operations
+  - name: RAG
+    description: AI-powered chatbot and evidence queries
+  - name: Export
+    description: Report generation and export
+  - name: Supabase
+    description: Cloud storage and retrieval
+  - name: Authentication
+    description: KMIT custom authentication system
+  - name: System
+    description: System status and utilities
+
+paths:
+  /api/status:
+    get:
+      summary: Get current analysis status
+      description: Returns the current status of any running or completed forensic analysis
+      tags:
+        - System
+      responses:
+        '200':
+          description: Analysis status retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisStatus'
+              examples:
+                idle:
+                  summary: No analysis running
+                  value:
+                    current: null
+                    progress: 0
+                    status: "idle"
+                    message: ""
+                    errors: []
+                    results: null
+                    rag_collection: null
+                analyzing:
+                  summary: Analysis in progress
+                  value:
+                    current: "20260307_143022"
+                    progress: 45
+                    status: "analyzing"
+                    message: "Extracting file metadata..."
+                    errors: []
+                    results: null
+                    rag_collection: null
+                completed:
+                  summary: Analysis completed
+                  value:
+                    current: "20260307_143022"
+                    progress: 100
+                    status: "completed"
+                    message: "Analysis complete"
+                    errors: []
+                    results:
+                      analysis_id: "20260307_143022"
+                      timestamp: "2026-03-07 14:35:48"
+                    rag_collection: "forensic_20260307_143022"
+
+  /api/upload:
+    post:
+      summary: Upload forensic disk image
+      description: |
+        Upload a forensic disk image file for analysis. Supports E01, RAW, DD, IMG, ISO, BIN, and DMG formats.
+        Maximum file size depends on server configuration.
+      tags:
+        - Analysis
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Forensic disk image file
+            encoding:
+              file:
+                contentType: application/octet-stream
+      responses:
+        '200':
+          description: File uploaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "File uploaded successfully"
+                  filename:
+                    type: string
+                    example: "20260307_143022_evidence.E01"
+                  filepath:
+                    type: string
+                    example: "/uploads/20260307_143022_evidence.E01"
+        '400':
+          description: Bad request - invalid file or missing file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                noFile:
+                  summary: No file provided
+                  value:
+                    error: "No file provided"
+                invalidType:
+                  summary: Invalid file type
+                  value:
+                    error: "Invalid file type. Allowed: raw,  dd, e01, img, iso, bin, dmg"
+        '500':
+          description: Server error during file upload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/analyze:
+    post:
+      summary: Start forensic analysis
+      description: |
+        Start analyzing a previously uploaded forensic image. Analysis runs asynchronously in the background.
+        Use `/api/analysis/{analysis_id}/status` to check progress.
+      tags:
+        - Analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - image_path
+              properties:
+                image_path:
+                  type: string
+                  description: Path to the uploaded forensic image
+                  example: "/uploads/20260307_143022_evidence.E01"
+      responses:
+        '200':
+          description: Analysis started successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  analysis_id:
+                    type: string
+                    description: Unique identifier for this analysis
+                    example: "20260307_143022"
+                  message:
+                    type: string
+                    example: "Analysis started"
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/analysis/{analysis_id}/status:
+    get:
+      summary: Get analysis status by ID
+      description: Get the current status and progress of a specific forensic analysis
+      tags:
+        - Analysis
+      parameters:
+        - name: analysis_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique analysis identifier
+          example: "20260307_143022"
+      responses:
+        '200':
+          description: Analysis status retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                    enum: [idle, analyzing, completed, failed]
+                  progress:
+                    type: integer
+                    minimum: 0
+                    maximum: 100
+                  message:
+                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
+                  results:
+                    type: object
+                    nullable: true
+        '404':
+          description: Analysis not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/results:
+    get:
+      summary: Get analysis results
+      description: Get the results summary of the most recent completed analysis
+      tags:
+        - Analysis
+      responses:
+        '200':
+          description: Results retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisResults'
+        '400':
+          description: No results available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/reset:
+    get:
+      summary: Reset analysis state
+      description: Clear current analysis and prepare for a new one
+      tags:
+        - System
+      responses:
+        '200':
+          description: Analysis reset successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Analysis reset"
+
+  /api/export/{format}:
+    get:
+      summary: Export forensic report
+      description: |
+        Generate and download a forensic report in PDF or DOCX format.
+        Requires completed analysis results.
+      tags:
+        - Export
+      parameters:
+        - name: format
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [pdf, doc, docx]
+          description: Export format
+          example: "pdf"
+      responses:
+        '200':
+          description: Report generated and downloaded
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.wordprocessingml.document:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: No results available or invalid format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to generate report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/rag/load-report:
+    post:
+      summary: Load forensic report for RAG
+      description: |
+        Load an existing forensic report JSON and vectorize it for RAG queries.
+        If no path provided, loads the most recent report.
+      tags:
+        - RAG
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                report_path:
+                  type: string
+                  description: Path to forensic report JSON (optional)
+                  example: "/analysis_output/forensic_report_20260307_143022.json"
+      responses:
+        '200':
+          description: Report loaded and vectorized successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  collection:
+                    type: string
+                    description: ChromaDB collection name
+                  analysis_id:
+                    type: string
+        '404':
+          description: Report not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/rag/chat:
+    post:
+      summary: Query forensic evidence using RAG
+      description: |
+        Ask questions about the forensic evidence using natural language.
+        Powered by RAG (Retrieval-Augmented Generation) with LLM reasoning.
+      tags:
+        - RAG
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - query
+              properties:
+                query:
+                  type: string
+                  description: Natural language question about the evidence
+                  example: "What suspicious files were found?"
+                collection:
+                  type: string
+                  description: ChromaDB collection name (optional, uses current if not specified)
+                  example: "forensic_20260307_143022"
+                top_k:
+                  type: integer
+                  description: Number of relevant chunks to retrieve
+                  default: 5
+                  minimum: 1
+                  maximum: 20
+                use_llm:
+                  type: boolean
+                  description: Whether to use LLM for answer generation
+                  default: true
+      responses:
+        '200':
+          description: Query processed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  answer:
+                    type: string
+                    description: AI-generated answer based on evidence
+                  context:
+                    type: array
+                    description: Retrieved evidence chunks
+                    items:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                        distance:
+                          type: number
+                        metadata:
+                          type: object
+                  collection:
+                    type: string
+                  rejected:
+                    type: boolean
+                    description: Whether query was rejected as off-topic
+              examples:
+                successfulQuery:
+                  summary: Successful evidence query
+                  value:
+                    success: true
+                    answer: "The analysis found 3 suspicious files: malware.exe (flagged as potential malware), encrypted.dat (encrypted file), and deleted_evidence.doc (recently deleted)."
+                    context:
+                      - text: "File: malware.exe, Size: 2048KB, Flagged: Suspicious executable"
+                        distance: 0.23
+                        metadata:
+                          file_type: "executable"
+                      - text: "File: encrypted.dat, Encrypted: Yes"
+                        distance: 0.31
+                        metadata:
+                          file_type: "data"
+                    collection: "forensic_20260307_143022"
+                    rejected: false
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/rag/status:
+    get:
+      summary: Check RAG readiness
+      description: Check if a forensic report has been vectorized and is ready for RAG queries
+      tags:
+        - RAG
+      responses:
+        '200':
+          description: RAG status retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ready:
+                    type: boolean
+                  collection:
+                    type: string
+                    nullable: true
+
+  /api/supabase/status:
+    get:
+      summary: Check Supabase connection
+      description: Verify if Supabase is configured and connected
+      tags:
+        - Supabase
+      responses:
+        '200':
+          description: Supabase status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  configured:
+                    type: boolean
+                  connected:
+                    type: boolean
+                  message:
+                    type: string
+        '500':
+          description: Connection error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  configured:
+                    type: boolean
+                  connected:
+                    type: boolean
+                  error:
+                    type: string
+
+  /api/supabase/reports:
+    get:
+      summary: List saved forensic reports
+      description: Retrieve all saved forensic reports from Supabase cloud storage
+      tags:
+        - Supabase
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+          description: Maximum number of reports to return
+        - name: user_id
+          in: query
+          schema:
+            type: string
+          description: Filter by user ID (optional)
+      responses:
+        '200':
+          description: Reports retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  reports:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SavedReport'
+                  count:
+                    type: integer
+        '500':
+          description: Supabase not configured or error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/supabase/reports/{analysis_id}:
+    get:
+      summary: Get specific saved report
+      description: Retrieve a specific forensic report from Supabase by analysis ID
+      tags:
+        - Supabase
+      parameters:
+        - name: analysis_id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "20260307_143022"
+      responses:
+        '200':
+          description: Report retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  report:
+                    $ref: '#/components/schemas/SavedReport'
+        '404':
+          description: Report not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    
+    delete:
+      summary: Delete saved report
+      description: Delete a forensic report from Supabase cloud storage
+      tags:
+        - Supabase
+      parameters:
+        - name: analysis_id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "20260307_143022"
+      responses:
+        '200':
+          description: Report deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+        '404':
+          description: Report not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/auth/signup:
+    post:
+      summary: Register new user (KMIT)
+      description: |
+        Create a new user account with KMIT email validation.
+        System auto-generates a secure password.
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  description: KMIT institutional email
+                  example: "student@kmit.edu.in"
+                full_name:
+                  type: string
+                  description: User's full name (optional)
+                  example: "John Doe"
+                department:
+                  type: string
+                  description: Academic department (optional)
+                  example: "CSE"
+      responses:
+        '201':
+          description: Account created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  uid:
+                    type: string
+                    description: Generated unique user ID
+                  email:
+                    type: string
+                  password:
+                    type: string
+                    description: Auto-generated password (save this!)
+                  message:
+                    type: string
+              example:
+                success: true
+                uid: "KMIT123456"
+                email: "student@kmit.edu.in"
+                password: "ABC12de@"
+                message: "Account created successfully"
+        '400':
+          description: Invalid request or email already exists
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+
+  /api/auth/login:
+    post:
+      summary: Login with UID
+      description: Authenticate user with their KMIT UID (auto-generated during signup)
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - uid
+              properties:
+                uid:
+                  type: string
+                  description: KMIT user ID
+                  example: "KMIT123456"
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  uid:
+                    type: string
+                  email:
+                    type: string
+                  password:
+                    type: string
+                    description: User's password (for reference)
+                  full_name:
+                    type: string
+                  message:
+                    type: string
+        '401':
+          description: Invalid UID
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  error:
+                    type: string
+
+  /api/auth/verify:
+    post:
+      summary: Verify password
+      description: Verify a password for authentication testing
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - uid
+                - password
+              properties:
+                uid:
+                  type: string
+                  example: "KMIT123456"
+                password:
+                  type: string
+                  example: "ABC12de@"
+      responses:
+        '200':
+          description: Password verification result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid:
+                    type: boolean
+        '400':
+          description: Missing UID or password
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid:
+                    type: boolean
+                  error:
+                    type: string
+
+  /api/auth/me:
+    get:
+      summary: Get current user
+      description: Retrieve current logged-in user details from session
+      tags:
+        - Authentication
+      responses:
+        '200':
+          description: User details retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  logged_in:
+                    type: boolean
+                  uid:
+                    type: string
+                  email:
+                    type: string
+                  full_name:
+                    type: string
+                  department:
+                    type: string
+        '401':
+          description: Not logged in
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  logged_in:
+                    type: boolean
+
+  /api/auth/logout:
+    post:
+      summary: Logout
+      description: Logout current user by clearing session
+      tags:
+        - Authentication
+      responses:
+        '200':
+          description: Logged out successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+components:
+  schemas:
+    AnalysisStatus:
+      type: object
+      properties:
+        current:
+          type: string
+          nullable: true
+          description: Current analysis ID
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Analysis progress percentage
+        status:
+          type: string
+          enum: [idle, analyzing, completed, failed]
+          description: Current status
+        message:
+          type: string
+          description: Human-readable status message
+        errors:
+          type: array
+          items:
+            type: string
+          description: List of errors if any
+        results:
+          type: object
+          nullable: true
+          description: Analysis results (if completed)
+        rag_collection:
+          type: string
+          nullable: true
+          description: ChromaDB collection name for RAG queries
+
+    AnalysisResults:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        image_path:
+          type: string
+        summary:
+          type: object
+          properties:
+            total_files:
+              type: integer
+            total_directories:
+              type: integer
+            total_size_bytes:
+              type: integer
+            deleted_files:
+              type: integer
+            suspicious_files:
+              type: integer
+            encrypted_files:
+              type: integer
+        extensions:
+          type: object
+          additionalProperties:
+            type: integer
+          description: File extension statistics
+        encrypted_items:
+          type: array
+          items:
+            type: string
+          description: List of encrypted files
+        network_artifacts:
+          type: array
+          items:
+            type: object
+          description: Network-related artifacts found
+
+    SavedReport:
+      type: object
+      properties:
+        id:
+          type: string
+        analysis_id:
+          type: string
+        user_id:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        image_name:
+          type: string
+        image_size_bytes:
+          type: integer
+        total_files:
+          type: integer
+        suspicious_files:
+          type: integer
+        report_data:
+          type: object
+          description: Full forensic report JSON
+        created_at:
+          type: string
+          format: date-time
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message
+      required:
+        - error
+
+  securitySchemes:
+    sessionAuth:
+      type: apiKey
+      in: cookie
+      name: session
+      description: Session-based authentication (set after login)
+
+security:
+  - sessionAuth: []

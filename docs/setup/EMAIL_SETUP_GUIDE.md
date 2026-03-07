@@ -19,7 +19,13 @@
 SMTP_SERVER=smtp.gmail.com
 SMTP_PORT=587
 SENDER_EMAIL=youremail@gmail.com
-SENDER_PASSWORD=abcd efgh ijkl mnop  # Paste the 16-char app password (remove spaces)
+SENDER_PASSWORD=<paste-your-16-char-app-password-here>  # Replace with actual Gmail app password
+```
+
+**Example format only (NOT a real password):**
+```
+# Your app password will look like: wxyz abcd efgh ijkl
+# Remove spaces when pasting: wxyzabcdefghijkl
 ```
 
 ### Step 4: Restart Backend
