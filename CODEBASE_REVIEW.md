@@ -141,7 +141,7 @@ class ForensicAnalyzer:
 **Components:**
 - `email_service.py` - Email notifications
 - `supabase_client.py` - Database and auth
-- `kmit_auth.py` - Custom authentication
+- `forensic_auth.py` - Custom authentication
 
 **Strengths:**
 - ✅ Service layer separation
@@ -251,7 +251,7 @@ frontend/
    ```
 
 3. **SQL Injection Risk**
-   - `kmit_auth_schema.sql` should use parameterized queries
+   - `forensic_auth_schema.sql` should use parameterized queries
    - Ensure ORM usage (SQLAlchemy) instead of raw SQL
 
 #### 🟡 Medium Priority
@@ -1037,6 +1037,21 @@ This forensic analysis platform demonstrates **strong technical foundations** wi
 **Overall Grade: B+ (78/100)**
 
 With focused effort on testing and security, this project can easily reach **A-grade (85+)** within 4-6 weeks.
+
+---
+
+## 📑 Next Steps
+
+For a detailed implementation plan with:
+- ✅ Step-by-step fixes for all issues
+- ✅ Advanced features roadmap (ML, Blockchain, AR/VR)
+- ✅ Innovation opportunities
+- ✅ Scaling strategies to 10,000+ users
+- ✅ Timeline and cost estimates
+
+**See: [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md)**
+
+This comprehensive roadmap includes specific code examples, architecture diagrams, and a 12-month implementation plan to take your platform from B+ to A+ grade.
 
 ---
 

@@ -18,7 +18,7 @@ Evidence-Extraction/
 ├── backend/          # All Python backend code
 │   ├── core/        # forensic_pipeline*.py
 │   ├── rag/         # rag_engine.py, rag_demo_enhanced.py
-│   ├── services/    # email_service, supabase_client, kmit_auth
+│   ├── services/    # email_service, supabase_client, forensic_auth
 │   └── web/         # forensic_web_app.py, templates/
 ├── frontend/        # React app (moved from src/)
 ├── tests/           # All test scripts

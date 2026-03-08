@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import KmitSignupForm from '@/components/ui/kmit-signup-form';
+import KmitSignupForm from '@/components/ui/forensic-signup-form';
 
 export default function SignupPage() {
   const navigate = useNavigate();

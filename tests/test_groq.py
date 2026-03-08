@@ -6,7 +6,6 @@ Run this script to verify Groq is working with your forensic RAG system.
 """
 
 import os
-import sys
 
 def test_groq_connection():
     """Test Groq API connection"""

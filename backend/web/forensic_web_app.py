@@ -13,12 +13,19 @@ import json
 import threading
 from datetime import datetime
 from pathlib import Path
+import sys
+
+# Add parent directories to path for imports
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'core'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'services'))
+
 from forensic_pipeline_advanced import AdvancedForensicAnalyzer, HAS_PYTSK3, HAS_PYEWF
-import re
+from paths import UPLOAD_FOLDER_STR, OUTPUT_FOLDER_STR, ensure_directories_exist
 # NOTE: reportlab + docx are imported lazily inside export functions to speed up startup
 # NOTE: rag_engine is imported lazily below (on first RAG use) to avoid slow startup time
 import supabase_client
-import kmit_auth  # Custom KMIT authentication
+import forensic_auth  # Custom forensic authentication
 
 app = Flask(__name__)
 app.secret_key = 'forensic-analysis-secret-key-2026'
@@ -29,15 +36,13 @@ CORS(app,
      allow_headers=["Content-Type"],
      expose_headers=["Content-Disposition", "Content-Type", "Content-Length"])
 
-# Configuration
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads')
-OUTPUT_FOLDER = os.path.join(BASE_DIR, 'analysis_output')
+# Configuration (using centralized paths)
+UPLOAD_FOLDER = UPLOAD_FOLDER_STR
+OUTPUT_FOLDER = OUTPUT_FOLDER_STR
 ALLOWED_EXTENSIONS = {'raw', 'dd', 'e01', 'img', 'iso', 'bin', 'dmg'}
 
-# Create folders if they don't exist
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-os.makedirs(OUTPUT_FOLDER, exist_ok=True)
+# Ensure directories exist
+ensure_directories_exist()
 
 # Global analysis status tracker
 analysis_status = {
@@ -216,7 +221,7 @@ def run_forensic_analysis(image_path, analysis_id):
         print(f"[-] Forensic Analysis Error: {str(e)}", flush=True)
         _tb.print_exc()
 
-def _llm_generate_section(prompt_text, fallback=""):
+def _generate_llm_report_section(prompt_text, fallback=""):
     """Ask Llama 3 via Ollama to generate a report section. Returns fallback on failure."""
     import requests as _req
     try:
@@ -232,14 +237,14 @@ def _llm_generate_section(prompt_text, fallback=""):
     return fallback
 
 
-def _build_report_data_summary(data):
+def _build_forensic_data_summary(forensic_data):
     """Build a concise, fact-only data summary string for LLM prompts."""
-    summary = data.get('summary', {})
-    files = data.get('files', {})
-    encrypted = data.get('encrypted_items', [])
-    network = data.get('network_artifacts', [])
-    extensions = data.get('file_extension_statistics', {})
-    partition = data.get('partition_info', {})
+    summary = forensic_data.get('summary', {})
+    files = forensic_data.get('files', {})
+    encrypted = forensic_data.get('encrypted_items', [])
+    network = forensic_data.get('network_artifacts', [])
+    extensions = forensic_data.get('file_extension_statistics', {})
+    partition = forensic_data.get('partition_info', {})
 
     suspicious_files = [
         f for f in files.values()
@@ -248,8 +253,8 @@ def _build_report_data_summary(data):
     deleted_files = [f for f in files.values() if f.get('is_deleted')]
 
     lines = [
-        f"Image path: {data.get('image_path', 'N/A')}",
-        f"Scan timestamp: {data.get('scan_timestamp', 'N/A')}",
+        f"Image path: {forensic_data.get('image_path', 'N/A')}",
+        f"Scan timestamp: {forensic_data.get('scan_timestamp', 'N/A')}",
         f"Filesystem type: {partition.get('filesystem_type', 'Unknown')}",
         f"Block size: {partition.get('block_size', 'N/A')} bytes",
         f"Block count: {partition.get('block_count', 'N/A')}",
@@ -288,36 +293,36 @@ def _build_report_data_summary(data):
     return "\n".join(lines)
 
 
-def _pdf_page_footer(canvas_obj, doc_obj):
+def _pdf_page_footer(reportlab_canvas, reportlab_doc):
     """Draw page number and thin header line on every page (except cover)."""
-    page_num = canvas_obj.getPageNumber()
+    page_num = reportlab_canvas.getPageNumber()
     if page_num == 1:  # skip cover page
         return
-    canvas_obj.saveState()
+    reportlab_canvas.saveState()
     # ── thin top rule ──
-    canvas_obj.setStrokeColor(colors.HexColor('#1a237e'))
-    canvas_obj.setLineWidth(0.5)
-    canvas_obj.line(0.6*inch, letter[1] - 0.45*inch, letter[0] - 0.6*inch, letter[1] - 0.45*inch)
-    canvas_obj.setFont('Helvetica', 7)
-    canvas_obj.setFillColor(colors.HexColor('#1a237e'))
-    canvas_obj.drawString(0.6*inch, letter[1] - 0.40*inch, "FORENSIC ANALYSIS REPORT")
-    canvas_obj.drawRightString(letter[0] - 0.6*inch, letter[1] - 0.40*inch, "CONFIDENTIAL")
+    reportlab_canvas.setStrokeColor(colors.HexColor('#1a237e'))
+    reportlab_canvas.setLineWidth(0.5)
+    reportlab_canvas.line(0.6*inch, letter[1] - 0.45*inch, letter[0] - 0.6*inch, letter[1] - 0.45*inch)
+    reportlab_canvas.setFont('Helvetica', 7)
+    reportlab_canvas.setFillColor(colors.HexColor('#1a237e'))
+    reportlab_canvas.drawString(0.6*inch, letter[1] - 0.40*inch, "FORENSIC ANALYSIS REPORT")
+    reportlab_canvas.drawRightString(letter[0] - 0.6*inch, letter[1] - 0.40*inch, "CONFIDENTIAL")
     # ── bottom page number ──
-    canvas_obj.setFont('Helvetica', 8)
-    canvas_obj.setFillColor(colors.HexColor('#888888'))
-    canvas_obj.drawCentredString(letter[0] / 2, 0.35*inch, f"Page {page_num}")
-    canvas_obj.restoreState()
+    reportlab_canvas.setFont('Helvetica', 8)
+    reportlab_canvas.setFillColor(colors.HexColor('#888888'))
+    reportlab_canvas.drawCentredString(letter[0] / 2, 0.35*inch, f"Page {page_num}")
+    reportlab_canvas.restoreState()
 
 
-def _fmt_size(size_bytes):
+def _format_file_size(file_size_bytes):
     """Format byte size into human-readable string."""
-    if size_bytes >= 1073741824:
-        return f"{size_bytes / (1024**3):.2f} GB"
-    if size_bytes >= 1048576:
-        return f"{size_bytes / (1024**2):.2f} MB"
-    if size_bytes >= 1024:
-        return f"{size_bytes / 1024:.1f} KB"
-    return f"{size_bytes} B"
+    if file_size_bytes >= 1073741824:
+        return f"{file_size_bytes / (1024**3):.2f} GB"
+    if file_size_bytes >= 1048576:
+        return f"{file_size_bytes / (1024**2):.2f} MB"
+    if file_size_bytes >= 1024:
+        return f"{file_size_bytes / 1024:.1f} KB"
+    return f"{file_size_bytes} B"
 
 
 def generate_pdf_report(analysis_id, results):
@@ -333,12 +338,12 @@ def generate_pdf_report(analysis_id, results):
         pdf_path = os.path.join(OUTPUT_FOLDER, f'{analysis_id}_report.pdf')
         data = results['data']['forensic_report']
         summary = data['summary']
-        data_summary_text = _build_report_data_summary(data)
+        data_summary_text = _build_forensic_data_summary(data)
         image_path = data.get('image_path', 'N/A')
         scan_ts = data.get('scan_timestamp', 'N/A')
 
         # ── Ask LLM for executive summary — STRICT fact-only prompt ───
-        exec_summary = _llm_generate_section(
+        exec_summary = _generate_llm_report_section(
             f"""You are a digital forensics report writer.
 
 STRICT RULES — you MUST follow every one:
@@ -361,7 +366,7 @@ Write an EXECUTIVE SUMMARY (3-5 short paragraphs) covering ONLY:
         )
 
         # ── Ask LLM for findings narrative — STRICT fact-only ─────────
-        findings_narrative = _llm_generate_section(
+        findings_narrative = _generate_llm_report_section(
             f"""You are a digital forensics report writer.
 
 STRICT RULES:
@@ -547,7 +552,7 @@ Write a DETAILED FINDINGS section (4-6 paragraphs) covering:
             for idx, f in enumerate(sorted(suspicious_files, key=lambda x: x['size'], reverse=True)[:30], 1):
                 sus_data.append([
                     str(idx), f['name'][:35], f['path'][:45],
-                    _fmt_size(f['size']), f['modification_time'][:16],
+                    _format_file_size(f['size']), f['modification_time'][:16],
                     'YES' if f.get('is_deleted') else 'No'
                 ])
             sus_table = Table(sus_data, colWidths=[0.3*inch, 1.3*inch, 1.8*inch, 0.8*inch, 1.2*inch, 0.5*inch])
@@ -571,7 +576,7 @@ Write a DETAILED FINDINGS section (4-6 paragraphs) covering:
             del_data = [['#', 'File Name', 'Path', 'Size', 'Modified']]
             for idx, f in enumerate(sorted(deleted_files, key=lambda x: x['modification_time'], reverse=True)[:25], 1):
                 del_data.append([str(idx), f['name'][:35], f['path'][:50],
-                                 _fmt_size(f['size']), f['modification_time'][:16]])
+                                 _format_file_size(f['size']), f['modification_time'][:16]])
             del_table = Table(del_data, colWidths=[0.3*inch, 1.5*inch, 2.2*inch, 0.9*inch, 1.2*inch])
             del_table.setStyle(tbl_style_header)
             content.append(del_table)
@@ -592,7 +597,7 @@ Write a DETAILED FINDINGS section (4-6 paragraphs) covering:
             for idx, item in enumerate(encrypted[:15], 1):
                 enc_data.append([
                     str(idx), item['name'][:28], item['path'][:38],
-                    item.get('type', 'N/A'), _fmt_size(item['size']),
+                    item.get('type', 'N/A'), _format_file_size(item['size']),
                     item.get('modified', 'N/A')[:16]])
             enc_table = Table(enc_data, colWidths=[0.3*inch, 1.1*inch, 1.6*inch, 0.8*inch, 0.9*inch, 1.1*inch])
             enc_table.setStyle(tbl_style_header)
@@ -614,7 +619,7 @@ Write a DETAILED FINDINGS section (4-6 paragraphs) covering:
             for idx, item in enumerate(network[:15], 1):
                 net_data.append([
                     str(idx), item['name'][:28], item['path'][:38],
-                    item.get('type', 'N/A'), _fmt_size(item['size']),
+                    item.get('type', 'N/A'), _format_file_size(item['size']),
                     item.get('modified', 'N/A')[:16]])
             net_table = Table(net_data, colWidths=[0.3*inch, 1.1*inch, 1.6*inch, 0.8*inch, 0.9*inch, 1.1*inch])
             net_table.setStyle(tbl_style_header)
@@ -667,11 +672,11 @@ def generate_doc_report(analysis_id, results):
         doc_path = os.path.join(OUTPUT_FOLDER, f'{analysis_id}_report.docx')
         data = results['data']['forensic_report']
         summary = data['summary']
-        data_summary_text = _build_report_data_summary(data)
+        data_summary_text = _build_forensic_data_summary(data)
         image_path = data.get('image_path', 'N/A')
 
         # ── LLM-generated sections — STRICT fact-only prompts ─────────
-        exec_summary = _llm_generate_section(
+        exec_summary = _generate_llm_report_section(
             f"""You are a digital forensics report writer.
 
 STRICT RULES — you MUST follow every one:
@@ -693,7 +698,7 @@ Write an EXECUTIVE SUMMARY (3-5 short paragraphs) covering ONLY:
             fallback="Executive summary could not be generated by the AI model."
         )
 
-        findings_narrative = _llm_generate_section(
+        findings_narrative = _generate_llm_report_section(
             f"""You are a digital forensics report writer.
 
 STRICT RULES:
@@ -831,7 +836,7 @@ Write a DETAILED FINDINGS section (4-6 paragraphs) covering:
                 sus_table.cell(idx, 0).text = str(idx)
                 sus_table.cell(idx, 1).text = f['name'][:40]
                 sus_table.cell(idx, 2).text = f['path'][:50]
-                sus_table.cell(idx, 3).text = _fmt_size(f['size'])
+                sus_table.cell(idx, 3).text = _format_file_size(f['size'])
                 sus_table.cell(idx, 4).text = f['modification_time'][:16]
                 sus_table.cell(idx, 5).text = 'YES' if f.get('is_deleted') else 'No'
         else:
@@ -854,7 +859,7 @@ Write a DETAILED FINDINGS section (4-6 paragraphs) covering:
                 del_table.cell(idx, 0).text = str(idx)
                 del_table.cell(idx, 1).text = f['name'][:40]
                 del_table.cell(idx, 2).text = f['path'][:50]
-                del_table.cell(idx, 3).text = _fmt_size(f['size'])
+                del_table.cell(idx, 3).text = _format_file_size(f['size'])
                 del_table.cell(idx, 4).text = f['modification_time'][:16]
         else:
             doc.add_paragraph('No deleted files were found in this disk image.')
@@ -875,7 +880,7 @@ Write a DETAILED FINDINGS section (4-6 paragraphs) covering:
                 enc_table.cell(idx, 1).text = item['name'][:35]
                 enc_table.cell(idx, 2).text = item['path'][:45]
                 enc_table.cell(idx, 3).text = item.get('type', 'N/A')
-                enc_table.cell(idx, 4).text = _fmt_size(item['size'])
+                enc_table.cell(idx, 4).text = _format_file_size(item['size'])
         else:
             doc.add_paragraph('No encrypted items were found in this disk image.')
 
@@ -894,7 +899,7 @@ Write a DETAILED FINDINGS section (4-6 paragraphs) covering:
                 net_table.cell(idx, 1).text = item['name'][:35]
                 net_table.cell(idx, 2).text = item['path'][:45]
                 net_table.cell(idx, 3).text = item.get('type', 'N/A')
-                net_table.cell(idx, 4).text = _fmt_size(item['size'])
+                net_table.cell(idx, 4).text = _format_file_size(item['size'])
         else:
             doc.add_paragraph('No network artifacts were found in this disk image.')
 
@@ -1350,11 +1355,11 @@ def _warmup_models():
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-#  KMIT CUSTOM AUTHENTICATION API
+#  FORENSIC PLATFORM AUTHENTICATION API
 # ═══════════════════════════════════════════════════════════════════════════
 
 @app.route('/api/auth/signup', methods=['POST'])
-def kmit_signup():
+def forensic_signup():
     """
     New user signup with KMIT email validation.
     
@@ -1386,7 +1391,7 @@ def kmit_signup():
                 'error': 'Email is required'
             }), 400
         
-        result = kmit_auth.signup_new_user(
+        result = forensic_auth.signup_new_user(
             email=email,
             full_name=full_name if full_name else None,
             department=department if department else None
@@ -1405,7 +1410,7 @@ def kmit_signup():
 
 
 @app.route('/api/auth/login', methods=['POST'])
-def kmit_login():
+def forensic_login():
     """
     Existing user login with UID.
     
@@ -1434,7 +1439,7 @@ def kmit_login():
                 'error': 'UID is required'
             }), 400
         
-        result = kmit_auth.login_existing_user(uid)
+        result = forensic_auth.login_existing_user(uid)
         
         if result['success']:
             # Store UID in session for API authentication
@@ -1452,7 +1457,7 @@ def kmit_login():
 
 
 @app.route('/api/auth/verify', methods=['POST'])
-def kmit_verify_password():
+def forensic_verify_password():
     """
     Verify a password for debugging/testing.
     
@@ -1475,7 +1480,7 @@ def kmit_verify_password():
         if not uid or not password:
             return jsonify({'valid': False, 'error': 'UID and password required'}), 400
         
-        is_valid = kmit_auth.verify_password(uid, password)
+        is_valid = forensic_auth.verify_password(uid, password)
         return jsonify({'valid': is_valid}), 200
         
     except Exception as e:
@@ -1483,7 +1488,7 @@ def kmit_verify_password():
 
 
 @app.route('/api/auth/me', methods=['GET'])
-def kmit_get_current_user():
+def forensic_get_current_user():
     """
     Get current logged-in user details from session.
     
@@ -1500,7 +1505,7 @@ def kmit_get_current_user():
     if not uid:
         return jsonify({'logged_in': False}), 401
     
-    user = kmit_auth.get_user_by_uid(uid)
+    user = forensic_auth.get_user_by_uid(uid)
     
     if user:
         return jsonify({
@@ -1516,7 +1521,7 @@ def kmit_get_current_user():
 
 
 @app.route('/api/auth/logout', methods=['POST'])
-def kmit_logout():
+def forensic_logout():
     """Logout current user by clearing session."""
     session.clear()
     return jsonify({'success': True, 'message': 'Logged out successfully'}), 200

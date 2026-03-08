@@ -1,42 +1,34 @@
 """
-KMIT CUSTOM AUTHENTICATION
-Handles KMIT-specific auth: email verification, UID generation, daily passwords
+FORENSIC PLATFORM AUTHENTICATION
+Handles institutional authentication: email verification, UID generation, daily passwords
+Configurable for any institution via environment variables.
 """
 
-from supabase import create_client, Client
 import os
 import hashlib
 from datetime import datetime, date
 from typing import Dict, Any, Optional, Tuple
-from pathlib import Path
-from dotenv import load_dotenv
+
+# Import Supabase client from centralized module
+# Support both relative import (package mode) and direct import (sys.path mode)
+try:
+    from .supabase_client import get_supabase_client, SUPABASE_URL, SUPABASE_KEY
+except ImportError:
+    from supabase_client import get_supabase_client, SUPABASE_URL, SUPABASE_KEY
 
 # Import email service
 try:
-    from email_service import send_credentials_email
+    from .email_service import send_credentials_email
     EMAIL_ENABLED = True
 except ImportError:
-    EMAIL_ENABLED = False
-    # Stub function when email service not available
-    def send_credentials_email(to_email: str, uid: str, password: str, full_name: Optional[str] = None) -> Dict[str, Any]:
-        return {"success": False, "message": "Email service not configured"}
-
-# Load environment variables
-env_path = Path(__file__).parent / '.env'
-load_dotenv(dotenv_path=env_path)
-
-SUPABASE_URL = os.getenv("SUPABASE_URL", "")
-SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
-
-_supabase_client: Optional[Client] = None
-
-
-def get_supabase_client() -> Client:
-    """Get or create Supabase client instance."""
-    global _supabase_client
-    if _supabase_client is None:
-        _supabase_client = create_client(SUPABASE_URL, SUPABASE_KEY)  # type: ignore
-    return _supabase_client
+    try:
+        from email_service import send_credentials_email
+        EMAIL_ENABLED = True
+    except ImportError:
+        EMAIL_ENABLED = False
+        # Stub function when email service not available
+        def send_credentials_email(to_email: str, uid: str, password: str, full_name: Optional[str] = None) -> Dict[str, Any]:
+            return {"success": False, "message": "Email service not configured"}
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -64,7 +56,7 @@ def generate_daily_password(uid: str, target_date: Optional[date] = None) -> str
         target_date = date.today()
     
     # Secret salt (should be in environment variable)
-    SECRET_SALT = os.getenv("KMIT_PASSWORD_SALT", "KMIT_FORENSIC_2026_SECRET")
+    SECRET_SALT = os.getenv("FORENSIC_PASSWORD_SALT", "FORENSIC_PLATFORM_2026_SECRET")
     
     # Combine UID + date + salt
     date_str = target_date.strftime("%Y%m%d")
@@ -93,17 +85,17 @@ def generate_daily_password(uid: str, target_date: Optional[date] = None) -> str
 
 def signup_new_user(email: str, full_name: Optional[str] = None, department: Optional[str] = None) -> Dict[str, Any]:
     """
-    Register a new KMIT user.
+    Register a new forensic platform user.
     
     Flow:
-    1. Validate email ends with @kmit.edu.in
-    2. Generate unique UID (KMIT + 6 digits)
+    1. Validate email ends with allowed domain
+    2. Generate unique UID (FORN + 6 digits)
     3. Create user record
     4. Generate today's password
     5. Return credentials
     
     Args:
-        email: User's KMIT email address
+        email: User's institutional email address
         full_name: User's full name (optional)
         department: Department code (optional)
     
@@ -131,7 +123,7 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
     
     try:
         # Check if email already exists
-        existing = supabase.table("kmit_users").select("uid").eq("email", email).execute()
+        existing = supabase.table("forensic_users").select("uid").eq("email", email).execute()
         if existing.data:  # type: ignore
             return {
                 "success": False,
@@ -154,13 +146,13 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
             "is_active": True,
         }
         
-        result = supabase.table("kmit_users").insert(user_data).execute()
+        result = supabase.table("forensic_users").insert(user_data).execute()
         
         # Generate today's password
         password = generate_daily_password(new_uid)  # type: ignore
         
         # Log password generation (optional)
-        supabase.table("kmit_password_logs").insert({
+        supabase.table("forensic_password_logs").insert({
             "uid": new_uid,
             "used": False
         }).execute()
@@ -211,7 +203,7 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
 
 def login_existing_user(uid: str) -> Dict[str, Any]:
     """
-    Login for existing KMIT users using UID.
+    Login for existing forensic platform users using UID.
     
     Flow:
     1. Validate UID exists
@@ -219,7 +211,7 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
     3. Return credentials
     
     Args:
-        uid: User's unique ID (e.g., "KMIT123456")
+        uid: User's unique ID (e.g., "FORN123456")
     
     Returns:
         {
@@ -236,7 +228,7 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
     
     try:
         # Fetch user by UID
-        result = supabase.table("kmit_users").select("*").eq("uid", uid.upper()).execute()
+        result = supabase.table("forensic_users").select("*").eq("uid", uid.upper()).execute()
         
         if not result.data:  # type: ignore
             return {
@@ -265,12 +257,12 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
         password = generate_daily_password(uid.upper())
         
         # Update last login time
-        supabase.table("kmit_users").update({
+        supabase.table("forensic_users").update({
             "last_login": datetime.utcnow().isoformat()
         }).eq("uid", uid.upper()).execute()
         
         # Log password generation
-        supabase.table("kmit_password_logs").insert({
+        supabase.table("forensic_password_logs").insert({
             "uid": uid.upper(),
             "used": True
         }).execute()
@@ -324,7 +316,7 @@ def get_user_by_uid(uid: str) -> Optional[Dict[str, Any]]:
     """Fetch user details by UID."""
     supabase = get_supabase_client()
     try:
-        result = supabase.table("kmit_users").select("*").eq("uid", uid.upper()).execute()
+        result = supabase.table("forensic_users").select("*").eq("uid", uid.upper()).execute()
         return result.data[0] if result.data else None  # type: ignore
     except Exception:
         return None
@@ -334,7 +326,7 @@ def get_user_by_email(email: str) -> Optional[Dict[str, Any]]:
     """Fetch user details by email."""
     supabase = get_supabase_client()
     try:
-        result = supabase.table("kmit_users").select("*").eq("email", email.lower()).execute()
+        result = supabase.table("forensic_users").select("*").eq("email", email.lower()).execute()
         return result.data[0] if result.data else None  # type: ignore
     except Exception:
         return None
@@ -344,7 +336,7 @@ def deactivate_user(uid: str) -> bool:
     """Deactivate a user account."""
     supabase = get_supabase_client()
     try:
-        supabase.table("kmit_users").update({"is_active": False}).eq("uid", uid.upper()).execute()
+        supabase.table("forensic_users").update({"is_active": False}).eq("uid", uid.upper()).execute()
         return True
     except Exception:
         return False
@@ -352,7 +344,7 @@ def deactivate_user(uid: str) -> bool:
 
 if __name__ == "__main__":
     print("═" * 80)
-    print(" KMIT AUTHENTICATION SYSTEM - TEST")
+    print(" FORENSIC AUTHENTICATION SYSTEM - TEST")
     print("═" * 80)
     
     # Test signup

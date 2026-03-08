@@ -9,7 +9,7 @@ info:
     - Uploading and analyzing disk images (E01, RAW, DD formats)
     - RAG-powered chatbot for querying forensic evidence
     - Export reports to PDF/DOCX formats
-    - Authentication and user management (KMIT custom auth)
+    - Authentication and user management (Forensic custom auth)
     - Cloud storage integration (Supabase)
     
     ## Key Features
@@ -48,7 +48,7 @@ tags:
   - name: Supabase
     description: Cloud storage and retrieval
   - name: Authentication
-    description: KMIT custom authentication system
+    description: Forensic custom authentication system
   - name: System
     description: System status and utilities
 
@@ -758,7 +758,7 @@ paths:
               properties:
                 uid:
                   type: string
-                  description: KMIT user ID
+                  description: Forensic platform user ID
                   example: "KMIT123456"
       responses:
         '200':

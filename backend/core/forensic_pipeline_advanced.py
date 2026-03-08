@@ -9,6 +9,26 @@ from collections import defaultdict
 import traceback
 import requests
 
+# Import shared constants (try relative first, then absolute)
+try:
+    from .constants import (
+        SUSPICIOUS_EXTENSIONS,
+        ENCRYPTION_SIGNATURES,
+        DEFAULT_LLM_ENDPOINT,
+        DEFAULT_LLM_TIMEOUT,
+        DEFAULT_LLM_MODEL,
+        DEFAULT_LLM_GENERATE_TIMEOUT
+    )
+except ImportError:
+    from constants import (
+        SUSPICIOUS_EXTENSIONS,
+        ENCRYPTION_SIGNATURES,
+        DEFAULT_LLM_ENDPOINT,
+        DEFAULT_LLM_TIMEOUT,
+        DEFAULT_LLM_MODEL,
+        DEFAULT_LLM_GENERATE_TIMEOUT
+    )
+
 # Try to import pyewf for .E01 support (optional)
 try:
     import pytsk3
@@ -52,15 +72,8 @@ class AdvancedForensicAnalyzer:
         self.file_hashes = {}
         self.timeline_events = []
         self.file_extension_stats = defaultdict(int)
-        self.suspicious_extensions = ['.exe', '.bat', '.ps1', '.dll', '.scr', '.vbs', '.js', 
-                                     '.com', '.msi', '.sys', '.pif', '.cmd', '.jar', '.sh']
-        self.encryption_signatures = {
-            'truecrypt': b'TRUE',  # TrueCrypt magic bytes
-            'veracrypt': b'VERA',   # VeraCrypt magic
-            'bitlocker': b'VALID_TABLE',  # BitLocker metadata
-            'luks': b'LUKS\xba\xbe',  # LUKS encryption
-            'pgp': b'\x99',  # PGP encryption marker
-        }
+        self.suspicious_extensions = SUSPICIOUS_EXTENSIONS
+        self.encryption_signatures = ENCRYPTION_SIGNATURES
         self.network_artifacts = []
         self.llm_available = False
         self.check_llm_availability()
@@ -71,10 +84,10 @@ class AdvancedForensicAnalyzer:
     def check_llm_availability(self):
         """Check if local LLM is available (Ollama)."""
         try:
-            response = requests.get('http://localhost:11434/api/tags', timeout=2)
+            response = requests.get(f'{DEFAULT_LLM_ENDPOINT}/api/tags', timeout=DEFAULT_LLM_TIMEOUT)
             if response.status_code == 200:
                 self.llm_available = True
-                print("[+] Local LLM (Ollama) detected at localhost:11434")
+                print(f"[+] Local LLM (Ollama) detected at {DEFAULT_LLM_ENDPOINT}")
         except:
             self.llm_available = False
     
@@ -548,13 +561,13 @@ class AdvancedForensicAnalyzer:
             print(f"\n[*] Sending analysis to local LLM...")
             
             response = requests.post(
-                'http://localhost:11434/api/generate',
+                f'{DEFAULT_LLM_ENDPOINT}/api/generate',
                 json={
-                    'model': 'llama2',
+                    'model': DEFAULT_LLM_MODEL,
                     'prompt': prompt,
                     'stream': False
                 },
-                timeout=120
+                timeout=DEFAULT_LLM_GENERATE_TIMEOUT
             )
             
             if response.status_code == 200:
@@ -768,7 +781,7 @@ def main():
     # CONFIGURATION
     # =========================================================================
     IMAGE_PATH = r"C:\forensics\image.raw"
-    USE_DEMO = True  # Set to False when using real image with pytsk3
+    _USE_DEMO_MODE = True  # Private constant - set to False when using real image with pytsk3
     
     JSON_OUTPUT = r"D:\Forensics Application\forensic_report_advanced.json"
     SUMMARY_OUTPUT = r"D:\Forensics Application\forensic_summary_advanced.txt"
@@ -780,7 +793,7 @@ def main():
     # =========================================================================
     
     try:
-        analyzer = AdvancedForensicAnalyzer(IMAGE_PATH, use_demo=USE_DEMO)
+        analyzer = AdvancedForensicAnalyzer(IMAGE_PATH, use_demo=_USE_DEMO_MODE)
         success = analyzer.run_complete_analysis(JSON_OUTPUT, SUMMARY_OUTPUT, 
                                                   TIMELINE_OUTPUT, EXTENSION_OUTPUT)
         

@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import { Home, Upload, BarChart3, FileText } from 'lucide-react';
-import './App.css';
 
 // ── Hero page — eagerly loaded (first screen the user sees) ─────────────────
 import ForensicAnalysisHero from './components/forensics/forensic-analysis-hero';

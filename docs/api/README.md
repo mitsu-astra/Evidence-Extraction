@@ -56,7 +56,7 @@ Open `openapi.yaml` in VS Code with the OpenAPI extension:
 | **RAG** | 3 | AI-powered evidence querying and chatbot |
 | **Export** | 1 | Generate PDF/DOCX reports |
 | **Supabase** | 4 | Cloud storage and report management |
-| **Authentication** | 5 | KMIT custom auth system |
+| **Authentication** | 5 | Forensic custom auth system |
 | **System** | 2 | Status monitoring and utilities |
 
 ### Key Features

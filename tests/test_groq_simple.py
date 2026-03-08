@@ -2,8 +2,6 @@
 Simple Groq Connection Test (with better error messages)
 """
 
-import sys
-
 def test_groq_simple():
     """Simplified test with detailed error reporting"""
     

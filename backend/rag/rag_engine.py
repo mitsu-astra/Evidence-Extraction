@@ -45,13 +45,14 @@ except ImportError:
     HAS_OPENAI = False
     OpenAI = None  # type: ignore
 
-# ── Paths ─────────────────────────────────────────────────────────────────────
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-CHROMA_DIR = os.path.join(BASE_DIR, "chromadb_store")
-os.makedirs(CHROMA_DIR, exist_ok=True)
+# ── Paths (using centralized configuration) ──────────────────────────────────
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'core'))
+from paths import CHROMADB_DIR_STR
+CHROMA_DIR = CHROMADB_DIR_STR
 
 # ── Embedding model (runs locally — no API key needed) ────────────────────────
-_EMBED_MODEL_NAME = "all-MiniLM-L6-v2"  # fast, 384-dim
+DEFAULT_EMBEDDING_MODEL = "all-MiniLM-L6-v2"  # fast, 384-dim
 _embed_model: Any = None
 
 
@@ -61,8 +62,8 @@ def _get_embed_model():
         raise ImportError("RAG dependencies not installed. Run: pip install numpy sentence-transformers chromadb")
     global _embed_model
     if _embed_model is None:
-        print(f"[RAG] Loading embedding model: {_EMBED_MODEL_NAME} …")
-        _embed_model = SentenceTransformer(_EMBED_MODEL_NAME)  # type: ignore
+        print(f"[RAG] Loading embedding model: {DEFAULT_EMBEDDING_MODEL} …")
+        _embed_model = SentenceTransformer(DEFAULT_EMBEDDING_MODEL)  # type: ignore
         print("[RAG] Embedding model ready.")
     return _embed_model
 
@@ -724,8 +725,8 @@ def vectorize_and_store(
 DISTANCE_THRESHOLD = 0.75  # cosine distance: 0 = identical, 2 = opposite
 
 
-def _raw_query(
-    collection,
+def _perform_raw_chroma_query(
+    chroma_collection,
     query_embedding: List[List[float]],
     n: int,
     where: Optional[Dict] = None,
@@ -734,7 +735,7 @@ def _raw_query(
     Low-level ChromaDB query. Returns list of {text, source, distance, artifact_type}.
     Applies distance threshold filtering.
     """
-    count = collection.count()
+    count = chroma_collection.count()
     if count == 0:
         return []
     n = min(n, count)
@@ -746,7 +747,7 @@ def _raw_query(
     if where is not None:
         kwargs["where"] = where
     try:
-        results = collection.query(**kwargs)
+        results = chroma_collection.query(**kwargs)
     except Exception:
         # Metadata filter may fail on old collections without artifact_type
         # → fall back to unfiltered search
@@ -911,15 +912,15 @@ def retrieve_context(
     query_embedding = query_vec.tolist()
 
     # ── Step A: always do semantic search ─────────────────────────────────
-    semantic_hits = _raw_query(collection, query_embedding, n=top_k)
+    semantic_hits = _perform_raw_chroma_query(chroma_collection, query_embedding, n=top_k)
 
     # ── Step B: detect artifact category ─────────────────────────────────
     detected_category = _detect_query_artifact(query)
 
     if detected_category is not None:
         # ── Step C: hierarchical filtered search ─────────────────────────
-        filtered_hits = _raw_query(
-            collection, query_embedding, n=top_k,
+        filtered_hits = _perform_raw_chroma_query(
+            chroma_collection, query_embedding, n=top_k,
             where={"artifact_type": detected_category},
         )
         # ── Step D: hybrid merge ─────────────────────────────────────────

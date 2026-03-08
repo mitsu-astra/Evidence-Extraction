@@ -225,7 +225,7 @@ queryEvidence().catch(console.error);
 
 ## 🔐 Authentication Flow
 
-### Example 3: KMIT User Registration and Login
+### Example 3: Forensic platform user Registration and Login
 
 **Scenario:** Sign up a new user, login, and access protected endpoints.
 

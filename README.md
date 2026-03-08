@@ -166,7 +166,7 @@ python tests/test_rag_groq.py
 ### 4. **Authentication & Services**
 - **Supabase integration** for auth
 - **Email notifications** for case updates
-- **KMIT custom auth** support
+- **Forensic custom auth** support
 - **Row-level security** for multi-tenancy
 
 **Location:** `backend/services/`
@@ -226,10 +226,13 @@ python backend/core/forensic_pipeline.py
 
 - **[START HERE](docs/guides/START_HERE.txt)** - Quick start guide
 - **[API Documentation](docs/api/)** - Complete REST API reference (OpenAPI/Swagger)
+- **[Improvement Roadmap](IMPROVEMENT_ROADMAP.md)** - Feature development plan and scaling strategies
+- **[Codebase Review](CODEBASE_REVIEW.md)** - Industry standards analysis (Grade: B+)
 - **[RAG Architecture](docs/architecture/RAG_ARCHITECTURE.md)** - RAG system design
 - **[Setup Guides](docs/setup/)** - Installation and configuration
 - **[User Guides](docs/guides/)** - Feature usage guides
 - **[Architecture Docs](docs/architecture/)** - System design documents
+- **[Security Guide](docs/SECURITY_GUIDE.md)** - Best practices and secrets management
 
 ---
 
@@ -238,6 +241,8 @@ python backend/core/forensic_pipeline.py
 - **Local processing** - All forensic analysis runs locally
 - **No data sharing** - Evidence never leaves your machine
 - **Cloud LLM** - Only redacted queries sent to LLM (Groq/OpenAI)
+- **Environment variables** - API keys stored securely in `.env` files
+- **Best practices** - See [Security Guide](docs/SECURITY_GUIDE.md) for comprehensive guidelines
 - **Row-level security** - Multi-tenant database isolation
 - **Environment variables** - API keys stored securely
 
