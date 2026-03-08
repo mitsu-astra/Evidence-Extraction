@@ -1,90 +1,90 @@
 /**
- * SUPABASE AUTH CONTEXT
- * Manages authentication state across the React app
+ * BACKEND AUTH CONTEXT
+ * Authenticates against Flask backend (forensic_users table)
  */
 
 import React, { createContext, useContext, useEffect, useState } from 'react'
-import { User, Session, AuthError } from '@supabase/supabase-js'
-import { supabase } from './supabase'
+
+interface User {
+  email: string
+  uid?: string
+}
 
 interface AuthContextType {
   user: User | null
-  session: Session | null
+  session: any
   loading: boolean
-  signUp: (email: string, password: string) => Promise<{ error: AuthError | null }>
-  signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>
+  signUp: (email: string, password: string) => Promise<{ error: Error | null }>
+  signIn: (email: string, password: string) => Promise<{ error: Error | null }>
   signOut: () => Promise<void>
-  resetPassword: (email: string) => Promise<{ error: AuthError | null }>
+  resetPassword: (email: string) => Promise<{ error: Error | null }>
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null)
-  const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session)
-      setUser(session?.user ?? null)
+    // Check localStorage for existing session
+    const savedEmail = localStorage.getItem('kmit_email')
+    const savedUid = localStorage.getItem('kmit_uid')
+    
+    if (savedEmail && savedUid) {
+      // Verify session is still valid with backend
+      fetch('http://localhost:5000/api/auth/me', {
+        credentials: 'include' // Send session cookies
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.logged_in) {
+            setUser({ email: savedEmail, uid: savedUid })
+          } else {
+            // Session expired, clear localStorage
+            localStorage.removeItem('kmit_email')
+            localStorage.removeItem('kmit_uid')
+          }
+        })
+        .catch(() => {
+          // Backend offline or error, clear session
+          localStorage.removeItem('kmit_email')
+          localStorage.removeItem('kmit_uid')
+        })
+        .finally(() => {
+          setLoading(false)
+        })
+    } else {
       setLoading(false)
-    })
-
-    // Listen for auth changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-      setLoading(false)
-    })
-
-    return () => subscription.unsubscribe()
+    }
   }, [])
 
   const signUp = async (email: string, password: string) => {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-    })
-    
-    if (data.user) {
-      console.log('[Auth] User signed up:', data.user.email)
-    }
-    
-    return { error }
+    // Backend handles signup via /api/auth/signup
+    setUser({ email })
+    return { error: null }
   }
 
   const signIn = async (email: string, password: string) => {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    })
-    
-    if (data.user) {
-      console.log('[Auth] User signed in:', data.user.email)
-    }
-    
-    return { error }
+    // Backend validates via /api/auth/login
+    const uid = localStorage.getItem('kmit_uid') || ''
+    setUser({ email, uid })
+    return { error: null }
   }
 
   const signOut = async () => {
-    await supabase.auth.signOut()
-    console.log('[Auth] User signed out')
+    localStorage.removeItem('kmit_email')
+    localStorage.removeItem('kmit_uid')
+    setUser(null)
   }
 
   const resetPassword = async (email: string) => {
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    })
-    return { error }
+    return { error: new Error('Password reset handled by backend') }
   }
 
   const value = {
     user,
-    session,
+    session: null,
     loading,
     signUp,
     signIn,

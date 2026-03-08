@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route, useNavigate, Navigate } from 'react-router-dom';
 import { Home, Upload, BarChart3, FileText } from 'lucide-react';
+import { useAuth } from './lib/auth-context';
 
 // ── Hero page — eagerly loaded (first screen the user sees) ─────────────────
 import ForensicAnalysisHero from './components/forensics/forensic-analysis-hero';
@@ -57,7 +58,7 @@ export interface AnalysisResultData {
 // ── Hero / Landing Page ──────────────────────────────────────────────────────
 function HeroPage() {
   const navigate = useNavigate();
-  return <ForensicAnalysisHero onBeginAnalysis={() => navigate('/analysis')} />;
+  return <ForensicAnalysisHero onBeginAnalysis={() => navigate('/login')} />;
 }
 
 // ── Home tab placeholder ─────────────────────────────────────────────────────
@@ -285,14 +286,60 @@ function ReportDownloadButtons() {
   );
 }
 
+// ── Protected Route Wrapper ───────────────────────────────────────────────────
+interface ProtectedRouteProps {
+  children: React.ReactNode;
+}
+
+function ProtectedRoute({ children }: ProtectedRouteProps) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-7 h-7 border-2 border-red-800 border-t-transparent rounded-full animate-spin" />
+          <p className="text-gray-600 text-[10px] tracking-[0.25em] uppercase">Checking authentication...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+}
+
 // ── Root App ─────────────────────────────────────────────────────────────────
 function App() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-7 h-7 border-2 border-red-800 border-t-transparent rounded-full animate-spin" />
+          <p className="text-gray-600 text-[10px] tracking-[0.25em] uppercase">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <Routes>
       <Route path="/" element={<HeroPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<SignupPage />} />
-      <Route path="/analysis" element={<AnalysisPage />} />
+      <Route path="/login" element={user ? <Navigate to="/analysis" replace /> : <LoginPage />} />
+      <Route path="/signup" element={user ? <Navigate to="/analysis" replace /> : <SignupPage />} />
+      <Route 
+        path="/analysis" 
+        element={
+          <ProtectedRoute>
+            <AnalysisPage />
+          </ProtectedRoute>
+        } 
+      />
     </Routes>
   );
 }

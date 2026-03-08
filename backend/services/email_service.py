@@ -63,23 +63,25 @@ def send_credentials_email(
                 </p>
                 
                 <div style="background-color: #0f0f0f; border: 1px solid #b7410e; border-radius: 4px; padding: 20px; margin: 20px 0;">
-                    <p style="margin: 10px 0;">
-                        <strong style="color: #fbbf24;">UID:</strong> 
-                        <code style="background-color: #000; padding: 5px 10px; border-radius: 3px; font-size: 16px; color: #22c55e;">
+                    <p style="margin: 15px 0;">
+                        <strong style="color: #fbbf24;">UID:</strong><br>
+                        <span style="background-color: #000; padding: 12px 15px; border-radius: 3px; font-size: 18px; color: #22c55e; display: inline-block; margin-top: 8px; border: 2px dashed #22c55e; cursor: pointer; user-select: all;">
                             {uid}
-                        </code>
+                        </span>
+                        <span style="font-size: 11px; color: #888; display: block; margin-top: 5px;">📋 Click to select, then copy</span>
                     </p>
                     
-                    <p style="margin: 10px 0;">
-                        <strong style="color: #fbbf24;">Email:</strong> 
-                        <span style="color: #60a5fa;">{to_email}</span>
+                    <p style="margin: 15px 0;">
+                        <strong style="color: #fbbf24;">Email:</strong><br>
+                        <span style="color: #60a5fa; font-size: 14px;">{to_email}</span>
                     </p>
                     
-                    <p style="margin: 10px 0;">
-                        <strong style="color: #fbbf24;">Today's Password:</strong> 
-                        <code style="background-color: #000; padding: 5px 10px; border-radius: 3px; font-size: 16px; color: #22c55e;">
+                    <p style="margin: 15px 0;">
+                        <strong style="color: #fbbf24;">Password:</strong><br>
+                        <span style="background-color: #000; padding: 12px 15px; border-radius: 3px; font-size: 18px; color: #22c55e; display: inline-block; margin-top: 8px; border: 2px dashed #22c55e; cursor: pointer; user-select: all;">
                             {password}
-                        </code>
+                        </span>
+                        <span style="font-size: 11px; color: #888; display: block; margin-top: 5px;">📋 Click to select, then copy</span>
                     </p>
                 </div>
                 
@@ -124,8 +126,12 @@ def send_credentials_email(
     LOGIN CREDENTIALS:
     ------------------
     UID: {uid}
+    (Select and copy this)
+    
     Email: {to_email}
-    Today's Password: {password}
+    
+    Password: {password}
+    (Select and copy this)
     
     IMPORTANT NOTES:
     ----------------

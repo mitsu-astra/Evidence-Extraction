@@ -1520,6 +1520,43 @@ def forensic_get_current_user():
         return jsonify({'logged_in': False}), 401
 
 
+@app.route('/api/auth/user/<uid>', methods=['GET'])
+def forensic_get_user_by_uid(uid):
+    """
+    Get user details by UID (without triggering password generation).
+    
+    Response:
+    {
+        "success": true,
+        "uid": "KMIT123456",
+        "email": "student@kmit.edu.in",
+        "full_name": "John Doe",
+        "department": "CSE"
+    }
+    """
+    try:
+        user = forensic_auth.get_user_by_uid(uid.upper())
+        
+        if user:
+            return jsonify({
+                'success': True,
+                'uid': user['uid'],
+                'email': user['email'],
+                'full_name': user.get('full_name'),
+                'department': user.get('department')
+            }), 200
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'User not found'
+            }), 404
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+
 @app.route('/api/auth/logout', methods=['POST'])
 def forensic_logout():
     """Logout current user by clearing session."""

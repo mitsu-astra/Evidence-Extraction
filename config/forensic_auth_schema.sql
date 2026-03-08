@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS forensic_users (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     last_login TIMESTAMP WITH TIME ZONE,
     is_active BOOLEAN DEFAULT true,
+    current_password_hash TEXT,
+    password_updated_at TIMESTAMP WITH TIME ZONE,
     
     -- Constraint: email must end with @kmit.edu.in (configurable in app)
     CONSTRAINT email_domain_check CHECK (email LIKE '%@kmit.edu.in')
@@ -19,6 +21,7 @@ CREATE TABLE IF NOT EXISTS forensic_users (
 -- Index for fast UID lookup
 CREATE INDEX IF NOT EXISTS idx_forensic_users_uid ON forensic_users(uid);
 CREATE INDEX IF NOT EXISTS idx_forensic_users_email ON forensic_users(email);
+CREATE INDEX IF NOT EXISTS idx_forensic_users_password_updated ON forensic_users(password_updated_at);
 
 -- Password logs (optional - for audit)
 CREATE TABLE IF NOT EXISTS forensic_password_logs (

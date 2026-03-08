@@ -1,12 +1,14 @@
 import * as React from "react"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useAuth } from "@/lib/auth-context"
 
 interface KmitSignupFormProps {
   onComplete?: () => void;
 }
 
 export default function KmitSignupForm({ onComplete }: KmitSignupFormProps) {
+  const { signUp, signIn } = useAuth()
   const [email, setEmail] = React.useState("")
   const [fullName, setFullName] = React.useState("")
   const [department, setDepartment] = React.useState("")
@@ -34,6 +36,7 @@ export default function KmitSignupForm({ onComplete }: KmitSignupFormProps) {
     setError(null)
 
     try {
+      // Register with KMIT backend
       const response = await fetch('http://localhost:5000/api/auth/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -46,22 +49,25 @@ export default function KmitSignupForm({ onComplete }: KmitSignupFormProps) {
 
       const data = await response.json()
 
-      if (data.success) {
-        setSuccess(true)
-        setCredentials({
-          uid: data.uid,
-          email: data.email,
-          password: data.password,
-        })
-        setError(null)
-        
-        // Auto-redirect after 10 seconds
-        setTimeout(() => {
-          onComplete?.()
-        }, 10000)
-      } else {
+      if (!data.success) {
         setError(data.error || "Signup failed")
+        setLoading(false)
+        return
       }
+
+      // Success! Backend created user in forensic_users table
+      setSuccess(true)
+      setCredentials({
+        uid: data.uid,
+        email: data.email,
+        password: data.password,
+      })
+      setError(null)
+      
+      // Auto-redirect after 10 seconds
+      setTimeout(() => {
+        handleProceed(data.uid, data.email, data.password)
+      }, 10000)
     } catch (err) {
       setError("Failed to connect to server")
     }
@@ -69,10 +75,18 @@ export default function KmitSignupForm({ onComplete }: KmitSignupFormProps) {
     setLoading(false)
   }
 
-  const handleProceed = () => {
-    if (credentials) {
-      localStorage.setItem('kmit_uid', credentials.uid)
-      localStorage.setItem('kmit_email', credentials.email)
+  const handleProceed = async (uid?: string, email?: string, password?: string) => {
+    const finalUid = uid || credentials?.uid
+    const finalEmail = email || credentials?.email
+    const finalPassword = password || credentials?.password
+    
+    if (finalUid && finalEmail && finalPassword) {
+      // Sign in locally (backend already validated)
+      await signIn(finalEmail, finalPassword)
+      
+      // Store KMIT info
+      localStorage.setItem('kmit_uid', finalUid)
+      localStorage.setItem('kmit_email', finalEmail)
       onComplete?.()
     }
   }

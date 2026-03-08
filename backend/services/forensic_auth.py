@@ -6,8 +6,11 @@ Configurable for any institution via environment variables.
 
 import os
 import hashlib
+import secrets
+import string
 from datetime import datetime, date
 from typing import Dict, Any, Optional, Tuple
+from werkzeug.security import generate_password_hash, check_password_hash
 
 # Import Supabase client from centralized module
 # Support both relative import (package mode) and direct import (sys.path mode)
@@ -35,48 +38,59 @@ except ImportError:
 #  PASSWORD GENERATION
 # ═══════════════════════════════════════════════════════════════════════════
 
+def generate_random_password(length: int = 10) -> str:
+    """
+    Generate a secure random password.
+    
+    Format: Mix of uppercase, lowercase, digits, and special characters
+    Example: Kf8@mN2!pQ
+    
+    Args:
+        length: Password length (default: 10)
+    
+    Returns:
+        Random password string
+    """
+    # Character sets
+    uppercase = string.ascii_uppercase
+    lowercase = string.ascii_lowercase
+    digits = string.digits
+    special = "@#$%&*!"
+    
+    # Ensure at least one of each type
+    password = [
+        secrets.choice(uppercase),
+        secrets.choice(uppercase),
+        secrets.choice(lowercase),
+        secrets.choice(lowercase),
+        secrets.choice(digits),
+        secrets.choice(digits),
+        secrets.choice(special),
+    ]
+    
+    # Fill remaining with random mix
+    all_chars = uppercase + lowercase + digits + special
+    password += [secrets.choice(all_chars) for _ in range(length - len(password))]
+    
+    # Shuffle to avoid predictable pattern
+    secrets.SystemRandom().shuffle(password)
+    
+    return ''.join(password)
+
+
 def generate_daily_password(uid: str, target_date: Optional[date] = None) -> str:
     """
-    Generate a deterministic password that changes daily.
-    
-    Algorithm:
-    - Combine UID + date + secret salt
-    - Hash with SHA256
-    - Take first 8 characters + add special char
-    - Result: ABC12de@
+    Legacy function - now just generates random password.
+    Kept for backward compatibility.
     
     Args:
         uid: User's unique ID
-        target_date: Date for password (defaults to today)
+        target_date: Date for password (ignored, kept for compatibility)
     
     Returns:
-        8-character password
+        Random password
     """
-    if target_date is None:
-        target_date = date.today()
-    
-    # Secret salt (should be in environment variable)
-    SECRET_SALT = os.getenv("FORENSIC_PASSWORD_SALT", "FORENSIC_PLATFORM_2026_SECRET")
-    
-    # Combine UID + date + salt
-    date_str = target_date.strftime("%Y%m%d")
-    raw_string = f"{uid}{date_str}{SECRET_SALT}"
-    
-    # Generate hash
-    hash_object = hashlib.sha256(raw_string.encode())
-    hash_hex = hash_object.hexdigest()
-    
-    # Take first 8 chars and format
-    # Mix uppercase, lowercase, numbers
-    password = (
-        hash_hex[0:2].upper() +    # 2 uppercase letters
-        hash_hex[2:4] +              # 2 digits/letters
-        hash_hex[4:6].lower() +      # 2 lowercase letters
-        hash_hex[6:8] +              # 2 more chars
-        "@"                          # Special character
-    )
-    
-    return password[:8] + "@"
+    return generate_random_password()
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -137,6 +151,10 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
         uid_result = supabase.rpc("generate_uid").execute()
         new_uid = uid_result.data  # type: ignore
         
+        # Generate initial random password
+        password = generate_random_password()
+        password_hash = generate_password_hash(password, method='pbkdf2:sha256')
+        
         # Create user record
         user_data = {
             "uid": new_uid,
@@ -144,12 +162,11 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
             "full_name": full_name,
             "department": department,
             "is_active": True,
+            "current_password_hash": password_hash,
+            "password_updated_at": datetime.utcnow().isoformat(),
         }
         
         result = supabase.table("forensic_users").insert(user_data).execute()
-        
-        # Generate today's password
-        password = generate_daily_password(new_uid)  # type: ignore
         
         # Log password generation (optional)
         supabase.table("forensic_password_logs").insert({
@@ -208,7 +225,7 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
     Flow:
     1. Validate UID exists
     2. Generate today's password
-    3. Return credentials
+    3. Send password to user's email
     
     Args:
         uid: User's unique ID (e.g., "FORN123456")
@@ -218,9 +235,8 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
             "success": True/False,
             "uid": "KMIT123456",
             "email": "user@kmit.edu.in",
-            "password": "ABC12de@",
             "full_name": "John Doe",
-            "message": "Login successful",
+            "message": "Password sent to your email",
             "error": None or error message
         }
     """
@@ -236,7 +252,6 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
                 "error": "UID not found. Please signup first.",
                 "uid": uid,
                 "email": None,
-                "password": None,
                 "full_name": None,
             }
         
@@ -249,12 +264,61 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
                 "error": "Account is disabled. Contact administrator.",
                 "uid": uid,
                 "email": user.get("email"),  # type: ignore
-                "password": None,
                 "full_name": user.get("full_name"),  # type: ignore
             }
         
-        # Generate today's password
-        password = generate_daily_password(uid.upper())
+        # Rate limiting: Check if password was requested recently
+        last_login = user.get("last_login")  # type: ignore
+        if last_login:
+            try:
+                # Parse the last login timestamp
+                last_login_time = datetime.fromisoformat(last_login.replace('Z', '+00:00'))
+                time_since_last_request = datetime.utcnow() - last_login_time.replace(tzinfo=None)
+                
+                # Prevent requesting password more than once per hour
+                cooldown_minutes = 60  # 1 hour cooldown
+                if time_since_last_request.total_seconds() < (cooldown_minutes * 60):
+                    minutes_remaining = cooldown_minutes - int(time_since_last_request.total_seconds() / 60)
+                    return {
+                        "success": False,
+                        "error": f"Password already sent recently. Please wait {minutes_remaining} minutes before requesting again.",
+                        "uid": uid,
+                        "email": user.get("email"),  # type: ignore
+                        "full_name": user.get("full_name"),  # type: ignore
+                        "cooldown_remaining": minutes_remaining
+                    }
+            except (ValueError, AttributeError):
+                # If timestamp parsing fails, proceed anyway (first time request)
+                pass
+        
+        # Generate new random password
+        password = generate_random_password()
+        
+        # Hash the password for storage
+        password_hash = generate_password_hash(password, method='pbkdf2:sha256')
+        
+        # Store password hash in database
+        supabase.table("forensic_users").update({
+            "current_password_hash": password_hash,
+            "password_updated_at": datetime.utcnow().isoformat()
+        }).eq("uid", uid.upper()).execute()
+        
+        # Send plain password to user's email
+        if EMAIL_ENABLED:
+            email_result = send_credentials_email(
+                to_email=user.get("email"),  # type: ignore
+                uid=uid.upper(),
+                password=password,
+                full_name=user.get("full_name")  # type: ignore
+            )
+            if not email_result.get("success"):
+                return {
+                    "success": False,
+                    "error": "Failed to send email. Please try again.",
+                    "uid": uid,
+                    "email": user.get("email"),  # type: ignore
+                    "full_name": user.get("full_name"),  # type: ignore
+                }
         
         # Update last login time
         supabase.table("forensic_users").update({
@@ -271,10 +335,9 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
             "success": True,
             "uid": user.get("uid"),  # type: ignore
             "email": user.get("email"),  # type: ignore
-            "password": password,
             "full_name": user.get("full_name"),  # type: ignore
             "department": user.get("department"),  # type: ignore
-            "message": f"Login successful! Today's password: {password}",
+            "message": f"Password sent to {user.get('email')}! Check your inbox.",  # type: ignore
             "error": None,
         }
         
@@ -284,7 +347,6 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
             "error": f"Login failed: {str(e)}",
             "uid": uid,
             "email": None,
-            "password": None,
             "full_name": None,
         }
 
@@ -295,7 +357,7 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
 
 def verify_password(uid: str, password: str) -> bool:
     """
-    Verify if provided password matches today's generated password.
+    Verify if provided password matches stored hash in database.
     
     Args:
         uid: User's unique ID
@@ -304,8 +366,25 @@ def verify_password(uid: str, password: str) -> bool:
     Returns:
         True if password is correct, False otherwise
     """
-    expected_password = generate_daily_password(uid.upper())
-    return password == expected_password
+    supabase = get_supabase_client()
+    try:
+        # Fetch user's stored password hash
+        result = supabase.table("forensic_users").select("current_password_hash").eq("uid", uid.upper()).execute()
+        
+        if not result.data:  # type: ignore
+            return False
+        
+        user = result.data[0]  # type: ignore
+        stored_hash = user.get("current_password_hash")
+        
+        if not stored_hash:
+            return False
+        
+        # Verify password against stored hash
+        return check_password_hash(stored_hash, password)
+        
+    except Exception:
+        return False
 
 
 # ═══════════════════════════════════════════════════════════════════════════
