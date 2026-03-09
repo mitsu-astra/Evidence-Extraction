@@ -7,15 +7,15 @@ import os from 'os'
 export default defineConfig({
   plugins: [react()],
 
-  // ── Cache outside OneDrive ─────────────────────────────────────────────
-  // The project lives on OneDrive which intercepts every file-system read.
-  // Storing Vite's pre-bundle cache in the system temp dir (C:\AppData\...\Temp)
-  // bypasses OneDrive entirely and cuts cold-start time from 60-90s to <5s.
+  // Point to frontend folder
+  root: './frontend',
+
+  // Cache outside OneDrive for faster builds
   cacheDir: path.join(os.tmpdir(), '.vite-forensic-cache'),
 
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(__dirname, './frontend/src'),
     },
   },
 
@@ -30,8 +30,6 @@ export default defineConfig({
         timeout: 60000,
       },
     },
-    // Pre-transform the critical-path files when the dev server starts so
-    // the first browser request gets already-compiled modules immediately
     warmup: {
       clientFiles: [
         './src/main.tsx',
@@ -42,9 +40,6 @@ export default defineConfig({
   },
 
   optimizeDeps: {
-    // Declaring all deps up-front lets Vite skip the file-system discovery
-    // phase entirely — it bundles exactly these packages without scanning
-    // thousands of node_modules files through the OneDrive driver
     include: [
       'react',
       'react-dom',
@@ -55,15 +50,14 @@ export default defineConfig({
       'clsx',
       'tailwind-merge',
     ],
-    // Limit entry-point scanning to the single root file only
     entries: ['./src/main.tsx'],
   },
 
   build: {
+    outDir: '../dist',
+    emptyOutDir: true,
     rollupOptions: {
       output: {
-        // Split vendor libs into separate cacheable chunks so the main
-        // app bundle stays small and browsers can cache deps independently
         manualChunks: {
           'vendor-react':  ['react', 'react-dom', 'react-router-dom'],
           'vendor-motion': ['framer-motion'],
