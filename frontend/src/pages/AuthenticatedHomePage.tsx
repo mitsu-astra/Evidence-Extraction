@@ -97,51 +97,11 @@ const AuthenticatedHomePage: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-gray-800 mt-16 bg-gray-900/30">
-        <div className="max-w-7xl mx-auto px-6 py-8">
-          {/* Footer Content */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
-            {/* About Section */}
-            <div>
-              <h4 className="text-sm font-bold text-gray-300 mb-3 tracking-wider">ABOUT</h4>
-              <p className="text-xs text-gray-500 leading-relaxed">
-                Forensic Core is a comprehensive digital evidence analysis platform designed for 
-                law enforcement and forensic investigators.
-              </p>
-            </div>
-
-            {/* Quick Links */}
-            <div>
-              <h4 className="text-sm font-bold text-gray-300 mb-3 tracking-wider">FEATURES</h4>
-              <ul className="space-y-2 text-xs text-gray-500">
-                <li>• Case Management System</li>
-                <li>• Evidence Analysis & Recovery</li>
-                <li>• AI-Powered RAG Assistant</li>
-                <li>• Comprehensive Reports (PDF/DOCX)</li>
-              </ul>
-            </div>
-
-            {/* System Info */}
-            <div>
-              <h4 className="text-sm font-bold text-gray-300 mb-3 tracking-wider">SYSTEM INFO</h4>
-              <ul className="space-y-2 text-xs text-gray-500">
-                <li>Version: 2.1.0</li>
-                <li>Build: 2026.03.09</li>
-                <li>Status: Operational</li>
-                <li>Security: Chain of Custody Verified</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Copyright */}
-          <div className="border-t border-gray-800 pt-6 text-center">
-            <p className="text-xs text-gray-600 tracking-widest uppercase mb-2">
-              Forensic Core v2.1 · Secure Evidence Processing
-            </p>
-            <p className="text-xs text-gray-700">
-              © 2026 Digital Forensic Analysis Suite. All rights reserved.
-            </p>
-          </div>
+      <footer className="border-t border-gray-800 mt-16">
+        <div className="max-w-7xl mx-auto px-6 py-6 text-center">
+          <p className="text-xs text-gray-600 tracking-widest uppercase">
+            Forensic Core v2.1 · Chain of Custody Verified · Secure Evidence Processing
+          </p>
         </div>
       </footer>
     </div>
