@@ -1500,24 +1500,29 @@ def forensic_get_current_user():
         "logged_in": true
     }
     """
-    uid = session.get('uid')
-    
-    if not uid:
-        return jsonify({'logged_in': False}), 401
-    
-    user = forensic_auth.get_user_by_uid(uid)
-    
-    if user:
-        return jsonify({
-            'logged_in': True,
-            'uid': user['uid'],
-            'email': user['email'],
-            'full_name': user.get('full_name'),
-            'department': user.get('department')
-        }), 200
-    else:
-        session.clear()
-        return jsonify({'logged_in': False}), 401
+    try:
+        uid = session.get('uid')
+        
+        if not uid:
+            return jsonify({'logged_in': False}), 401
+        
+        user = forensic_auth.get_user_by_uid(uid)
+        
+        if user:
+            return jsonify({
+                'logged_in': True,
+                'uid': user['uid'],
+                'email': user['email'],
+                'full_name': user.get('full_name'),
+                'department': user.get('department')
+            }), 200
+        else:
+            session.clear()
+            return jsonify({'logged_in': False}), 401
+    except Exception as e:
+        # Handle Supabase connection errors gracefully
+        print(f'[Error] /api/auth/me failed: {str(e)}')
+        return jsonify({'logged_in': False, 'error': 'Authentication service unavailable'}), 401
 
 
 @app.route('/api/auth/user/<uid>', methods=['GET'])

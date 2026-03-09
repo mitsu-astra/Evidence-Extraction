@@ -36,7 +36,7 @@ export default function LoginPage() {
       />
 
       <div className="relative z-10 w-full max-w-md">
-        <KmitLoginForm onLogin={() => navigate('/analysis')} />
+        <KmitLoginForm onLogin={() => navigate('/home')} />
         <p className="text-center mt-6 text-xs tracking-widest" style={{ color: 'rgba(255,255,255,0.25)' }}>
           DON'T HAVE AN ACCOUNT?{' '}
           <button

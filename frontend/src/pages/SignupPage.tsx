@@ -36,7 +36,7 @@ export default function SignupPage() {
       />
 
       <div className="relative z-10 w-full max-w-md">
-        <KmitSignupForm onComplete={() => navigate('/analysis')} />
+        <KmitSignupForm onComplete={() => navigate('/home')} />
         <p className="text-center mt-6 text-xs tracking-widest" style={{ color: 'rgba(255,255,255,0.25)' }}>
           ALREADY HAVE AN ACCOUNT?{' '}
           <button
