@@ -7,6 +7,11 @@ import { useAuth } from './lib/auth-context';
 import ForensicAnalysisHero from './components/forensics/forensic-analysis-hero';
 import SignupPage from './pages/SignupPage';
 import LoginPage from './pages/LoginPage';
+import AuthenticatedHomePage from './pages/AuthenticatedHomePage';
+import CaseCreationPage from './pages/CaseCreationPage';
+import CaseDashboardPage from './pages/CaseDashboardPage';
+import CaseAnalysisView from './pages/CaseAnalysisView';
+import CaseReportView from './pages/CaseReportView';
 
 // ── Analysis page — lazy loaded (separate JS chunks, only downloaded when
 //    the user navigates to /analysis — not needed on the hero page at all)
@@ -330,8 +335,54 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HeroPage />} />
-      <Route path="/login" element={user ? <Navigate to="/analysis" replace /> : <LoginPage />} />
-      <Route path="/signup" element={user ? <Navigate to="/analysis" replace /> : <SignupPage />} />
+      <Route path="/login" element={user ? <Navigate to="/home" replace /> : <LoginPage />} />
+      <Route path="/signup" element={user ? <Navigate to="/home" replace /> : <SignupPage />} />
+      
+      {/* Authenticated Home Page */}
+      <Route 
+        path="/home" 
+        element={
+          <ProtectedRoute>
+            <AuthenticatedHomePage />
+          </ProtectedRoute>
+        } 
+      />
+      
+      {/* New Case Workflow Routes - All Protected */}
+      <Route 
+        path="/create-case" 
+        element={
+          <ProtectedRoute>
+            <CaseCreationPage />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/case/:caseId/dashboard" 
+        element={
+          <ProtectedRoute>
+            <CaseDashboardPage />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/case/:caseId/analysis" 
+        element={
+          <ProtectedRoute>
+            <CaseAnalysisView />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/case/:caseId/report" 
+        element={
+          <ProtectedRoute>
+            <CaseReportView />
+          </ProtectedRoute>
+        } 
+      />
+      
+      {/* Legacy Analysis Route */}
       <Route 
         path="/analysis" 
         element={

@@ -133,6 +133,21 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
             "password": None,
         }
     
+    # Check if Supabase is configured
+    try:
+        from .supabase_client import is_configured
+    except ImportError:
+        from supabase_client import is_configured
+    
+    if not is_configured():
+        return {
+            "success": False,
+            "error": "Database not configured. Please contact administrator.",
+            "uid": None,
+            "email": email,
+            "password": None,
+        }
+    
     supabase = get_supabase_client()
     
     try:
@@ -240,6 +255,21 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
             "error": None or error message
         }
     """
+    # Check if Supabase is configured
+    try:
+        from .supabase_client import is_configured
+    except ImportError:
+        from supabase_client import is_configured
+    
+    if not is_configured():
+        return {
+            "success": False,
+            "error": "Database not configured. Please contact administrator.",
+            "uid": uid,
+            "email": None,
+            "full_name": None,
+        }
+    
     supabase = get_supabase_client()
     
     try:
@@ -366,8 +396,17 @@ def verify_password(uid: str, password: str) -> bool:
     Returns:
         True if password is correct, False otherwise
     """
-    supabase = get_supabase_client()
+    # Check if Supabase is configured
     try:
+        from .supabase_client import is_configured
+    except ImportError:
+        from supabase_client import is_configured
+    
+    if not is_configured():
+        return False
+    
+    try:
+        supabase = get_supabase_client()
         # Fetch user's stored password hash
         result = supabase.table("forensic_users").select("current_password_hash").eq("uid", uid.upper()).execute()
         
@@ -382,7 +421,6 @@ def verify_password(uid: str, password: str) -> bool:
         
         # Verify password against stored hash
         return check_password_hash(stored_hash, password)
-        
     except Exception:
         return False
 
@@ -393,8 +431,16 @@ def verify_password(uid: str, password: str) -> bool:
 
 def get_user_by_uid(uid: str) -> Optional[Dict[str, Any]]:
     """Fetch user details by UID."""
-    supabase = get_supabase_client()
     try:
+        from .supabase_client import is_configured, get_supabase_client
+    except ImportError:
+        from supabase_client import is_configured, get_supabase_client
+    
+    if not is_configured():
+        return None
+    
+    try:
+        supabase = get_supabase_client()
         result = supabase.table("forensic_users").select("*").eq("uid", uid.upper()).execute()
         return result.data[0] if result.data else None  # type: ignore
     except Exception:
@@ -403,8 +449,16 @@ def get_user_by_uid(uid: str) -> Optional[Dict[str, Any]]:
 
 def get_user_by_email(email: str) -> Optional[Dict[str, Any]]:
     """Fetch user details by email."""
-    supabase = get_supabase_client()
     try:
+        from .supabase_client import is_configured, get_supabase_client
+    except ImportError:
+        from supabase_client import is_configured, get_supabase_client
+    
+    if not is_configured():
+        return None
+    
+    try:
+        supabase = get_supabase_client()
         result = supabase.table("forensic_users").select("*").eq("email", email.lower()).execute()
         return result.data[0] if result.data else None  # type: ignore
     except Exception:
@@ -413,8 +467,17 @@ def get_user_by_email(email: str) -> Optional[Dict[str, Any]]:
 
 def deactivate_user(uid: str) -> bool:
     """Deactivate a user account."""
-    supabase = get_supabase_client()
+    # Check if Supabase is configured
     try:
+        from .supabase_client import is_configured
+    except ImportError:
+        from supabase_client import is_configured
+    
+    if not is_configured():
+        return False
+    
+    try:
+        supabase = get_supabase_client()
         supabase.table("forensic_users").update({"is_active": False}).eq("uid", uid.upper()).execute()
         return True
     except Exception:
