@@ -51,6 +51,7 @@ const AuthenticatedHomePage: React.FC = () => {
             DIGITAL FORENSIC ANALYSIS
           </h2>
           <p className="text-gray-400 text-lg">Advanced Investigation & Data Recovery Platform</p>
+          <p className="text-gray-600 text-sm mt-2">Secure · Reliable · Court-Admissible Evidence</p>
         </div>
 
         {/* Main Action Card */}
