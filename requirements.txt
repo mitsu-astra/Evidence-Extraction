@@ -44,6 +44,14 @@ scipy>=1.17.1
 # Enables query rewriting, reasoning, and verification layers
 # Works with OpenAI API or local Ollama
 openai>=1.0.0
+
+# ── Database & Configuration ──────────────────────────────────
+# Supabase client for cloud database integration
+supabase>=2.0.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
 # ── Utilities ────────────────────────────────────────────────
 pydantic>=2.12.5
 tqdm>=4.67.0

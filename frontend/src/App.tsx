@@ -63,7 +63,12 @@ export interface AnalysisResultData {
 // ── Hero / Landing Page ──────────────────────────────────────────────────────
 function HeroPage() {
   const navigate = useNavigate();
-  return <ForensicAnalysisHero onBeginAnalysis={() => navigate('/login')} />;
+  return (
+    <ForensicAnalysisHero 
+      onBeginAnalysis={() => navigate('/login')} 
+      onSignUp={() => navigate('/signup')}
+    />
+  );
 }
 
 // ── Home tab placeholder ─────────────────────────────────────────────────────

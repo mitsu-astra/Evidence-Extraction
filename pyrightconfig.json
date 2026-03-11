@@ -1,0 +1,38 @@
+{
+  "include": [
+    "backend",
+    "frontend/src"
+  ],
+  "exclude": [
+    "**/.git",
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.venv",
+    ".venv",
+    "**/.pytest_cache",
+    "**/.mypy_cache",
+    "**/dist",
+    "**/build",
+    "uploads",
+    "analysis_output",
+    "chromadb_store"
+  ],
+  "extraPaths": [
+    "backend",
+    "backend/core",
+    "backend/services", 
+    "backend/rag",
+    "backend/web"
+  ],
+  "venvPath": ".",
+  "venv": ".venv",
+  "reportMissingImports": "warning",
+  "reportMissingTypeStubs": false,
+  "reportOptionalCall": "warning",
+  "reportOptionalMemberAccess": "warning",
+  "reportOptionalSubscript": "warning",
+  "reportAttributeAccessIssue": "warning",
+  "pythonVersion": "3.11",
+  "pythonPlatform": "Windows",
+  "typeCheckingMode": "basic"
+}

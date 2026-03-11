@@ -35,6 +35,37 @@ except ImportError:
 
 
 # ═══════════════════════════════════════════════════════════════════════════
+#  PERMANENT TEST CREDENTIALS (Never Expire)
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Test mode: Enable permanent test credentials for development/testing
+# These work WITHOUT needing Supabase database setup
+TEST_MODE_ENABLED = os.getenv("TEST_MODE_ENABLED", "true").lower() == "true"
+
+# Permanent test credentials that never expire
+TEST_CREDENTIALS = {
+    "FORN000001": {
+        "password": "Test@1234",
+        "email": "test.admin@kmit.edu.in",
+        "full_name": "Test Admin User",
+        "department": "Forensics Department"
+    },
+    "FORN000002": {
+        "password": "Test@5678",
+        "email": "test.user@kmit.edu.in",
+        "full_name": "Test Regular User",
+        "department": "Computer Science"
+    },
+    "FORN999999": {
+        "password": "Demo@2024",
+        "email": "demo@kmit.edu.in",
+        "full_name": "Demo User Account",
+        "department": "Demo Department"
+    }
+}
+
+
+# ═══════════════════════════════════════════════════════════════════════════
 #  PASSWORD GENERATION
 # ═══════════════════════════════════════════════════════════════════════════
 
@@ -236,6 +267,7 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
 def login_existing_user(uid: str) -> Dict[str, Any]:
     """
     Login for existing forensic platform users using UID.
+    Checks test credentials first if TEST_MODE_ENABLED is True.
     
     Flow:
     1. Validate UID exists
@@ -255,6 +287,22 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
             "error": None or error message
         }
     """
+    # Check test credentials first (if test mode is enabled)
+    if TEST_MODE_ENABLED and uid.upper() in TEST_CREDENTIALS:
+        test_user = TEST_CREDENTIALS[uid.upper()]
+        print(f"[TEST MODE] ✅ Test user login: {uid.upper()}")
+        return {
+            "success": True,
+            "uid": uid.upper(),
+            "email": test_user["email"],
+            "full_name": test_user["full_name"],
+            "department": test_user["department"],
+            "password": test_user["password"],
+            "message": f"Test user login successful! Use password: {test_user['password']}",
+            "is_test_user": True,
+            "error": None,
+        }
+    
     # Check if Supabase is configured
     try:
         from .supabase_client import is_configured
@@ -388,6 +436,7 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
 def verify_password(uid: str, password: str) -> bool:
     """
     Verify if provided password matches stored hash in database.
+    Checks test credentials first if TEST_MODE_ENABLED is True.
     
     Args:
         uid: User's unique ID
@@ -396,6 +445,14 @@ def verify_password(uid: str, password: str) -> bool:
     Returns:
         True if password is correct, False otherwise
     """
+    # Check test credentials first (if test mode is enabled)
+    if TEST_MODE_ENABLED and uid.upper() in TEST_CREDENTIALS:
+        test_user = TEST_CREDENTIALS[uid.upper()]
+        is_valid = password == test_user["password"]
+        if is_valid:
+            print(f"[TEST MODE] ✅ Test credential verified: {uid.upper()}")
+        return is_valid
+    
     # Check if Supabase is configured
     try:
         from .supabase_client import is_configured
@@ -430,7 +487,21 @@ def verify_password(uid: str, password: str) -> bool:
 # ═══════════════════════════════════════════════════════════════════════════
 
 def get_user_by_uid(uid: str) -> Optional[Dict[str, Any]]:
-    """Fetch user details by UID."""
+    """Fetch user details by UID. Checks test credentials first if enabled."""
+    # Check test credentials first (if test mode is enabled)
+    if TEST_MODE_ENABLED and uid.upper() in TEST_CREDENTIALS:
+        test_user = TEST_CREDENTIALS[uid.upper()]
+        return {
+            "uid": uid.upper(),
+            "email": test_user["email"],
+            "full_name": test_user["full_name"],
+            "department": test_user["department"],
+            "is_active": True,
+            "created_at": "2024-01-01T00:00:00+00:00",
+            "last_login": None,
+            "is_test_user": True
+        }
+    
     try:
         from .supabase_client import is_configured, get_supabase_client
     except ImportError:

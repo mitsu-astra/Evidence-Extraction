@@ -125,7 +125,7 @@ const CaseAnalysisView: React.FC = () => {
           <h2 className="text-2xl font-bold mb-6 border-b border-gray-700 pb-4">
             🤖 Forensic RAG Assistant
           </h2>
-          <ForensicRagChat />
+          <ForensicRagChat analysisReady={analysisResult?.status === 'completed'} />
         </section>
       </div>
     </div>

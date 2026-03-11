@@ -912,7 +912,7 @@ def retrieve_context(
     query_embedding = query_vec.tolist()
 
     # ── Step A: always do semantic search ─────────────────────────────────
-    semantic_hits = _perform_raw_chroma_query(chroma_collection, query_embedding, n=top_k)
+    semantic_hits = _perform_raw_chroma_query(collection, query_embedding, n=top_k)
 
     # ── Step B: detect artifact category ─────────────────────────────────
     detected_category = _detect_query_artifact(query)
@@ -920,7 +920,7 @@ def retrieve_context(
     if detected_category is not None:
         # ── Step C: hierarchical filtered search ─────────────────────────
         filtered_hits = _perform_raw_chroma_query(
-            chroma_collection, query_embedding, n=top_k,
+            collection, query_embedding, n=top_k,
             where={"artifact_type": detected_category},
         )
         # ── Step D: hybrid merge ─────────────────────────────────────────
@@ -1134,11 +1134,80 @@ def generate_fallback_answer(query: str, context_chunks: List[Dict[str, Any]]) -
 #  5. PUBLIC API  — single-call convenience
 # ══════════════════════════════════════════════════════════════════════════════
 
+def _rewrite_query_with_llm(query: str) -> str:
+    """
+    Stage 1: Use Groq to rewrite/improve the user's query for better retrieval.
+    Examples:
+    - "deleted stuff" -> "deleted files or removed data"
+    - "bad files" -> "suspicious files or malware"
+    - "what happened" -> "timeline of events and file modifications"
+    """
+    try:
+        api_key = os.getenv('GROQ_API_KEY', '').strip()
+        if not api_key or not HAS_OPENAI:
+            return query  # Skip rewriting if Groq unavailable
+        
+        rewrite_prompt = f"""You are a forensic analysis assistant. A user asked: "{query}"
+
+Rewrite this query to be more specific and focused on forensic evidence retrieval. Use forensic terminology.
+
+Examples:
+- "deleted stuff" → "deleted files or removed data from filesystem"
+- "bad files" → "suspicious files, malware, or potentially malicious artifacts"
+- "what happened" → "timeline of file modifications and events"
+- "network things" → "network artifacts, connections, or communication evidence"
+
+Rewritten query (one line, no explanation):"""
+
+        client = OpenAI(
+            api_key=api_key,
+            base_url="https://api.groq.com/openai/v1"
+        )
+        response = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[{"role": "user", "content": rewrite_prompt}],
+            max_tokens=50,
+            temperature=0.1,
+            timeout=10
+        )
+        rewritten = response.choices[0].message.content.strip()
+        if rewritten and len(rewritten) > 3:
+            print(f"[RAG] Query rewritten: '{query}' → '{rewritten}'")
+            return rewritten
+        return query
+    except Exception as exc:
+        print(f"[RAG] Query rewriting failed: {exc}")
+        return query
+
+
 def _call_ollama(prompt: str, model: str = "llama3") -> Optional[str]:
     """
-    Call a local Ollama instance running Llama 3.
-    Returns the generated text, or None if Ollama is unreachable.
+    Call LLM: tries Groq first (cloud, fast), then Ollama (local) as fallback.
+    Returns the generated text, or None if both fail.
     """
+    # Try Groq first (OpenAI-compatible API)
+    try:
+        api_key = os.getenv('GROQ_API_KEY', '').strip()
+        if api_key and HAS_OPENAI:
+            client = OpenAI(
+                api_key=api_key,
+                base_url="https://api.groq.com/openai/v1"
+            )
+            response = client.chat.completions.create(
+                model="llama-3.3-70b-versatile",  # Groq's fast model
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=300,
+                temperature=0.3,
+                timeout=30
+            )
+            answer = response.choices[0].message.content.strip()
+            if answer:
+                print("[RAG] ✓ Answer generated via Groq")
+                return answer
+    except Exception as exc:
+        print(f"[RAG] Groq unavailable: {exc}")
+    
+    # Fallback to Ollama (local)
     try:
         resp = requests.post(
             "http://localhost:11434/api/generate",
@@ -1151,7 +1220,10 @@ def _call_ollama(prompt: str, model: str = "llama3") -> Optional[str]:
             timeout=60,
         )
         if resp.status_code == 200:
-            return resp.json().get("response", "").strip()
+            answer = resp.json().get("response", "").strip()
+            if answer:
+                print("[RAG] ✓ Answer generated via Ollama")
+                return answer
         print(f"[RAG] Ollama returned status {resp.status_code}")
         return None
     except requests.ConnectionError:
@@ -1169,9 +1241,11 @@ def ask(
     use_llm: bool = True,
 ) -> Dict[str, Any]:
     """
-    End-to-end: check relevance → retrieve context → build prompt → generate answer.
-    Irrelevant queries are rejected before any retrieval happens.
-    When use_llm=True (default), tries Ollama/Llama 3 first; falls back to rule-based.
+    End-to-end RAG with dual-Groq enhancement:
+    Stage 1: Groq rewrites query for better retrieval
+    Stage 2: Groq generates conversational answer from context
+    
+    Flow: relevance check → query rewriting → context retrieval → answer generation
     """
     # ── Step 0: relevance guard ───────────────────────────────────────────
     if not _is_relevant_query(query):
@@ -1183,7 +1257,12 @@ def ask(
             "rejected": True,
         }
 
-    # ── Step 1: retrieve context from ChromaDB ────────────────────────────
+    # ── Step 1: Query Rewriting (Groq Stage 1) ────────────────────────────
+    original_query = query
+    if use_llm:
+        query = _rewrite_query_with_llm(query)
+
+    # ── Step 2: retrieve context from ChromaDB ────────────────────────────
     context_chunks = retrieve_context(collection_name, query, top_k=top_k)
 
     # If no chunks survived the distance threshold, the query doesn't
@@ -1201,16 +1280,17 @@ def ask(
             "rejected": True,
         }
 
-    prompt = build_llm_prompt(query, context_chunks)
+    # Build prompt using original query (so answer addresses user's exact question)
+    prompt = build_llm_prompt(original_query, context_chunks)
 
-    # ── Step 2: generate answer ───────────────────────────────────────────
+    # ── Step 3: Answer Generation (Groq Stage 2) ──────────────────────────
     answer = None
     if use_llm:
         answer = _call_ollama(prompt, model="llama3")
 
     # Fallback to rule-based if LLM is off or unreachable
     if answer is None:
-        answer = generate_fallback_answer(query, context_chunks)
+        answer = generate_fallback_answer(original_query, context_chunks)
 
     return {
         "answer": answer,
@@ -1218,6 +1298,7 @@ def ask(
         "context": [{"text": c["text"], "source": c["source"]} for c in context_chunks],
         "collection": collection_name,
         "rejected": False,
+        "query_rewritten": query != original_query,
     }
 
 

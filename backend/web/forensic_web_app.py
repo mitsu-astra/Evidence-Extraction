@@ -19,13 +19,26 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'core'))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'services'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'rag'))
 
 from forensic_pipeline_advanced import AdvancedForensicAnalyzer, HAS_PYTSK3, HAS_PYEWF
 from paths import UPLOAD_FOLDER_STR, OUTPUT_FOLDER_STR, ensure_directories_exist
-# NOTE: reportlab + docx are imported lazily inside export functions to speed up startup
 # NOTE: rag_engine is imported lazily below (on first RAG use) to avoid slow startup time
 import supabase_client
 import forensic_auth  # Custom forensic authentication
+
+# Import ReportLab components at module level for PDF footer callback
+try:
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.units import inch
+    from reportlab.lib import colors
+    REPORTLAB_AVAILABLE = True
+except ImportError:
+    # ReportLab not installed - PDF export will fail gracefully
+    letter = None  # type: ignore
+    inch = None  # type: ignore
+    colors = None  # type: ignore
+    REPORTLAB_AVAILABLE = False
 
 app = Flask(__name__)
 app.secret_key = 'forensic-analysis-secret-key-2026'
@@ -174,7 +187,7 @@ def run_forensic_analysis(image_path, analysis_id):
         analysis_status['message'] = 'Vectorizing report for RAG chatbot...'
         try:
             _ensure_rag_loaded()  # Lazy-load RAG on first use
-            collection_name = _vectorize_and_store(analysis_id, json_data)
+            collection_name = _vectorize_and_store(analysis_id, json_data)  # type: ignore[misc]
             analysis_status['rag_collection'] = collection_name
             print(f'[+] RAG collection ready: {collection_name}')
         except Exception as vec_err:
@@ -295,22 +308,28 @@ def _build_forensic_data_summary(forensic_data):
 
 def _pdf_page_footer(reportlab_canvas, reportlab_doc):
     """Draw page number and thin header line on every page (except cover)."""
+    # This function is only called when ReportLab is available
+    # Import at function level to satisfy type checker
+    from reportlab.lib.pagesizes import letter as _letter
+    from reportlab.lib.units import inch as _inch
+    from reportlab.lib import colors as _colors
+    
     page_num = reportlab_canvas.getPageNumber()
     if page_num == 1:  # skip cover page
         return
     reportlab_canvas.saveState()
     # ── thin top rule ──
-    reportlab_canvas.setStrokeColor(colors.HexColor('#1a237e'))
+    reportlab_canvas.setStrokeColor(_colors.HexColor('#1a237e'))
     reportlab_canvas.setLineWidth(0.5)
-    reportlab_canvas.line(0.6*inch, letter[1] - 0.45*inch, letter[0] - 0.6*inch, letter[1] - 0.45*inch)
+    reportlab_canvas.line(0.6*_inch, _letter[1] - 0.45*_inch, _letter[0] - 0.6*_inch, _letter[1] - 0.45*_inch)
     reportlab_canvas.setFont('Helvetica', 7)
-    reportlab_canvas.setFillColor(colors.HexColor('#1a237e'))
-    reportlab_canvas.drawString(0.6*inch, letter[1] - 0.40*inch, "FORENSIC ANALYSIS REPORT")
-    reportlab_canvas.drawRightString(letter[0] - 0.6*inch, letter[1] - 0.40*inch, "CONFIDENTIAL")
+    reportlab_canvas.setFillColor(_colors.HexColor('#1a237e'))
+    reportlab_canvas.drawString(0.6*_inch, _letter[1] - 0.40*_inch, "FORENSIC ANALYSIS REPORT")
+    reportlab_canvas.drawRightString(_letter[0] - 0.6*_inch, _letter[1] - 0.40*_inch, "CONFIDENTIAL")
     # ── bottom page number ──
     reportlab_canvas.setFont('Helvetica', 8)
-    reportlab_canvas.setFillColor(colors.HexColor('#888888'))
-    reportlab_canvas.drawCentredString(letter[0] / 2, 0.35*inch, f"Page {page_num}")
+    reportlab_canvas.setFillColor(_colors.HexColor('#888888'))
+    reportlab_canvas.drawCentredString(_letter[0] / 2, 0.35*_inch, f"Page {page_num}")
     reportlab_canvas.restoreState()
 
 
@@ -403,7 +422,7 @@ Write a DETAILED FINDINGS section (4-6 paragraphs) covering:
         heading_style = ParagraphStyle('SectionHead', parent=styles['Heading2'],
             fontSize=13, textColor=colors.white, spaceAfter=10, spaceBefore=16,
             fontName='Helvetica-Bold', backColor=colors.HexColor('#1a237e'),
-            borderPadding=(6, 6, 6, 6), leading=17)
+            borderPadding=(6, 6, 6, 6), leading=17)  # type: ignore[arg-type]
         normal_style = ParagraphStyle('Body', parent=styles['Normal'],
             fontSize=9, textColor=colors.HexColor('#212121'), spaceAfter=5, leading=13.5)
         label_style = ParagraphStyle('Label', parent=styles['Normal'],
@@ -667,7 +686,7 @@ def generate_doc_report(analysis_id, results):
         # Lazy import — only loaded when user actually requests DOCX export
         from docx import Document
         from docx.shared import Pt, RGBColor, Inches
-        from docx.enum.text import WD_ALIGN_PARAGRAPH
+        from docx.enum.text import WD_ALIGN_PARAGRAPH  # type: ignore[attr-defined]
 
         doc_path = os.path.join(OUTPUT_FOLDER, f'{analysis_id}_report.docx')
         data = results['data']['forensic_report']
@@ -946,7 +965,17 @@ def _ensure_rag_loaded():
     global _rag_loaded, _vectorize_and_store, _rag_ask
     if not _rag_loaded:
         print("[*] Loading RAG engine...")
-        from backend.rag.rag_engine import vectorize_and_store, ask as rag_ask
+        try:
+            # Try backend package import first
+            from backend.rag.rag_engine import vectorize_and_store, ask as rag_ask
+        except ImportError:
+            # Fallback to direct import (when running from backend/web/)
+            import sys
+            rag_path = os.path.join(os.path.dirname(__file__), '..', 'rag')
+            if rag_path not in sys.path:
+                sys.path.insert(0, rag_path)
+            from rag_engine import vectorize_and_store, ask as rag_ask
+        
         _vectorize_and_store = vectorize_and_store
         _rag_ask = rag_ask
         _rag_loaded = True
@@ -1023,7 +1052,7 @@ def analyze():
     
     try:
         data = request.json
-        image_path = data.get('image_path')
+        image_path = data.get('image_path')  # type: ignore[union-attr]
         
         if not image_path:
             return jsonify({'error': 'No image path provided'}), 400
@@ -1136,11 +1165,11 @@ def load_existing_report():
     global analysis_status
     try:
         data = request.json
-        report_path = data.get('report_path', '')
+        report_path = data.get('report_path', '')  # type: ignore[union-attr]
         
         # If no path provided, try to find the most recent report
         if not report_path:
-            report_files = list(Path(BASE_DIR).glob('forensic_report*.json'))
+            report_files = list(Path(OUTPUT_FOLDER).glob('*_report.json'))
             if not report_files:
                 return jsonify({'error': 'No forensic reports found'}), 404
             # Get the most recently modified report
@@ -1158,7 +1187,7 @@ def load_existing_report():
         
         # Vectorize the report
         _ensure_rag_loaded()
-        collection_name = _vectorize_and_store(analysis_id, json_data)
+        collection_name = _vectorize_and_store(analysis_id, json_data)  # type: ignore[misc]
         analysis_status['rag_collection'] = collection_name
         
         # Update status with loaded report
@@ -1191,22 +1220,22 @@ def rag_chat():
         _ensure_rag_loaded()  # Lazy-load RAG on first use
         
         data = request.json
-        query = data.get('query', '').strip()
+        query = data.get('query', '').strip()  # type: ignore[union-attr]
         if not query:
             return jsonify({'error': 'No query provided'}), 400
 
         collection_name = (
-            data.get('collection')
+            data.get('collection')  # type: ignore[union-attr]
             or (analysis_status.get('results') or {}).get('rag_collection')
             or analysis_status.get('rag_collection')
         )
         if not collection_name:
             return jsonify({'error': 'No forensic report has been vectorized yet. Please upload and analyze a file first.'}), 400
 
-        top_k = int(data.get('top_k', 5))
-        use_llm = bool(data.get('use_llm', True))
+        top_k = int(data.get('top_k', 5))  # type: ignore[union-attr]
+        use_llm = bool(data.get('use_llm', True))  # type: ignore[union-attr]
 
-        result = _rag_ask(collection_name, query, top_k=top_k, use_llm=use_llm)
+        result = _rag_ask(collection_name, query, top_k=top_k, use_llm=use_llm)  # type: ignore[misc]
         
         # Save RAG query to Supabase if configured
         if supabase_client.is_configured():
@@ -1286,10 +1315,10 @@ def list_saved_reports():
         if not supabase_client.is_configured():
             return jsonify({'error': 'Supabase not configured'}), 500
         
-        limit = request.args.get('limit', 50, type=int)
+        limit = request.args.get('limit', 50, type=int) or 50
         user_id = request.args.get('user_id', None)
         
-        reports = supabase_client.list_analysis_reports(limit=limit, user_id=user_id)
+        reports = supabase_client.list_analysis_reports(limit=int(limit), user_id=user_id)
         return jsonify({
             'success': True,
             'reports': reports,
@@ -1347,7 +1376,10 @@ def _warmup_models():
     analysis / RAG query doesn't pay a cold-start penalty."""
     try:
         _ensure_rag_loaded()
-        from backend.rag.rag_engine import _get_embed_model
+        try:
+            from backend.rag.rag_engine import _get_embed_model
+        except ImportError:
+            from rag_engine import _get_embed_model
         _get_embed_model()
         print("[+] Embedding model pre-warmed successfully.")
     except Exception as e:
@@ -1573,8 +1605,8 @@ if __name__ == '__main__':
     print("\n" + "="*80)
     print(" FORENSIC ANALYSIS WEB APPLICATION - STARTING")
     print("="*80)
-    print("\n[+] Frontend: http://localhost:5001")
-    print("[+] Backend: Flask Server")
+    print("\n[+] Frontend: http://localhost:5173")
+    print("[+] Backend: Flask Server (Port 5000)")
     print("[+] Upload Folder: " + UPLOAD_FOLDER)
     print("[+] Output Folder: " + OUTPUT_FOLDER)
     print("\n" + "="*80 + "\n")
@@ -1584,4 +1616,4 @@ if __name__ == '__main__':
     warmup_thread = threading.Thread(target=_warmup_models, daemon=True)
     warmup_thread.start()
     
-    app.run(debug=False, host='127.0.0.1', port=5001, threaded=True)
+    app.run(debug=False, host='127.0.0.1', port=5000, threaded=True)

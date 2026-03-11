@@ -22,50 +22,96 @@ const CaseCreationPage: React.FC = () => {
     setEvidenceFiles(files);
     setStep('analyzing');
 
-    // Start analysis
     try {
-      // First, upload the FIR document
-      const firFormData = new FormData();
-      if (firData) {
-        firFormData.append('fir', firData.file);
-        firFormData.append('case_number', firData.caseNumber || '');
-        firFormData.append('investigator', firData.investigator || '');
-        firFormData.append('date', firData.date || '');
+      // Upload the first evidence file
+      const firstFile = files[0];
+      if (!firstFile) {
+        throw new Error('No evidence files provided');
       }
 
-      // Upload evidence files and start analysis
-      const evidenceFormData = new FormData();
-      files.forEach((file, index) => {
-        evidenceFormData.append(`file${index}`, file);
-      });
+      // Step 1: Upload file
+      setProgress(10);
+      const uploadFormData = new FormData();
+      uploadFormData.append('file', firstFile);
       
-      // For demo purposes, simulate analysis progress      
-      const interval = setInterval(() => {
-        setProgress(prev => {
-          if (prev >= 100) {
-            clearInterval(interval);
-            // Navigate to temporary results page (using existing analysis page for now)
-            setTimeout(() => {
-              // Generate a case ID
-              const caseId = `case-${Date.now()}`;
-              navigate(`/case/${caseId}/dashboard`, {
-                state: {
-                  caseId,
-                  caseNumber: firData?.caseNumber,
-                  firFileName: firData?.file.name,
-                  evidenceCount: files.length,
-                  analysisDate: new Date().toISOString(),
-                }
-              });
-            }, 500);
-            return 100;
+      const uploadResponse = await fetch('http://localhost:5000/api/upload', {
+        method: 'POST',
+        body: uploadFormData,
+      });
+
+      if (!uploadResponse.ok) {
+        throw new Error('File upload failed');
+      }
+
+      const uploadData = await uploadResponse.json();
+      setProgress(30);
+
+      // Step 2: Start analysis
+      const analyzeResponse = await fetch('http://localhost:5000/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          image_path: uploadData.filepath,
+        }),
+      });
+
+      if (!analyzeResponse.ok) {
+        throw new Error('Analysis failed to start');
+      }
+
+      const analyzeData = await analyzeResponse.json();
+      const analysisId = analyzeData.analysis_id;
+
+      // Step 3: Poll for progress
+      const pollInterval = setInterval(async () => {
+        try {
+          const statusResponse = await fetch('http://localhost:5000/api/status');
+          if (statusResponse.ok) {
+            const statusData = await statusResponse.json();
+            
+            setProgress(statusData.progress || 0);
+
+            if (statusData.status === 'completed') {
+              clearInterval(pollInterval);
+              setProgress(100);
+              
+              // Navigate to case analysis view with results
+              setTimeout(() => {
+                const caseId = analysisId || `case-${Date.now()}`;
+                const analysisResultData = {
+                  analysisId: analysisId,
+                  fileName: firstFile.name,
+                  timestamp: statusData.results?.timestamp || new Date().toISOString(),
+                  status: 'completed' as const,
+                  progress: 100,
+                  results: statusData.results,
+                };
+                
+                navigate(`/case/${caseId}/analysis`, {
+                  state: {
+                    caseId,
+                    caseNumber: firData?.caseNumber || `CASE-${caseId.slice(0, 8).toUpperCase()}`,
+                    firFileName: firData?.file.name,
+                    evidenceCount: files.length,
+                    analysisDate: new Date().toISOString(),
+                    results: analysisResultData,
+                  }
+                });
+              }, 500);
+            } else if (statusData.status === 'error') {
+              clearInterval(pollInterval);
+              throw new Error(statusData.message || 'Analysis failed');
+            }
           }
-          return prev + 2;
-        });
-      }, 100);
+        } catch (pollError) {
+          console.error('Polling error:', pollError);
+        }
+      }, 1000); // Poll every second
 
     } catch (error) {
       console.error('Analysis failed:', error);
+      alert(`Analysis failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      setStep('evidence'); // Go back to evidence upload
     }
   };
 

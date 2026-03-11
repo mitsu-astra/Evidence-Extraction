@@ -44,7 +44,7 @@ const ForensicRagChat: React.FC<ForensicRagChatProps> = ({ analysisReady = false
     let intervalId: ReturnType<typeof setInterval> | null = null;
     const check = async () => {
       try {
-        const res = await fetch('http://localhost:5001/api/rag/status');
+        const res = await fetch('http://localhost:5000/api/rag/status');
         if (!res.ok) return;
         const data = await res.json();
         if (!cancelled) {
@@ -83,7 +83,7 @@ const ForensicRagChat: React.FC<ForensicRagChatProps> = ({ analysisReady = false
     setIsLoading(true);
 
     try {
-      const res = await fetch('http://localhost:5001/api/rag/chat', {
+      const res = await fetch('http://localhost:5000/api/rag/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query, top_k: 5, use_llm: true }),
