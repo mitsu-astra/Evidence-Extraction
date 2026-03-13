@@ -9,9 +9,12 @@ from datetime import datetime
 from pathlib import Path
 from dotenv import load_dotenv
 
-# Load environment variables from .env file in the same directory
+# Load environment variables — try backend/services/.env first, then project root
 env_path = Path(__file__).parent / '.env'
-load_dotenv(dotenv_path=env_path)
+if not env_path.exists():
+    # Project root is 3 levels up: backend/services -> backend -> project root
+    env_path = Path(__file__).parent.parent.parent / '.env'
+load_dotenv(dotenv_path=env_path, override=False)
 
 # Graceful import with fallback
 try:
