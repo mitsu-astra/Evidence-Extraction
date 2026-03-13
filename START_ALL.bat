@@ -71,8 +71,8 @@ echo.
 
 timeout /t 1 /nobreak >nul
 
-echo ▸ Backend (Flask - Port 5000)...
-start "Backend [5000]" cmd /k "cd /d "%~dp0" && call .venv\Scripts\activate.bat && cd backend\web && echo Flask API running on http://localhost:5000 && echo. && python forensic_web_app.py"
+echo ▸ Backend (Flask - Port 5001)...
+start "Backend [5001]" cmd /k "cd /d "%~dp0" && call .venv\Scripts\activate.bat && cd backend\web && echo Flask API running on http://localhost:5001 && echo. && python forensic_web_app.py"
 
 timeout /t 2 /nobreak >nul
 
@@ -90,7 +90,7 @@ echo  ✅ All services started!
 echo ════════════════════════════════════════════════════════════════
 echo.
 echo  📱 Frontend:   http://localhost:5173
-echo  🔧 Backend:    http://localhost:5000
+echo  🔧 Backend:    http://localhost:5001
 echo  📚 Swagger:    http://localhost:8080
 echo.
 echo  Opening browser in 3 seconds...

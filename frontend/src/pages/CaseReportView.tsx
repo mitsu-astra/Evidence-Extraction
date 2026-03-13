@@ -29,7 +29,7 @@ const CaseReportView: React.FC = () => {
         }
 
         // Otherwise, try to fetch from backend
-        const res = await fetch('http://localhost:5000/api/status');
+        const res = await fetch('http://localhost:5001/api/status');
         if (res.ok) {
           const data = await res.json();
           if (data.status === 'completed' && data.results) {
@@ -56,7 +56,7 @@ const CaseReportView: React.FC = () => {
   const handleDownload = async (format: 'pdf' | 'docx') => {
     setIsDownloading(true);
     try {
-      const response = await fetch(`http://localhost:5000/api/export/${format}`);
+      const response = await fetch(`http://localhost:5001/api/export/${format}`);
       if (!response.ok) throw new Error('Download failed');
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);

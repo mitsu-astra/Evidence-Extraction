@@ -16,7 +16,7 @@ const FormData = require('form-data');
 const fs = require('fs');
 const fetch = require('node-fetch');
 
-const BASE_URL = 'http://localhost:5000';
+const BASE_URL = 'http://localhost:5001';
 
 async function runForensicAnalysis() {
   // Step 1: Upload E01 image
@@ -76,7 +76,7 @@ import requests
 import time
 from pathlib import Path
 
-BASE_URL = 'http://localhost:5000'
+BASE_URL = 'http://localhost:5001'
 
 def run_forensic_analysis():
     # Step 1: Upload E01 image
@@ -127,7 +127,7 @@ if __name__ == '__main__':
 ```python
 import requests
 
-BASE_URL = 'http://localhost:5000'
+BASE_URL = 'http://localhost:5001'
 
 def query_evidence():
     # Step 1: Load forensic report for RAG
@@ -173,7 +173,7 @@ if __name__ == '__main__':
 
 ```javascript
 async function queryEvidence() {
-  const BASE_URL = 'http://localhost:5000';
+  const BASE_URL = 'http://localhost:5001';
   
   // Load report
   const loadResp = await fetch(`${BASE_URL}/api/rag/load-report`, {
@@ -232,7 +232,7 @@ queryEvidence().catch(console.error);
 ```python
 import requests
 
-BASE_URL = 'http://localhost:5000'
+BASE_URL = 'http://localhost:5001'
 session = requests.Session()  # Maintains cookies across requests
 
 def auth_flow():
@@ -294,7 +294,7 @@ if __name__ == '__main__':
 ```bash
 #!/bin/bash
 
-BASE_URL="http://localhost:5000"
+BASE_URL="http://localhost:5001"
 
 # Sign up
 echo "📝 Signing up..."
@@ -337,7 +337,7 @@ curl -s -X POST "$BASE_URL/api/auth/logout" \
 ```javascript
 const fetch = require('node-fetch');
 
-const BASE_URL = 'http://localhost:5000';
+const BASE_URL = 'http://localhost:5001';
 
 async function cloudStorageDemo() {
   // Check Supabase status
@@ -398,7 +398,7 @@ import requests
 import time
 from datetime import datetime
 
-BASE_URL = 'http://localhost:5000'
+BASE_URL = 'http://localhost:5001'
 
 def monitor_analysis(analysis_id: str):
     """Monitor analysis progress with real-time updates"""
@@ -469,7 +469,7 @@ import requests
 import concurrent.futures
 from pathlib import Path
 
-BASE_URL = 'http://localhost:5000'
+BASE_URL = 'http://localhost:5001'
 
 def analyze_single_file(file_path: str):
     """Analyze a single evidence file"""
@@ -581,7 +581,7 @@ const EvidenceUpload: React.FC = () => {
       const formData = new FormData();
       formData.append('file', file);
 
-      const response = await fetch('http://localhost:5000/api/upload', {
+      const response = await fetch('http://localhost:5001/api/upload', {
         method: 'POST',
         body: formData
       });
@@ -604,7 +604,7 @@ const EvidenceUpload: React.FC = () => {
   };
 
   const startAnalysis = async (imagePath: string) => {
-    const response = await fetch('http://localhost:5000/api/analyze', {
+    const response = await fetch('http://localhost:5001/api/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ image_path: imagePath })
@@ -692,7 +692,7 @@ export default EvidenceUpload;
           ]
         },
         "url": {
-          "raw": "http://localhost:5000/api/upload",
+          "raw": "http://localhost:5001/api/upload",
           "protocol": "http",
           "host": ["localhost"],
           "port": "5000",
@@ -715,7 +715,7 @@ export default EvidenceUpload;
           "raw": "{\n  \"image_path\": \"/uploads/evidence.E01\"\n}"
         },
         "url": {
-          "raw": "http://localhost:5000/api/analyze",
+          "raw": "http://localhost:5001/api/analyze",
           "protocol": "http",
           "host": ["localhost"],
           "port": "5000",
@@ -738,7 +738,7 @@ import requests
 from typing import Optional, Dict, Any
 
 class ForensicAPIClient:
-    def __init__(self, base_url: str = 'http://localhost:5000'):
+    def __init__(self, base_url: str = 'http://localhost:5001'):
         self.base_url = base_url
         self.session = requests.Session()
     

@@ -119,7 +119,7 @@ Browser creates FormData:
   }
     ↓
 React sends HTTP POST request:
-  POST http://localhost:5000/api/upload
+  POST http://localhost:5001/api/upload
   Headers: multipart/form-data
   Body: FormData with file
     ↓
@@ -145,7 +145,7 @@ User sees: "Upload complete! Starting analysis..."
 #### **Step 3: Trigger Analysis**
 ```
 After successful upload, React automatically sends:
-  POST http://localhost:5000/api/analyze
+  POST http://localhost:5001/api/analyze
   {
     "image_path": "/uploads/drive1_1735567200.E01"
   }
@@ -175,7 +175,7 @@ React stores analysis_id in component state
 React sets up interval timer (polls every 1 second)
     ↓
 While analysis running:
-  GET http://localhost:5000/api/status/20260228_094921_ABC123
+  GET http://localhost:5001/api/status/20260228_094921_ABC123
     ↓
   Flask returns current status:
   {

@@ -163,7 +163,7 @@ The API uses **session-based authentication**:
 Example:
 ```javascript
 // Signup
-const response = await fetch('http://localhost:5000/api/auth/signup', {
+const response = await fetch('http://localhost:5001/api/auth/signup', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ email: 'student@kmit.edu.in' })
@@ -171,7 +171,7 @@ const response = await fetch('http://localhost:5000/api/auth/signup', {
 const { uid, password } = await response.json();
 
 // Login
-await fetch('http://localhost:5000/api/auth/login', {
+await fetch('http://localhost:5001/api/auth/login', {
   method: 'POST',
   credentials: 'include', // Important! Saves session cookie
   headers: { 'Content-Type': 'application/json' },
@@ -276,14 +276,14 @@ Content-Type: application/json
 **Using curl:**
 ```bash
 # Test status endpoint
-curl http://localhost:5000/api/status
+curl http://localhost:5001/api/status
 
 # Upload file
-curl -X POST http://localhost:5000/api/upload \
+curl -X POST http://localhost:5001/api/upload \
   -F "file=@evidence.E01"
 
 # RAG query
-curl -X POST http://localhost:5000/api/rag/chat \
+curl -X POST http://localhost:5001/api/rag/chat \
   -H "Content-Type: application/json" \
   -d '{"query": "What files were deleted?"}'
 ```
@@ -294,18 +294,18 @@ import requests
 
 # Upload and analyze
 files = {'file': open('evidence.E01', 'rb')}
-r1 = requests.post('http://localhost:5000/api/upload', files=files)
+r1 = requests.post('http://localhost:5001/api/upload', files=files)
 print(r1.json())
 
 filepath = r1.json()['filepath']
-r2 = requests.post('http://localhost:5000/api/analyze', 
+r2 = requests.post('http://localhost:5001/api/analyze', 
                    json={'image_path': filepath})
 analysis_id = r2.json()['analysis_id']
 
 # Check status
 import time
 while True:
-    r3 = requests.get(f'http://localhost:5000/api/analysis/{analysis_id}/status')
+    r3 = requests.get(f'http://localhost:5001/api/analysis/{analysis_id}/status')
     status = r3.json()
     print(f"Progress: {status['progress']}%")
     if status['status'] == 'completed':
@@ -313,7 +313,7 @@ while True:
     time.sleep(5)
 
 # Get results
-r4 = requests.get('http://localhost:5000/api/results')
+r4 = requests.get('http://localhost:5001/api/results')
 print(r4.json())
 ```
 

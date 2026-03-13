@@ -213,12 +213,12 @@ Then test with `curl` or browser:
 
 ```powershell
 # Test signup endpoint
-curl -X POST http://localhost:5000/api/auth/forensic/signup `
+curl -X POST http://localhost:5001/api/auth/forensic/signup `
   -H "Content-Type: application/json" `
   -d '{\"email\": \"student@kmit.edu.in\", \"full_name\": \"John Doe\", \"department\": \"CSE\"}'
 
 # Check if user exists
-curl http://localhost:5000/api/auth/forensic/user/student@kmit.edu.in
+curl http://localhost:5001/api/auth/forensic/user/student@kmit.edu.in
 ```
 
 ---

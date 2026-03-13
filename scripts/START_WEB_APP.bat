@@ -91,7 +91,7 @@ start "React Frontend [Windows]" cmd /k "npm run dev"
 echo.
 echo  ============================================================
 echo   Both services launched:
-echo     Flask backend  >>  http://localhost:5000
+echo     Flask backend  >>  http://localhost:5001
 echo     Vite frontend  >>  http://localhost:5173
 echo  ============================================================
 echo.

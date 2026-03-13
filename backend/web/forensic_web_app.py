@@ -11,6 +11,7 @@ from werkzeug.utils import secure_filename
 import os
 import json
 import threading
+import uuid
 from datetime import datetime
 from pathlib import Path
 import sys
@@ -42,6 +43,9 @@ except ImportError:
 
 app = Flask(__name__)
 app.secret_key = 'forensic-analysis-secret-key-2026'
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SECURE'] = False
 CORS(app, 
      resources={r"/api/*": {"origins": ["http://localhost:5173", "http://localhost:3000", "http://127.0.0.1:5173", "http://127.0.0.1:3000"]}},
      supports_credentials=True,
@@ -67,6 +71,10 @@ analysis_status = {
     'results': None,
     'rag_collection': None
 }
+
+# In-memory RAG chat sessions (per backend process).
+# Key: chat_id, Value: list of turns [{role, content}, ...]
+rag_chat_sessions = {}
 
 def allowed_file(filename):
     """Check if file extension is allowed."""
@@ -189,6 +197,7 @@ def run_forensic_analysis(image_path, analysis_id):
             _ensure_rag_loaded()  # Lazy-load RAG on first use
             collection_name = _vectorize_and_store(analysis_id, json_data)  # type: ignore[misc]
             analysis_status['rag_collection'] = collection_name
+            rag_chat_sessions.clear()  # New evidence loaded -> reset prior chat context
             print(f'[+] RAG collection ready: {collection_name}')
         except Exception as vec_err:
             print(f'[!] RAG vectorization warning: {vec_err}')
@@ -1189,6 +1198,7 @@ def load_existing_report():
         _ensure_rag_loaded()
         collection_name = _vectorize_and_store(analysis_id, json_data)  # type: ignore[misc]
         analysis_status['rag_collection'] = collection_name
+        rag_chat_sessions.clear()  # New report context should start a fresh conversation
         
         # Update status with loaded report
         analysis_status['results'] = {
@@ -1215,7 +1225,7 @@ def load_existing_report():
 @app.route('/api/rag/chat', methods=['POST'])
 def rag_chat():
     """Answer a user question using RAG over the vectorized forensic report."""
-    global analysis_status
+    global analysis_status, rag_chat_sessions
     try:
         _ensure_rag_loaded()  # Lazy-load RAG on first use
         
@@ -1234,8 +1244,23 @@ def rag_chat():
 
         top_k = int(data.get('top_k', 5))  # type: ignore[union-attr]
         use_llm = bool(data.get('use_llm', True))  # type: ignore[union-attr]
+        chat_id = (data.get('chat_id') or '').strip()  # type: ignore[union-attr]
+        if not chat_id:
+            chat_id = str(uuid.uuid4())
+        chat_history = rag_chat_sessions.get(chat_id, [])
 
-        result = _rag_ask(collection_name, query, top_k=top_k, use_llm=use_llm)  # type: ignore[misc]
+        result = _rag_ask(
+            collection_name,
+            query,
+            top_k=top_k,
+            use_llm=use_llm,
+            chat_history=chat_history,
+        )  # type: ignore[misc]
+
+        # Persist compact multi-turn context for follow-up analyst questions.
+        chat_history.append({'role': 'user', 'content': query})
+        chat_history.append({'role': 'assistant', 'content': result['answer']})
+        rag_chat_sessions[chat_id] = chat_history[-12:]
         
         # Save RAG query to Supabase if configured
         if supabase_client.is_configured():
@@ -1257,6 +1282,7 @@ def rag_chat():
             'context': result['context'],
             'collection': result['collection'],
             'rejected': result.get('rejected', False),
+            'chat_id': chat_id,
         })
     except Exception as e:
         import traceback; traceback.print_exc()
@@ -1536,7 +1562,7 @@ def forensic_get_current_user():
         uid = session.get('uid')
         
         if not uid:
-            return jsonify({'logged_in': False}), 401
+            return jsonify({'logged_in': False}), 200
         
         user = forensic_auth.get_user_by_uid(uid)
         
@@ -1550,11 +1576,11 @@ def forensic_get_current_user():
             }), 200
         else:
             session.clear()
-            return jsonify({'logged_in': False}), 401
+            return jsonify({'logged_in': False}), 200
     except Exception as e:
         # Handle Supabase connection errors gracefully
         print(f'[Error] /api/auth/me failed: {str(e)}')
-        return jsonify({'logged_in': False, 'error': 'Authentication service unavailable'}), 401
+        return jsonify({'logged_in': False, 'error': 'Authentication service unavailable'}), 200
 
 
 @app.route('/api/auth/user/<uid>', methods=['GET'])
@@ -1606,7 +1632,7 @@ if __name__ == '__main__':
     print(" FORENSIC ANALYSIS WEB APPLICATION - STARTING")
     print("="*80)
     print("\n[+] Frontend: http://localhost:5173")
-    print("[+] Backend: Flask Server (Port 5000)")
+    print("[+] Backend: Flask Server (Port 5001)")
     print("[+] Upload Folder: " + UPLOAD_FOLDER)
     print("[+] Output Folder: " + OUTPUT_FOLDER)
     print("\n" + "="*80 + "\n")
@@ -1616,4 +1642,4 @@ if __name__ == '__main__':
     warmup_thread = threading.Thread(target=_warmup_models, daemon=True)
     warmup_thread.start()
     
-    app.run(debug=False, host='127.0.0.1', port=5000, threaded=True)
+    app.run(debug=False, host='127.0.0.1', port=5001, threaded=True)

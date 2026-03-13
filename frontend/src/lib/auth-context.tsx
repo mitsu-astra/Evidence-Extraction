@@ -33,7 +33,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     
     if (savedEmail && savedUid) {
       // Verify session is still valid with backend
-      fetch('http://localhost:5000/api/auth/me', {
+      fetch('http://localhost:5001/api/auth/me', {
         credentials: 'include' // Send session cookies
       })
         .then(res => res.json())

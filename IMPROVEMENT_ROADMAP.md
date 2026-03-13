@@ -1168,7 +1168,7 @@ export function useCollaboration(analysisId: string, user: string) {
   const [annotations, setAnnotations] = useState<Annotation[]>([])
   
   useEffect(() => {
-    const newSocket = io('http://localhost:5000')
+    const newSocket = io('http://localhost:5001')
     
     // Join analysis room
     newSocket.emit('join_analysis', { analysis_id: analysisId, user })

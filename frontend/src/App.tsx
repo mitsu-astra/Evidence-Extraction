@@ -146,7 +146,7 @@ function AnalysisPage() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/status');
+        const res = await fetch('http://localhost:5001/api/status');
         if (!res.ok) return;
         const data = await res.json();
         if (data.status === 'completed' && data.results) {
@@ -258,7 +258,7 @@ function ReportDownloadButtons() {
   const handleDownload = async (format: 'pdf' | 'docx') => {
     setIsDownloading(true);
     try {
-      const response = await fetch(`http://localhost:5000/api/export/${format}`);
+      const response = await fetch(`http://localhost:5001/api/export/${format}`);
       if (!response.ok) throw new Error('Download failed');
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);

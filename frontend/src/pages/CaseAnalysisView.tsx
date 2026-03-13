@@ -29,7 +29,7 @@ const CaseAnalysisView: React.FC = () => {
         }
 
         // Otherwise, try to fetch from backend
-        const res = await fetch('http://localhost:5000/api/status');
+        const res = await fetch('http://localhost:5001/api/status');
         if (res.ok) {
           const data = await res.json();
           if (data.status === 'completed' && data.results) {

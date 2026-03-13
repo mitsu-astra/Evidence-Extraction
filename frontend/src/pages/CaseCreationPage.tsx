@@ -34,7 +34,7 @@ const CaseCreationPage: React.FC = () => {
       const uploadFormData = new FormData();
       uploadFormData.append('file', firstFile);
       
-      const uploadResponse = await fetch('http://localhost:5000/api/upload', {
+      const uploadResponse = await fetch('http://localhost:5001/api/upload', {
         method: 'POST',
         body: uploadFormData,
       });
@@ -47,7 +47,7 @@ const CaseCreationPage: React.FC = () => {
       setProgress(30);
 
       // Step 2: Start analysis
-      const analyzeResponse = await fetch('http://localhost:5000/api/analyze', {
+      const analyzeResponse = await fetch('http://localhost:5001/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -65,7 +65,7 @@ const CaseCreationPage: React.FC = () => {
       // Step 3: Poll for progress
       const pollInterval = setInterval(async () => {
         try {
-          const statusResponse = await fetch('http://localhost:5000/api/status');
+          const statusResponse = await fetch('http://localhost:5001/api/status');
           if (statusResponse.ok) {
             const statusData = await statusResponse.json();
             

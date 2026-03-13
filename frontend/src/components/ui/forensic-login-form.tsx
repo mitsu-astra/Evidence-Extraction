@@ -30,7 +30,7 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
 
     try {
       // Verify password against backend forensic_users table
-      const verifyResponse = await fetch('http://localhost:5000/api/auth/verify', {
+      const verifyResponse = await fetch('http://localhost:5001/api/auth/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -48,7 +48,7 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
       }
 
       // Get user info for session
-      const userResponse = await fetch(`http://localhost:5000/api/auth/user/${uid.toUpperCase()}`)
+      const userResponse = await fetch(`http://localhost:5001/api/auth/user/${uid.toUpperCase()}`)
       const userData = await userResponse.json()
 
       if (!userData.success) {
@@ -61,7 +61,7 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
       await signIn(userData.email, password)
       
       // Create backend session
-      await fetch('http://localhost:5000/api/auth/login', {
+      await fetch('http://localhost:5001/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -92,7 +92,7 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
     setPasswordSent(false)
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
+      const response = await fetch('http://localhost:5001/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ uid: uid.toUpperCase() }),

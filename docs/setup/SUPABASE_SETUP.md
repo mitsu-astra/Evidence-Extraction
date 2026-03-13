@@ -126,24 +126,24 @@ Remove a report from the database
 import requests
 
 # List all reports
-response = requests.get('http://localhost:5000/api/supabase/reports')
+response = requests.get('http://localhost:5001/api/supabase/reports')
 reports = response.json()['reports']
 
 # Get a specific report
 analysis_id = "20260307_143052"
-response = requests.get(f'http://localhost:5000/api/supabase/reports/{analysis_id}')
+response = requests.get(f'http://localhost:5001/api/supabase/reports/{analysis_id}')
 report = response.json()['report']
 ```
 
 **JavaScript (Frontend):**
 ```javascript
 // List all reports
-const response = await fetch('http://localhost:5000/api/supabase/reports');
+const response = await fetch('http://localhost:5001/api/supabase/reports');
 const { reports } = await response.json();
 
 // Get specific report
 const analysisId = "20260307_143052";
-const reportResponse = await fetch(`http://localhost:5000/api/supabase/reports/${analysisId}`);
+const reportResponse = await fetch(`http://localhost:5001/api/supabase/reports/${analysisId}`);
 const { report } = await reportResponse.json();
 ```
 

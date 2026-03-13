@@ -942,19 +942,19 @@ def retrieve_context(
 # ══════════════════════════════════════════════════════════════════════════════
 
 SYSTEM_PROMPT = """\
-You are a digital forensics assistant. You are STRICTLY LIMITED to answering \
-questions about the forensic disk-image analysis report provided in the context below.
+You are a digital forensics assistant for analysts. Be conversational, clear, and professional.
+You are LIMITED to the forensic disk-image analysis report context provided below.
 
 CRITICAL RULES — NEVER VIOLATE THESE:
 1. ONLY use the context chunks provided below to form your answer. NEVER use \
    your own knowledge, training data, or any external information.
 2. If the user's question is NOT about the forensic report, uploaded file, \
-   disk image analysis, files, hashes, timeline, artifacts, or evidence, \
-   you MUST respond EXACTLY with:
+    disk image analysis, files, hashes, timeline, artifacts, or evidence, \
+    respond with:
    "🚫 I can only answer questions related to the uploaded forensic evidence. \
 Please ask about the analysis report, files, timeline, or artifacts."
-3. NEVER answer general knowledge, coding, math, trivia, jokes, greetings, \
-   or any question unrelated to the forensic data.
+3. Keep tone natural and analyst-friendly. Brief greetings/acknowledgments are okay, \
+    but forensic content must stay grounded in the provided context.
 4. If the question IS relevant to forensics but the answer is not found in \
    the context, say: "I don't have enough data in the current report to answer that."
 5. Be precise: cite file names, paths, timestamps, and hashes when available.
@@ -1034,17 +1034,34 @@ def _is_relevant_query(query: str) -> bool:
     return False
 
 
-def build_llm_prompt(query: str, context_chunks: List[Dict[str, Any]]) -> str:
+def build_llm_prompt(
+    query: str,
+    context_chunks: List[Dict[str, Any]],
+    chat_history: Optional[List[Dict[str, str]]] = None,
+) -> str:
     """
     Format the retrieved chunks + user question into a prompt suitable for
     Llama 3 (or any instruct-tuned model).
     """
     context_block = "\n\n---\n\n".join(c["text"] for c in context_chunks)
+    history_block = ""
+    if chat_history:
+        # Keep the prompt compact: include only the most recent turns.
+        turns = chat_history[-6:]
+        history_lines: List[str] = []
+        for turn in turns:
+            role = (turn.get("role") or "user").strip().lower()
+            content = (turn.get("content") or "").strip()
+            if role in {"user", "assistant"} and content:
+                history_lines.append(f"{role.title()}: {content}")
+        if history_lines:
+            history_block = "### Conversation So Far\n" + "\n".join(history_lines) + "\n\n"
 
     prompt = (
         f"<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n"
         f"{SYSTEM_PROMPT}<|eot_id|>"
         f"<|start_header_id|>user<|end_header_id|>\n\n"
+        f"{history_block}"
         f"### Forensic Report Context\n{context_block}\n\n"
         f"### Question\n{query}<|eot_id|>"
         f"<|start_header_id|>assistant<|end_header_id|>\n\n"
@@ -1239,6 +1256,7 @@ def ask(
     query: str,
     top_k: int = 5,
     use_llm: bool = True,
+    chat_history: Optional[List[Dict[str, str]]] = None,
 ) -> Dict[str, Any]:
     """
     End-to-end RAG with dual-Groq enhancement:
@@ -1249,13 +1267,15 @@ def ask(
     """
     # ── Step 0: relevance guard ───────────────────────────────────────────
     if not _is_relevant_query(query):
-        return {
-            "answer": _IRRELEVANT_RESPONSE,
-            "prompt": "",
-            "context": [],
-            "collection": collection_name,
-            "rejected": True,
-        }
+        # Allow short follow-up questions in an active forensic conversation.
+        if not (chat_history and len(query.split()) <= 12):
+            return {
+                "answer": _IRRELEVANT_RESPONSE,
+                "prompt": "",
+                "context": [],
+                "collection": collection_name,
+                "rejected": True,
+            }
 
     # ── Step 1: Query Rewriting (Groq Stage 1) ────────────────────────────
     original_query = query
@@ -1281,7 +1301,7 @@ def ask(
         }
 
     # Build prompt using original query (so answer addresses user's exact question)
-    prompt = build_llm_prompt(original_query, context_chunks)
+    prompt = build_llm_prompt(original_query, context_chunks, chat_history=chat_history)
 
     # ── Step 3: Answer Generation (Groq Stage 2) ──────────────────────────
     answer = None
