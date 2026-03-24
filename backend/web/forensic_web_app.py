@@ -1620,6 +1620,130 @@ def forensic_get_user_by_uid(uid):
         }), 500
 
 
+@app.route('/api/auth/find-uid', methods=['POST'])
+def forensic_find_uid():
+    """
+    Find a user's UID by their email address and send it to their inbox.
+
+    Request body:
+    {
+        "email": "student@kmit.edu.in"
+    }
+
+    Response:
+    {
+        "success": true,
+        "message": "UID sent to your email"
+    }
+    """
+    try:
+        data = request.get_json()
+        email = data.get('email', '').strip().lower()
+
+        if not email:
+            return jsonify({'success': False, 'error': 'Email is required'}), 400
+
+        # Look up user by email
+        user = forensic_auth.get_user_by_email(email)
+
+        if not user:
+            # Return vague message so attackers can't enumerate valid emails
+            return jsonify({
+                'success': True,
+                'message': 'If this email is registered, your UID has been sent to your inbox.'
+            }), 200
+
+        uid = user.get('uid', '')
+        full_name = user.get('full_name')
+
+        # Import email service and send UID reminder
+        try:
+            from email_service import send_credentials_email
+        except ImportError:
+            from backend.services.email_service import send_credentials_email
+
+        # Send the UID (pass uid as both uid and a placeholder password so the
+        # existing email template shows just the UID prominently)
+        import smtplib
+        import os as _os
+        from email.mime.text import MIMEText
+        from email.mime.multipart import MIMEMultipart
+
+        SMTP_SERVER = _os.getenv('SMTP_SERVER', 'smtp.gmail.com')
+        SMTP_PORT = int(_os.getenv('SMTP_PORT', '587'))
+        SENDER_EMAIL = _os.getenv('SENDER_EMAIL', '')
+        SENDER_PASSWORD = _os.getenv('SENDER_PASSWORD', '')
+
+        if not SENDER_EMAIL or not SENDER_PASSWORD:
+            # Email not configured — return UID only in dev mode
+            print(f'[Find UID] Email not configured. UID for {email}: {uid}')
+            return jsonify({
+                'success': True,
+                'message': 'If this email is registered, your UID has been sent to your inbox.'
+            }), 200
+
+        greeting = f'Hello {full_name},' if full_name else 'Hello,'
+        subject = 'Forensic Portal — Your UID Reminder'
+
+        html_body = f"""
+        <html>
+          <body style="font-family:'Courier New',monospace;background:#0a0a0a;color:#e0e0e0;padding:20px;">
+            <div style="max-width:600px;margin:0 auto;background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:30px;">
+              <h2 style="color:#b7410e;text-align:center;letter-spacing:2px;">🔐 FORENSIC PORTAL</h2>
+              <p style="font-size:14px;">{greeting}</p>
+              <p style="font-size:14px;">You requested a reminder of your UID. Here it is:</p>
+              <div style="background:#0f0f0f;border:1px solid #b7410e;border-radius:4px;padding:20px;margin:20px 0;text-align:center;">
+                <p style="color:#fbbf24;font-size:12px;margin-bottom:8px;">YOUR UID</p>
+                <span style="background:#000;padding:14px 24px;border-radius:3px;font-size:22px;color:#22c55e;display:inline-block;border:2px dashed #22c55e;cursor:pointer;user-select:all;">
+                  {uid}
+                </span>
+                <p style="font-size:11px;color:#888;margin-top:8px;">📋 Click to select, then copy</p>
+              </div>
+              <p style="font-size:12px;color:#666;">Use this UID along with your password to log in to the Forensic Portal.</p>
+              <hr style="border:none;border-top:1px solid #333;margin:20px 0;">
+              <p style="font-size:11px;color:#555;text-align:center;">Forensic Analysis Portal v2.1 — Automated message, do not reply.</p>
+            </div>
+          </body>
+        </html>
+        """
+
+        text_body = f"""
+FORENSIC PORTAL — UID Reminder
+===============================
+
+{greeting}
+
+Your UID is: {uid}
+
+Use this UID along with your password to log in.
+
+---
+Forensic Analysis Portal v2.1
+        """
+
+        msg = MIMEMultipart('alternative')
+        msg['Subject'] = subject
+        msg['From'] = f'Forensic Portal <{SENDER_EMAIL}>'
+        msg['To'] = email
+        msg.attach(MIMEText(text_body, 'plain'))
+        msg.attach(MIMEText(html_body, 'html'))
+
+        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
+            server.starttls()
+            server.login(SENDER_EMAIL, SENDER_PASSWORD)
+            server.send_message(msg)
+
+        print(f'[Find UID] UID reminder sent to {email}')
+        return jsonify({
+            'success': True,
+            'message': 'If this email is registered, your UID has been sent to your inbox.'
+        }), 200
+
+    except Exception as e:
+        print(f'[Find UID] Error: {e}')
+        return jsonify({'success': False, 'error': 'Failed to process request. Try again later.'}), 500
+
+
 @app.route('/api/auth/logout', methods=['POST'])
 def forensic_logout():
     """Logout current user by clearing session."""
