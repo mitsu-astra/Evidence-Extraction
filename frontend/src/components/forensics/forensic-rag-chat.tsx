@@ -174,7 +174,10 @@ const ForensicRagChat: React.FC<ForensicRagChatProps> = ({ analysisReady = false
   }
 
   return (
-    <div className="flex flex-col h-[75vh] rounded-xl overflow-hidden border border-gray-700/60 bg-black/40 backdrop-blur-md">
+    <div 
+      className="flex flex-col h-[75vh] rounded-xl overflow-hidden border border-gray-700/60 bg-black/40 backdrop-blur-md"
+      style={{ fontFamily: "'Oswald', 'Righteous', sans-serif", letterSpacing: '0.02em' }}
+    >
       {/* ── Header ───────────────────────────────────────────────────────── */}
       <div className="flex items-center gap-3 px-5 py-3 border-b border-gray-700/60 bg-black/30">
         <div className={cn('w-2.5 h-2.5 rounded-full', ragReady ? 'bg-green-500 animate-pulse' : 'bg-yellow-500 animate-pulse')} />
@@ -249,6 +252,7 @@ const ForensicRagChat: React.FC<ForensicRagChatProps> = ({ analysisReady = false
               }}
               disabled={!ragReady || isLoading}
               className="text-[10px] px-3 py-1.5 rounded-full border border-gray-700 bg-gray-800/60 text-gray-400 hover:border-red-700 hover:text-gray-200 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+              style={{ fontFamily: "'Oswald', 'Righteous', sans-serif" }}
             >
               {p}
             </button>
@@ -267,11 +271,13 @@ const ForensicRagChat: React.FC<ForensicRagChatProps> = ({ analysisReady = false
           placeholder={ragReady ? 'Ask about the forensic report…' : 'Indexing evidence, please wait…'}
           disabled={!ragReady || isLoading}
           className="flex-1 bg-gray-800/60 border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-red-700 transition-colors disabled:opacity-40"
+          style={{ fontFamily: "'Oswald', 'Righteous', sans-serif" }}
         />
         <button
           onClick={send}
           disabled={!ragReady || isLoading || !input.trim()}
           className="px-5 py-2.5 rounded-lg bg-red-800 hover:bg-red-700 text-white text-sm font-bold tracking-wider uppercase transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          style={{ fontFamily: "'Oswald', 'Righteous', sans-serif" }}
         >
           {isLoading ? '…' : 'Send'}
         </button>

@@ -231,20 +231,21 @@ export default function KmitSignupForm({ onComplete }: KmitSignupFormProps) {
             disabled={loading}
             className="w-full px-3 py-2 rounded text-sm"
             style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.12)',
+              background: '#0a0a0a',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
               color: '#e0e0e0',
               borderRadius: '4px',
+              cursor: 'pointer',
             }}
           >
-            <option value="">Select Department</option>
-            <option value="CSE">Computer Science & Engineering</option>
-            <option value="ECE">Electronics & Communication Engg.</option>
-            <option value="EEE">Electrical & Electronics Engg.</option>
-            <option value="MECH">Mechanical Engineering</option>
-            <option value="CIVIL">Civil Engineering</option>
-            <option value="IT">Information Technology</option>
-            <option value="MBA">Management Studies</option>
+            <option value="" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Select Department</option>
+            <option value="CSE" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Computer Science & Engineering</option>
+            <option value="ECE" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Electronics & Communication Engg.</option>
+            <option value="EEE" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Electrical & Electronics Engg.</option>
+            <option value="MECH" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Mechanical Engineering</option>
+            <option value="CIVIL" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Civil Engineering</option>
+            <option value="IT" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Information Technology</option>
+            <option value="MBA" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Management Studies</option>
           </select>
 
           {/* Signup Button */}

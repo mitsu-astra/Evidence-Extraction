@@ -7,7 +7,7 @@ export default function LoginPage() {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-4"
-      style={{ background: '#0a0a0a', fontFamily: "'Courier Prime', monospace" }}
+      style={{ background: '#0a0a0a', fontFamily: "'Oswald', 'Righteous', sans-serif", letterSpacing: '0.02em' }}
     >
       {/* Back button */}
       <button

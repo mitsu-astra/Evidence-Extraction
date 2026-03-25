@@ -67,7 +67,10 @@ const CaseAnalysisView: React.FC = () => {
   const caseNumber = location.state?.caseNumber || `CASE-${caseId?.slice(0, 8).toUpperCase()}`;
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div 
+      className="min-h-screen bg-black text-white"
+      style={{ fontFamily: "'Oswald', 'Righteous', sans-serif", letterSpacing: '0.02em' }}
+    >
       {/* Header */}
       <div className="border-b border-gray-800 bg-gray-900/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">

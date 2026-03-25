@@ -165,7 +165,10 @@ function AnalysisPage() {
 
   return (
     <Suspense fallback={<AnalysisLoadingFallback />}>
-    <div className="min-h-screen text-gray-100">
+    <div 
+      className="min-h-screen text-gray-100"
+      style={{ fontFamily: "'Oswald', 'Righteous', sans-serif", letterSpacing: '0.02em' }}
+    >
       {/* Navbar */}
       <NavBar items={navItems} activeTab={activeTab} onTabChange={setActiveTab} />
 
