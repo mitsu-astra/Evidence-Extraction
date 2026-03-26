@@ -60,18 +60,8 @@ filelock>=3.25.0
 packaging>=24.0
 onnxruntime>=1.24.2
 
-# ── Optional / Native Compilation ────────────────────────────
-# These packages require native libraries to be compiled first.
-# Uncomment AFTER completing the build-tool setup described below.
-#
-# pytsk3  —  low-level disk / filesystem parsing (The Sleuth Kit)
-#   Requires: Microsoft C++ Build Tools
-#   Download: https://visualstudio.microsoft.com/visual-cpp-build-tools/
-#   Then run:  pip install pytsk3
-# pytsk3>=20231007
-#
-# pyewf  —  read EnCase .E01 evidence images
-#   Requires: libewf compiled from source (or pre-built binaries)
-#   Guide:    https://github.com/libyal/libewf/blob/main/documentation/Building.md
-#   Then run:  pip install pyewf
-# pyewf>=20231119
+# ── Forensic Analysis (E01 / Disk Image Parsing) ────────────────
+# REQUIRED for E01/EnCase forensic image support
+# These need to be installed for proper disk image analysis
+pytsk3>=20250801
+libewf-python>=20240506

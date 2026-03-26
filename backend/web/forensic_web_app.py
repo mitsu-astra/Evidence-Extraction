@@ -93,11 +93,24 @@ def run_forensic_analysis(image_path, analysis_id):
         # Auto-detect whether real analysis libraries are available
         use_demo = not (HAS_PYTSK3 and HAS_PYEWF)
         if use_demo:
-            analysis_status['message'] = (
-                'Note: pytsk3/pyewf not installed — running enriched demo mode '
-                'with real file metadata.'
+            demo_warning = (
+                'WARNING: Running in DEMO MODE - Results are simulated!\n\n'
+                'The required forensic libraries are not installed:\n'
+                '  - pytsk3 (disk image parsing)\n'
+                '  - libewf-python (E01 file support)\n\n'
+                'To get ACTUAL results:\n'
+                '  1. Install C++ Build Tools: https://visualstudio.microsoft.com/visual-cpp-build-tools/\n'
+                '  2. Run: pip install -r requirements.txt\n\n'
+                'Currently analyzing with demo data only.'
             )
-            print('[!] pytsk3/pyewf not available — falling back to demo mode')
+            analysis_status['message'] = demo_warning
+            analysis_status['demo_mode'] = True
+            analysis_status['demo_warning'] = demo_warning
+            print('[!] ' + '=' * 70)
+            print(demo_warning)
+            print('=' * 70)
+        else:
+            analysis_status['demo_mode'] = False
 
         analyzer = AdvancedForensicAnalyzer(image_path, use_demo=use_demo)
 
@@ -131,31 +144,35 @@ def run_forensic_analysis(image_path, analysis_id):
             print(f'[+] Real file: {real_name} | Size: {real_size:,} bytes | SHA256: {real_hash[:16]}...')
         
         analysis_status['progress'] = 25
-        analysis_status['message'] = 'Opening disk image...'
+        analysis_status['message'] = 'Opening disk image (decompressing E01 if needed)...'
+        print(f"[*] Opening disk image: {image_path}", flush=True)
         if not analyzer.open_disk_image():
             raise Exception("Failed to open disk image")
-        
+
         analysis_status['progress'] = 35
         analysis_status['message'] = 'Detecting partitions...'
         if not analyzer.detect_partitions():
             raise Exception("Failed to detect partitions")
-        
-        analysis_status['progress'] = 45
+
+        analysis_status['progress'] = 40
         analysis_status['message'] = 'Opening filesystem...'
         if not analyzer.open_filesystem():
             raise Exception("Failed to open filesystem")
-        
-        analysis_status['progress'] = 55
-        analysis_status['message'] = 'Scanning files recursively...'
+
+        analysis_status['progress'] = 45
+        analysis_status['message'] = 'Scanning files (this may take 1-3 minutes for large images)...'
+        print(f"[*] Starting file scan - please wait...", flush=True)
         if not analyzer.recursively_scan_files():
             raise Exception("Failed to scan files")
-        
-        analysis_status['progress'] = 65
-        analysis_status['message'] = 'Computing file hashes...'
+
+        file_count = len(analyzer.files_metadata)
+        analysis_status['progress'] = 60
+        analysis_status['message'] = f'Computing hashes for {file_count} files (may take 1-2 minutes)...'
+        print(f"[*] Computing hashes for {file_count} files...", flush=True)
         if not analyzer.compute_file_hashes():
             raise Exception("Failed to compute hashes")
         
-        analysis_status['progress'] = 75
+        analysis_status['progress'] = 70
         analysis_status['message'] = 'Detecting encryption and network artifacts...'
         encrypted_items = analyzer.detect_encryption()
         network_artifacts = analyzer.detect_network_artifacts()
@@ -212,7 +229,9 @@ def run_forensic_analysis(image_path, analysis_id):
             'timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             'image_path': image_path,
             'data': json_data,
-            'rag_collection': analysis_status['rag_collection']
+            'rag_collection': analysis_status['rag_collection'],
+            'demo_mode': use_demo,
+            'demo_warning': analysis_status.get('demo_warning') if use_demo else None
         }
         
         # Save to Supabase if configured
@@ -1759,11 +1778,34 @@ if __name__ == '__main__':
     print("[+] Backend: Flask Server (Port 5001)")
     print("[+] Upload Folder: " + UPLOAD_FOLDER)
     print("[+] Output Folder: " + OUTPUT_FOLDER)
-    print("\n" + "="*80 + "\n")
+
+    # Check for required forensic libraries
+    if not HAS_PYTSK3 or not HAS_PYEWF:
+        print("\n" + "!"*80)
+        print(" WARNING: FORENSIC LIBRARIES NOT INSTALLED")
+        print("!"*80)
+        print("\nThe following required libraries are missing:")
+        if not HAS_PYTSK3:
+            print("  [MISSING] pytsk3 - Disk image parsing library")
+        if not HAS_PYEWF:
+            print("  [MISSING] libewf-python - E01 EnCase format support")
+        print("\nRESULTS WILL BE DEMO DATA ONLY - NOT REAL FORENSIC ANALYSIS!")
+        print("\nTo enable actual forensic parsing:")
+        print("  1. Install Microsoft C++ Build Tools:")
+        print("     https://visualstudio.microsoft.com/visual-cpp-build-tools/")
+        print("  2. Run: pip install -r requirements.txt")
+        print("\n" + "!"*80 + "\n")
+    else:
+        print("\n[+] All required forensic libraries detected:")
+        print("    [OK] pytsk3: INSTALLED")
+        print("    [OK] libewf-python: INSTALLED")
+        print("    [OK] Results will be real forensic analysis\n")
+
+    print("="*80 + "\n")
 
     # Pre-warm the embedding model on a background thread so it's ready
     # before the first upload/RAG query (avoids ~3-5s cold-start delay)
     warmup_thread = threading.Thread(target=_warmup_models, daemon=True)
     warmup_thread.start()
-    
+
     app.run(debug=False, host='127.0.0.1', port=5001, threaded=True)

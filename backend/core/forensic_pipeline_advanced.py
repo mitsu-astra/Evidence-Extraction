@@ -76,6 +76,20 @@ class AdvancedForensicAnalyzer:
         self.encryption_signatures = ENCRYPTION_SIGNATURES
         self.network_artifacts = []
         self.llm_available = False
+
+        # Warn if demo mode
+        if use_demo:
+            print("\n" + "!"*80)
+            print("! WARNING: RUNNING IN DEMO MODE")
+            print("!"*80)
+            print("! Analysis results are SIMULATED, not real forensic analysis!")
+            print("!")
+            print("! To enable real forensic parsing, install required libraries:")
+            print("!   1. Install C++ Build Tools:")
+            print("!      https://visualstudio.microsoft.com/visual-cpp-build-tools/")
+            print("!   2. Run: pip install -r requirements.txt")
+            print("!")
+            print("!"*80 + "\n")
         self.check_llm_availability()
         
         if use_demo:
@@ -224,101 +238,176 @@ class AdvancedForensicAnalyzer:
     def detect_partitions(self) -> bool:
         """Detect partitions in the disk image."""
         try:
-            print(f"\n[*] Detecting partitions...")
+            print(f"\n[*] Detecting partitions...", flush=True)
             if not self.use_demo:
                 try:
-                    vs = pytsk3.VS_open(self.img, offset=0)
-                    for partition in vs:
+                    volume = pytsk3.Volume_Info(self.img)
+                    for partition in volume:
                         if partition.flags == pytsk3.TSK_VS_PART_FLAG_ALLOC:
                             self.partitions.append({
                                 'address': partition.addr,
                                 'offset': partition.start * 512,
                                 'size': partition.len * 512
                             })
-                except:
+                    print(f"[+] Found partition table with {len(self.partitions)} partition(s)", flush=True)
+                except Exception as vs_err:
+                    # No partition table found - try direct filesystem access at offset 0
+                    print(f"[*] No partition table found ({vs_err}), trying direct filesystem access...", flush=True)
                     self.partitions.append({'address': 0, 'offset': 0, 'size': None})
             else:
                 self.partitions.append({'address': 0, 'offset': 1048576, 'size': 1099508482048})
-            
-            print(f"[+] Successfully detected {len(self.partitions)} partition(s)")
+
+            print(f"[+] Successfully detected {len(self.partitions)} partition(s)", flush=True)
             return True
         except Exception as e:
-            print(f"[-] Error detecting partitions: {str(e)}")
+            print(f"[-] Error detecting partitions: {str(e)}", flush=True)
+            traceback.print_exc()
             return False
     
     def open_filesystem(self) -> bool:
         """Open the first valid filesystem."""
         try:
-            print(f"\n[*] Opening filesystem...")
+            print(f"\n[*] Opening filesystem...", flush=True)
             if not self.use_demo:
                 if not self.partitions:
+                    print(f"[-] No partitions found", flush=True)
                     return False
-                self.filesystem = pytsk3.FS_open(self.img, offset=self.partitions[0]['offset'])
-            
-            print(f"[+] Filesystem opened successfully")
-            print(f"[+] Filesystem type: {self.partition_info['filesystem_type']}")
+                self.filesystem = pytsk3.FS_Info(self.img, offset=self.partitions[0]['offset'])
+
+                # Populate partition_info from actual filesystem
+                try:
+                    fs_info = self.filesystem.info
+                    fs_type_map = {
+                        pytsk3.TSK_FS_TYPE_NTFS: 'NTFS',
+                        pytsk3.TSK_FS_TYPE_FAT12: 'FAT12',
+                        pytsk3.TSK_FS_TYPE_FAT16: 'FAT16',
+                        pytsk3.TSK_FS_TYPE_FAT32: 'FAT32',
+                        pytsk3.TSK_FS_TYPE_EXFAT: 'exFAT',
+                        pytsk3.TSK_FS_TYPE_EXT2: 'EXT2',
+                        pytsk3.TSK_FS_TYPE_EXT3: 'EXT3',
+                        pytsk3.TSK_FS_TYPE_EXT4: 'EXT4',
+                        pytsk3.TSK_FS_TYPE_HFS: 'HFS',
+                        pytsk3.TSK_FS_TYPE_ISO9660: 'ISO9660',
+                    }
+                    fs_type = fs_type_map.get(fs_info.ftype, f'Unknown ({fs_info.ftype})')
+                    self.partition_info = {
+                        'filesystem_type': fs_type,
+                        'block_size': fs_info.block_size,
+                        'block_count': fs_info.block_count,
+                    }
+                except Exception as info_err:
+                    print(f"[!] Could not get filesystem info: {info_err}", flush=True)
+                    self.partition_info = {
+                        'filesystem_type': 'Unknown',
+                        'block_size': 512,
+                        'block_count': 0,
+                    }
+
+            print(f"[+] Filesystem opened successfully", flush=True)
+            fs_type = self.partition_info.get('filesystem_type', 'Unknown')
+            print(f"[+] Filesystem type: {fs_type}", flush=True)
             return True
         except Exception as e:
-            print(f"[-] Error opening filesystem: {str(e)}")
+            print(f"[-] Error opening filesystem: {str(e)}", flush=True)
+            traceback.print_exc()
             return False
     
     def recursively_scan_files(self) -> bool:
         """Recursively scan all files in the filesystem."""
         try:
-            print(f"\n[*] Starting recursive file scan...")
-            
+            print(f"\n[*] Starting recursive file scan...", flush=True)
+
+            # Track scan progress
+            self._scan_stats = {
+                'files_scanned': 0,
+                'dirs_scanned': 0,
+                'last_report': 0,
+                'max_files': 50000,  # Safety limit
+                'max_depth': 50,     # Prevent infinite recursion
+            }
+
             if not self.use_demo:
                 directory = self.filesystem.open_dir(path="/")
-                self._scan_directory(directory, "/", "")
-            
+                self._scan_directory(directory, "/", depth=0)
+
             # Build timeline
             self.timeline_events.sort(key=lambda x: x['timestamp'], reverse=True)
-            
-            print(f"[+] File scan completed")
-            print(f"[+] Total files found: {len(self.files_metadata)}")
-            print(f"[+] Deleted files found: {self.deleted_files_count}")
+
+            print(f"[+] File scan completed", flush=True)
+            print(f"[+] Total files found: {len(self.files_metadata)}", flush=True)
+            print(f"[+] Deleted files found: {self.deleted_files_count}", flush=True)
             return True
         except Exception as e:
-            print(f"[-] Error during file scan: {str(e)}")
+            print(f"[-] Error during file scan: {str(e)}", flush=True)
+            traceback.print_exc()
             return False
     
-    def _scan_directory(self, directory_obj, dir_path: str, prefix: str = ""):
-        """Recursive helper for directory scanning."""
+    def _scan_directory(self, directory_obj, dir_path: str, depth: int = 0):
+        """Recursive helper for directory scanning with progress reporting."""
         try:
+            # Safety checks
+            if depth > self._scan_stats.get('max_depth', 50):
+                return
+            if len(self.files_metadata) >= self._scan_stats.get('max_files', 50000):
+                return
+
+            self._scan_stats['dirs_scanned'] += 1
+
             for entry in directory_obj:
-                if entry.name.name in [b'.', b'..']:
-                    continue
-                
-                file_name = entry.name.name.decode('utf-8', errors='ignore')
-                full_path = f"{dir_path}{file_name}"
-                is_deleted = not bool(entry.flags & pytsk3.TSK_FS_NAME_FLAG_ALLOC)
-                
-                if is_deleted:
-                    self.deleted_files_count += 1
-                
+                # Check file limit
+                if len(self.files_metadata) >= self._scan_stats.get('max_files', 50000):
+                    print(f"[!] Reached max file limit ({self._scan_stats['max_files']}), stopping scan", flush=True)
+                    return
+
+                # Access file name through entry.info.name.name (pytsk3.File object structure)
                 try:
-                    inode = entry.inode
-                    inode_obj = self.filesystem.open_inode(inode)
-                    
+                    if not hasattr(entry, 'info') or not hasattr(entry.info, 'name'):
+                        continue
+
+                    name_bytes = entry.info.name.name
+                    if name_bytes in [b'.', b'..']:
+                        continue
+
+                    file_name = name_bytes.decode('utf-8', errors='ignore')
+                    full_path = f"{dir_path}{file_name}"
+
+                    # Check allocation status
+                    is_deleted = not bool(entry.info.name.flags & pytsk3.TSK_FS_NAME_FLAG_ALLOC)
+                    if is_deleted:
+                        self.deleted_files_count += 1
+
+                    # Get inode metadata
+                    if not hasattr(entry.info, 'meta') or entry.info.meta is None:
+                        continue
+
+                    inode = entry.info.meta.addr
+                    meta = entry.info.meta
+
                     file_meta = {
                         'name': file_name,
                         'path': full_path,
-                        'size': inode_obj.size if hasattr(inode_obj, 'size') else 0,
+                        'size': meta.size if hasattr(meta, 'size') else 0,
                         'inode': inode,
-                        'creation_time': self.convert_timestamp(inode_obj.crtime if hasattr(inode_obj, 'crtime') else 0),
-                        'modification_time': self.convert_timestamp(inode_obj.mtime if hasattr(inode_obj, 'mtime') else 0),
-                        'access_time': self.convert_timestamp(inode_obj.atime if hasattr(inode_obj, 'atime') else 0),
+                        'creation_time': self.convert_timestamp(meta.crtime if hasattr(meta, 'crtime') else 0),
+                        'modification_time': self.convert_timestamp(meta.mtime if hasattr(meta, 'mtime') else 0),
+                        'access_time': self.convert_timestamp(meta.atime if hasattr(meta, 'atime') else 0),
                         'is_deleted': is_deleted,
-                        'is_directory': bool(inode_obj.mode & pytsk3.TSK_FS_INODE_MODE_DIR),
+                        'is_directory': bool(meta.type == pytsk3.TSK_FS_META_TYPE_DIR),
                     }
-                    
+
                     unique_key = f"{inode}_{file_name}"
                     self.files_metadata[unique_key] = file_meta
-                    
+                    self._scan_stats['files_scanned'] += 1
+
+                    # Progress reporting every 500 files
+                    if self._scan_stats['files_scanned'] - self._scan_stats['last_report'] >= 500:
+                        self._scan_stats['last_report'] = self._scan_stats['files_scanned']
+                        print(f"[*] Scan progress: {self._scan_stats['files_scanned']} files, {self._scan_stats['dirs_scanned']} dirs scanned...", flush=True)
+
                     # Count extensions
                     ext = Path(file_name).suffix.lower()
                     self.file_extension_stats[ext if ext else '(no extension)'] += 1
-                    
+
                     # Add timeline event
                     self.timeline_events.append({
                         'timestamp': file_meta['modification_time'],
@@ -326,17 +415,24 @@ class AdvancedForensicAnalyzer:
                         'file': full_path,
                         'size': file_meta['size']
                     })
-                    
+
+                    # Recurse into subdirectories
                     if file_meta['is_directory']:
                         try:
-                            sub_dir = self.filesystem.open_dir(inode=inode)
-                            self._scan_directory(sub_dir, full_path + "/", prefix + "  ")
-                        except:
+                            sub_dir = entry.as_directory()
+                            self._scan_directory(sub_dir, full_path + "/", depth + 1)
+                        except Exception as dir_err:
                             pass
-                except:
+
+                except Exception as entry_err:
+                    # Skip problematic entries but continue scanning
                     pass
-        except:
-            pass
+
+        except Exception as scan_err:
+            if depth == 0:
+                print(f"[!] Scan error at root: {scan_err}", flush=True)
+                import traceback
+                traceback.print_exc()
     
     def convert_timestamp(self, timestamp: int) -> str:
         """Convert Unix timestamp to readable format."""
@@ -349,34 +445,80 @@ class AdvancedForensicAnalyzer:
             return "Invalid"
     
     def compute_file_hashes(self) -> bool:
-        """Compute SHA256 hashes for files (demo: symbolic only)."""
+        """Compute SHA256 hashes for files."""
         try:
             print(f"\n[*] Computing file hashes...")
-            
+
+            total_files = len(self.files_metadata)
+            files_processed = 0
+            files_hashed = 0
+            MAX_HASH_SIZE = 10485760  # Only hash files < 10MB for performance
+
             for unique_key, file_meta in self.files_metadata.items():
+                files_processed += 1
+
+                # Show progress every 10% or every 100 files
+                if files_processed % max(1, total_files // 10) == 0 or files_processed % 100 == 0:
+                    progress_pct = (files_processed / total_files) * 100
+                    print(f"[*] Progress: {files_processed}/{total_files} files ({progress_pct:.1f}%) - {files_hashed} hashed", flush=True)
+
                 if self.use_demo:
                     # Demo mode: create symbolic hash
                     hash_input = f"{file_meta['path']}{file_meta['size']}"
                     self.file_hashes[unique_key] = hashlib.sha256(hash_input.encode()).hexdigest()[:16]
                 else:
-                    # Real mode would read actual file data
+                    # Real mode: hash actual file data
                     try:
                         inode = file_meta['inode']
+                        file_size = file_meta['size']
+                        is_directory = file_meta.get('is_directory', False)
+
+                        # Directories and empty files get a metadata hash
+                        if is_directory or file_size == 0:
+                            self.file_hashes[unique_key] = hashlib.sha256(
+                                f"dir:{file_meta['path']}".encode()
+                            ).hexdigest()[:16]
+                            continue
+
+                        # Skip large files (> 10MB) for performance
+                        if file_size > MAX_HASH_SIZE:
+                            self.file_hashes[unique_key] = hashlib.sha256(
+                                f"large:{file_meta['path']}:{file_size}".encode()
+                            ).hexdigest()[:16]
+                            continue
+
+                        # Hash regular files using pytsk3's read_random method
                         inode_obj = self.filesystem.open_inode(inode)
-                        if inode_obj.size > 0 and inode_obj.size < 1000000000:  # Skip huge files
-                            # Read file data and hash it
-                            hash_obj = hashlib.sha256()
-                            for block in inode_obj.get_blocks():
-                                data = self.img.read(block.addr * 512, 512)
+                        hash_obj = hashlib.sha256()
+                        offset = 0
+                        CHUNK_SIZE = 65536  # 64KB chunks
+
+                        while offset < file_size:
+                            chunk_size = min(CHUNK_SIZE, file_size - offset)
+                            try:
+                                data = inode_obj.read_random(offset, chunk_size)
+                                if not data:
+                                    break
                                 hash_obj.update(data)
-                            self.file_hashes[unique_key] = hash_obj.hexdigest()[:16]
-                    except:
+                                offset += len(data)
+                            except:
+                                # If read fails, use partial hash
+                                break
+
+                        self.file_hashes[unique_key] = hash_obj.hexdigest()[:16]
+                        files_hashed += 1
+
+                    except Exception as e:
+                        # Log occasional errors but continue
                         self.file_hashes[unique_key] = "ERROR"
-            
-            print(f"[+] Computed hashes for {len(self.file_hashes)} files")
+                        if files_processed <= 10:  # Show first few errors only
+                            print(f"[!] Hash error for {file_meta.get('name', 'unknown')}: {str(e)}", flush=True)
+
+            print(f"[+] Computed hashes for {len(self.file_hashes)} files ({files_hashed} fully hashed, {len(self.file_hashes) - files_hashed} metadata-only)")
             return True
         except Exception as e:
             print(f"[-] Error computing hashes: {str(e)}")
+            traceback.print_exc()
             return False
     
     def detect_encryption(self) -> List[Dict[str, Any]]:
@@ -776,18 +918,47 @@ class AdvancedForensicAnalyzer:
 
 def main():
     """Main execution function."""
-    
+
     # =========================================================================
     # CONFIGURATION
     # =========================================================================
     IMAGE_PATH = r"C:\forensics\image.raw"
     _USE_DEMO_MODE = True  # Private constant - set to False when using real image with pytsk3
-    
+
     JSON_OUTPUT = r"D:\Forensics Application\forensic_report_advanced.json"
     SUMMARY_OUTPUT = r"D:\Forensics Application\forensic_summary_advanced.txt"
     TIMELINE_OUTPUT = r"D:\Forensics Application\forensic_timeline.txt"
     EXTENSION_OUTPUT = r"D:\Forensics Application\forensic_extensions.txt"
-    
+
+    # =========================================================================
+    # STARTUP CHECK
+    # =========================================================================
+    print("\n" + "="*80)
+    print(" FORENSIC ANALYSIS PIPELINE - STARTING")
+    print("="*80 + "\n")
+
+    if not HAS_PYTSK3 or not HAS_PYEWF:
+        print("!"*80)
+        print("! WARNING: FORENSIC LIBRARIES NOT INSTALLED")
+        print("!"*80)
+        print("! The following required libraries are missing:")
+        if not HAS_PYTSK3:
+            print("!   [MISSING] pytsk3 - Disk image parsing library")
+        if not HAS_PYEWF:
+            print("!   [MISSING] libewf-python - E01 EnCase format support")
+        print("!")
+        print("! ANALYSIS WILL USE DEMO DATA - NOT REAL FORENSIC RESULTS!")
+        print("!")
+        print("! To enable actual forensic parsing:")
+        print("!   1. Install Microsoft C++ Build Tools:")
+        print("!      https://visualstudio.microsoft.com/visual-cpp-build-tools/")
+        print("!   2. Run: pip install -r requirements.txt")
+        print("!")
+        print("!"*80 + "\n")
+    else:
+        print("[+] All required forensic libraries are installed!")
+        print("    Running with REAL forensic analysis capability\n")
+
     # =========================================================================
     # EXECUTION
     # =========================================================================
