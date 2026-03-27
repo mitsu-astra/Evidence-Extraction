@@ -1003,6 +1003,27 @@ _IRRELEVANT_PATTERNS = {
     "poem", "story", "sing", "draw", "paint", "game",
 }
 
+# ── Casual greetings and responses ────────────────────────────────────────────
+_GREETING_PATTERNS = {
+    "hello": "👋 Hello! I'm your Forensic Analysis Assistant. I can help you analyze disk images and answer questions about forensic reports. What would you like to know?",
+    "hi": "👋 Hey there! Ready to analyze some forensic evidence? Ask me anything about disk images, file systems, or suspicious artifacts.",
+    "hey": "👋 Hey! How can I help you with your forensic analysis today?",
+    "good morning": "🌅 Good morning! Let's analyze some digital evidence. What forensic data can I help you with?",
+    "good evening": "🌆 Good evening! Ready to dig into some forensic findings?",
+    "good night": "🌙 Good night! See you next time. Feel free to come back with any forensic analysis questions.",
+    "how are you": "✨ I'm running smoothly and ready to analyze forensic data! How can I help you?",
+    "how are you doing": "✨ I'm ready to help you with forensic analysis. What would you like to know?",
+    "how's it going": "✨ All systems operational! What forensic questions do you have?",
+    "what's up": "👀 Just analyzing forensic evidence! What can I help you with?",
+    "hru": "✨ I'm good and ready to help with your forensic analysis! What do you need?",
+    "how r u": "✨ Doing great! Here to help with any forensic questions.",
+    "sup": "👀 Up for some forensic analysis? Ask me anything!",
+    "thanks": "😊 You're welcome! Feel free to ask more questions about your forensic report.",
+    "thank you": "😊 Happy to help! Got any other forensic questions?",
+    "bye": "👋 Goodbye! Come back anytime you need forensic analysis.",
+    "goodbye": "👋 See you later! Don't hesitate to return with more forensic questions.",
+}
+
 
 def _is_relevant_query(query: str) -> bool:
     """
@@ -1032,6 +1053,21 @@ def _is_relevant_query(query: str) -> bool:
         return True
 
     return False
+
+
+def _detect_greeting(query: str) -> Optional[str]:
+    """
+    Detect if the user message is a casual greeting and return an appropriate response.
+    Returns the response string if a greeting is detected, None otherwise.
+    """
+    q = query.lower().strip()
+    
+    # Exact match or starts with greeting
+    for greeting_pattern, response in _GREETING_PATTERNS.items():
+        if q == greeting_pattern or q.startswith(greeting_pattern + " ") or q.startswith(greeting_pattern + "?"):
+            return response
+    
+    return None
 
 
 def build_llm_prompt(

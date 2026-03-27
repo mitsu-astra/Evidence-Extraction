@@ -17,6 +17,7 @@ if ! command -v python3 &>/dev/null; then
     echo "❌ Python not found! Install from: https://www.python.org/downloads/"
     exit 1
 fi
+python3 --version
 echo "✅ Python OK"
 echo ""
 
@@ -25,6 +26,7 @@ echo "[2/4] Checking Node.js..."
 if ! command -v node &>/dev/null; then
     echo "❌ Node.js not found! Install from: https://nodejs.org/"
     exit 1
+node --version
 fi
 echo "✅ Node.js OK"
 echo ""
@@ -33,9 +35,20 @@ echo ""
 echo "[3/4] Checking virtual environment..."
 if [ ! -f "$VENV_DIR/bin/activate" ]; then
     echo "Creating .venv..."
-    python3 -m venv "$VENV_DIR"
+    if [ $? -ne 0 ]; then
+        echo "❌ Failed to create venv"
+        exit 1
+    fi
     source "$VENV_DIR/bin/activate"
     pip install --upgrade pip -q
+    pip install -r "$PROJECT_DIR/requirements.txt" -q
+    if [ -f "$PROJECT_DIR/requirements_web.txt" ]; then
+        pip install -r "$PROJECT_DIR/requirements_web.txt" -q
+    fi
+    if [ $? -ne 0 ]; then
+        echo "❌ Failed to install Python packages"
+        exit 1
+    fi
     pip install -r "$PROJECT_DIR/requirements.txt" -q
 else
     source "$VENV_DIR/bin/activate"
@@ -47,6 +60,12 @@ echo ""
 echo "[4/4] Checking npm dependencies..."
 if [ ! -d "$PROJECT_DIR/node_modules" ]; then
     echo "Installing npm packages..."
+    if [ $? -ne 0 ]; then
+        echo "❌ npm install failed"
+        exit 1
+    fi
+else
+    echo "  node_modules already present"
     npm install
 fi
 echo "✅ npm packages OK"
@@ -57,8 +76,8 @@ echo " Starting services..."
 echo "════════════════════════════════════════════════════════════════"
 echo ""
 
-# ── Start Backend (Flask - Port 5000) ─────────────────────────────
-echo "▸ Backend (Flask - Port 5000)..."
+# ── Start Backend (Flask - Port 5001) ─────────────────────────────
+echo "▸ Backend (Flask - Port 5001)..."
 source "$VENV_DIR/bin/activate"
 python "$PROJECT_DIR/backend/web/forensic_web_app.py" &
 BACKEND_PID=$!
@@ -88,7 +107,7 @@ echo " ✅ All services started!"
 echo "════════════════════════════════════════════════════════════════"
 echo ""
 echo "  Frontend:   http://localhost:5173"
-echo "  Backend:    http://localhost:5000"
+echo "  Backend:    http://localhost:5001"
 echo "  Swagger:    http://localhost:8080"
 echo ""
 

@@ -1253,6 +1253,38 @@ def rag_chat():
         if not query:
             return jsonify({'error': 'No query provided'}), 400
 
+        # Check for casual greetings first
+        try:
+            from backend.rag.rag_engine import _detect_greeting
+        except ImportError:
+            import sys
+            rag_path = os.path.join(os.path.dirname(__file__), '..', 'rag')
+            if rag_path not in sys.path:
+                sys.path.insert(0, rag_path)
+            from rag_engine import _detect_greeting
+        
+        greeting_response = _detect_greeting(query)
+        if greeting_response:
+            chat_id = (data.get('chat_id') or '').strip()  # type: ignore[union-attr]
+            if not chat_id:
+                chat_id = str(uuid.uuid4())
+            
+            # Add to chat history
+            chat_history = rag_chat_sessions.get(chat_id, [])
+            chat_history.append({'role': 'user', 'content': query})
+            chat_history.append({'role': 'assistant', 'content': greeting_response})
+            rag_chat_sessions[chat_id] = chat_history[-12:]
+            
+            return jsonify({
+                'success': True,
+                'answer': greeting_response,
+                'context': [],
+                'collection': None,
+                'rejected': False,
+                'chat_id': chat_id,
+                'is_greeting': True,
+            })
+
         collection_name = (
             data.get('collection')  # type: ignore[union-attr]
             or (analysis_status.get('results') or {}).get('rag_collection')
