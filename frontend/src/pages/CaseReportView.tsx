@@ -17,6 +17,12 @@ const CaseReportView: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [isDownloading, setIsDownloading] = useState(false);
 
+  // Define case information early
+  const caseNumber = location.state?.caseNumber || `CASE-${caseId?.slice(0, 8).toUpperCase()}`;
+  const firFileName = location.state?.firFileName || 'FIR Document';
+  const evidenceCount = location.state?.evidenceCount || 0;
+  const analysisDate = location.state?.analysisDate || new Date().toISOString();
+
   // Get case data from navigation state or fetch from backend
   useEffect(() => {
     const fetchAnalysisData = async () => {
@@ -74,6 +80,36 @@ const CaseReportView: React.FC = () => {
     }
   };
 
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    const shareText = `Forensic Report: ${caseNumber}`;
+
+    // Try using Web Share API if available (mobile devices)
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: shareText,
+          text: `View forensic analysis report for ${caseNumber}`,
+          url: shareUrl,
+        });
+      } catch (error) {
+        // User cancelled or share failed
+        if ((error as Error).name !== 'AbortError') {
+          console.error('Share failed:', error);
+        }
+      }
+    } else {
+      // Fallback: Copy link to clipboard
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        alert('Report link copied to clipboard!');
+      } catch (error) {
+        console.error('Copy failed:', error);
+        alert('Failed to copy link. Please copy manually: ' + shareUrl);
+      }
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
@@ -84,11 +120,6 @@ const CaseReportView: React.FC = () => {
       </div>
     );
   }
-
-  const caseNumber = location.state?.caseNumber || `CASE-${caseId?.slice(0, 8).toUpperCase()}`;
-  const firFileName = location.state?.firFileName || 'FIR Document';
-  const evidenceCount = location.state?.evidenceCount || 0;
-  const analysisDate = location.state?.analysisDate || new Date().toISOString();
 
   return (
     <div 
@@ -108,7 +139,10 @@ const CaseReportView: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <span className="text-sm text-gray-500">{caseNumber}</span>
-            <button className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors">
+            <button
+              onClick={handleShare}
+              className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors"
+            >
               <Share2 className="w-4 h-4" />
               Share
             </button>

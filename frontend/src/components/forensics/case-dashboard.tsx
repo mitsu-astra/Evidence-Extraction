@@ -39,6 +39,55 @@ const CaseDashboard: React.FC<CaseDashboardProps> = ({
     results,
   };
 
+  const handleExport = async (format: 'pdf' | 'docx') => {
+    try {
+      const response = await fetch(`http://localhost:5001/api/export/${format}`);
+      if (!response.ok) throw new Error('Export failed');
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `forensic_report_${caseNumber || caseId}.${format === 'pdf' ? 'pdf' : 'docx'}`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (error) {
+      console.error('Export error:', error);
+      alert('Export failed. Please try again.');
+    }
+  };
+
+  const handleShare = async () => {
+    const shareUrl = `${window.location.origin}/case/${caseId}`;
+    const shareText = `Case Dashboard: ${caseNumber || caseId}`;
+
+    // Try using Web Share API if available (mobile devices)
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: shareText,
+          text: `View forensic case dashboard for ${caseNumber || caseId}`,
+          url: shareUrl,
+        });
+      } catch (error) {
+        // User cancelled or share failed
+        if ((error as Error).name !== 'AbortError') {
+          console.error('Share failed:', error);
+        }
+      }
+    } else {
+      // Fallback: Copy link to clipboard
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        alert('Case link copied to clipboard!');
+      } catch (error) {
+        console.error('Copy failed:', error);
+        alert('Failed to copy link. Please copy manually: ' + shareUrl);
+      }
+    }
+  };
+
   return (
     <div 
       className="min-h-screen bg-black text-white"
@@ -55,11 +104,17 @@ const CaseDashboard: React.FC<CaseDashboardProps> = ({
             Back to Home
           </button>
           <div className="flex items-center gap-3">
-            <button className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors">
+            <button
+              onClick={() => handleExport('pdf')}
+              className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors"
+            >
               <Download className="w-4 h-4" />
               Export
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors">
+            <button
+              onClick={handleShare}
+              className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors"
+            >
               <Share2 className="w-4 h-4" />
               Share
             </button>

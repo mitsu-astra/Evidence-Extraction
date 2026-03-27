@@ -17,6 +17,9 @@ const CaseAnalysisView: React.FC = () => {
   const [analysisResult, setAnalysisResult] = useState<AnalysisResultData | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Define case information early
+  const caseNumber = location.state?.caseNumber || `CASE-${caseId?.slice(0, 8).toUpperCase()}`;
+
   // Get case data from navigation state or fetch from backend
   useEffect(() => {
     const fetchAnalysisData = async () => {
@@ -53,6 +56,55 @@ const CaseAnalysisView: React.FC = () => {
     fetchAnalysisData();
   }, [caseId, location.state]);
 
+  const handleExport = async (format: 'pdf' | 'docx') => {
+    try {
+      const response = await fetch(`http://localhost:5001/api/export/${format}`);
+      if (!response.ok) throw new Error('Export failed');
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `forensic_analysis_${caseNumber}.${format === 'pdf' ? 'pdf' : 'docx'}`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (error) {
+      console.error('Export error:', error);
+      alert('Export failed. Please try again.');
+    }
+  };
+
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    const shareText = `Forensic Analysis: ${caseNumber}`;
+
+    // Try using Web Share API if available (mobile devices)
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: shareText,
+          text: `View forensic analysis for ${caseNumber}`,
+          url: shareUrl,
+        });
+      } catch (error) {
+        // User cancelled or share failed
+        if ((error as Error).name !== 'AbortError') {
+          console.error('Share failed:', error);
+        }
+      }
+    } else {
+      // Fallback: Copy link to clipboard
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        alert('Analysis link copied to clipboard!');
+      } catch (error) {
+        console.error('Copy failed:', error);
+        alert('Failed to copy link. Please copy manually: ' + shareUrl);
+      }
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
@@ -63,8 +115,6 @@ const CaseAnalysisView: React.FC = () => {
       </div>
     );
   }
-
-  const caseNumber = location.state?.caseNumber || `CASE-${caseId?.slice(0, 8).toUpperCase()}`;
 
   return (
     <div 
@@ -84,11 +134,17 @@ const CaseAnalysisView: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <span className="text-sm text-gray-500">{caseNumber}</span>
-            <button className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors">
+            <button
+              onClick={() => handleExport('pdf')}
+              className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors"
+            >
               <Download className="w-4 h-4" />
               Export
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors">
+            <button
+              onClick={handleShare}
+              className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm transition-colors"
+            >
               <Share2 className="w-4 h-4" />
               Share
             </button>
