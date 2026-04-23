@@ -275,14 +275,14 @@ def create_fir_pdf(output_path="drive_e01_FIR.pdf"):
     
     # Build PDF
     doc.build(elements)
-    print(f"✅ FIR PDF generated successfully: {output_path}")
+    print(f"[SUCCESS] FIR PDF generated successfully: {output_path}")
     return output_path
 
 if __name__ == "__main__":
     # Generate FIR in the current directory
     output_file = "drive_e01_FIR.pdf"
     create_fir_pdf(output_file)
-    print(f"\n📄 Sample FIR created: {os.path.abspath(output_file)}")
-    print("🔍 Evidence File: drive.e01")
-    print("📋 Case Number: FIR/2026/CYBER/0342")
+    print(f"\n[INFO] Sample FIR created: {os.path.abspath(output_file)}")
+    print("[INFO] Evidence File: drive.e01")
+    print("[INFO] Case Number: FIR/2026/CYBER/0342")
     print("\nYou can now use this FIR to test the case creation workflow!")

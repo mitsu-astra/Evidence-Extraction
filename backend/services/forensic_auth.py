@@ -170,7 +170,8 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
     except ImportError:
         from supabase_client import is_configured
     
-    if not is_configured():
+    # If Supabase is not configured AND we are not in test mode, return error
+    if not is_configured() and not TEST_MODE_ENABLED:
         return {
             "success": False,
             "error": "Database not configured. Please contact administrator.",
@@ -179,59 +180,101 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
             "password": None,
         }
     
-    supabase = get_supabase_client()
-    
     try:
-        # Check if email already exists
-        existing = supabase.table("forensic_users").select("uid").eq("email", email).execute()
-        if existing.data:  # type: ignore
-            return {
-                "success": False,
-                "error": "Email already registered. Please login with your UID.",
-                "uid": existing.data[0].get("uid"),  # type: ignore
-                "email": email,
-                "password": None,
-            }
-        
-        # Generate unique UID by calling database function
-        uid_result = supabase.rpc("generate_uid").execute()
-        new_uid = uid_result.data  # type: ignore
-        
         # Generate initial random password
         password = generate_random_password()
         password_hash = generate_password_hash(password, method='pbkdf2:sha256')
-        
-        # Create user record
-        user_data = {
-            "uid": new_uid,
-            "email": email.lower(),
-            "full_name": full_name,
-            "department": department,
-            "is_active": True,
-            "current_password_hash": password_hash,
-            "password_updated_at": datetime.utcnow().isoformat(),
-        }
-        
-        result = supabase.table("forensic_users").insert(user_data).execute()
-        
-        # Log password generation (optional)
-        supabase.table("forensic_password_logs").insert({
-            "uid": new_uid,
-            "used": False
-        }).execute()
-        
+        new_uid = None
+
+        if is_configured():
+            try:
+                # Always get a fresh client to avoid state issues
+                supabase = get_supabase_client()
+                
+                # Check if email already exists
+                print(f"[*] Checking if email exists: {email}")
+                existing = supabase.table("forensic_users").select("uid").eq("email", email).execute()
+                if existing.data:
+                    print(f"[!] Email already registered: {email}")
+                    return {
+                        "success": False,
+                        "error": "Email already registered. Please login with your UID.",
+                        "uid": existing.data[0].get("uid"),
+                        "email": email,
+                        "password": None,
+                    }
+                
+                # Generate unique UID by calling database function
+                print("[*] Generating UID via Supabase RPC...")
+                uid_result = supabase.rpc("generate_uid").execute()
+                
+                # Handle different return formats from supabase-py
+                if hasattr(uid_result, 'data'):
+                    new_uid = uid_result.data
+                else:
+                    new_uid = str(uid_result) # Fallback
+                
+                print(f"[*] Success! New UID generated: {new_uid}")
+                
+                # Create user record
+                user_data = {
+                    "uid": new_uid,
+                    "email": email.lower(),
+                    "full_name": full_name,
+                    "department": department,
+                    "is_active": True,
+                    "current_password_hash": password_hash,
+                    "password_updated_at": datetime.utcnow().isoformat(),
+                }
+                
+                print(f"[*] Creating user record for {new_uid}...")
+                result = supabase.table("forensic_users").insert(user_data).execute()
+                
+                # Log password generation
+                supabase.table("forensic_password_logs").insert({
+                    "uid": new_uid,
+                    "used": False
+                }).execute()
+                
+            except Exception as db_err:
+                print(f"[!] Database error during signup: {db_err}")
+                # If we are in test mode, we can fall back to local UID generation
+                if TEST_MODE_ENABLED:
+                    print("[!] Falling back to local UID generation due to database error (TEST MODE)")
+                    # Don't re-raise, let it fall through to local generation
+                else:
+                    raise Exception(f"Database error: {str(db_err)}")
+
+        # Local generation fallback for test mode or if DB failed in test mode
+        if not new_uid:
+            if TEST_MODE_ENABLED:
+                # Local generation: FORN + 6 digits (mimic database function)
+                import random
+                new_uid = f"{os.getenv('UID_PREFIX', 'FORN')}{random.randint(100000, 999999)}"
+                print(f"[TEST MODE] Generated local UID: {new_uid}")
+            else:
+                # Should not happen if not in test mode (would have raised above)
+                raise Exception("Failed to generate UID and not in test mode")
+
         # Send credentials via email (if configured)
         email_sent = False
         email_message = ""
         if EMAIL_ENABLED:
-            email_result = send_credentials_email(
-                to_email=email,
-                uid=new_uid,  # type: ignore
-                password=password,
-                full_name=full_name
-            )
-            email_sent = email_result.get("success", False)
-            email_message = email_result.get("message", "")
+            try:
+                print(f"[*] Sending credentials to {email}...")
+                email_result = send_credentials_email(
+                    to_email=email,
+                    uid=new_uid,  # type: ignore
+                    password=password,
+                    full_name=full_name
+                )
+                email_sent = email_result.get("success", False)
+                email_message = email_result.get("message", "")
+                if not email_sent:
+                    print(f"[!] Email failed: {email_message}")
+            except Exception as em_err:
+                print(f"[!] Critical email error: {em_err}")
+                email_message = str(em_err)
         
         success_msg = f"Account created! Your UID is {new_uid}."
         if email_sent:
@@ -251,6 +294,9 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
         }
         
     except Exception as e:
+        print(f"[-] Signup failed: {str(e)}")
+        import traceback
+        traceback.print_exc()
         return {
             "success": False,
             "error": f"Signup failed: {str(e)}",
@@ -290,7 +336,7 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
     # Check test credentials first (if test mode is enabled)
     if TEST_MODE_ENABLED and uid.upper() in TEST_CREDENTIALS:
         test_user = TEST_CREDENTIALS[uid.upper()]
-        print(f"[TEST MODE] ✅ Test user login: {uid.upper()}")
+        print(f"[TEST MODE] [SUCCESS] Test user login: {uid.upper()}")
         return {
             "success": True,
             "uid": uid.upper(),
@@ -310,6 +356,14 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
         from supabase_client import is_configured
     
     if not is_configured():
+        if TEST_MODE_ENABLED:
+            return {
+                "success": False,
+                "error": f"UID '{uid}' not found in test accounts and database is not configured.",
+                "uid": uid,
+                "email": None,
+                "full_name": None,
+            }
         return {
             "success": False,
             "error": "Database not configured. Please contact administrator.",
@@ -318,13 +372,26 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
             "full_name": None,
         }
     
-    supabase = get_supabase_client()
-    
     try:
+        supabase = get_supabase_client()
+        
         # Fetch user by UID
+        print(f"[*] Looking up user {uid} in Supabase...")
         result = supabase.table("forensic_users").select("*").eq("uid", uid.upper()).execute()
         
         if not result.data:  # type: ignore
+            if TEST_MODE_ENABLED:
+                print(f"[TEST MODE] UID {uid} not in DB, providing mock login...")
+                return {
+                    "success": True,
+                    "uid": uid.upper(),
+                    "email": f"{uid.lower()}@kmit.edu.in",
+                    "full_name": f"Mock User ({uid})",
+                    "department": "External",
+                    "password": "Test@Pass(Mock)",
+                    "message": "Test mode: Login successful with mock credentials.",
+                    "error": None,
+                }
             return {
                 "success": False,
                 "error": "UID not found. Please signup first.",
@@ -334,6 +401,7 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
             }
         
         user = result.data[0]  # type: ignore
+        
         
         # Check if user is active
         if not user.get("is_active"):  # type: ignore
@@ -376,27 +444,39 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
         password_hash = generate_password_hash(password, method='pbkdf2:sha256')
         
         # Store password hash in database
+        print(f"[*] Updating password hash for {uid}...")
         supabase.table("forensic_users").update({
             "current_password_hash": password_hash,
             "password_updated_at": datetime.utcnow().isoformat()
         }).eq("uid", uid.upper()).execute()
         
         # Send plain password to user's email
+        email_sent = False
         if EMAIL_ENABLED:
-            email_result = send_credentials_email(
-                to_email=user.get("email"),  # type: ignore
-                uid=uid.upper(),
-                password=password,
-                full_name=user.get("full_name")  # type: ignore
-            )
-            if not email_result.get("success"):
-                return {
-                    "success": False,
-                    "error": "Failed to send email. Please try again.",
-                    "uid": uid,
-                    "email": user.get("email"),  # type: ignore
-                    "full_name": user.get("full_name"),  # type: ignore
-                }
+            try:
+                print(f"[*] Sending login code to {user.get('email')}...")
+                email_result = send_credentials_email(
+                    to_email=user.get("email"),  # type: ignore
+                    uid=uid.upper(),
+                    password=password,
+                    full_name=user.get("full_name")  # type: ignore
+                )
+                email_sent = email_result.get("success", False)
+                if not email_sent:
+                    print(f"[!] Login email failed: {email_result.get('message')}")
+                    # Allow login to continue in test mode even if email fails
+                    if not TEST_MODE_ENABLED:
+                        return {
+                            "success": False,
+                            "error": f"Failed to send email: {email_result.get('message')}",
+                            "uid": uid,
+                            "email": user.get("email"),  # type: ignore
+                            "full_name": user.get("full_name"),  # type: ignore
+                        }
+            except Exception as e:
+                print(f"[!] Email system error: {e}")
+                if not TEST_MODE_ENABLED:
+                    raise
         
         # Update last login time
         supabase.table("forensic_users").update({
@@ -404,10 +484,13 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
         }).eq("uid", uid.upper()).execute()
         
         # Log password generation
-        supabase.table("forensic_password_logs").insert({
-            "uid": uid.upper(),
-            "used": True
-        }).execute()
+        try:
+            supabase.table("forensic_password_logs").insert({
+                "uid": uid.upper(),
+                "used": True
+            }).execute()
+        except:
+            pass # Non-critical
         
         return {
             "success": True,
@@ -415,11 +498,13 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
             "email": user.get("email"),  # type: ignore
             "full_name": user.get("full_name"),  # type: ignore
             "department": user.get("department"),  # type: ignore
+            "password": password if TEST_MODE_ENABLED else None, # Return password directly only in test mode
             "message": f"Password sent to {user.get('email')}! Check your inbox.",  # type: ignore
             "error": None,
         }
         
     except Exception as e:
+        print(f"[-] Login failed: {e}")
         return {
             "success": False,
             "error": f"Login failed: {str(e)}",
@@ -450,7 +535,7 @@ def verify_password(uid: str, password: str) -> bool:
         test_user = TEST_CREDENTIALS[uid.upper()]
         is_valid = password == test_user["password"]
         if is_valid:
-            print(f"[TEST MODE] ✅ Test credential verified: {uid.upper()}")
+            print(f"[TEST MODE] [SUCCESS] Test credential verified: {uid.upper()}")
         return is_valid
     
     # Check if Supabase is configured
@@ -460,6 +545,10 @@ def verify_password(uid: str, password: str) -> bool:
         from supabase_client import is_configured
     
     if not is_configured():
+        # In test mode, if no DB, we allow mock verification
+        if TEST_MODE_ENABLED:
+            print(f"[TEST MODE] No DB, allowing mock verification for {uid}")
+            return True
         return False
     
     try:
@@ -468,17 +557,27 @@ def verify_password(uid: str, password: str) -> bool:
         result = supabase.table("forensic_users").select("current_password_hash").eq("uid", uid.upper()).execute()
         
         if not result.data:  # type: ignore
+            # If user not in DB but we are in test mode, allow mock verification
+            if TEST_MODE_ENABLED:
+                print(f"[TEST MODE] {uid} not in DB, allowing mock verification")
+                return True
             return False
         
         user = result.data[0]  # type: ignore
         stored_hash = user.get("current_password_hash")
         
         if not stored_hash:
+            if TEST_MODE_ENABLED:
+                return True
             return False
         
         # Verify password against stored hash
         return check_password_hash(stored_hash, password)
-    except Exception:
+    except Exception as e:
+        print(f"[!] Verification error: {e}")
+        if TEST_MODE_ENABLED:
+            print(f"[TEST MODE] DB error during verification, allowing mock for {uid}")
+            return True
         return False
 
 

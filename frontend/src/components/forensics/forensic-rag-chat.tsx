@@ -12,10 +12,11 @@ interface Message {
 
 interface ForensicRagChatProps {
   analysisReady?: boolean;
+  initialHistory?: any[];
 }
 
 /* ── Component ─────────────────────────────────────────────────────────────── */
-const ForensicRagChat: React.FC<ForensicRagChatProps> = ({ analysisReady = false }) => {
+const ForensicRagChat: React.FC<ForensicRagChatProps> = ({ analysisReady = false, initialHistory = [] }) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'welcome',
@@ -25,6 +26,39 @@ const ForensicRagChat: React.FC<ForensicRagChatProps> = ({ analysisReady = false
       timestamp: new Date(),
     },
   ]);
+
+  // Load initial history when provided
+  useEffect(() => {
+    if (initialHistory && initialHistory.length > 0) {
+        const loadedMessages: Message[] = initialHistory.flatMap((h: any) => [
+            {
+                id: `user_${h.id || crypto.randomUUID()}`,
+                role: 'user',
+                content: h.query,
+                timestamp: new Date(h.created_at)
+            },
+            {
+                id: `ast_${h.id || crypto.randomUUID()}`,
+                role: 'assistant',
+                content: h.response,
+                timestamp: new Date(h.created_at)
+            }
+        ]);
+        
+        setMessages([
+            {
+              id: 'welcome',
+              role: 'system',
+              content: '🔍 **Forensic RAG Assistant** loaded from archived case.',
+              timestamp: new Date(),
+            },
+            ...loadedMessages
+        ]);
+        
+        // Also capture the chat session ID so continuing the chat uses the same context if backend tracks it.
+        // History items have analysis_id but maybe we can just let it continue normally.
+    }
+  }, [initialHistory]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [ragReady, setRagReady] = useState(false);

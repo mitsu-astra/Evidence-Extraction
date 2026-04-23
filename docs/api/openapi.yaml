@@ -7,25 +7,31 @@ info:
     
     This API provides endpoints for:
     - Uploading and analyzing disk images (E01, RAW, DD formats)
-    - RAG-powered chatbot for querying forensic evidence
+    - Case management with investigator-level metadata
+    - RAG-powered multi-turn chatbot for querying forensic evidence
+    - Professional report generation with investigator-grade fallbacks
     - Export reports to PDF/DOCX formats
-    - Authentication and user management (Forensic custom auth)
-    - Cloud storage integration (Supabase)
+    - Authentication and user management (KMIT custom auth)
+    - Cloud storage integration (Supabase PostgreSQL)
     
     ## Key Features
     - **Forensic Analysis**: Extract file metadata, detect suspicious files, generate timelines
-    - **AI-Powered RAG**: Query evidence using natural language with LLM-powered answers
+    - **Case Management**: Create cases, assign case numbers, track investigation history
+    - **AI-Powered RAG**: Multi-turn conversational queries with LLM-powered answers
+    - **Professional Reports**: Investigator-grade reports with executive summaries, methodology, and evidence integrity sections
     - **Multi-Format Export**: Generate professional reports in PDF or DOCX
     - **Authentication**: KMIT email-based authentication with auto-generated passwords
     - **Cloud Storage**: Save and retrieve analysis reports from Supabase
+    - **Case History**: Full case history with analysis details and RAG chat transcript recovery
     
     ## Technology Stack
     - Backend: Python Flask
-    - Forensics: pytsk3, pyewf
-    - AI: ChromaDB (vector DB), Groq/OpenAI (LLM)
+    - Forensics: pytsk3, pyewf (production mode)
+    - AI: ChromaDB (vector DB), Groq (LLM), sentence-transformers (embeddings)
+    - Reports: reportlab (PDF), python-docx (DOCX)
     - Storage: Supabase PostgreSQL
     
-  version: 1.0.0
+  version: 2.0.0
   contact:
     name: Forensic Analysis Platform
     email: support@forensics-platform.com
@@ -41,14 +47,16 @@ servers:
 tags:
   - name: Analysis
     description: Forensic image analysis operations
+  - name: Cases
+    description: Case management and investigation history
   - name: RAG
-    description: AI-powered chatbot and evidence queries
+    description: AI-powered multi-turn chatbot and evidence queries
   - name: Export
     description: Report generation and export
   - name: Supabase
     description: Cloud storage and retrieval
   - name: Authentication
-    description: Forensic custom authentication system
+    description: KMIT-based authentication system
   - name: System
     description: System status and utilities
 
@@ -80,7 +88,7 @@ paths:
                 analyzing:
                   summary: Analysis in progress
                   value:
-                    current: "20260307_143022"
+                    current: "20260423_143022"
                     progress: 45
                     status: "analyzing"
                     message: "Extracting file metadata..."
@@ -90,15 +98,15 @@ paths:
                 completed:
                   summary: Analysis completed
                   value:
-                    current: "20260307_143022"
+                    current: "20260423_143022"
                     progress: 100
                     status: "completed"
                     message: "Analysis complete"
                     errors: []
                     results:
-                      analysis_id: "20260307_143022"
-                      timestamp: "2026-03-07 14:35:48"
-                    rag_collection: "forensic_20260307_143022"
+                      analysis_id: "20260423_143022"
+                      timestamp: "2026-04-23 14:35:48"
+                    rag_collection: "forensic_20260423_143022"
 
   /api/upload:
     post:
@@ -140,10 +148,10 @@ paths:
                     example: "File uploaded successfully"
                   filename:
                     type: string
-                    example: "20260307_143022_evidence.E01"
+                    example: "20260423_143022_evidence.E01"
                   filepath:
                     type: string
-                    example: "/uploads/20260307_143022_evidence.E01"
+                    example: "/uploads/20260423_143022_evidence.E01"
         '400':
           description: Bad request - invalid file or missing file
           content:
@@ -158,7 +166,7 @@ paths:
                 invalidType:
                   summary: Invalid file type
                   value:
-                    error: "Invalid file type. Allowed: raw,  dd, e01, img, iso, bin, dmg"
+                    error: "Invalid file type. Allowed: raw, dd, e01, img, iso, bin, dmg"
         '500':
           description: Server error during file upload
           content:
@@ -171,7 +179,8 @@ paths:
       summary: Start forensic analysis
       description: |
         Start analyzing a previously uploaded forensic image. Analysis runs asynchronously in the background.
-        Use `/api/analysis/{analysis_id}/status` to check progress.
+        The pipeline uses pytsk3/pyewf in production mode and iterates through all partitions to find a valid filesystem.
+        Use `/api/analysis/{analysis_id}/status` or `/api/status` to check progress.
       tags:
         - Analysis
       requestBody:
@@ -186,7 +195,7 @@ paths:
                 image_path:
                   type: string
                   description: Path to the uploaded forensic image
-                  example: "/uploads/20260307_143022_evidence.E01"
+                  example: "/uploads/20260423_143022_evidence.E01"
       responses:
         '200':
           description: Analysis started successfully
@@ -201,7 +210,7 @@ paths:
                   analysis_id:
                     type: string
                     description: Unique identifier for this analysis
-                    example: "20260307_143022"
+                    example: "20260423_143022"
                   message:
                     type: string
                     example: "Analysis started"
@@ -231,7 +240,7 @@ paths:
           schema:
             type: string
           description: Unique analysis identifier
-          example: "20260307_143022"
+          example: "20260423_143022"
       responses:
         '200':
           description: Analysis status retrieved
@@ -310,7 +319,10 @@ paths:
     get:
       summary: Export forensic report
       description: |
-        Generate and download a forensic report in PDF or DOCX format.
+        Generate and download a professional forensic report in PDF or DOCX format.
+        Reports include investigator-grade sections: Executive Summary, Evidence Details,
+        Key Findings, Methodology, Evidence Integrity, and Recommendations.
+        Uses intelligent LLM-powered content with dynamic fallback templates when LLM is unavailable.
         Requires completed analysis results.
       tags:
         - Export
@@ -366,7 +378,7 @@ paths:
                 report_path:
                   type: string
                   description: Path to forensic report JSON (optional)
-                  example: "/analysis_output/forensic_report_20260307_143022.json"
+                  example: "/analysis_output/forensic_report_20260423_143022.json"
       responses:
         '200':
           description: Report loaded and vectorized successfully
@@ -402,7 +414,10 @@ paths:
       summary: Query forensic evidence using RAG
       description: |
         Ask questions about the forensic evidence using natural language.
-        Powered by RAG (Retrieval-Augmented Generation) with LLM reasoning.
+        Supports multi-turn conversations via `chat_id` — the backend maintains
+        up to 12 messages of conversational context per session.
+        All queries and responses are persisted to the `rag_queries` Supabase table
+        for case history recovery.
       tags:
         - RAG
       requestBody:
@@ -421,7 +436,7 @@ paths:
                 collection:
                   type: string
                   description: ChromaDB collection name (optional, uses current if not specified)
-                  example: "forensic_20260307_143022"
+                  example: "forensic_20260423_143022"
                 top_k:
                   type: integer
                   description: Number of relevant chunks to retrieve
@@ -432,6 +447,10 @@ paths:
                   type: boolean
                   description: Whether to use LLM for answer generation
                   default: true
+                chat_id:
+                  type: string
+                  description: Session ID for multi-turn conversation. Auto-generated if omitted.
+                  example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
       responses:
         '200':
           description: Query processed successfully
@@ -462,23 +481,23 @@ paths:
                   rejected:
                     type: boolean
                     description: Whether query was rejected as off-topic
+                  chat_id:
+                    type: string
+                    description: Session ID for continuing the conversation
               examples:
                 successfulQuery:
                   summary: Successful evidence query
                   value:
                     success: true
-                    answer: "The analysis found 3 suspicious files: malware.exe (flagged as potential malware), encrypted.dat (encrypted file), and deleted_evidence.doc (recently deleted)."
+                    answer: "The analysis found 3 suspicious files: malware.exe, encrypted.dat, and deleted_evidence.doc."
                     context:
                       - text: "File: malware.exe, Size: 2048KB, Flagged: Suspicious executable"
                         distance: 0.23
                         metadata:
                           file_type: "executable"
-                      - text: "File: encrypted.dat, Encrypted: Yes"
-                        distance: 0.31
-                        metadata:
-                          file_type: "data"
-                    collection: "forensic_20260307_143022"
+                    collection: "forensic_20260423_143022"
                     rejected: false
+                    chat_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
         '400':
           description: Invalid request
           content:
@@ -599,7 +618,7 @@ paths:
           required: true
           schema:
             type: string
-          example: "20260307_143022"
+          example: "20260423_143022"
       responses:
         '200':
           description: Report retrieved
@@ -636,7 +655,7 @@ paths:
           required: true
           schema:
             type: string
-          example: "20260307_143022"
+          example: "20260423_143022"
       responses:
         '200':
           description: Report deleted successfully
@@ -649,8 +668,186 @@ paths:
                     type: boolean
                   message:
                     type: string
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/supabase/cases:
+    post:
+      summary: Create a new forensic case
+      description: |
+        Create a new case record in the database. Case number and investigator UID are mandatory.
+        The case_id (UUID) is auto-generated by Supabase.
+      tags:
+        - Cases
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - case_number
+                - uid
+              properties:
+                case_number:
+                  type: string
+                  description: Investigator-assigned case number (mandatory)
+                  example: "FIR/2026/CYBER/0342"
+                case_name:
+                  type: string
+                  description: Human-readable case name or description
+                  example: "TechCorp Data Breach Investigation"
+                uid:
+                  type: string
+                  description: Investigator's UID (from auth)
+                  example: "FORN000001"
+      responses:
+        '200':
+          description: Case created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  case:
+                    $ref: '#/components/schemas/Case'
+              example:
+                success: true
+                case:
+                  case_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+                  case_number: "FIR/2026/CYBER/0342"
+                  case_name: "TechCorp Data Breach Investigation"
+                  investigator_uid: "FORN000001"
+                  created_at: "2026-04-23T14:30:00Z"
+        '400':
+          description: Missing case_number or UID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/supabase/cases/{uid}:
+    get:
+      summary: List all cases for a user
+      description: Retrieve a list of all cases created by a specific investigator UID. Used by the Case History page.
+      tags:
+        - Cases
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Investigator UID
+          example: "FORN000001"
+      responses:
+        '200':
+          description: Cases retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  cases:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Case'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/supabase/cases/{case_id}/details:
+    get:
+      summary: Get full case details with analysis results and chat history
+      description: |
+        Reconstructs the complete case payload for the "View Details" page. Returns the full
+        analysis report data (file statistics, findings, etc.), the RAG collection name,
+        and the complete RAG chat transcript from the `rag_queries` table.
+        
+        Also re-initializes the backend's active analysis context so that subsequent
+        RAG queries target the correct vector collection.
+      tags:
+        - Cases
+      parameters:
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Case UUID from the cases table
+          example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+      responses:
+        '200':
+          description: Full case details with results and chat history
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  results:
+                    type: object
+                    description: Reconstructed results payload
+                    properties:
+                      analysis_id:
+                        type: string
+                      timestamp:
+                        type: string
+                      image_path:
+                        type: string
+                      data:
+                        type: object
+                        description: Full forensic report data (file counts, extensions, findings, etc.)
+                      rag_collection:
+                        type: string
+                        description: ChromaDB collection name for this case
+                      chat_history:
+                        type: array
+                        description: Past RAG Q&A pairs
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            analysis_id:
+                              type: string
+                            query:
+                              type: string
+                            response:
+                              type: string
+                            chunks_used:
+                              type: integer
+                            created_at:
+                              type: string
+                  evidenceCount:
+                    type: integer
+                    description: Number of files recovered
+                  firFileName:
+                    type: string
+                    description: Name of the disk image
+                  analysisDate:
+                    type: string
+                    description: ISO timestamp of when the analysis was run
         '404':
-          description: Report not found
+          description: Case or report not found
           content:
             application/json:
               schema:
@@ -714,7 +911,7 @@ paths:
                     type: string
               example:
                 success: true
-                uid: "KMIT123456"
+                uid: "FORN123456"
                 email: "student@kmit.edu.in"
                 password: "ABC12de@"
                 message: "Account created successfully"
@@ -744,7 +941,7 @@ paths:
   /api/auth/login:
     post:
       summary: Login with UID
-      description: Authenticate user with their KMIT UID (auto-generated during signup)
+      description: Authenticate user with their UID and password
       tags:
         - Authentication
       requestBody:
@@ -759,7 +956,11 @@ paths:
                 uid:
                   type: string
                   description: Forensic platform user ID
-                  example: "KMIT123456"
+                  example: "FORN000001"
+                password:
+                  type: string
+                  description: User's password
+                  example: "Test@1234"
       responses:
         '200':
           description: Login successful
@@ -774,15 +975,12 @@ paths:
                     type: string
                   email:
                     type: string
-                  password:
-                    type: string
-                    description: User's password (for reference)
                   full_name:
                     type: string
                   message:
                     type: string
         '401':
-          description: Invalid UID
+          description: Invalid UID or password
           content:
             application/json:
               schema:
@@ -822,10 +1020,10 @@ paths:
               properties:
                 uid:
                   type: string
-                  example: "KMIT123456"
+                  example: "FORN000001"
                 password:
                   type: string
-                  example: "ABC12de@"
+                  example: "Test@1234"
       responses:
         '200':
           description: Password verification result
@@ -881,6 +1079,81 @@ paths:
                 properties:
                   logged_in:
                     type: boolean
+
+  /api/auth/user/{uid}:
+    get:
+      summary: Get user by UID
+      description: Get user details by UID (without triggering password generation)
+      tags:
+        - Authentication
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "FORN000001"
+      responses:
+        '200':
+          description: User details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  user:
+                    type: object
+                    properties:
+                      uid:
+                        type: string
+                      email:
+                        type: string
+                      full_name:
+                        type: string
+                      department:
+                        type: string
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/auth/find-uid:
+    post:
+      summary: Find UID by email
+      description: |
+        Look up a user's UID by their email address and optionally email it to them.
+        Returns a vague message to prevent email enumeration attacks.
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: "student@kmit.edu.in"
+      responses:
+        '200':
+          description: UID lookup processed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
 
   /api/auth/logout:
     post:
@@ -984,20 +1257,38 @@ components:
           type: string
         user_id:
           type: string
-        timestamp:
+        case_id:
           type: string
-          format: date-time
+          description: UUID of the associated case
         image_name:
           type: string
-        image_size_bytes:
+        file_count:
           type: integer
-        total_files:
-          type: integer
-        suspicious_files:
+        total_size:
           type: integer
         report_data:
           type: object
           description: Full forensic report JSON
+        created_at:
+          type: string
+          format: date-time
+
+    Case:
+      type: object
+      properties:
+        case_id:
+          type: string
+          format: uuid
+          description: Auto-generated case UUID
+        case_number:
+          type: string
+          description: Investigator-assigned case number
+        case_name:
+          type: string
+          description: Human-readable case description
+        investigator_uid:
+          type: string
+          description: UID of the investigator who created the case
         created_at:
           type: string
           format: date-time

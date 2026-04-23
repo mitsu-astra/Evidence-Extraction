@@ -29,7 +29,29 @@ const CaseCreationPage: React.FC = () => {
         throw new Error('No evidence files provided');
       }
 
-      // Step 1: Upload file
+      // Step 1: Create Case in DB
+      const uid = localStorage.getItem('kmit_uid');
+      if (!uid) throw new Error('User UID missing - please relogin');
+
+      const createCaseResponse = await fetch('http://localhost:5001/api/supabase/cases', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          case_number: firData?.caseNumber || `CASE-${Date.now().toString().slice(-6)}`,
+          case_name: `Analysis of ${firstFile.name}`,
+          uid: uid
+        }),
+      });
+      
+      let dbCaseId = '';
+      if (createCaseResponse.ok) {
+        const createCaseData = await createCaseResponse.json();
+        if (createCaseData.success && createCaseData.case) {
+          dbCaseId = createCaseData.case.case_id;
+        }
+      }
+
+      // Step 2: Upload file
       setProgress(10);
       const uploadFormData = new FormData();
       uploadFormData.append('file', firstFile);
@@ -46,12 +68,14 @@ const CaseCreationPage: React.FC = () => {
       const uploadData = await uploadResponse.json();
       setProgress(30);
 
-      // Step 2: Start analysis
+      // Step 3: Start analysis
       const analyzeResponse = await fetch('http://localhost:5001/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           image_path: uploadData.filepath,
+          case_id: dbCaseId,
+          uid: uid
         }),
       });
 
@@ -77,7 +101,7 @@ const CaseCreationPage: React.FC = () => {
               
               // Navigate to case analysis view with results
               setTimeout(() => {
-                const caseId = analysisId || `case-${Date.now()}`;
+                const caseId = dbCaseId || analysisId || `case-${Date.now()}`;
                 const analysisResultData = {
                   analysisId: analysisId,
                   fileName: firstFile.name,

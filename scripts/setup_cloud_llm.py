@@ -18,7 +18,7 @@ def test_api_key(provider_name, api_key, base_url, model):
         from rag_engine import configure_llm
         from openai import OpenAI
         
-        print(f"\n🔄 Testing {provider_name} API key...")
+        print(f"\n[*] Testing {provider_name} API key...")
         
         # Quick test
         client = OpenAI(api_key=api_key, base_url=base_url) if base_url else OpenAI(api_key=api_key)
@@ -28,12 +28,12 @@ def test_api_key(provider_name, api_key, base_url, model):
             max_tokens=5
         )
         
-        print(f"✅ {provider_name} API key is valid!")
+        print(f"[SUCCESS] {provider_name} API key is valid!")
         print(f"   Response: {response.choices[0].message.content}")
         return True
         
     except Exception as e:
-        print(f"❌ {provider_name} API key test failed: {e}")
+        print(f"[FAILURE] {provider_name} API key test failed: {e}")
         return False
 
 
@@ -42,20 +42,20 @@ def setup_groq():
     print("\n" + "="*70)
     print("   Option 1: Groq (Recommended — FREE + FASTEST)")
     print("="*70)
-    print("\n📋 Steps:")
+    print("\n[STEPS]:")
     print("   1. Visit: https://console.groq.com")
     print("   2. Sign up (free, no credit card required)")
     print("   3. Go to 'API Keys' section")
     print("   4. Click 'Create API Key'")
     print("   5. Copy the key (starts with 'gsk_')")
     
-    api_key = input("\n🔑 Paste your Groq API key here (or 'skip'): ").strip()
+    api_key = input("\n[INPUT] Paste your Groq API key here (or 'skip'): ").strip()
     
     if api_key.lower() == 'skip':
         return None
     
     if not api_key.startswith('gsk_'):
-        print("⚠️  Warning: Groq API keys usually start with 'gsk_'")
+        print("[WARNING] Warning: Groq API keys usually start with 'gsk_'")
         proceed = input("   Continue anyway? (y/n): ").strip().lower()
         if proceed != 'y':
             return None
@@ -85,20 +85,20 @@ def setup_openai():
     print("\n" + "="*70)
     print("   Option 2: OpenAI (Most Reliable — ~$7/month)")
     print("="*70)
-    print("\n📋 Steps:")
+    print("\n[STEPS]:")
     print("   1. Visit: https://platform.openai.com/signup")
     print("   2. Sign up and add payment method")
     print("   3. Go to 'API Keys' section")
     print("   4. Click 'Create new secret key'")
     print("   5. Copy the key (starts with 'sk-')")
     
-    api_key = input("\n🔑 Paste your OpenAI API key here (or 'skip'): ").strip()
+    api_key = input("\n[INPUT] Paste your OpenAI API key here (or 'skip'): ").strip()
     
     if api_key.lower() == 'skip':
         return None
     
     if not api_key.startswith('sk-'):
-        print("⚠️  Warning: OpenAI API keys usually start with 'sk-'")
+        print("[WARNING] Warning: OpenAI API keys usually start with 'sk-'")
         proceed = input("   Continue anyway? (y/n): ").strip().lower()
         if proceed != 'y':
             return None
@@ -127,14 +127,14 @@ def setup_openrouter():
     print("\n" + "="*70)
     print("   Option 3: OpenRouter (Many FREE Models)")
     print("="*70)
-    print("\n📋 Steps:")
+    print("\n[STEPS]:")
     print("   1. Visit: https://openrouter.ai")
     print("   2. Sign up (free)")
     print("   3. Go to 'Keys' section")
     print("   4. Create API key")
     print("   5. Copy the key (starts with 'sk-or-')")
     
-    api_key = input("\n🔑 Paste your OpenRouter API key here (or 'skip'): ").strip()
+    api_key = input("\n[INPUT] Paste your OpenRouter API key here (or 'skip'): ").strip()
     
     if api_key.lower() == 'skip':
         return None
@@ -161,16 +161,16 @@ def setup_openrouter():
 def save_config(config):
     """Save configuration and show next steps"""
     print("\n" + "="*70)
-    print("   ✅ Configuration Successful!")
+    print("   [SUCCESS] Configuration Successful!")
     print("="*70)
     
-    print(f"\n📝 Your configuration:")
+    print(f"\n[INFO] Your configuration:")
     print(f"   Provider: {config['provider']}")
     print(f"   Model: {config['model']}")
     print(f"   Base URL: {config['base_url'] or 'default'}")
     
     # Generate code
-    print(f"\n💻 Use this code in your Python scripts:")
+    print(f"\n[CODE] Use this code in your Python scripts:")
     print("\n" + "-"*70)
     print(f"""from rag_engine import configure_llm
 
@@ -191,13 +191,13 @@ configure_llm(
             with open(env_path, 'a') as f:
                 f.write(f"\n# {config['provider']} Configuration\n")
                 f.write(f"{config['env_var']}={config['api_key']}\n")
-            print(f"✅ Saved to {env_path}")
+            print(f"[SUCCESS] Saved to {env_path}")
             print(f"   You can now use: os.environ['{config['env_var']}']")
         except Exception as e:
-            print(f"❌ Failed to save: {e}")
+            print(f"[FAILURE] Failed to save: {e}")
     
     # Test with demo
-    print("\n🎮 Next Steps:")
+    print("\n[NEXT STEPS]:")
     print("   1. Run: python rag_demo_enhanced.py")
     print("   2. Or integrate into your web app")
     print("   3. See CLOUD_LLM_OPTIONS.md for more providers")
@@ -210,7 +210,7 @@ def main():
     print("║" + " "*15 + "CLOUD LLM SETUP (No Local Hosting)" + " "*18 + "║")
     print("╚" + "="*68 + "╝")
     
-    print("\n🌐 Choose a provider (recommended: Groq — FREE + SUPER FAST)")
+    print("\n[INFO] Choose a provider (recommended: Groq — FREE + SUPER FAST)")
     print()
     print("   [1] Groq         — FREE tier, 18x faster than OpenAI")
     print("   [2] OpenAI       — Most reliable, ~$7/month")
@@ -218,7 +218,7 @@ def main():
     print("   [4] Compare all  — See CLOUD_LLM_OPTIONS.md")
     print("   [5] Exit")
     
-    choice = input("\n👉 Enter choice (1-5): ").strip()
+    choice = input("\n[INPUT] Enter choice (1-5): ").strip()
     
     config = None
     
@@ -236,19 +236,19 @@ def main():
             else:
                 os.system("cat CLOUD_LLM_OPTIONS.md | less")
         else:
-            print("❌ File not found. See documentation for details.")
+        print("[FAILURE] File not found. See documentation for details.")
         return
     elif choice == '5':
-        print("\n👋 Goodbye!")
+        print("\n[INFO] Goodbye!")
         return
     else:
-        print("\n❌ Invalid choice")
+        print("\n[FAILURE] Invalid choice")
         return
     
     if config:
         save_config(config)
     else:
-        print("\n⚠️  Setup incomplete. Run this script again when you have an API key.")
+        print("\n[WARNING] Setup incomplete. Run this script again when you have an API key.")
         print("\n📖 For detailed instructions, see: CLOUD_LLM_OPTIONS.md")
 
 
@@ -256,7 +256,7 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\n\n👋 Setup cancelled")
+        print("\n\n[INFO] Setup cancelled")
     except Exception as e:
-        print(f"\n❌ Error: {e}")
+        print(f"\n[FAILURE] Error: {e}")
         print("\nFor help, see: CLOUD_LLM_OPTIONS.md")

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth-context';
-import { FileSearch, LogOut } from 'lucide-react';
+import { FileSearch, LogOut, Clock } from 'lucide-react';
 
 /**
  * Authenticated Home Page - Shown after successful login
@@ -69,16 +69,28 @@ const AuthenticatedHomePage: React.FC = () => {
               Begin a new forensic case by uploading the FIR document and evidence files for analysis
             </p>
             
-            <button
-              onClick={() => navigate('/create-case')}
-              className="group relative px-8 py-4 bg-red-900 hover:bg-red-800 border border-red-700 rounded-lg text-white font-semibold text-lg transition-all shadow-lg hover:shadow-red-900/50 hover:scale-105"
-            >
-              <span className="relative z-10 flex items-center gap-3 justify-center">
-                <FileSearch className="w-5 h-5" />
-                CREATE NEW CASE
-              </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-800 opacity-0 group-hover:opacity-100 rounded-lg transition-opacity"></div>
-            </button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button
+                onClick={() => navigate('/create-case')}
+                className="group relative px-8 py-4 bg-red-900 hover:bg-red-800 border border-red-700 rounded-lg text-white font-semibold text-lg transition-all shadow-lg hover:shadow-red-900/50 hover:scale-105"
+              >
+                <span className="relative z-10 flex items-center gap-3 justify-center">
+                  <FileSearch className="w-5 h-5" />
+                  CREATE NEW CASE
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-800 opacity-0 group-hover:opacity-100 rounded-lg transition-opacity"></div>
+              </button>
+              
+              <button
+                onClick={() => navigate('/history')}
+                className="group relative px-8 py-4 bg-black hover:bg-gray-900 border border-gray-700 hover:border-gray-500 rounded-lg text-white font-semibold text-lg transition-all shadow-lg hover:scale-105"
+              >
+                <span className="relative z-10 flex items-center gap-3 justify-center">
+                  <Clock className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+                  VIEW HISTORY
+                </span>
+              </button>
+            </div>
           </div>
 
           {/* Info Cards */}

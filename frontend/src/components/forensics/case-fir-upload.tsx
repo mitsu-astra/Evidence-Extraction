@@ -52,11 +52,14 @@ const CaseFirUpload: React.FC<CaseFirUploadProps> = ({ onComplete }) => {
   };
 
   const handleNext = () => {
-    if (file) {
+    if (file && caseNumber.trim() && investigator.trim()) {
+      // Save investigator name as requested
+      localStorage.setItem('investigator_name', investigator.trim());
+      
       onComplete({
         file,
-        caseNumber: caseNumber || undefined,
-        investigator: investigator || undefined,
+        caseNumber: caseNumber.trim() || undefined,
+        investigator: investigator.trim() || undefined,
         date: date || undefined,
       });
     }
@@ -159,13 +162,13 @@ const CaseFirUpload: React.FC<CaseFirUploadProps> = ({ onComplete }) => {
         {/* Case Details Form */}
         <div className="bg-gray-900/50 border border-gray-800 rounded-lg p-6 mb-8">
           <h3 className="text-lg font-semibold mb-4 text-gray-300">
-            Case Details (Optional)
+            Case Details
           </h3>
           
           <div className="space-y-4">
             <div>
               <label className="block text-sm text-gray-400 mb-2">
-                Case Number
+                Case Number *
               </label>
               <input
                 type="text"
@@ -178,7 +181,7 @@ const CaseFirUpload: React.FC<CaseFirUploadProps> = ({ onComplete }) => {
 
             <div>
               <label className="block text-sm text-gray-400 mb-2">
-                Investigator Name
+                Investigator Name *
               </label>
               <input
                 type="text"
@@ -207,11 +210,11 @@ const CaseFirUpload: React.FC<CaseFirUploadProps> = ({ onComplete }) => {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            disabled={!file}
+            disabled={!file || !caseNumber.trim() || !investigator.trim()}
             className={`
               flex items-center gap-2 px-8 py-3 rounded-lg font-semibold
               transition-all duration-300
-              ${file
+              ${(file && caseNumber.trim() && investigator.trim())
                 ? 'bg-red-600 hover:bg-red-700 text-white shadow-lg hover:shadow-red-500/50'
                 : 'bg-gray-800 text-gray-600 cursor-not-allowed'
               }

@@ -12,6 +12,7 @@ import CaseCreationPage from './pages/CaseCreationPage';
 import CaseDashboardPage from './pages/CaseDashboardPage';
 import CaseAnalysisView from './pages/CaseAnalysisView';
 import CaseReportView from './pages/CaseReportView';
+import CaseHistoryPage from './pages/CaseHistoryPage';
 
 // ── Analysis page — lazy loaded (separate JS chunks, only downloaded when
 //    the user navigates to /analysis — not needed on the hero page at all)
@@ -370,6 +371,14 @@ function App() {
         element={
           <ProtectedRoute>
             <CaseDashboardPage />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/history" 
+        element={
+          <ProtectedRoute>
+            <CaseHistoryPage />
           </ProtectedRoute>
         } 
       />

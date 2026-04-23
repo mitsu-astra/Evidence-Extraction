@@ -29,24 +29,60 @@ const CaseReportView: React.FC = () => {
       try {
         // First, try to get data from navigation state
         if (location.state?.results) {
-          setAnalysisResult(location.state.results);
+          const r = location.state.results;
+          if (r.status === 'completed' && r.analysisId) {
+            setAnalysisResult(r);
+          } else {
+            setAnalysisResult({
+              analysisId: r.analysis_id || '',
+              fileName: r.image_path || 'Evidence File',
+              timestamp: r.timestamp || new Date().toISOString(),
+              status: 'completed',
+              progress: 100,
+              results: r,
+            });
+          }
           setLoading(false);
           return;
         }
 
-        // Otherwise, try to fetch from backend
-        const res = await fetch('http://localhost:5001/api/status');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.status === 'completed' && data.results) {
-            setAnalysisResult({
-              analysisId: data.current || caseId || '',
-              fileName: data.results?.image_path?.split(/[\\/]/).pop() || 'Evidence File',
-              timestamp: data.results?.timestamp || new Date().toISOString(),
-              status: 'completed',
-              progress: 100,
-              results: data.results,
-            });
+        // Try active analysis status
+        try {
+          const res = await fetch('http://localhost:5001/api/status');
+          if (res.ok) {
+            const data = await res.json();
+            if (data.status === 'completed' && data.results) {
+              setAnalysisResult({
+                analysisId: data.current || caseId || '',
+                fileName: data.results?.image_path?.split(/[\\/]/).pop() || 'Evidence File',
+                timestamp: data.results?.timestamp || new Date().toISOString(),
+                status: 'completed',
+                progress: 100,
+                results: data.results,
+              });
+              setLoading(false);
+              return;
+            }
+          }
+        } catch (e) {
+          console.warn('api/status not available', e);
+        }
+
+        // Fallback to Supabase
+        if (caseId) {
+          const resDetails = await fetch(`http://localhost:5001/api/supabase/cases/${caseId}/details`);
+          if (resDetails.ok) {
+            const detailsData = await resDetails.json();
+            if (detailsData.success && detailsData.results) {
+              setAnalysisResult({
+                analysisId: detailsData.results.analysis_id,
+                fileName: detailsData.results.image_path?.split(/[\\/]/).pop() || 'Evidence File',
+                timestamp: detailsData.results.timestamp || new Date().toISOString(),
+                status: 'completed',
+                progress: 100,
+                results: detailsData.results,
+              });
+            }
           }
         }
       } catch (error) {

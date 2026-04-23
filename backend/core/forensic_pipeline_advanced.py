@@ -272,7 +272,32 @@ class AdvancedForensicAnalyzer:
                 if not self.partitions:
                     print(f"[-] No partitions found", flush=True)
                     return False
-                self.filesystem = pytsk3.FS_Info(self.img, offset=self.partitions[0]['offset'])
+                
+                fs_opened = False
+                last_err = None
+                
+                # Iterate through partitions to find a valid filesystem
+                for i, part in enumerate(self.partitions):
+                    try:
+                        print(f"[*] Trying partition {i} at offset {part['offset']}...", flush=True)
+                        self.filesystem = pytsk3.FS_Info(self.img, offset=part['offset'])
+                        fs_opened = True
+                        print(f"[+] Successfully opened filesystem at offset {part['offset']}", flush=True)
+                        break
+                    except Exception as e:
+                        last_err = e
+                        print(f"[-] Failed at offset {part['offset']}: {e}", flush=True)
+                        continue
+                
+                if not fs_opened:
+                    print(f"[*] Trying fallback raw filesystem at offset 0...", flush=True)
+                    try:
+                        self.filesystem = pytsk3.FS_Info(self.img, offset=0)
+                        fs_opened = True
+                        print(f"[+] Successfully opened raw filesystem at offset 0", flush=True)
+                    except Exception as e:
+                        print(f"[-] Fallback failed: {e}", flush=True)
+                        raise Exception(f"Could not open filesystem in any partition. Last error: {last_err}")
 
                 # Populate partition_info from actual filesystem
                 try:
@@ -488,7 +513,7 @@ class AdvancedForensicAnalyzer:
                             continue
 
                         # Hash regular files using pytsk3's read_random method
-                        inode_obj = self.filesystem.open_inode(inode)
+                        inode_obj = self.filesystem.open_meta(inode)
                         hash_obj = hashlib.sha256()
                         offset = 0
                         CHUNK_SIZE = 65536  # 64KB chunks

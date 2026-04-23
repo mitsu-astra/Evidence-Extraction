@@ -10,15 +10,22 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # Load environment variables — try backend/services/.env first, then project root
+# File is at: backend/services/supabase_client.py
+# .parent       -> backend/services/
+# .parent.parent -> backend/
+# .parent.parent.parent -> project root  (Evidence-Extraction/)
 env_path = Path(__file__).parent / '.env'
 if not env_path.exists():
-    # Project root is 3 levels up: backend/services -> backend -> project root
     env_path = Path(__file__).parent.parent.parent / '.env'
-load_dotenv(dotenv_path=env_path, override=False)
+load_dotenv(dotenv_path=env_path, override=True)
 
-# Graceful import with fallback
+# Graceful import with fallback — compatible with supabase-py v1 and v2
 try:
-    from supabase import create_client, Client
+    from supabase import create_client
+    try:
+        from supabase import Client  # available in v1 and v2
+    except ImportError:
+        from supabase._sync.client import SyncClient as Client  # v2 fallback
     HAS_SUPABASE = True
 except ImportError:
     HAS_SUPABASE = False
@@ -27,7 +34,7 @@ except ImportError:
 
 # Supabase configuration
 SUPABASE_URL = os.getenv("SUPABASE_URL", "")
-SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
+SUPABASE_KEY = os.getenv("SUPABASE_SERVICE_KEY", os.getenv("SUPABASE_KEY", ""))
 
 _supabase_client: Any = None
 
@@ -57,6 +64,63 @@ def is_configured() -> bool:
 
 
 # ═══════════════════════════════════════════════════════════════════════════
+#  CASE MANAGEMENT OPERATIONS
+# ═══════════════════════════════════════════════════════════════════════════
+
+def create_case(case_number: str, investigator_uid: str, case_name: Optional[str] = None) -> Dict[str, Any]:
+    """
+    Create a new forensic case.
+    
+    Args:
+        case_number: The mandatory case number (e.g., 'CRIME-2026-001')
+        investigator_uid: The UID of the user creating the case
+        case_name: Optional descriptive name for the case
+        
+    Returns:
+        The created case data
+    """
+    if not is_configured():
+        raise RuntimeError("Supabase not configured")
+    
+    supabase = get_supabase_client()
+    
+    # Generate unique ID for this case internally
+    import uuid
+    case_id = f"CASE-{uuid.uuid4().hex[:8].upper()}"
+    
+    data = {
+        "case_id": case_id,
+        "case_number": case_number,
+        "case_name": case_name,
+        "investigator_uid": investigator_uid.upper(),
+        "status": "Open",
+        "created_at": datetime.utcnow().isoformat(),
+        "updated_at": datetime.utcnow().isoformat(),
+    }
+    
+    try:
+        response = supabase.table("forensic_cases").insert(data).execute()
+        print(f"[Supabase] Created new case: {case_number} ({case_id})")
+        return response.data[0] if response.data else data
+    except Exception as e:
+        print(f"[Supabase] Error creating case: {e}")
+        raise
+
+def get_user_cases(investigator_uid: str) -> List[Dict[str, Any]]:
+    """Get all cases for a specific user."""
+    if not is_configured():
+        raise RuntimeError("Supabase not configured")
+    
+    supabase = get_supabase_client()
+    
+    try:
+        response = supabase.table("forensic_cases").select("*").eq("investigator_uid", investigator_uid.upper()).order("created_at", desc=True).execute()
+        return response.data  # type: ignore
+    except Exception as e:
+        print(f"[Supabase] Error fetching cases: {e}")
+        return []
+
+# ═══════════════════════════════════════════════════════════════════════════
 #  DATABASE OPERATIONS
 # ═══════════════════════════════════════════════════════════════════════════
 
@@ -65,7 +129,8 @@ def save_analysis_report(
     image_name: str,
     report_data: Dict[str, Any],
     summary: str,
-    user_id: Optional[str] = None
+    user_id: Optional[str] = None,
+    case_id: Optional[str] = None
 ) -> Dict[str, Any]:
     """
     Save forensic analysis report to Supabase.
@@ -76,6 +141,7 @@ def save_analysis_report(
         report_data: Complete forensic report JSON
         summary: Text summary of findings
         user_id: Optional user identifier
+        case_id: The ID of the case this report belongs to
     
     Returns:
         Response from Supabase insert operation
@@ -91,6 +157,7 @@ def save_analysis_report(
         "report_data": report_data,
         "summary": summary,
         "user_id": user_id,
+        "case_id": case_id,
         "created_at": datetime.utcnow().isoformat(),
         "file_count": report_data.get("file_count", 0),
         "total_size": report_data.get("total_size", 0),
@@ -130,14 +197,16 @@ def get_analysis_report(analysis_id: str) -> Optional[Dict[str, Any]]:
 
 def list_analysis_reports(
     limit: int = 50,
-    user_id: Optional[str] = None
+    user_id: Optional[str] = None,
+    case_id: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     """
-    List all analysis reports, optionally filtered by user.
+    List all analysis reports, optionally filtered by user or case.
     
     Args:
         limit: Maximum number of reports to return
         user_id: Optional user filter
+        case_id: Optional case filter
     
     Returns:
         List of report summaries
@@ -148,10 +217,12 @@ def list_analysis_reports(
     supabase = get_supabase_client()
     
     try:
-        query = supabase.table("forensic_reports").select("analysis_id, image_name, created_at, file_count, total_size")
+        query = supabase.table("forensic_reports").select("analysis_id, image_name, created_at, file_count, total_size, case_id")
         
         if user_id:
             query = query.eq("user_id", user_id)
+        if case_id:
+            query = query.eq("case_id", case_id)
         
         response = query.order("created_at", desc=True).limit(limit).execute()
         return response.data  # type: ignore
@@ -286,12 +357,12 @@ if __name__ == "__main__":
     print("\n" + "═" * 80)
     
     if is_configured():
-        print("\n✓ Supabase is configured!")
+        print("\n[SUCCESS] Supabase is configured!")
         print(f"URL: {SUPABASE_URL}")
         try:
             client = get_supabase_client()
-            print("✓ Connection successful!")
+            print("[SUCCESS] Connection successful!")
         except Exception as e:
-            print(f"✗ Connection failed: {e}")
+            print(f"[FAILURE] Connection failed: {e}")
     else:
-        print("\n✗ Supabase not configured yet. Please update .env file.")
+        print("\n[FAILURE] Supabase not configured yet. Please update .env file.")

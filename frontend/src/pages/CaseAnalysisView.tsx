@@ -24,28 +24,66 @@ const CaseAnalysisView: React.FC = () => {
   useEffect(() => {
     const fetchAnalysisData = async () => {
       try {
-        // First, try to get data from navigation state
+        // 1. Try to get data from navigation state (usually passed from Dashboard)
         if (location.state?.results) {
-          setAnalysisResult(location.state.results);
+          const r = location.state.results;
+          // If already wrapped in AnalysisResultData shape, use directly
+          if (r.status === 'completed' && r.analysisId) {
+            setAnalysisResult(r);
+          } else {
+            // Raw backend data — wrap into AnalysisResultData
+            setAnalysisResult({
+              analysisId: r.analysis_id || '',
+              fileName: r.image_path || 'Evidence File',
+              timestamp: r.timestamp || new Date().toISOString(),
+              status: 'completed',
+              progress: 100,
+              results: r,
+            });
+          }
           setLoading(false);
           return;
         }
 
-        // Otherwise, try to fetch from backend
-        const res = await fetch('http://localhost:5001/api/status');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.status === 'completed' && data.results) {
-            setAnalysisResult({
-              analysisId: data.current || caseId || '',
-              fileName: data.results?.image_path?.split(/[\\/]/).pop() || 'Evidence File',
-              timestamp: data.results?.timestamp || new Date().toISOString(),
-              status: 'completed',
-              progress: 100,
-              results: data.results,
-            });
-          }
+        // 2. Try to fetch from backend current status (if analysis just finished)
+        try {
+            const resStatus = await fetch('http://localhost:5001/api/status');
+            if (resStatus.ok) {
+              const data = await resStatus.json();
+              if (data.status === 'completed' && data.results && (data.current === caseId || !caseId)) {
+                setAnalysisResult({
+                  analysisId: data.current || caseId || '',
+                  fileName: data.results?.image_path?.split(/[\\/]/).pop() || 'Evidence File',
+                  timestamp: data.results?.timestamp || new Date().toISOString(),
+                  status: 'completed',
+                  progress: 100,
+                  results: data.results,
+                });
+                return;
+              }
+            }
+        } catch (e) {
+            console.warn('api/status fetch failed or not current case', e);
         }
+
+        // 3. Fallback to Supabase past database record
+        if (caseId) {
+            const resDetails = await fetch(`http://localhost:5001/api/supabase/cases/${caseId}/details`);
+            if (resDetails.ok) {
+                const detailsData = await resDetails.json();
+                if (detailsData.success && detailsData.results) {
+                    setAnalysisResult({
+                        analysisId: detailsData.results.analysis_id,
+                        fileName: detailsData.results.image_path?.split(/[\\/]/).pop() || 'Evidence File',
+                        timestamp: detailsData.results.timestamp || new Date().toISOString(),
+                        status: 'completed',
+                        progress: 100,
+                        results: detailsData.results,
+                    });
+                }
+            }
+        }
+
       } catch (error) {
         console.error('Failed to load analysis data:', error);
       } finally {
@@ -184,7 +222,10 @@ const CaseAnalysisView: React.FC = () => {
           <h2 className="text-2xl font-bold mb-6 border-b border-gray-700 pb-4">
             🤖 Forensic RAG Assistant
           </h2>
-          <ForensicRagChat analysisReady={analysisResult?.status === 'completed'} />
+          <ForensicRagChat 
+            analysisReady={analysisResult?.status === 'completed'} 
+            initialHistory={analysisResult?.results?.chat_history || []}
+          />
         </section>
       </div>
     </div>

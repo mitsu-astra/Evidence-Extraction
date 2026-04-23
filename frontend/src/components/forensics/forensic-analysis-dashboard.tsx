@@ -35,38 +35,57 @@ export const ForensicAnalysisDashboard: React.FC<ForensicAnalysisDashboardProps>
   const [isPolling, setIsPolling] = useState(false);
   const [detailedResults, setDetailedResults] = useState<any>(null);
 
-  // When parent passes a completed analysis result, fetch full data from backend
+  // When parent passes a completed analysis result, build the display data
   useEffect(() => {
     if (!analysisResult || analysisResult.status !== 'completed') return;
+
+    const buildDisplay = (data: any) => {
+      // Resolve the forensic data — it may be nested under `forensic_report` and/or `data`
+      const fr = data?.forensic_report || data?.data?.forensic_report || data;
+      const innerData = data?.data || data;
+      const innerFr = innerData?.forensic_report || innerData;
+      const summary = fr?.summary || innerFr?.summary || {};
+      const extensions = fr?.file_extension_statistics || innerFr?.file_extension_statistics 
+                      || fr?.extensions || innerFr?.extensions || {};
+
+      const display: AnalysisResult = {
+        id: analysisResult.analysisId,
+        fileName: analysisResult.fileName,
+        status: 'completed',
+        progress: 100,
+        timestamp: analysisResult.timestamp,
+        summary: {
+          totalFiles: summary.total_files || 0,
+          recoveredFiles: summary.total_files || 0,
+          deletedFiles: summary.total_deleted_files || 0,
+          suspiciousFiles: summary.suspicious_files_count || 0,
+          encryptedItems: summary.encrypted_items_count || 0,
+          networkArtifacts: summary.network_artifacts_count || 0,
+          filesbyType: extensions,
+        },
+      };
+      setDetailedResults(data);
+      setSelectedAnalysis(display);
+      setAnalyses((prev) => {
+        const exists = prev.find((a) => a.id === display.id);
+        if (exists) return prev.map((a) => (a.id === display.id ? display : a));
+        return [display, ...prev];
+      });
+    };
+
     (async () => {
+      // 1. If the parent already has the full results embedded (from history), use them directly
+      if (analysisResult.results?.data) {
+        buildDisplay(analysisResult.results);
+        return;
+      }
+
+      // 2. Otherwise try fetching from the live /api/results endpoint
       try {
         const res = await fetch('http://localhost:5001/api/results');
         if (!res.ok) return;
         const data = await res.json();
-        setDetailedResults(data);
-        // Build a display-friendly object
-        const display: AnalysisResult = {
-          id: analysisResult.analysisId,
-          fileName: analysisResult.fileName,
-          status: 'completed',
-          progress: 100,
-          timestamp: analysisResult.timestamp,
-          summary: {
-            totalFiles: data.summary?.total_files || 0,
-            recoveredFiles: data.summary?.total_files || 0,
-            deletedFiles: data.summary?.total_deleted_files || 0,
-            suspiciousFiles: data.summary?.suspicious_files_count || 0,
-            encryptedItems: data.summary?.encrypted_items_count || 0,
-            networkArtifacts: data.summary?.network_artifacts_count || 0,
-            filesbyType: data.extensions || {},
-          },
-        };
-        setSelectedAnalysis(display);
-        setAnalyses((prev) => {
-          const exists = prev.find((a) => a.id === display.id);
-          if (exists) return prev.map((a) => (a.id === display.id ? display : a));
-          return [display, ...prev];
-        });
+        buildDisplay(data);
       } catch { /* backend offline */ }
     })();
   }, [analysisResult]);

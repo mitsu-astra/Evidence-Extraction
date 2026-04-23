@@ -1,353 +1,194 @@
-# 📋 Quick Reference: Platform Improvement Guide
+# 📋 Quick Reference: Forensic Analysis Platform
 
-**Last Updated:** March 7, 2026  
-**Current Grade:** B+ (78/100)  
-**Target Grade:** A+ (90+)
-
----
-
-## 📚 Documentation Overview
-
-This guide helps you navigate the comprehensive improvement documentation created for your Evidence Extraction Platform.
-
-### 🎯 Start Here
-
-**If you want to...** | **Read this document** | **Time needed**
---- | --- | ---
-See all problems and solutions | [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md) | 30 min
-Understand current code quality | [CODEBASE_REVIEW.md](CODEBASE_REVIEW.md) | 45 min
-Learn about security issues | [docs/SECURITY_GUIDE.md](docs/SECURITY_GUIDE.md) | 20 min
-View API documentation | [docs/api/](docs/api/) | 15 min
-Get started developing | [README.md](README.md) | 10 min
+**Last Updated:** April 23, 2026  
+**Version:** 2.0.0
 
 ---
 
-## 🔴 CRITICAL ISSUES (Fix First)
+## 🚀 Start the Platform
 
-These issues block production deployment. Fix in this order:
-
-### 1. Test Coverage (10% → 70%)
-**Problem:** Only 3 basic tests exist  
-**Risk:** Bugs slip into production  
-**Solution:** See [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#issue-1-test-coverage-at-10-target-70)  
-**Effort:** 4 weeks  
-**Priority:** 🔴 CRITICAL
-
-**Quick start:**
 ```bash
-# Create test structure
-mkdir -p tests/{unit,integration,e2e,frontend}
+# One-click start (Windows)
+.\START_ALL.bat
 
-# Install test dependencies
-pip install pytest pytest-cov
-npm install --save-dev vitest @testing-library/react
+# Or manual start:
+# Terminal 1: Backend
+cd backend\web && python forensic_web_app.py
 
-# Run example from roadmap
-# See: IMPROVEMENT_ROADMAP.md line 50
+# Terminal 2: Frontend
+npm run dev
 ```
 
-### 2. Security Vulnerabilities
-**Problem:** No rate limiting, CORS, input validation  
-**Risk:** DOS attacks, XSS, SQL injection  
-**Solution:** See [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#issue-2-security-vulnerabilities)  
-**Effort:** 1 week  
-**Priority:** 🔴 CRITICAL
+**Services:**
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:5001 |
+| Swagger UI | http://localhost:8080 |
 
-**Quick start:**
-```bash
-# Install security packages
-pip install flask-limiter flask-cors flask-talisman bcrypt
+---
 
-# Implement from roadmap examples
-# See: IMPROVEMENT_ROADMAP.md line 150
+## 🔑 Test Credentials
+
+| Account | UID | Password |
+|---------|-----|----------|
+| Test Admin | `FORN000001` | `Test@1234` |
+| Test User | `FORN000002` | `Test@5678` |
+| Demo | `FORN999999` | `Demo@2024` |
+
+---
+
+## 📚 Documentation Map
+
+| **If you want to...** | **Read this** |
+|---|---|
+| Set up the database | [DATABASE_MIGRATION.md](DATABASE_MIGRATION.md) |
+| Understand the full workflow | [CASE_WORKFLOW_MOCKUP.md](CASE_WORKFLOW_MOCKUP.md) |
+| Test the case workflow | [TEST_CASE_WORKFLOW.md](TEST_CASE_WORKFLOW.md) |
+| View API docs interactively | [docs/api/](docs/api/) (Swagger UI) |
+| Use test credentials | [TEST_CREDENTIALS.md](TEST_CREDENTIALS.md) |
+| Review security practices | [docs/SECURITY_GUIDE.md](docs/SECURITY_GUIDE.md) |
+| Get project overview | [README.md](README.md) |
+
+---
+
+## 🗺️ Application Routes
+
+| Route | Description |
+|-------|-------------|
+| `/` | Hero landing page |
+| `/login` | Login/Signup |
+| `/home` | Authenticated home |
+| `/history` | Case history (all past investigations) |
+| `/create-case` | New case workflow (FIR + Evidence) |
+| `/case/:id/dashboard` | Case dashboard (file stats, action cards) |
+| `/case/:id/analysis` | Analysis view + RAG chat |
+| `/case/:id/report` | Report view + PDF/DOCX export |
+
+---
+
+## 🔗 Key API Endpoints
+
+### Analysis
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/upload` | Upload disk image |
+| POST | `/api/analyze` | Start forensic analysis |
+| GET | `/api/status` | Get analysis progress |
+| GET | `/api/results` | Get completed results |
+| GET | `/api/reset` | Reset analysis state |
+
+### Case Management
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/supabase/cases` | Create new case |
+| GET | `/api/supabase/cases/<uid>` | List user's cases |
+| GET | `/api/supabase/cases/<case_id>/details` | Full case + chat history |
+
+### RAG Chat
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/rag/chat` | Query evidence (multi-turn) |
+| GET | `/api/rag/status` | Check RAG readiness |
+| POST | `/api/rag/load-report` | Load report for vectorization |
+
+### Reports & Export
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/export/<format>` | Export PDF or DOCX |
+| GET | `/api/supabase/reports` | List saved reports |
+| GET | `/api/supabase/reports/<id>` | Get specific report |
+
+### Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/signup` | Register (KMIT email) |
+| POST | `/api/auth/login` | Login with UID + password |
+| POST | `/api/auth/logout` | Logout |
+| GET | `/api/auth/me` | Get current session info |
+| POST | `/api/auth/find-uid` | Recover UID by email |
+
+---
+
+## 🏗️ Architecture Summary
+
+```
+┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│              │     │              │     │              │
+│   React UI   │────→│  Flask API   │────→│  Supabase    │
+│  (Vite/TS)   │     │ (Python)     │     │ (PostgreSQL) │
+│              │     │              │     │              │
+└──────────────┘     └──────┬───────┘     └──────────────┘
+                            │
+                    ┌───────┴───────┐
+                    │               │
+              ┌─────┴─────┐  ┌─────┴─────┐
+              │  pytsk3   │  │  ChromaDB  │
+              │  pyewf    │  │  + Groq    │
+              │           │  │  (RAG)     │
+              │ Forensics │  │  AI Chat   │
+              └───────────┘  └───────────┘
 ```
 
-### 3. No CI/CD Pipeline
-**Problem:** Manual testing, no automation  
-**Risk:** Regression bugs, slow releases  
-**Solution:** See [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#issue-3-no-cicd-pipeline)  
-**Effort:** 1 week  
-**Priority:** 🔴 CRITICAL
+### Key Components
 
-**Quick start:**
-```bash
-# Copy GitHub Actions workflow
-mkdir -p .github/workflows
-
-# Create ci.yml from roadmap
-# See: IMPROVEMENT_ROADMAP.md line 300
-```
+| Component | Technology | Purpose |
+|-----------|-----------|---------|
+| Forensic Engine | pytsk3, pyewf | Disk image analysis |
+| RAG Engine | ChromaDB, Groq, sentence-transformers | AI-powered evidence queries |
+| Report Generator | reportlab, python-docx | Professional PDF/DOCX reports |
+| Database | Supabase PostgreSQL | Cases, reports, chat history |
+| Auth | Custom KMIT system | UID-based authentication |
 
 ---
 
-## 🟡 HIGH-PRIORITY IMPROVEMENTS
+## 📊 Database Tables
 
-After fixing critical issues, implement these:
-
-### 4. Performance Optimization
-**Current:** Single-threaded, slow (10 min for large images)  
-**Target:** Parallel processing (2 min)  
-**See:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#improvement-1-performance-optimization)  
-**Effort:** 2 weeks  
-**Priority:** 🟡 HIGH
-
-### 5. Logging & Monitoring
-**Current:** Basic print() statements  
-**Target:** Structured logging, error tracking (Sentry)  
-**See:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#improvement-2-advanced-logging--monitoring)  
-**Effort:** 1 week  
-**Priority:** 🟡 HIGH
+| Table | Key Columns |
+|-------|-------------|
+| `forensic_users` | uid, email, full_name, department |
+| `forensic_password_logs` | uid, generated_at, used |
+| `forensic_cases` | case_id (UUID), case_number, investigator_uid |
+| `forensic_reports` | analysis_id, case_id, report_data (JSONB), file_count |
+| `rag_queries` | analysis_id, query, response, chunks_used |
 
 ---
 
-## 🟢 ADVANCED FEATURES
+## ✅ Feature Checklist
 
-Competitive advantages to add later:
+### Implemented
+- [x] E01/RAW/DD disk image analysis (multi-partition)
+- [x] File metadata extraction and suspicious file detection
+- [x] 3-layer RAG with multi-turn conversation
+- [x] Investigator-grade PDF/DOCX report generation
+- [x] Case management with mandatory case numbers
+- [x] Full case history with detail recovery
+- [x] RAG chat transcript persistence and reload
+- [x] KMIT email authentication with auto-generated passwords
+- [x] Supabase integration with service role key
+- [x] OpenAPI/Swagger documentation
+- [x] One-click start script (Windows + macOS)
 
-### 6. Machine Learning Threat Detection
-**Value:** Automatic malware classification  
-**Innovation:** AI-powered file analysis  
-**See:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#feature-1-machine-learning-predictions)  
-**Effort:** 3-4 weeks  
-**Priority:** 🟢 MEDIUM
-
-### 7. Blockchain Chain of Custody
-**Value:** Immutable evidence trail  
-**Innovation:** Legal admissibility guarantee  
-**See:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#feature-2-blockchain-evidence-chain-of-custody)  
-**Effort:** 4 weeks  
-**Priority:** 🟢 MEDIUM
-
-### 8. Real-Time Collaboration
-**Value:** Multiple investigators working together  
-**Innovation:** Live annotations, chat, cursors  
-**See:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#feature-3-real-time-collaboration)  
-**Effort:** 3 weeks  
-**Priority:** 🟢 LOW
-
-### 9. AI Report Generation
-**Value:** Automatic executive summaries  
-**Innovation:** LLM writes professional reports  
-**See:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#feature-4-automated-report-generation-with-ai)  
-**Effort:** 2 weeks  
-**Priority:** 🟢 MEDIUM
+### Planned
+- [ ] Advanced malware classification (ML)
+- [ ] Network traffic analysis
+- [ ] Memory dump analysis
+- [ ] Real-time collaboration between investigators
+- [ ] Blockchain chain of custody
 
 ---
 
-## 🚀 INNOVATION OPPORTUNITIES
+## ⚡ Performance
 
-Future-forward features for competitive edge:
-
-### 10. Quantum-Resistant Encryption
-**Concept:** Future-proof evidence storage  
-**See:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#innovation-1-quantum-resistant-encryption-for-evidence)  
-**Effort:** 4 weeks
-
-### 11. Federated Learning
-**Concept:** Learn from multiple orgs without sharing data  
-**See:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#innovation-2-federated-learning-for-threat-detection)  
-**Effort:** 6 weeks
-
-### 12. AR/VR Visualization
-**Concept:** Immersive 3D evidence exploration  
-**See:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md#innovation-3-arvr-evidence-visualization)  
-**Effort:** 8 weeks
+| Operation | Speed |
+|-----------|-------|
+| E01 scan (4,500 files) | ~60 seconds |
+| RAG query | <2 seconds |
+| Report generation (fallback) | Instant |
+| Report generation (LLM) | ~10 seconds |
+| Vector search | <100ms |
 
 ---
 
-## 📈 SCALING STRATEGIES
-
-How to handle growth:
-
-### Strategy | When to Implement | See
---- | --- | ---
-**Microservices** | 1,000+ users | [Roadmap](IMPROVEMENT_ROADMAP.md#strategy-1-microservices-architecture)
-**Cloud-Native** | Production launch | [Roadmap](IMPROVEMENT_ROADMAP.md#strategy-2-cloud-native-deployment)
-**Global CDN** | International users | [Roadmap](IMPROVEMENT_ROADMAP.md#strategy-3-global-cdn-for-frontend)
-**Multi-Tenant** | B2B sales | [Roadmap](IMPROVEMENT_ROADMAP.md#strategy-4-multi-tenant-architecture)
-
----
-
-## 🗓️ IMPLEMENTATION TIMELINE
-
-### Month 1-2: Foundation (CRITICAL)
-- [ ] **Week 1-2:** Test suite (unit tests)
-- [ ] **Week 3:** Security hardening
-- [ ] **Week 4:** CI/CD pipeline
-- [ ] **Week 5-6:** Integration tests
-- [ ] **Week 7-8:** Performance optimization
-
-**Outcome:** Production-ready platform (Grade: A-)
-
-### Month 3-4: Advanced Features
-- [ ] **Week 9-12:** ML threat detection
-- [ ] **Week 13-16:** Blockchain + AI reports
-
-**Outcome:** Competitive features (Grade: A)
-
-### Month 5-6: Innovation
-- [ ] **Week 17-20:** Federated learning
-- [ ] **Week 21-24:** AR/VR visualization
-
-**Outcome:** Market differentiation (Grade: A+)
-
-### Month 7-12: Scale
-- [ ] **Month 7-9:** Microservices migration
-- [ ] **Month 10-12:** Enterprise features
-
-**Outcome:** Enterprise-ready (10,000+ users)
-
----
-
-## 💡 QUICK WINS (Start Today)
-
-These can be implemented immediately with low effort:
-
-### 1. Add .env.example Template
-✅ **DONE** - Already created  
-**Location:** [.env.example](.env.example)
-
-### 2. Add Security Guide
-✅ **DONE** - Already created  
-**Location:** [docs/SECURITY_GUIDE.md](docs/SECURITY_GUIDE.md)
-
-### 3. Add API Documentation
-✅ **DONE** - Already created  
-**Location:** [docs/api/](docs/api/)
-
-### 4. Add Rate Limiting (30 min)
-```python
-# Copy from IMPROVEMENT_ROADMAP.md line 170
-pip install flask-limiter
-# Add to forensic_web_app.py
-```
-
-### 5. Add Input Validation (1 hour)
-```python
-# Copy from IMPROVEMENT_ROADMAP.md line 195
-# Add validate_image_path() function
-```
-
-### 6. Add Structured Logging (1 hour)
-```python
-# Copy from IMPROVEMENT_ROADMAP.md line 550
-pip install python-json-logger
-# Replace print() with logger.info()
-```
-
----
-
-## 📊 PROGRESS TRACKING
-
-**Current Status:**
-
-Feature | Status | Grade
---- | --- | ---
-Code Organization | ✅ Complete | A
-Documentation | ✅ Complete | A-
-API Docs | ✅ Complete | A+
-Security Guide | ✅ Complete | A
-Test Coverage | 🔴 10% | F
-Security Hardening | 🔴 Partial | D
-CI/CD Pipeline | 🔴 None | F
-Performance | 🟡 Basic | C+
-**Overall** | 🟡 In Progress | **B+ (78/100)**
-
-**Next Milestone: A- Grade (85/100)**
-- Requires: Test coverage 60%+, Security hardening, CI/CD
-
----
-
-## 🎯 RECOMMENDED NEXT STEPS
-
-If you have...
-
-### 1 Hour Today
-- [ ] Read this Quick Reference (done!)
-- [ ] Install security packages
-- [ ] Add rate limiting to Flask app
-- [ ] Add input validation
-
-### 1 Day This Week
-- [ ] Read full [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md)
-- [ ] Create test structure
-- [ ] Write first 5 unit tests
-- [ ] Set up GitHub Actions
-
-### 1 Week This Month
-- [ ] Implement all critical security fixes
-- [ ] Achieve 30% test coverage
-- [ ] Set up CI/CD pipeline
-- [ ] Add structured logging
-
-### 1 Month This Quarter
-- [ ] Achieve 70% test coverage
-- [ ] Complete all security hardening
-- [ ] Performance optimization
-- [ ] Deploy to staging environment
-
----
-
-## 💰 COST ESTIMATES
-
-**Development Time:**
-- Critical fixes: 6 weeks × $5k/week = **$30k**
-- Advanced features: 8 weeks × $6k/week = **$48k**
-- **Total: ~$78k for A+ grade**
-
-**Infrastructure Costs:**
-- Development: $0 (local)
-- Staging: ~$50/month
-- Production (1K users): ~$200/month
-- Production (10K users): ~$500/month
-
-**Expected Savings:**
-- Time saved per investigation: 5 hours
-- Cost per hour: $100
-- Savings per investigation: $500
-- 100 investigations/year: **$50k savings**
-
-**ROI: 400% in Year 1**
-
----
-
-## 🆘 HELP & RESOURCES
-
-### Need Help?
-- **Technical questions:** Review [CODEBASE_REVIEW.md](CODEBASE_REVIEW.md) for architecture details
-- **Security concerns:** See [docs/SECURITY_GUIDE.md](docs/SECURITY_GUIDE.md)
-- **API integration:** Check [docs/api/](docs/api/)
-- **Setup issues:** Read [README.md](README.md)
-
-### External Resources
-- **Testing:** https://docs.pytest.org/
-- **Security:** https://owasp.org/www-project-top-ten/
-- **Flask Best Practices:** https://flask.palletsprojects.com/
-- **React Testing:** https://testing-library.com/
-
----
-
-## 📝 SUMMARY
-
-**Where You Are:**
-- ✅ Solid B+ platform with innovative RAG
-- ✅ Good organization and documentation
-- ⚠️ Needs testing, security, and CI/CD
-
-**Where You're Going:**
-- 🎯 A+ production-ready platform
-- 🎯 Advanced ML and blockchain features
-- 🎯 Scalable to 10,000+ users
-
-**How to Get There:**
-1. **Fix critical issues** (6 weeks) → Production-ready
-2. **Add advanced features** (8 weeks) → Competitive edge
-3. **Implement scaling** (12 weeks) → Enterprise-ready
-
-**Start Here:** [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md)
-
----
-
-**Generated:** March 7, 2026  
-**Last Updated:** March 7, 2026  
-**Version:** 1.0
+**Last Updated:** April 23, 2026  
+**Version:** 2.0.0

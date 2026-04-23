@@ -1,21 +1,19 @@
 # 🔄 Database Migration Guide
 
-This guide covers migrating your Supabase database from the old KMIT schema to the new Forensic platform schema.
+This guide covers setting up the Supabase database for the Forensic Analysis Platform.
 
 ---
 
 ## 📋 Table of Contents
-1. [Fresh Installation](#fresh-installation-no-existing-data)
-2. [Migration with Existing Data](#migration-with-existing-data)
-3. [Update Environment Variables](#update-environment-variables)
-4. [Verify Migration](#verify-migration)
-5. [Rollback (If Needed)](#rollback-if-needed)
+1. [Fresh Installation](#fresh-installation)
+2. [Required Tables](#required-tables)
+3. [Environment Variables](#environment-variables)
+4. [Verify Setup](#verify-setup)
+5. [Troubleshooting](#troubleshooting)
 
 ---
 
-## 🆕 Fresh Installation (No Existing Data)
-
-Use this if you're setting up the database for the first time or have no existing users.
+## 🆕 Fresh Installation
 
 ### Step 1: Access Supabase SQL Editor
 
@@ -24,291 +22,202 @@ Use this if you're setting up the database for the first time or have no existin
 3. Click **"SQL Editor"** in the left sidebar
 4. Click **"New Query"**
 
-### Step 2: Run the Schema
+### Step 2: Create Auth Tables
 
-Copy the entire contents of `config/forensic_auth_schema.sql` and paste into the SQL editor:
+Run the `config/forensic_auth_schema.sql` file to create the authentication tables:
 
 ```sql
 -- Copy from: config/forensic_auth_schema.sql
 ```
 
-Click **"Run"** (or press `Ctrl+Enter`)
+### Step 3: Create Case & Report Tables
 
-### Step 3: Verify Tables Created
+Run the following SQL to create the tables used by the case management and report system:
 
-Run this query to confirm:
+```sql
+-- Cases table (stores investigation metadata)
+CREATE TABLE IF NOT EXISTS forensic_cases (
+    id BIGSERIAL PRIMARY KEY,
+    case_id UUID DEFAULT gen_random_uuid() NOT NULL UNIQUE,
+    case_number TEXT NOT NULL,
+    case_name TEXT,
+    investigator_uid TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT now(),
+    updated_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Forensic reports table (stores analysis results)
+CREATE TABLE IF NOT EXISTS forensic_reports (
+    id BIGSERIAL PRIMARY KEY,
+    analysis_id TEXT NOT NULL UNIQUE,
+    image_name TEXT,
+    report_data JSONB,
+    summary TEXT,
+    user_id TEXT,
+    case_id TEXT,
+    file_count INTEGER DEFAULT 0,
+    total_size BIGINT DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- RAG query history table (stores chat transcripts)
+CREATE TABLE IF NOT EXISTS rag_queries (
+    id BIGSERIAL PRIMARY KEY,
+    analysis_id TEXT NOT NULL,
+    query TEXT NOT NULL,
+    response TEXT NOT NULL,
+    chunks_used INTEGER DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Indexes for performance
+CREATE INDEX IF NOT EXISTS idx_cases_investigator ON forensic_cases(investigator_uid);
+CREATE INDEX IF NOT EXISTS idx_reports_case ON forensic_reports(case_id);
+CREATE INDEX IF NOT EXISTS idx_reports_analysis ON forensic_reports(analysis_id);
+CREATE INDEX IF NOT EXISTS idx_rag_analysis ON rag_queries(analysis_id);
+```
+
+### Step 4: Verify Tables Created
 
 ```sql
 SELECT table_name 
 FROM information_schema.tables 
 WHERE table_schema = 'public' 
-  AND table_name IN ('forensic_users', 'forensic_password_logs');
+  AND table_name IN (
+    'forensic_users', 
+    'forensic_password_logs',
+    'forensic_cases',
+    'forensic_reports',
+    'rag_queries'
+  );
 ```
 
-You should see:
-- `forensic_users`
-- `forensic_password_logs`
+You should see all 5 tables listed.
 
 ---
 
-## 🔄 Migration with Existing Data
+## 📊 Required Tables
 
-Use this if you have existing users in old `kmit_users` table.
+| Table | Purpose |
+|-------|---------|
+| `forensic_users` | User accounts (UID, email, name, department) |
+| `forensic_password_logs` | Password generation history |
+| `forensic_cases` | Investigation cases with case number and investigator |
+| `forensic_reports` | Full analysis results JSON, linked to case_id |
+| `rag_queries` | RAG chat transcripts (query + response), linked to analysis_id |
 
-### Step 1: Backup Existing Data
+### Key Relationships
 
-```sql
--- Create backup table
-CREATE TABLE kmit_users_backup AS 
-SELECT * FROM kmit_users;
-
-CREATE TABLE kmit_password_logs_backup AS 
-SELECT * FROM kmit_password_logs;
 ```
-
-### Step 2: Create New Tables
-
-Run the `config/forensic_auth_schema.sql` file (it uses `IF NOT EXISTS` so won't conflict).
-
-### Step 3: Migrate Data
-
-```sql
--- Migrate users (KMIT → FORN UID prefix)
-INSERT INTO forensic_users (uid, email, full_name, department, created_at, last_login, is_active)
-SELECT 
-    REPLACE(uid, 'KMIT', 'FORN') as uid,  -- Change UID prefix
-    email,
-    full_name,
-    department,
-    created_at,
-    last_login,
-    is_active
-FROM kmit_users
-ON CONFLICT (email) DO NOTHING;  -- Skip duplicates
-
--- Migrate password logs
-INSERT INTO forensic_password_logs (uid, generated_at, used)
-SELECT 
-    REPLACE(uid, 'KMIT', 'FORN') as uid,  -- Change UID prefix
-    generated_at,
-    used
-FROM kmit_password_logs
-WHERE uid IN (SELECT uid FROM forensic_users)
-ON CONFLICT DO NOTHING;
-```
-
-### Step 4: Verify Migration
-
-```sql
--- Check user count matches
-SELECT 
-    (SELECT COUNT(*) FROM kmit_users) as old_count,
-    (SELECT COUNT(*) FROM forensic_users) as new_count;
-
--- Sample check: compare a few users
-SELECT 'OLD' as source, uid, email, full_name FROM kmit_users LIMIT 3
-UNION ALL
-SELECT 'NEW' as source, uid, email, full_name FROM forensic_users LIMIT 3;
-```
-
-### Step 5: Drop Old Tables (CAREFUL!)
-
-**⚠️ Only after confirming data is migrated correctly:**
-
-```sql
--- Drop old tables (NO UNDO!)
-DROP TABLE IF EXISTS kmit_password_logs CASCADE;
-DROP TABLE IF EXISTS kmit_users CASCADE;
+forensic_users.uid ──→ forensic_cases.investigator_uid
+forensic_cases.case_id ──→ forensic_reports.case_id
+forensic_reports.analysis_id ──→ rag_queries.analysis_id
 ```
 
 ---
 
-## ⚙️ Update Environment Variables
+## ⚙️ Environment Variables
 
 Edit your `.env` file (or create from `.env.example`):
 
 ```bash
 # ──────────────────────────────────────────────────────────────────
-# Forensic Platform Authentication
-# ──────────────────────────────────────────────────────────────────
-
-# Password generation salt (REQUIRED - change this!)
-FORENSIC_PASSWORD_SALT=your_secret_salt_2026_ABC123
-
-# Email domain (defaults to @kmit.edu.in)
-ALLOWED_EMAIL_DOMAIN=@kmit.edu.in
-
-# Institution name (for branding)
-INSTITUTION_NAME=KMIT
-
-# UID prefix (defaults to FORN)
-UID_PREFIX=FORN
-
-# ──────────────────────────────────────────────────────────────────
 # Supabase (Required)
 # ──────────────────────────────────────────────────────────────────
-
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=your-supabase-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+
+# ──────────────────────────────────────────────────────────────────
+# Forensic Platform Authentication
+# ──────────────────────────────────────────────────────────────────
+FORENSIC_PASSWORD_SALT=your_secret_salt_2026_ABC123
+ALLOWED_EMAIL_DOMAIN=@kmit.edu.in
+INSTITUTION_NAME=KMIT
+UID_PREFIX=FORN
 ```
 
 ### Required Variables:
-- ✅ `FORENSIC_PASSWORD_SALT` - **Must be set** for password generation
-- ✅ `SUPABASE_URL` - Your Supabase project URL
-- ✅ `SUPABASE_KEY` - Your Supabase anonymous key
+- ✅ `SUPABASE_URL` — Your Supabase project URL
+- ✅ `SUPABASE_KEY` — Your Supabase anonymous key
+- ✅ `SUPABASE_SERVICE_ROLE_KEY` — Service role key (bypasses RLS for backend operations)
+- ✅ `FORENSIC_PASSWORD_SALT` — **Must be set** for password generation
 
 ### Optional Variables:
-- `ALLOWED_EMAIL_DOMAIN` - Defaults to `@kmit.edu.in`
-- `INSTITUTION_NAME` - Defaults to `KMIT`
-- `UID_PREFIX` - Defaults to `FORN`
+- `ALLOWED_EMAIL_DOMAIN` — Defaults to `@kmit.edu.in`
+- `INSTITUTION_NAME` — Defaults to `KMIT`
+- `UID_PREFIX` — Defaults to `FORN`
+
+> ⚠️ **Important:** The backend prioritizes `SUPABASE_SERVICE_ROLE_KEY` over `SUPABASE_KEY` for database operations to bypass Row-Level Security (RLS). Without the service role key, case creation and report storage will fail with permission errors.
 
 ---
 
-## ✅ Verify Migration
+## ✅ Verify Setup
 
-### Test 1: Python Import Test
+### Test 1: Database Connection
 
 ```powershell
-# Navigate to project root
-cd C:\Users\Dell\Desktop\Evidence-Extraction
-
-# Activate virtual environment
+cd C:\Projects\RTRP\Evidence-Extraction
 .\.venv\Scripts\Activate.ps1
 
-# Test auth module
+python -c "from backend.services.supabase_client import is_configured; print('✅ Configured' if is_configured() else '❌ Not configured')"
+```
+
+### Test 2: Auth Module
+
+```powershell
 python -c "from backend.services.forensic_auth import signup_new_user, login_existing_user; print('✅ Auth module loaded')"
 ```
 
-### Test 2: Database Connection
+### Test 3: Web App Endpoints
 
-```powershell
-python -c "from backend.services.supabase_client import get_supabase_client; client = get_supabase_client(); result = client.table('forensic_users').select('*').limit(1).execute(); print('✅ Database connected:', len(result.data), 'users')"
-```
-
-### Test 3: Signup (via Python)
-
-```python
-from backend.services.forensic_auth import signup_new_user
-
-result = signup_new_user(
-    email="test@kmit.edu.in",
-    full_name="Test User",
-    department="CSE"
-)
-
-print(result)
-# Expected: {'success': True, 'uid': 'FORN123456', ...}
-```
-
-### Test 4: Web App Endpoints
-
-Start the web app:
-
-```powershell
-cd backend\web
-python forensic_web_app.py
-```
-
-Then test with `curl` or browser:
-
-```powershell
-# Test signup endpoint
-curl -X POST http://localhost:5001/api/auth/forensic/signup `
-  -H "Content-Type: application/json" `
-  -d '{\"email\": \"student@kmit.edu.in\", \"full_name\": \"John Doe\", \"department\": \"CSE\"}'
-
-# Check if user exists
-curl http://localhost:5001/api/auth/forensic/user/student@kmit.edu.in
-```
-
----
-
-## 🔙 Rollback (If Needed)
-
-If something goes wrong during migration:
-
-### Option 1: Restore from Backup
-
-```sql
--- Drop new tables
-DROP TABLE IF EXISTS forensic_password_logs CASCADE;
-DROP TABLE IF EXISTS forensic_users CASCADE;
-
--- Restore from backup
-CREATE TABLE kmit_users AS SELECT * FROM kmit_users_backup;
-CREATE TABLE kmit_password_logs AS SELECT * FROM kmit_password_logs_backup;
-```
-
-### Option 2: Supabase Point-in-Time Recovery
-
-1. Go to Supabase Dashboard → **Database** → **Backups**
-2. Select a backup before migration
-3. Click **"Restore"**
-
----
-
-## 📊 Schema Comparison
-
-| **Old Schema (KMIT)**      | **New Schema (Forensic)**     | **Change**              |
-|----------------------------|-------------------------------|-------------------------|
-| `kmit_users`               | `forensic_users`              | Table renamed           |
-| `kmit_password_logs`       | `forensic_password_logs`      | Table renamed           |
-| `uid` (KMIT123456)         | `uid` (FORN123456)            | UID prefix changed      |
-| `@kmit.edu.in` (hardcoded) | `ALLOWED_EMAIL_DOMAIN` (env)  | Now configurable        |
-| N/A                        | `INSTITUTION_NAME` (env)      | New: institution name   |
-| `KMIT_PASSWORD_SALT`       | `FORENSIC_PASSWORD_SALT`      | Env var renamed         |
-
----
-
-## 🎯 Quick Start (TL;DR)
+Start the web app and test:
 
 ```bash
-# 1. Run in Supabase SQL Editor
-config/forensic_auth_schema.sql
+# Start backend
+python backend/web/forensic_web_app.py
 
-# 2. Update .env file
-FORENSIC_PASSWORD_SALT=your_secret_here
-SUPABASE_URL=https://xxx.supabase.co
-SUPABASE_KEY=your_key_here
+# Test case listing endpoint
+curl http://localhost:5001/api/supabase/cases/FORN000001
 
-# 3. Test
-python -c "from backend.services.forensic_auth import signup_new_user; print('✅ Ready')"
-
-# 4. Start app
-cd backend\web
-python forensic_web_app.py
+# Test Supabase status
+curl http://localhost:5001/api/supabase/status
 ```
 
 ---
 
 ## 🆘 Troubleshooting
 
-### Error: "Table already exists"
-**Cause:** Old `kmit_users` table still exists  
-**Fix:** Rename it first: `ALTER TABLE kmit_users RENAME TO kmit_users_old;`
+### Error: "Supabase not configured"
+**Cause:** Missing or invalid `SUPABASE_URL` / `SUPABASE_KEY` in `.env`  
+**Fix:** Verify both values are set and the project URL is correct
 
-### Error: "email_domain_check constraint failed"
-**Cause:** Email doesn't end with `@kmit.edu.in`  
-**Fix:** Either use correct domain or modify constraint in SQL
+### Error: "permission denied for table forensic_cases"
+**Cause:** Using anon key instead of service role key  
+**Fix:** Add `SUPABASE_SERVICE_ROLE_KEY` to your `.env` file
 
 ### Error: "FORENSIC_PASSWORD_SALT not set"
 **Cause:** Missing environment variable  
 **Fix:** Add to `.env` file: `FORENSIC_PASSWORD_SALT=your_secret_salt`
 
-### Error: "Module 'forensic_auth' not found"
-**Cause:** Old imports still reference `kmit_auth`  
-**Fix:** Update imports: `from backend.services.forensic_auth import ...`
+### Error: "Table does not exist"
+**Cause:** SQL migrations not run  
+**Fix:** Run the CREATE TABLE statements from Step 3 in Supabase SQL Editor
+
+### History page shows "Loading Archives" forever
+**Cause:** UID not found in localStorage or Supabase not configured  
+**Fix:** Log out and log back in to refresh the stored UID
 
 ---
 
 ## 📞 Support
 
-- **Documentation:** See [MIGRATION_GUIDE.md](MIGRATION_GUIDE.md)
 - **Schema File:** [config/forensic_auth_schema.sql](config/forensic_auth_schema.sql)
 - **Auth Module:** [backend/services/forensic_auth.py](backend/services/forensic_auth.py)
-- **API Reference:** [docs/api/README.md](docs/api/README.md)
+- **Database Client:** [backend/services/supabase_client.py](backend/services/supabase_client.py)
+- **API Reference:** [docs/api/](docs/api/)
 
 ---
 
-**Last Updated:** March 8, 2026  
-**Migration Version:** KMIT → Forensic v1.0
+**Last Updated:** April 23, 2026  
+**Version:** 2.0 — Includes case management, report storage, and RAG history tables

@@ -15,8 +15,19 @@ import re
 import uuid
 import hashlib
 import requests
+import logging
+import warnings
 from typing import List, Dict, Any, Optional, Tuple
 from datetime import datetime
+
+# ── Clean up console output ──────────────────────────────────────────────────
+# Suppress Hugging Face download warnings and Transformer loading reports
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+# Suppress the "unauthenticated request" warning from huggingface_hub
+warnings.filterwarnings("ignore", message=".*HF_TOKEN.*")
+# Suppress the "UNEXPECTED" key warning when loading Bert models
+logging.getLogger("transformers.modeling_utils").setLevel(logging.ERROR)
+logging.getLogger("transformers.tokenization_utils_base").setLevel(logging.ERROR)
 
 # Graceful imports with fallbacks
 try:
@@ -62,7 +73,7 @@ def _get_embed_model():
         raise ImportError("RAG dependencies not installed. Run: pip install numpy sentence-transformers chromadb")
     global _embed_model
     if _embed_model is None:
-        print(f"[RAG] Loading embedding model: {DEFAULT_EMBEDDING_MODEL} …")
+        print(f"[RAG] Loading embedding model: {DEFAULT_EMBEDDING_MODEL} ...")
         _embed_model = SentenceTransformer(DEFAULT_EMBEDDING_MODEL)  # type: ignore
         print("[RAG] Embedding model ready.")
     return _embed_model
@@ -182,7 +193,7 @@ Rewritten Query:"""
         if len(rewritten) > len(query) * 3 or len(rewritten) < 5:
             return query
         
-        print(f"[RAG] Query rewritten: '{query}' → '{rewritten}'")
+        print(f"[RAG] Query rewritten: '{query}' -> '{rewritten}'")
         return rewritten
     
     except Exception as e:
@@ -220,11 +231,11 @@ def generate_llm_answer(query: str, context_chunks: List[Dict[str, Any]]) -> str
 
 CRITICAL RULES:
 1. ONLY use the context provided below. Never use external knowledge.
-2. If the query is not about forensics/evidence, respond: "🚫 I can only answer questions about the forensic report."
+2. If the query is not about forensics/evidence, respond: "[REJECTED] I can only answer questions about the forensic report."
 3. If the answer is not in the context, say: "The report does not contain this information."
 4. Cite specific file names, paths, timestamps, and hashes when answering.
 5. Be precise and concise. Use bullet points for lists.
-6. Flag suspicious artifacts with ⚠️ when relevant."""
+6. Flag suspicious artifacts with [WARNING] when relevant."""
     
     user_msg = f"""Context from Forensic Report:
 {context_text}
@@ -597,7 +608,7 @@ def chunk_forensic_report(report_json: Dict[str, Any]) -> List[Dict[str, str]]:
         name_lower = fmeta["name"].lower()
         suspicious_exts = {".exe", ".dll", ".bat", ".ps1", ".scr", ".vbs"}
         if any(name_lower.endswith(ext) for ext in suspicious_exts):
-            lines.append("⚠ FLAGGED AS SUSPICIOUS")
+            lines.append("[WARNING] FLAGGED AS SUSPICIOUS")
 
         chunks.append({"text": "\n".join(lines), "source": f"file:{fmeta['name']}"})
 
@@ -687,7 +698,7 @@ def vectorize_and_store(
     texts = [c["text"] for c in chunks]
     sources = [c["source"] for c in chunks]
 
-    print(f"[RAG] Embedding {len(texts)} chunks for collection '{collection_name}' …")
+    print(f"[RAG] Embedding {len(texts)} chunks for collection '{collection_name}' ...")
     embeddings = model.encode(texts, show_progress_bar=False).tolist()
 
     ids = [f"{collection_name}_{i}_{_text_id(t)}" for i, t in enumerate(texts)]

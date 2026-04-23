@@ -1,7 +1,7 @@
 {
   "include": [
     "backend",
-    "frontend/src"
+    "scripts"
   ],
   "exclude": [
     "**/.git",
@@ -18,21 +18,24 @@
     "chromadb_store"
   ],
   "extraPaths": [
+    ".",
     "backend",
     "backend/core",
-    "backend/services", 
+    "backend/services",
     "backend/rag",
-    "backend/web"
+    "backend/web",
+    "scripts"
   ],
   "venvPath": ".",
   "venv": ".venv",
+  "pythonPath": ".venv/Scripts/python.exe",
   "reportMissingImports": "warning",
   "reportMissingTypeStubs": false,
   "reportOptionalCall": "warning",
   "reportOptionalMemberAccess": "warning",
   "reportOptionalSubscript": "warning",
   "reportAttributeAccessIssue": "warning",
-  "pythonVersion": "3.11",
+  "pythonVersion": "3.13",
   "pythonPlatform": "Windows",
   "typeCheckingMode": "basic"
 }

@@ -38,13 +38,13 @@ def demo_basic_usage():
     report_files = [f for f in os.listdir(analysis_output) if f.endswith("_report.json")]
     
     if not report_files:
-        print("❌ No forensic reports found. Run forensic_pipeline.py first.")
+        print("[FAILURE] No forensic reports found. Run forensic_pipeline.py first.")
         return None
     
     latest_report = sorted(report_files)[-1]
     report_path = os.path.join(analysis_output, latest_report)
     
-    print(f"📂 Loading report: {latest_report}")
+    print(f"[INFO] Loading report: {latest_report}")
     
     with open(report_path) as f:
         report = json.load(f)
@@ -53,9 +53,9 @@ def demo_basic_usage():
     analysis_id = latest_report.replace("_report.json", "")
     
     # Index the report
-    print("🔄 Indexing forensic report...")
+    print("[*] Indexing forensic report...")
     collection_name = vectorize_and_store(analysis_id, report)
-    print(f"✅ Indexed as collection: {collection_name}")
+    print(f"[SUCCESS] Indexed as collection: {collection_name}")
     
     return collection_name
 
@@ -70,16 +70,16 @@ def demo_llm_enhanced(collection_name):
     api_key = os.environ.get("OPENAI_API_KEY")
     
     if not api_key:
-        print("\n⚠️  OpenAI API key not found!")
+        print("\n[WARNING] OpenAI API key not found!")
         print("Set it with: export OPENAI_API_KEY='sk-...'")
         print("Or for testing with local Ollama:")
         print("  configure_llm(base_url='http://localhost:11434/v1', model='llama3')")
         return
     
     # Configure LLM
-    print("\n🤖 Configuring LLM (gpt-4o-mini)...")
+    print("\n[CONFIG] Configuring LLM (gpt-4o-mini)...")
     configure_llm(model="gpt-4o-mini")
-    print("✅ LLM configured successfully")
+    print("[SUCCESS] LLM configured successfully")
     
     # Test queries
     queries = [
@@ -107,16 +107,16 @@ def demo_llm_enhanced(collection_name):
         )
         
         # Display results
-        print(f"\n📝 Answer:")
+        print(f"\n[ANSWER]:")
         print(answer)
         
-        print(f"\n📊 Metadata:")
+        print(f"\n[METADATA]:")
         if metadata['rewritten_query']:
-            print(f"  ├─ Original: {metadata['original_query']}")
-            print(f"  ├─ Rewritten: {metadata['rewritten_query']}")
-        print(f"  ├─ Chunks retrieved: {metadata['num_chunks_retrieved']}")
-        print(f"  ├─ LLM used: {metadata['llm_used']}")
-        print(f"  └─ Answer verified: {metadata['verified']}")
+            print(f"  +- Original: {metadata['original_query']}")
+            print(f"  +- Rewritten: {metadata['rewritten_query']}")
+        print(f"  +- Chunks retrieved: {metadata['num_chunks_retrieved']}")
+        print(f"  +- LLM used: {metadata['llm_used']}")
+        print(f"  +- Answer verified: {metadata['verified']}")
     
     print("\n" + "="*70)
 
@@ -134,29 +134,29 @@ def demo_layer_by_layer(collection_name):
     # Layer 1: Query Rewriting
     print("\n[Layer 1] Query Rewriting...")
     rewritten = rewrite_query(query)
-    print(f"✓ Rewritten: {rewritten}")
+    print(f"[SUCCESS] Rewritten: {rewritten}")
     
     # Retrieval
     print("\n[Retrieval] Hybrid search + compression...")
     chunks = retrieve_context(collection_name, rewritten, top_k=5)
-    print(f"✓ Retrieved {len(chunks)} chunks")
+    print(f"[SUCCESS] Retrieved {len(chunks)} chunks")
     
     # Layer 2: LLM Reasoning
     print("\n[Layer 2] LLM Reasoning...")
     answer = generate_llm_answer(query, chunks)
-    print(f"✓ Generated answer ({len(answer)} chars)")
+    print(f"[SUCCESS] Generated answer ({len(answer)} chars)")
     print(f"\nAnswer (unverified):\n{answer}")
     
     # Layer 3: Verification
     print("\n[Layer 3] Answer Verification...")
     verified = verify_answer(answer, query, chunks)
-    print(f"✓ Verification complete")
+    print(f"[SUCCESS] Verification complete")
     
     if verified != answer:
-        print("\n⚠️  Verification made corrections!")
+        print("\n[WARNING] Verification made corrections!")
         print(f"\nFinal Answer (verified):\n{verified}")
     else:
-        print("\n✅ Answer passed verification")
+        print("\n[SUCCESS] Answer passed verification")
 
 
 def demo_comparison():
@@ -205,7 +205,7 @@ def main():
     # demo_layer_by_layer(collection_name)
     
     print("\n" + "="*70)
-    print("✅ Demo Complete!")
+    print("[SUCCESS] Demo Complete!")
     print("="*70)
     print("\n📚 Next Steps:")
     print("  1. Set OPENAI_API_KEY environment variable")
