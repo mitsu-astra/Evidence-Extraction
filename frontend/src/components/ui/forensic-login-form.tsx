@@ -34,7 +34,8 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
     setLoggingIn(true)
     setError(null)
     try {
-      const verifyResponse = await fetch('http://localhost:5001/api/auth/verify', {
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
+      const verifyResponse = await fetch(`${apiBaseUrl}/api/auth/verify`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ uid: uid.toUpperCase(), password }),
@@ -45,7 +46,7 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
         setLoggingIn(false)
         return
       }
-      const userResponse = await fetch(`http://localhost:5001/api/auth/user/${uid.toUpperCase()}`)
+      const userResponse = await fetch(`${apiBaseUrl}/api/auth/user/${uid.toUpperCase()}`)
       const userData = await userResponse.json()
       if (!userData.success) {
         setError("Failed to fetch user data")
@@ -53,7 +54,7 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
         return
       }
       await signIn(userData.email, password)
-      await fetch('http://localhost:5001/api/auth/login', {
+      await fetch(`${apiBaseUrl}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -78,7 +79,8 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
     setError(null)
     setPasswordSent(false)
     try {
-      const response = await fetch('http://localhost:5001/api/auth/login', {
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
+      const response = await fetch(`${apiBaseUrl}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ uid: uid.toUpperCase() }),
@@ -112,7 +114,8 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
     setFindUidError(null)
     setFindUidMessage(null)
     try {
-      const response = await fetch('http://localhost:5001/api/auth/find-uid', {
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
+      const response = await fetch(`${apiBaseUrl}/api/auth/find-uid`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: findUidEmail.toLowerCase() }),

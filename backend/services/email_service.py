@@ -34,6 +34,7 @@ def send_credentials_email(
     SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
     SENDER_EMAIL = os.getenv("SENDER_EMAIL", "")
     SENDER_PASSWORD = os.getenv("SENDER_PASSWORD", "")
+    FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
     
     if not SENDER_EMAIL or not SENDER_PASSWORD:
         return {
@@ -98,7 +99,7 @@ def send_credentials_email(
                 </div>
                 
                 <p style="font-size: 14px; line-height: 1.6; text-align: center; margin-top: 30px;">
-                    <a href="http://localhost:5173/login" 
+                    <a href="{FRONTEND_URL}/login" 
                        style="background-color: #b7410e; color: #fff; padding: 12px 30px; text-decoration: none; border-radius: 4px; display: inline-block; font-weight: bold; letter-spacing: 1px;">
                         LOGIN NOW →
                     </a>
@@ -139,7 +140,7 @@ def send_credentials_email(
     💡 Use your UID to login and retrieve new passwords each day.
     🔒 Never share your UID with anyone.
     
-    Login at: http://localhost:5173/login
+    Login at: {FRONTEND_URL}/login
     
     ---
     Forensic Analysis Portal v2.1

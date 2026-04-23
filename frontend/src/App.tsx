@@ -147,7 +147,8 @@ function AnalysisPage() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await fetch('http://localhost:5001/api/status');
+        const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
+        const res = await fetch(`${apiBaseUrl}/api/status`);
         if (!res.ok) return;
         const data = await res.json();
         if (data.status === 'completed' && data.results) {
@@ -262,7 +263,8 @@ function ReportDownloadButtons() {
   const handleDownload = async (format: 'pdf' | 'docx') => {
     setIsDownloading(true);
     try {
-      const response = await fetch(`http://localhost:5001/api/export/${format}`);
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
+      const response = await fetch(`${apiBaseUrl}/api/export/${format}`);
       if (!response.ok) throw new Error('Download failed');
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);

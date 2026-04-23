@@ -33,7 +33,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     
     if (savedEmail && savedUid) {
       // Verify session is still valid with backend
-      fetch('http://localhost:5001/api/auth/me', {
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
+      fetch(`${apiBaseUrl}/api/auth/me`, {
         credentials: 'include' // Send session cookies
       })
         .then(res => res.json())

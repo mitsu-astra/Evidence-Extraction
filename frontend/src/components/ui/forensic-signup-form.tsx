@@ -37,7 +37,8 @@ export default function KmitSignupForm({ onComplete }: KmitSignupFormProps) {
 
     try {
       // Register with KMIT backend
-      const response = await fetch('http://localhost:5001/api/auth/signup', {
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
+      const response = await fetch(`${apiBaseUrl}/api/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
