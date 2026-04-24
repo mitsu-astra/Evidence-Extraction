@@ -74,6 +74,7 @@ class AdvancedForensicAnalyzer:
         self.file_extension_stats = defaultdict(int)
         self.suspicious_extensions = SUSPICIOUS_EXTENSIONS
         self.encryption_signatures = ENCRYPTION_SIGNATURES
+        self.encrypted_items = []
         self.network_artifacts = []
         self.llm_available = False
 
@@ -396,32 +397,39 @@ class AdvancedForensicAnalyzer:
                     file_name = name_bytes.decode('utf-8', errors='ignore')
                     full_path = f"{dir_path}{file_name}"
 
-                    # Check allocation status
+                    # Check allocation status from directory entry flags.
                     is_deleted = not bool(entry.info.name.flags & pytsk3.TSK_FS_NAME_FLAG_ALLOC)
-                    if is_deleted:
-                        self.deleted_files_count += 1
 
-                    # Get inode metadata
-                    if not hasattr(entry.info, 'meta') or entry.info.meta is None:
+                    # Build metadata as robustly as possible. Some deleted entries
+                    # may not expose full meta; keep them if we can still identify an inode.
+                    meta = entry.info.meta if hasattr(entry.info, 'meta') else None
+                    inode = None
+                    if meta is not None and hasattr(meta, 'addr'):
+                        inode = meta.addr
+                    elif hasattr(entry.info.name, 'meta_addr'):
+                        inode = entry.info.name.meta_addr
+
+                    if inode is None or inode < 0:
                         continue
-
-                    inode = entry.info.meta.addr
-                    meta = entry.info.meta
 
                     file_meta = {
                         'name': file_name,
                         'path': full_path,
-                        'size': meta.size if hasattr(meta, 'size') else 0,
+                        'size': meta.size if (meta is not None and hasattr(meta, 'size')) else 0,
                         'inode': inode,
-                        'creation_time': self.convert_timestamp(meta.crtime if hasattr(meta, 'crtime') else 0),
-                        'modification_time': self.convert_timestamp(meta.mtime if hasattr(meta, 'mtime') else 0),
-                        'access_time': self.convert_timestamp(meta.atime if hasattr(meta, 'atime') else 0),
+                        'creation_time': self.convert_timestamp(meta.crtime if (meta is not None and hasattr(meta, 'crtime')) else 0),
+                        'modification_time': self.convert_timestamp(meta.mtime if (meta is not None and hasattr(meta, 'mtime')) else 0),
+                        'access_time': self.convert_timestamp(meta.atime if (meta is not None and hasattr(meta, 'atime')) else 0),
                         'is_deleted': is_deleted,
-                        'is_directory': bool(meta.type == pytsk3.TSK_FS_META_TYPE_DIR),
+                        'is_directory': bool(meta is not None and meta.type == pytsk3.TSK_FS_META_TYPE_DIR),
                     }
 
-                    unique_key = f"{inode}_{file_name}"
+                    # Include full path and allocation state to avoid overwriting deleted
+                    # entries when a file is re-created with the same inode/name.
+                    unique_key = f"{inode}_{full_path}_{'del' if is_deleted else 'act'}"
                     self.files_metadata[unique_key] = file_meta
+                    if is_deleted:
+                        self.deleted_files_count += 1
                     self._scan_stats['files_scanned'] += 1
 
                     # Progress reporting every 500 files
@@ -478,6 +486,7 @@ class AdvancedForensicAnalyzer:
             files_processed = 0
             files_hashed = 0
             MAX_HASH_SIZE = 10485760  # Only hash files < 10MB for performance
+            inode_hash_cache: Dict[int, str] = {}
 
             for unique_key, file_meta in self.files_metadata.items():
                 files_processed += 1
@@ -498,18 +507,28 @@ class AdvancedForensicAnalyzer:
                         file_size = file_meta['size']
                         is_directory = file_meta.get('is_directory', False)
 
+                        # Reuse hash for duplicate inode entries (e.g., hardlinks or
+                        # deleted/active aliases) to avoid repeated disk reads.
+                        if inode in inode_hash_cache:
+                            self.file_hashes[unique_key] = inode_hash_cache[inode]
+                            continue
+
                         # Directories and empty files get a metadata hash
                         if is_directory or file_size == 0:
-                            self.file_hashes[unique_key] = hashlib.sha256(
+                            digest = hashlib.sha256(
                                 f"dir:{file_meta['path']}".encode()
                             ).hexdigest()[:16]
+                            self.file_hashes[unique_key] = digest
+                            inode_hash_cache[inode] = digest
                             continue
 
                         # Skip large files (> 10MB) for performance
                         if file_size > MAX_HASH_SIZE:
-                            self.file_hashes[unique_key] = hashlib.sha256(
+                            digest = hashlib.sha256(
                                 f"large:{file_meta['path']}:{file_size}".encode()
                             ).hexdigest()[:16]
+                            self.file_hashes[unique_key] = digest
+                            inode_hash_cache[inode] = digest
                             continue
 
                         # Hash regular files using pytsk3's read_random method
@@ -530,7 +549,9 @@ class AdvancedForensicAnalyzer:
                                 # If read fails, use partial hash
                                 break
 
-                        self.file_hashes[unique_key] = hash_obj.hexdigest()[:16]
+                        digest = hash_obj.hexdigest()[:16]
+                        self.file_hashes[unique_key] = digest
+                        inode_hash_cache[inode] = digest
                         files_hashed += 1
 
                     except Exception as e:
@@ -545,19 +566,141 @@ class AdvancedForensicAnalyzer:
             print(f"[-] Error computing hashes: {str(e)}")
             traceback.print_exc()
             return False
-    
+
+    def extract_file_content(self, inode: int, max_bytes: int = 1048576) -> Optional[Dict[str, Any]]:
+        """
+        Extract file content from disk image by inode (works for both deleted and active files).
+
+        Args:
+            inode: Inode number of the file
+            max_bytes: Maximum bytes to extract (default 1MB)
+
+        Returns:
+            Dict with file content and metadata, or None if extraction fails
+        """
+        if self.use_demo:
+            return {
+                'content': 'Demo mode - actual file content not available',
+                'size': 13,
+                'inode': inode,
+                'is_text': True,
+                'preview': True,
+                'error': None
+            }
+
+        try:
+            # Open the file by inode
+            inode_obj = self.filesystem.open_meta(inode)
+            file_size = inode_obj.info.meta.size if hasattr(inode_obj.info.meta, 'size') else 0
+
+            if file_size == 0:
+                return {
+                    'content': '[Empty file]',
+                    'size': 0,
+                    'inode': inode,
+                    'is_text': True,
+                    'preview': True,
+                    'error': None
+                }
+
+            # Limit read size
+            read_size = min(file_size, max_bytes)
+
+            # Read file content
+            try:
+                data = inode_obj.read_random(0, read_size)
+            except Exception as read_err:
+                return {
+                    'content': f'[Error reading file: {str(read_err)}]',
+                    'size': file_size,
+                    'inode': inode,
+                    'is_text': False,
+                    'preview': False,
+                    'error': str(read_err),
+                    'truncated': True
+                }
+
+            # Determine if content is text or binary
+            is_text = self._is_text_content(data)
+
+            # Process content
+            if is_text:
+                try:
+                    content = data.decode('utf-8', errors='replace')
+                except:
+                    # Fallback to latin-1
+                    content = data.decode('latin-1', errors='replace')
+            else:
+                # For binary files, show hex dump
+                content = self._create_hex_dump(data)
+
+            return {
+                'content': content,
+                'size': file_size,
+                'read_bytes': read_size,
+                'inode': inode,
+                'is_text': is_text,
+                'preview': read_size < file_size,  # True if truncated
+                'truncated': read_size < file_size,
+                'error': None
+            }
+
+        except Exception as e:
+            return {
+                'content': None,
+                'size': 0,
+                'inode': inode,
+                'is_text': False,
+                'preview': False,
+                'error': str(e),
+                'truncated': False
+            }
+
+    def _is_text_content(self, data: bytes, sample_size: int = 8192) -> bool:
+        """Determine if data is text or binary."""
+        if not data:
+            return True
+
+        # Check first sample_size bytes
+        sample = data[:sample_size]
+
+        # Count non-text bytes
+        text_chars = sum(1 for byte in sample if 32 <= byte <= 126 or byte in (9, 10, 13))
+        non_text_chars = len(sample) - text_chars
+
+        # If >70% is text/whitespace, consider it text
+        text_ratio = text_chars / len(sample) if sample else 0
+        return text_ratio > 0.7
+
+    def _create_hex_dump(self, data: bytes, bytes_per_line: int = 16) -> str:
+        """Create a hex dump representation of binary data."""
+        lines = []
+        for i in range(0, len(data), bytes_per_line):
+            chunk = data[i:i + bytes_per_line]
+            hex_str = ' '.join(f'{b:02x}' for b in chunk)
+            ascii_str = ''.join(chr(b) if 32 <= b <= 126 else '.' for b in chunk)
+            lines.append(f'{i:08x}  {hex_str:<{bytes_per_line*3}}  {ascii_str}')
+        return '\n'.join(lines)
+
+    def get_file_by_inode(self, inode: int) -> Optional[Dict[str, Any]]:
+        """Find file metadata by inode number."""
+        for unique_key, file_meta in self.files_metadata.items():
+            if file_meta['inode'] == inode:
+                return file_meta
+        return None
+
     def detect_encryption(self) -> List[Dict[str, Any]]:
         """Detect encrypted volumes and files."""
         print(f"\n[*] Scanning for encryption signatures...")
-        
+
         encrypted_items = []
-        
+
         # Check file extensions associated with encryption
         encryption_extensions = ['.dmg', '.img', '.iso', '.bin', '.enc', '.gpg', '.pgp', '.7z', '.zip', '.rar']
-        
+
         for unique_key, file_meta in self.files_metadata.items():
             file_name = file_meta['name'].lower()
-            
+
             # Check for encryption file extensions
             for ext in encryption_extensions:
                 if file_name.endswith(ext):
@@ -569,18 +712,19 @@ class AdvancedForensicAnalyzer:
                         'modified': file_meta['modification_time']
                     })
                     break
-        
+
         if encrypted_items:
             print(f"[+] Found {len(encrypted_items)} potential encrypted items")
         else:
             print(f"[+] No obvious encrypted items detected")
-        
+
+        self.encrypted_items = encrypted_items
         return encrypted_items
     
     def detect_network_artifacts(self) -> List[Dict[str, Any]]:
         """Detect network-related artifacts."""
         print(f"\n[*] Scanning for network artifacts...")
-        
+
         artifacts = []
         network_paths = [
             '/Windows/System32/drivers/etc/hosts',
@@ -591,10 +735,10 @@ class AdvancedForensicAnalyzer:
             '/var/log/apache2',
             '/var/log/nginx',
         ]
-        
+
         for unique_key, file_meta in self.files_metadata.items():
             path = file_meta['path'].lower()
-            
+
             # Check if file matches network artifact patterns
             if any(pattern.lower() in path for pattern in network_paths):
                 artifacts.append({
@@ -604,7 +748,7 @@ class AdvancedForensicAnalyzer:
                     'size': file_meta['size'],
                     'modified': file_meta['modification_time']
                 })
-        
+
         self.network_artifacts = artifacts
         print(f"[+] Found {len(artifacts)} network artifacts")
         return artifacts
@@ -620,6 +764,8 @@ class AdvancedForensicAnalyzer:
                 if any(f['name'].lower().endswith(ext) for ext in self.suspicious_extensions)
             ]
             
+            encrypted_items = self.encrypted_items if self.encrypted_items else self.detect_encryption()
+
             export_data = {
                 'forensic_report': {
                     'image_path': self.image_path,
@@ -630,13 +776,13 @@ class AdvancedForensicAnalyzer:
                         'total_files': len(self.files_metadata),
                         'total_deleted_files': self.deleted_files_count,
                         'suspicious_files_count': len(suspicious_files),
-                        'encrypted_items_count': len(self.detect_encryption()),
+                        'encrypted_items_count': len(encrypted_items),
                         'network_artifacts_count': len(self.network_artifacts),
                     },
                     'file_extension_statistics': dict(self.file_extension_stats),
                     'files': self.files_metadata,
                     'file_hashes': self.file_hashes,
-                    'encrypted_items': self.detect_encryption(),
+                    'encrypted_items': encrypted_items,
                     'network_artifacts': self.network_artifacts,
                     'timeline_events': self.timeline_events[:100],  # Top 100 events
                 }
@@ -866,29 +1012,18 @@ class AdvancedForensicAnalyzer:
             summary += "=" * 80 + "\n"
             summary += "END OF REPORT\n"
             summary += "=" * 80 + "\n"
-            
-            # Add LLM analysis if available
+
+            # Don't call LLM in generate_summary_report to avoid timeout delays
+            # LLM analysis (if needed) should be called separately/async
             if self.llm_available:
                 summary += "\n[LLM-ASSISTED ANALYSIS]\n"
                 summary += "-" * 80 + "\n"
-                
-                llm_prompt = f"""
-                Analyze this forensic data and provide insights:
-                - {file_summary['total_files']} total files
-                - {file_summary['total_deleted_files']} deleted files
-                - {len(suspicious_files)} suspicious files
-                - {len(encrypted)} encrypted items
-                - {len(artifacts)} network artifacts
-                
-                Provide a brief forensic assessment including potential threats.
-                """
-                
-                llm_response = self.call_local_llm(llm_prompt)
-                summary += llm_response + "\n"
-            
+                summary += "Note: LLM analysis is available but skipped during standard analysis.\n"
+                summary += "Use the RAG chat interface for detailed forensic insights.\n"
+
             with open(output_path, 'w', encoding='utf-8') as f:
                 f.write(summary)
-            
+
             print(f"[+] Comprehensive summary saved to: {output_path}")
             return True
         except Exception as e:
@@ -911,11 +1046,15 @@ class AdvancedForensicAnalyzer:
             return False
         if not self.recursively_scan_files():
             return False
-        
-        # Compute hashes
-        if not self.compute_file_hashes():
-            return False
-        
+
+        # Skip hash computation in demo mode for speed
+        if not self.use_demo:
+            print(f"\n[*] Computing file hashes...")
+            if not self.compute_file_hashes():
+                return False
+        else:
+            print(f"\n[*] Demo mode: skipping hash computation for speed")
+
         # Detect encryption
         self.detect_encryption()
         

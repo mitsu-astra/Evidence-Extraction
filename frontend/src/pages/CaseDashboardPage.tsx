@@ -61,6 +61,7 @@ const CaseDashboardPage: React.FC = () => {
       evidenceCount={state?.evidenceCount || 0}
       analysisDate={state?.analysisDate || new Date().toISOString()}
       results={state?.results}
+      fromHistory={Boolean(state?.fromHistory)}
     />
   );
 };

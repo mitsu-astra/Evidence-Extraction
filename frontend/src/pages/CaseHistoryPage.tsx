@@ -138,7 +138,7 @@ const CaseHistoryPage: React.FC = () => {
                   </div>
                   <button
                     onClick={() => navigate(`/case/${c.case_id}/dashboard`, { 
-                      state: { caseNumber: c.case_number, analysisDate: c.created_at } 
+                      state: { caseNumber: c.case_number, analysisDate: c.created_at, fromHistory: true } 
                     })}
                     className="px-6 py-2 bg-black border border-red-900/50 hover:border-red-500 hover:bg-red-900/20 text-white rounded-lg text-sm transition-all whitespace-nowrap"
                   >

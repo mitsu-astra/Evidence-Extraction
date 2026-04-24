@@ -12,6 +12,7 @@ import os
 import json
 import threading
 import uuid
+import hashlib
 from datetime import datetime
 from pathlib import Path
 import sys
@@ -77,6 +78,245 @@ analysis_status = {
 # In-memory RAG chat sessions (per backend process).
 # Key: chat_id, Value: list of turns [{role, content}, ...]
 rag_chat_sessions = {}
+
+# Cache carved previews to avoid re-scanning the image repeatedly.
+carve_cache = {}
+# Cache signature span indexes per image/signature.
+carve_span_cache = {}
+# Cache analyzer instances by analysis ID for on-demand inode extraction.
+analysis_analyzer_cache = {}
+
+# Signature map for common file families (best-effort carving fallback).
+FILE_SIGNATURES = {
+    '.jpg': (b'\xff\xd8\xff', b'\xff\xd9'),
+    '.jpeg': (b'\xff\xd8\xff', b'\xff\xd9'),
+    '.png': (b'\x89PNG\r\n\x1a\n', b'IEND\xaeB`\x82'),
+    '.gif': (b'GIF8', b'\x00;'),
+    '.bmp': (b'BM', None),
+    '.pdf': (b'%PDF-', b'%%EOF'),
+    '.zip': (b'PK\x03\x04', b'PK\x05\x06'),
+    '.docx': (b'PK\x03\x04', b'PK\x05\x06'),
+    '.xlsx': (b'PK\x03\x04', b'PK\x05\x06'),
+    '.pptx': (b'PK\x03\x04', b'PK\x05\x06'),
+    '.mp4': (b'\x00\x00\x00', b'moov'),
+    '.mp3': (b'ID3', None),
+    '.wav': (b'RIFF', b'WAVE'),
+    '.exe': (b'MZ', None),
+    '.dll': (b'MZ', None),
+    '.txt': (None, None),
+}
+
+
+def _is_text_bytes(data):
+    if not data:
+        return True
+    sample = data[:8192]
+    text_chars = sum(1 for b in sample if 32 <= b <= 126 or b in (9, 10, 13))
+    return (text_chars / len(sample)) > 0.7
+
+
+def _hex_dump(data, bytes_per_line=16):
+    lines = []
+    for i in range(0, len(data), bytes_per_line):
+        chunk = data[i:i + bytes_per_line]
+        hex_str = ' '.join(f'{b:02x}' for b in chunk)
+        ascii_str = ''.join(chr(b) if 32 <= b <= 126 else '.' for b in chunk)
+        lines.append(f'{i:08x}  {hex_str:<{bytes_per_line*3}}  {ascii_str}')
+    return '\n'.join(lines)
+
+
+def _build_signature_spans(image_path, start_sig, end_sig, max_candidates=256, max_file_bytes=32 * 1024 * 1024):
+    """Find candidate spans for a signature pair across the whole image."""
+    starts = []
+    chunk_size = 1024 * 1024
+    overlap = max(len(start_sig or b''), len(end_sig or b''), 32)
+
+    with open(image_path, 'rb') as f:
+        prev = b''
+        absolute_offset = 0
+        done = False
+        while not done:
+            chunk = f.read(chunk_size)
+            if not chunk:
+                break
+
+            buf = prev + chunk
+            base_offset = absolute_offset - len(prev)
+
+            pos = 0
+            while True:
+                idx = buf.find(start_sig, pos)
+                if idx == -1:
+                    break
+                abs_start = base_offset + idx
+                if abs_start >= 0 and (not starts or abs_start != starts[-1]):
+                    starts.append(abs_start)
+                    if len(starts) >= max_candidates:
+                        done = True
+                        break
+                pos = idx + 1
+
+            prev = buf[-overlap:] if len(buf) > overlap else buf
+            absolute_offset += len(chunk)
+
+    if not starts:
+        return []
+
+    spans = []
+    file_size = os.path.getsize(image_path)
+    with open(image_path, 'rb') as f:
+        for start in starts:
+            f.seek(start)
+            raw = f.read(max_file_bytes)
+            if not raw:
+                continue
+            if end_sig:
+                end_idx = raw.find(end_sig, len(start_sig or b''))
+                if end_idx != -1:
+                    end = start + end_idx + len(end_sig)
+                else:
+                    # Keep partial candidate when footer is missing (fragmented/overwritten).
+                    end = start + len(raw)
+            else:
+                end = start + len(raw)
+            end = min(end, file_size)
+            if end > start:
+                spans.append((start, end))
+
+    return spans
+
+
+def _get_cached_spans(image_path, signature_key, start_sig, end_sig):
+    cache_key = f"{image_path}|{signature_key}"
+    if cache_key in carve_span_cache:
+        return carve_span_cache[cache_key]
+    spans = _build_signature_spans(image_path, start_sig, end_sig)
+    carve_span_cache[cache_key] = spans
+    return spans
+
+
+def _select_span(spans, file_name, file_path, expected_size):
+    if not spans:
+        return None
+
+    if expected_size and expected_size > 0:
+        return min(spans, key=lambda span: abs((span[1] - span[0]) - expected_size))
+
+    seed = (file_path or file_name or 'unknown').encode('utf-8', errors='ignore')
+    digest = hashlib.sha1(seed).hexdigest()
+    idx = int(digest, 16) % len(spans)
+    return spans[idx]
+
+
+def _carve_deleted_entry_content(image_path, file_name, file_path, max_bytes, expected_size=0):
+    """Best-effort carving fallback for entries without a usable inode."""
+    ext = Path(file_name or file_path or '').suffix.lower()
+    start_sig, end_sig = FILE_SIGNATURES.get(ext, (None, None))
+
+    spans = []
+    signature_used = ext if start_sig else 'generic'
+
+    if start_sig:
+        spans = _get_cached_spans(image_path, ext, start_sig, end_sig)
+    else:
+        # Unknown extension: try all known signatures and merge candidate spans.
+        merged = []
+        for sig_ext, (sig_start, sig_end) in FILE_SIGNATURES.items():
+            if not sig_start:
+                continue
+            merged.extend(_get_cached_spans(image_path, sig_ext, sig_start, sig_end))
+        # De-duplicate and keep deterministic order.
+        spans = sorted(set(merged), key=lambda x: (x[0], x[1]))[:512]
+
+    selected_span = _select_span(spans, file_name, file_path, expected_size)
+    if not selected_span:
+        return {
+            'content': None,
+            'size': 0,
+            'read_bytes': 0,
+            'is_text': False,
+            'preview': False,
+            'truncated': False,
+            'error': f'Unable to carve content for {file_name or file_path}. Data may be overwritten or fragmented.',
+            'recovered_via': 'carving-fallback',
+            'carving_candidates': 0,
+        }
+
+    start, end = selected_span
+    total_size = max(0, end - start)
+    read_size = min(total_size, max_bytes)
+
+    with open(image_path, 'rb') as f:
+        f.seek(start)
+        data = f.read(read_size)
+
+    is_text = _is_text_bytes(data)
+    return {
+        'content': data.decode('utf-8', errors='replace') if is_text else _hex_dump(data),
+        'size': total_size,
+        'read_bytes': read_size,
+        'is_text': is_text,
+        'preview': read_size < total_size,
+        'truncated': read_size < total_size,
+        'error': None,
+        'recovered_via': f'carving-fallback({signature_used})',
+        'carving_candidates': len(spans),
+    }
+
+
+def _resolve_image_path_for_results(results_obj):
+    """Resolve usable image path from results, including fallback lookup in uploads."""
+    candidates = []
+    if results_obj.get('image_path'):
+        candidates.append(results_obj.get('image_path'))
+
+    report_image_path = ((results_obj.get('data') or {}).get('forensic_report') or {}).get('image_path')
+    if report_image_path:
+        candidates.append(report_image_path)
+
+    for candidate in candidates:
+        if candidate and os.path.exists(candidate):
+            return candidate
+
+    # Fallback: locate by basename in uploads directory.
+    for candidate in candidates:
+        if not candidate:
+            continue
+        base = os.path.basename(candidate)
+        if not base:
+            continue
+        direct = os.path.join(UPLOAD_FOLDER, base)
+        if os.path.exists(direct):
+            return direct
+
+        # Try best-effort recursive lookup by exact basename.
+        for root, _dirs, files in os.walk(UPLOAD_FOLDER):
+            if base in files:
+                return os.path.join(root, base)
+
+    return None
+
+
+def _get_or_create_analyzer(analysis_id, source_results):
+    """Get analyzer for requested analysis; lazily open image+filesystem if needed."""
+    if analysis_id in analysis_analyzer_cache:
+        return analysis_analyzer_cache[analysis_id]
+
+    image_path = _resolve_image_path_for_results(source_results)
+    if not image_path:
+        return None
+
+    use_demo = not (HAS_PYTSK3 and HAS_PYEWF)
+    analyzer = AdvancedForensicAnalyzer(image_path, use_demo=use_demo)
+    if not analyzer.open_disk_image():
+        return None
+    if not analyzer.detect_partitions():
+        return None
+    if not analyzer.open_filesystem():
+        return None
+
+    analysis_analyzer_cache[analysis_id] = analyzer
+    return analyzer
 
 def allowed_file(filename):
     """Check if file extension is allowed."""
@@ -233,8 +473,12 @@ def run_forensic_analysis(image_path, analysis_id, case_id=None, user_id=None):
             'data': json_data,
             'rag_collection': analysis_status['rag_collection'],
             'demo_mode': use_demo,
-            'demo_warning': analysis_status.get('demo_warning') if use_demo else None
+            'demo_warning': analysis_status.get('demo_warning') if use_demo else None,
+            'files': json_data.get('forensic_report', {}).get('files', {})
         }
+
+        # Store analyzer object for file content extraction
+        analysis_status['analyzer'] = analyzer
         
         # Save to Supabase if configured
         if supabase_client.is_configured():
@@ -1003,7 +1247,19 @@ def index():
 @app.route('/api/status')
 def get_status():
     """Get current analysis status."""
-    return jsonify(analysis_status)
+    global analysis_status
+    # Return status WITHOUT the analyzer object (keep it in memory for extraction endpoints)
+    return jsonify({
+        'current': analysis_status['current'],
+        'progress': analysis_status['progress'],
+        'status': analysis_status['status'],
+        'message': analysis_status['message'],
+        'errors': analysis_status['errors'],
+        'rag_collection': analysis_status.get('rag_collection'),
+        'demo_mode': analysis_status.get('demo_mode'),
+        'demo_warning': analysis_status.get('demo_warning'),
+        # Note: 'analyzer' and 'results' are excluded to avoid serialization issues
+    })
 
 @app.route('/api/upload', methods=['POST'])
 def upload_file():
@@ -1038,17 +1294,25 @@ def upload_file():
 def get_analysis_status(analysis_id):
     """Get status of a specific analysis."""
     global analysis_status
-    
+
     try:
         # Check if this is the current analysis
         if analysis_status['current'] == analysis_id:
+            # Prepare results without the analyzer object
+            results = None
+            if analysis_status['results']:
+                results = {
+                    k: v for k, v in analysis_status['results'].items()
+                    if k != 'analyzer'  # Exclude non-serializable analyzer object
+                }
+
             return jsonify({
                 'id': analysis_id,
                 'status': analysis_status['status'],
                 'progress': analysis_status['progress'],
                 'message': analysis_status['message'],
                 'errors': analysis_status['errors'],
-                'results': analysis_status['results']
+                'results': results
             })
         else:
             return jsonify({'error': 'Analysis not found'}), 404
@@ -1092,6 +1356,171 @@ def analyze():
         })
         
     except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/api/file/content/<int:inode>', methods=['GET'])
+def get_file_content(inode):
+    """Extract and return file content by inode number."""
+    global analysis_status
+
+    try:
+        requested_analysis_id = request.args.get('analysis_id', default=None, type=str)
+        file_name = request.args.get('file_name', default='', type=str)
+        file_path = request.args.get('file_path', default='', type=str)
+        file_size = request.args.get('file_size', default=0, type=int)
+
+        current_analysis_id = (analysis_status.get('results') or {}).get('analysis_id')
+
+        # Resolve analysis context. For non-current analyses, load report from disk so
+        # carving can still run without requiring a live analyzer object.
+        source_results = analysis_status.get('results')
+        if requested_analysis_id and requested_analysis_id != current_analysis_id:
+            report_path = os.path.join(OUTPUT_FOLDER, f'{requested_analysis_id}_report.json')
+            if not os.path.exists(report_path):
+                return jsonify({'error': f'Analysis report not found: {requested_analysis_id}'}), 404
+            with open(report_path, 'r', encoding='utf-8', errors='ignore') as f:
+                source_results = {
+                    'analysis_id': requested_analysis_id,
+                    'data': json.load(f),
+                }
+
+        if not source_results:
+            return jsonify({'error': 'No analysis results available'}), 400
+
+        analyzer = analysis_status.get('analyzer')
+        active_analysis_id = source_results.get('analysis_id') or current_analysis_id
+        request_analysis_id = requested_analysis_id or active_analysis_id
+
+        max_bytes = request.args.get('max_bytes', default=10485760, type=int)  # Default 10MB
+
+        # Prefer inode-based extraction whenever inode metadata is available.
+        # For non-current analyses, lazily create/cache an analyzer for that analysis.
+        result = None
+        inode_analyzer = None
+        if (
+            inode > 0
+            and request_analysis_id == current_analysis_id
+            and hasattr(analyzer, 'extract_file_content')
+        ):
+            inode_analyzer = analyzer
+            result = inode_analyzer.extract_file_content(inode, max_bytes=max_bytes)
+        elif inode > 0:
+            inode_analyzer = _get_or_create_analyzer(request_analysis_id, source_results)
+            if inode_analyzer and hasattr(inode_analyzer, 'extract_file_content'):
+                result = inode_analyzer.extract_file_content(inode, max_bytes=max_bytes)
+
+        # Fallback: carve content directly from image for inode-missing/invalid records.
+        if not result or result.get('error'):
+            results_obj = source_results or {}
+            image_path = _resolve_image_path_for_results(results_obj)
+
+            if not image_path or not os.path.exists(image_path):
+                return jsonify({'error': 'Image file for carving is not available on server'}), 400
+
+            cache_key = f"{request_analysis_id}|{file_name}|{file_path}|{file_size}|{max_bytes}"
+            if cache_key in carve_cache:
+                result = carve_cache[cache_key]
+            else:
+                result = _carve_deleted_entry_content(
+                    image_path,
+                    file_name,
+                    file_path,
+                    max_bytes,
+                    expected_size=file_size,
+                )
+                carve_cache[cache_key] = result
+
+        if result is None:
+            return jsonify({'error': 'Failed to extract file content'}), 500
+
+        # Get file metadata
+        file_meta = None
+        if inode > 0 and inode_analyzer and hasattr(inode_analyzer, 'get_file_by_inode'):
+            file_meta = inode_analyzer.get_file_by_inode(inode)
+        elif inode > 0 and hasattr(analyzer, 'get_file_by_inode'):
+            file_meta = analyzer.get_file_by_inode(inode)
+
+        if file_meta:
+            result['file_name'] = file_meta['name']
+            result['file_path'] = file_meta['path']
+            result['is_deleted'] = file_meta['is_deleted']
+        else:
+            result['file_name'] = file_name or result.get('file_name') or 'Unknown'
+            result['file_path'] = file_path or result.get('file_path') or 'Unknown'
+            result['is_deleted'] = True
+
+        result['inode'] = inode
+        if 'recovered_via' not in result:
+            result['recovered_via'] = 'inode'
+
+        return jsonify(result)
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/api/files/deleted', methods=['GET'])
+def get_deleted_files():
+    """Get list of deleted files from current or requested analysis."""
+    global analysis_status
+
+    try:
+        requested_analysis_id = request.args.get('analysis_id', default=None, type=str)
+
+        source_results = analysis_status.get('results')
+        if requested_analysis_id:
+            # If the requested analysis is not the currently loaded one, try loading report JSON from disk.
+            current_analysis_id = (analysis_status.get('results') or {}).get('analysis_id')
+            if current_analysis_id != requested_analysis_id:
+                report_path = os.path.join(OUTPUT_FOLDER, f'{requested_analysis_id}_report.json')
+                if not os.path.exists(report_path):
+                    return jsonify({'error': f'Analysis report not found: {requested_analysis_id}'}), 404
+                with open(report_path, 'r', encoding='utf-8', errors='ignore') as f:
+                    source_results = {'analysis_id': requested_analysis_id, 'data': json.load(f)}
+
+        if not source_results:
+            return jsonify({'error': 'No analysis results available'}), 400
+
+        # Handle both shapes: {forensic_report:{...}} and {data:{forensic_report:{...}}}
+        json_data = source_results.get('data', {})
+        forensic_report = json_data.get('forensic_report') or json_data.get('data', {}).get('forensic_report', {})
+        files = forensic_report.get('files', {})
+
+        deleted_files = []
+
+        for f in files.values():
+            if f.get('is_deleted'):
+                inode_val = f.get('inode')
+                try:
+                    inode_num = int(inode_val)
+                except (TypeError, ValueError):
+                    inode_num = 0
+
+                deleted_files.append({
+                    'inode': inode_num,
+                    'name': f.get('name'),
+                    'path': f.get('path'),
+                    'size': f.get('size'),
+                    'modified': f.get('modification_time', 'Unknown'),
+                    'is_deleted': f.get('is_deleted'),
+                    'recoverable': inode_num > 0
+                })
+
+        # Sort recoverable entries first, then by modified time.
+        deleted_files.sort(
+            key=lambda x: (x.get('recoverable', False), x.get('modified', 'Unknown')),
+            reverse=True
+        )
+
+        print(f"[DEBUG] /api/files/deleted - analysis={source_results.get('analysis_id')} found {len(deleted_files)} deleted files")
+        return jsonify({
+            'analysis_id': source_results.get('analysis_id'),
+            'total': len(deleted_files),
+            'files': deleted_files
+        })
+
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
         return jsonify({'error': str(e)}), 500
 
 @app.route('/api/export/<format>', methods=['GET'])
@@ -1280,6 +1709,10 @@ def rag_chat():
         if not collection_name:
             return jsonify({'error': 'No forensic report has been vectorized yet. Please upload and analyze a file first.'}), 400
 
+        # Normalize legacy/plain analysis IDs to current collection naming.
+        if isinstance(collection_name, str) and not collection_name.startswith('forensic_'):
+            collection_name = f"forensic_{collection_name}"
+
         top_k = int(data.get('top_k', 5))  # type: ignore[union-attr]
         use_llm = bool(data.get('use_llm', True))  # type: ignore[union-attr]
         chat_id = (data.get('chat_id') or '').strip()  # type: ignore[union-attr]
@@ -1287,13 +1720,54 @@ def rag_chat():
             chat_id = str(uuid.uuid4())
         chat_history = rag_chat_sessions.get(chat_id, [])
 
-        result = _rag_ask(
-            collection_name,
-            query,
-            top_k=top_k,
-            use_llm=use_llm,
-            chat_history=chat_history,
-        )  # type: ignore[misc]
+        try:
+            result = _rag_ask(
+                collection_name,
+                query,
+                top_k=top_k,
+                use_llm=use_llm,
+                chat_history=chat_history,
+            )  # type: ignore[misc]
+        except Exception as rag_err:
+            err_msg = str(rag_err)
+            missing_collection = ('collection' in err_msg.lower() and 'not found' in err_msg.lower())
+            if not missing_collection:
+                raise
+
+            # Self-heal: rebuild the missing collection from report JSON and retry once.
+            requested_collection = collection_name
+            analysis_id_guess = requested_collection[len('forensic_'):] if requested_collection.startswith('forensic_') else requested_collection
+
+            report_json = None
+            active_results = analysis_status.get('results') or {}
+            active_analysis_id = active_results.get('analysis_id')
+
+            if active_analysis_id == analysis_id_guess and active_results.get('data'):
+                report_json = active_results.get('data')
+            else:
+                report_path = os.path.join(OUTPUT_FOLDER, f'{analysis_id_guess}_report.json')
+                if os.path.exists(report_path):
+                    with open(report_path, 'r', encoding='utf-8', errors='ignore') as f:
+                        report_json = json.load(f)
+
+            if not report_json:
+                raise ValueError(
+                    f"Collection '{requested_collection}' is missing and report JSON could not be found to rebuild it."
+                )
+
+            rebuilt_collection = _vectorize_and_store(analysis_id_guess, report_json)  # type: ignore[misc]
+            analysis_status['rag_collection'] = rebuilt_collection
+            if analysis_status.get('results'):
+                analysis_status['results']['rag_collection'] = rebuilt_collection
+            collection_name = rebuilt_collection
+
+            result = _rag_ask(
+                collection_name,
+                query,
+                top_k=top_k,
+                use_llm=use_llm,
+                chat_history=chat_history,
+            )  # type: ignore[misc]
 
         # Persist compact multi-turn context for follow-up analyst questions.
         chat_history.append({'role': 'user', 'content': query})

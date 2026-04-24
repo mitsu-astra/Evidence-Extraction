@@ -9,6 +9,7 @@ interface CaseDashboardProps {
   evidenceCount: number;
   analysisDate: string;
   results?: any;
+  fromHistory?: boolean;
 }
 
 /**
@@ -22,6 +23,7 @@ const CaseDashboard: React.FC<CaseDashboardProps> = ({
   evidenceCount,
   analysisDate,
   results,
+  fromHistory = false,
 }) => {
   const navigate = useNavigate();
 
@@ -97,11 +99,11 @@ const CaseDashboard: React.FC<CaseDashboardProps> = ({
       <div className="border-b border-gray-800 bg-gray-900/50 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <button
-            onClick={() => navigate('/home')}
+            onClick={() => navigate(fromHistory ? '/history' : '/home')}
             className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Home
+            {fromHistory ? 'Back to View History' : 'Back to Home'}
           </button>
           <div className="flex items-center gap-3">
             <button

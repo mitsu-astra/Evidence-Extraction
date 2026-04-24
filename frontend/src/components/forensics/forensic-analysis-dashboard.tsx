@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import type { AnalysisResultData } from '../../App';
+import Modal from '@/components/ui/Modal';
+import DeletedFileViewer from './DeletedFileViewer';
 
 interface AnalysisResult {
   id: string;
@@ -34,6 +36,7 @@ export const ForensicAnalysisDashboard: React.FC<ForensicAnalysisDashboardProps>
   const [selectedAnalysis, setSelectedAnalysis] = useState<AnalysisResult | null>(null);
   const [isPolling, setIsPolling] = useState(false);
   const [detailedResults, setDetailedResults] = useState<any>(null);
+  const [isDeletedFilesModalOpen, setIsDeletedFilesModalOpen] = useState(false);
 
   // When parent passes a completed analysis result, build the display data
   useEffect(() => {
@@ -224,6 +227,23 @@ export const ForensicAnalysisDashboard: React.FC<ForensicAnalysisDashboardProps>
               <p className="text-red-200">{selectedAnalysis.error || 'Analysis failed'}</p>
             </div>
           )}
+
+          {selectedAnalysis.status === 'completed' && (
+            <div className="mt-6 flex gap-3 flex-wrap">
+              <button
+                onClick={() => setIsDeletedFilesModalOpen(true)}
+                className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg flex items-center gap-2 transition-colors font-semibold"
+                title="View recovered deleted files from disk image"
+              >
+                🔍 Recover Deleted Files
+                {selectedAnalysis.summary?.deletedFiles ? (
+                  <span className="ml-1 bg-orange-800 px-2 py-1 rounded text-xs">
+                    {selectedAnalysis.summary.deletedFiles}
+                  </span>
+                ) : null}
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -263,6 +283,15 @@ export const ForensicAnalysisDashboard: React.FC<ForensicAnalysisDashboardProps>
           <p>No analyses yet. Upload a forensic image to begin.</p>
         </div>
       )}
+
+      <Modal
+        isOpen={isDeletedFilesModalOpen}
+        onClose={() => setIsDeletedFilesModalOpen(false)}
+        title="🔍 Recovered Deleted Files"
+        size="full"
+      >
+        <DeletedFileViewer analysisId={selectedAnalysis?.id} />
+      </Modal>
     </div>
   );
 };
