@@ -8,6 +8,12 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from typing import Optional
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load env variables so that EMAIL options are properly loaded
+env_path = Path(__file__).parent.parent.parent / '.env'
+load_dotenv(dotenv_path=env_path, override=True)
 
 
 def send_credentials_email(

@@ -38,6 +38,13 @@ except ImportError:
 #  PERMANENT TEST CREDENTIALS (Never Expire)
 # ═══════════════════════════════════════════════════════════════════════════
 
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load env variables so that TEST_MODE_ENABLED and EMAIL options are properly loaded
+env_path = Path(__file__).parent.parent.parent / '.env'
+load_dotenv(dotenv_path=env_path, override=True)
+
 # Test mode: Enable permanent test credentials for development/testing
 # These work WITHOUT needing Supabase database setup
 TEST_MODE_ENABLED = os.getenv("TEST_MODE_ENABLED", "true").lower() == "true"
