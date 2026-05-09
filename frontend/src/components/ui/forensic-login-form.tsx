@@ -1,16 +1,25 @@
 import * as React from "react"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { useAuth } from "@/lib/auth-context"
-import { useNavigate } from "react-router-dom"
+import {
+  Mail,
+  Shield,
+  ChevronDown,
+  Fingerprint,
+  Cpu,
+  Lock,
+  KeyRound,
+  UserSearch,
+} from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
 
 interface KmitLoginFormProps {
-  onLogin?: () => void;
+  onLogin?: () => void
+  onSignupClick?: () => void
+  onBackClick?: () => void
 }
 
-export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
+export default function KmitLoginForm({ onLogin, onSignupClick, onBackClick }: KmitLoginFormProps) {
   const { signIn } = useAuth()
-  const navigate = useNavigate()
   const [uid, setUid] = React.useState("")
   const [password, setPassword] = React.useState("")
   const [loggingIn, setLoggingIn] = React.useState(false)
@@ -134,199 +143,233 @@ export default function KmitLoginForm({ onLogin }: KmitLoginFormProps) {
   }
 
   return (
-    <div
-      className="w-full max-w-md mx-auto border rounded-lg overflow-hidden p-8 flex flex-col gap-6"
-      style={{
-        background: 'rgba(10, 10, 10, 0.85)',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
-        backdropFilter: 'blur(12px)',
-        fontFamily: "'Courier Prime', monospace",
-      }}
-    >
-      {/* Header */}
-      <div className="text-center mb-2">
-        <p className="text-xs tracking-[0.25em] uppercase mb-1" style={{ color: 'rgba(255,255,255,0.4)' }}>
-          FORENSIC CORE v2.1
-        </p>
-        <h2 className="text-2xl font-bold tracking-widest uppercase" style={{ color: '#e0e0e0', fontFamily: "'Oswald', sans-serif" }}>
-          LOGIN
-        </h2>
+    <div className="signup-theme min-h-screen w-full flex items-center justify-center p-4 font-sans relative overflow-hidden">
+      <button
+        type="button"
+        onClick={onBackClick}
+        className="fixed top-6 left-6 z-20 flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/15 text-white/60 hover:text-white hover:border-blue-400/40 rounded-lg text-sm font-mono font-semibold transition-all duration-200"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back
+      </button>
+
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-35">
+        <div className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2">
+          <Fingerprint size={400} className="text-white/15" strokeWidth={0.5} />
+        </div>
+        <div className="absolute bottom-1/4 right-1/4 transform translate-x-1/2 translate-y-1/2">
+          <Fingerprint size={350} className="text-white/15" strokeWidth={0.5} />
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <Cpu size={800} className="text-white/10" strokeWidth={0.2} />
+        </div>
       </div>
 
-      <div className="flex flex-col gap-4">
-        {/* Error */}
-        {error && (
-          <div className="p-3 rounded text-sm" style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#ef4444' }}>
-            {error}
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="w-full max-w-[500px] bg-[#0a0a0a]/90 backdrop-blur-xl border border-blue-500/30 rounded-lg overflow-hidden glow-blue z-10"
+      >
+        <div className="flex items-center justify-between px-6 py-4 border-b border-blue-500/20 bg-blue-500/5">
+          <div className="flex items-center gap-3">
+            <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+            <span className="text-sm font-mono font-medium tracking-[0.2em] text-blue-100 uppercase">
+              Agent Access Login
+            </span>
           </div>
-        )}
-
-        {/* Password Sent Success */}
-        {passwordSent && (
-          <div className="p-3 rounded text-sm" style={{ background: 'rgba(34, 197, 94, 0.1)', border: '1px solid rgba(34, 197, 94, 0.3)', color: '#22c55e' }}>
-            <strong>✓ Password sent to your email!</strong><br />
-            <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>Check your inbox and enter it below</span>
-          </div>
-        )}
-
-        {/* UID Input */}
-        <div>
-          <Label htmlFor="uid" className="text-xs tracking-widest uppercase mb-2 block" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            UID
-          </Label>
-          <Input
-            id="uid"
-            type="text"
-            placeholder="FORN123456"
-            value={uid}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUid(e.target.value.toUpperCase())}
-            disabled={loggingIn}
-            style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)', color: '#e0e0e0', borderRadius: '4px' }}
-          />
-        </div>
-
-        {/* Password Input */}
-        <div>
-          <Label htmlFor="password" className="text-xs tracking-widest uppercase mb-2 block" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            PASSWORD
-          </Label>
-          <Input
-            id="password"
-            type="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
-            onKeyPress={(e: React.KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && handleLogin()}
-            disabled={loggingIn}
-            style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)', color: '#e0e0e0', borderRadius: '4px' }}
-          />
-        </div>
-
-        {/* Login Button */}
-        <button
-          className="w-full py-2.5 rounded text-sm font-bold tracking-widest uppercase transition-all duration-200"
-          onClick={handleLogin}
-          disabled={loggingIn || !uid || !password}
-          style={{
-            background: (loggingIn || !uid || !password) ? '#1a7a3a' : '#22c55e',
-            color: (loggingIn || !uid || !password) ? '#fff' : '#000',
-            border: 'none',
-            letterSpacing: '0.15em',
-            opacity: (loggingIn || !uid || !password) ? 0.7 : 1,
-            cursor: (loggingIn || !uid || !password) ? 'not-allowed' : 'pointer',
-          }}
-        >
-          {loggingIn ? 'SIGNING IN...' : 'LOGIN'}
-        </button>
-
-        {/* Divider */}
-        <div className="relative my-2">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t" style={{ borderColor: 'rgba(255,255,255,0.1)' }}></div>
-          </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="px-2" style={{ background: 'rgba(10, 10, 10, 0.85)', color: 'rgba(255,255,255,0.4)' }}>OR</span>
+          <div className="flex items-center gap-2 px-3 py-1 bg-orange-500/10 border border-orange-500/30 rounded">
+            <Shield size={12} className="text-orange-400" />
+            <span className="text-[10px] font-mono font-bold text-orange-400 tracking-tighter uppercase whitespace-nowrap">
+              Security Level: Restricted
+            </span>
           </div>
         </div>
 
-        {/* Request New Password Section */}
-        <div className="p-4 rounded" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)' }}>
-          <p className="text-xs mb-3" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            <strong>Forgot your password?</strong><br />
-            We'll send a generated password to your registered email.
-          </p>
-          <button
-            className="w-full py-2 rounded text-xs font-bold tracking-widest uppercase transition-all duration-200"
-            onClick={handleRequestPassword}
-            disabled={requestingPassword || !uid}
-            style={{
-              background: (requestingPassword || !uid) ? '#6b2509' : '#b7410e',
-              color: '#fff',
-              border: 'none',
-              letterSpacing: '0.15em',
-              opacity: (requestingPassword || !uid) ? 0.7 : 1,
-              cursor: (requestingPassword || !uid) ? 'not-allowed' : 'pointer',
-            }}
-          >
-            {requestingPassword ? 'SENDING...' : 'REQUEST PASSWORD (SENT TO MAIL)'}
-          </button>
-        </div>
+        <div className="p-8 space-y-6">
+          <div className="text-center space-y-1">
+            <h3 className="text-xs font-mono font-semibold text-white/40 tracking-[0.3em] uppercase">
+              Forensic_Core V2.1
+            </h3>
+            <h2 className="text-3xl font-mono font-bold text-white tracking-tight text-glow-blue uppercase">
+              Agent Login
+            </h2>
+          </div>
 
-        {/* ── Find My UID Section ───────────────────────────── */}
-        <div className="rounded overflow-hidden" style={{ border: '1px solid rgba(96,165,250,0.2)' }}>
-          <button
-            className="w-full flex items-center justify-between px-4 py-3 text-xs font-bold tracking-widest uppercase transition-all duration-200"
-            onClick={() => { setShowFindUid(!showFindUid); setFindUidMessage(null); setFindUidError(null) }}
-            style={{
-              background: showFindUid ? 'rgba(96,165,250,0.1)' : 'rgba(255,255,255,0.02)',
-              color: '#60a5fa',
-              border: 'none',
-              cursor: 'pointer',
-              letterSpacing: '0.12em',
-              fontFamily: 'inherit',
-            }}
-          >
-            <span>🔍 Forgot your UID?</span>
-            <span style={{ fontSize: '0.9rem', transition: 'transform 0.2s', transform: showFindUid ? 'rotate(180deg)' : 'rotate(0deg)', display: 'inline-block' }}>▼</span>
-          </button>
-
-          {showFindUid && (
-            <div className="px-4 pb-4 pt-2 flex flex-col gap-3" style={{ background: 'rgba(96,165,250,0.04)' }}>
-              <p className="text-xs" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                Enter your registered <strong style={{ color: 'rgba(255,255,255,0.7)' }}>@kmit.edu.in</strong> email. We'll send your UID to your inbox.
-              </p>
-
-              {findUidMessage && (
-                <div className="p-2 rounded text-xs" style={{ background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', color: '#22c55e' }}>
-                  ✓ {findUidMessage}
-                </div>
-              )}
-              {findUidError && (
-                <div className="p-2 rounded text-xs" style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', color: '#ef4444' }}>
-                  {findUidError}
-                </div>
-              )}
-
-              <Input
-                id="find-uid-email"
-                type="email"
-                placeholder="yourname@kmit.edu.in"
-                value={findUidEmail}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFindUidEmail(e.target.value)}
-                onKeyPress={(e: React.KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && handleFindUid()}
-                disabled={findingUid}
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(96,165,250,0.25)', color: '#e0e0e0', borderRadius: '4px', fontSize: '0.8rem' }}
-              />
-
-              <button
-                className="w-full py-2 rounded text-xs font-bold tracking-widest uppercase transition-all duration-200"
-                onClick={handleFindUid}
-                disabled={findingUid || !findUidEmail}
-                style={{
-                  background: (findingUid || !findUidEmail) ? '#1e3a5f' : '#2563eb',
-                  color: '#fff',
-                  border: 'none',
-                  letterSpacing: '0.12em',
-                  opacity: (findingUid || !findUidEmail) ? 0.7 : 1,
-                  cursor: (findingUid || !findUidEmail) ? 'not-allowed' : 'pointer',
-                  fontFamily: 'inherit',
-                }}
-              >
-                {findingUid ? 'SENDING...' : 'SEND MY UID TO EMAIL'}
-              </button>
+          {error && (
+            <div className="px-4 py-3 rounded border border-red-500/40 bg-red-500/10 text-red-300 text-xs font-mono">
+              {error}
             </div>
           )}
-        </div>
-        {/* ─────────────────────────────────────────────────── */}
 
-        {/* Signup Link */}
-        <div className="text-center pt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
-          <p className="text-xs" style={{ color: 'rgba(255,255,255,0.5)' }}>
-            DON'T HAVE AN ACCOUNT?{' '}
-            <button onClick={() => navigate('/signup')} className="font-bold hover:underline" style={{ color: '#60a5fa' }}>
-              SIGN UP
+          {passwordSent && (
+            <div className="px-4 py-3 rounded border border-green-500/40 bg-green-500/10 text-green-200 text-xs font-mono">
+              <strong>Password sent to your email.</strong> Check inbox/spam and enter it below.
+            </div>
+          )}
+
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <label className="text-[10px] font-mono font-bold text-white/50 tracking-widest uppercase">
+                UID
+              </label>
+              <input
+                id="uid"
+                type="text"
+                placeholder="FORN123456"
+                value={uid}
+                onChange={(e) => setUid(e.target.value.toUpperCase())}
+                disabled={loggingIn}
+                className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-sm font-mono placeholder:text-white/20 focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5 transition-all text-white disabled:opacity-60"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-[10px] font-mono font-bold text-white/50 tracking-widest uppercase">
+                Password
+              </label>
+              <div className="relative group">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/30 group-focus-within:text-blue-400 transition-colors">
+                  <Lock size={18} />
+                </div>
+                <input
+                  id="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+                  disabled={loggingIn}
+                  className="w-full bg-white/5 border border-white/10 rounded pl-12 pr-4 py-3 text-sm font-mono placeholder:text-white/20 focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5 transition-all text-white disabled:opacity-60"
+                />
+              </div>
+            </div>
+          </div>
+
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleLogin}
+            disabled={loggingIn || !uid || !password}
+            className="w-full group relative overflow-hidden rounded bg-orange-600 transition-all duration-300 glow-orange disabled:opacity-70"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-orange-600 opacity-80" />
+            <div className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12" />
+            <div className="absolute inset-0 bg-scanlines opacity-20 pointer-events-none" />
+            <div className="relative h-14 flex items-center justify-center">
+              <span className="text-sm font-mono font-black text-white tracking-[0.25em] uppercase">
+                {loggingIn ? "Signing In..." : "Login"}
+              </span>
+            </div>
+          </motion.button>
+
+          <div className="border-t border-white/10 pt-4 space-y-3">
+            <p className="text-xs font-mono text-white/60">
+              Forgot password? Request a one-time password mail for your UID.
+            </p>
+            <button
+              type="button"
+              onClick={handleRequestPassword}
+              disabled={requestingPassword || !uid}
+              className="w-full h-11 rounded border border-orange-500/40 bg-orange-500/10 text-orange-300 text-xs font-mono font-bold tracking-widest uppercase hover:bg-orange-500/15 transition-colors disabled:opacity-60"
+            >
+              {requestingPassword ? "Sending..." : "Request Password (Mail)"}
             </button>
-          </p>
+          </div>
+
+          <div className="rounded border border-blue-500/25 overflow-hidden">
+            <button
+              type="button"
+              className="w-full flex items-center justify-between px-4 py-3 bg-blue-500/5 text-blue-300 text-xs font-mono font-bold tracking-widest uppercase"
+              onClick={() => {
+                setShowFindUid(!showFindUid)
+                setFindUidMessage(null)
+                setFindUidError(null)
+              }}
+            >
+              <span className="inline-flex items-center gap-2">
+                <UserSearch size={14} />
+                Forgot Your UID?
+              </span>
+              <ChevronDown size={14} className={showFindUid ? "rotate-180 transition-transform" : "transition-transform"} />
+            </button>
+
+            <AnimatePresence>
+              {showFindUid && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="px-4 py-4 bg-blue-500/5 space-y-3"
+                >
+                  <p className="text-xs font-mono text-white/60">
+                    Enter your registered `@kmit.edu.in` email to receive UID.
+                  </p>
+                  {findUidMessage && (
+                    <div className="px-3 py-2 rounded border border-green-500/40 bg-green-500/10 text-green-300 text-xs font-mono">
+                      {findUidMessage}
+                    </div>
+                  )}
+                  {findUidError && (
+                    <div className="px-3 py-2 rounded border border-red-500/40 bg-red-500/10 text-red-300 text-xs font-mono">
+                      {findUidError}
+                    </div>
+                  )}
+                  <div className="relative group">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/30 group-focus-within:text-blue-400 transition-colors">
+                      <Mail size={16} />
+                    </div>
+                    <input
+                      id="find-uid-email"
+                      type="email"
+                      placeholder="yourname@kmit.edu.in"
+                      value={findUidEmail}
+                      onChange={(e) => setFindUidEmail(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && handleFindUid()}
+                      disabled={findingUid}
+                      className="w-full bg-white/5 border border-blue-500/30 rounded pl-11 pr-4 py-2.5 text-sm font-mono placeholder:text-white/20 focus:outline-none focus:border-blue-400/70 transition-all text-white disabled:opacity-60"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleFindUid}
+                    disabled={findingUid || !findUidEmail}
+                    className="w-full h-10 rounded bg-blue-600/80 hover:bg-blue-500 text-white text-xs font-mono font-bold tracking-widest uppercase transition-colors disabled:opacity-60"
+                  >
+                    {findingUid ? "Sending..." : "Send UID to Email"}
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <div className="pt-2 text-center">
+            <button
+              type="button"
+              onClick={onSignupClick}
+              className="group text-[11px] font-mono font-bold tracking-widest text-white/40 hover:text-white transition-colors uppercase"
+            >
+              Don't have an account?{" "}
+              <span className="text-orange-500/80 group-hover:text-orange-400 transition-colors underline underline-offset-4 decoration-orange-500/30">
+                Sign Up
+              </span>
+            </button>
+          </div>
+        </div>
+      </motion.div>
+
+      <div className="absolute bottom-6 w-full px-6 flex justify-between items-end opacity-30 pointer-events-none z-0">
+        <div className="font-mono text-[10px] space-y-1">
+          <p>SYSTEM_STATUS: NOMINAL</p>
+          <p>ENCRYPTION: AES_256_GCM</p>
+          <p>LOCATION: KMIT_MAIN_CAMPUS</p>
+        </div>
+        <div className="font-mono text-[10px] text-right space-y-1">
+          <p>FOR_OFFICIAL_USE_ONLY</p>
+          <p>© 2024 FORENSIC_CORE_SYSTEMS</p>
         </div>
       </div>
     </div>

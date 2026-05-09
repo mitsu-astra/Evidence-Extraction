@@ -1,4 +1,22 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import {
+  Smartphone,
+  Search,
+  Database,
+  FileText,
+  Fingerprint,
+  Folder,
+  Monitor,
+  Cloud,
+  Lock,
+  FileWarning,
+  Building2,
+  Scale,
+  UploadCloud,
+  Shield,
+  BadgeCheck
+} from 'lucide-react';
 
 /**
  * Forensic Analysis Hero Component
@@ -8,6 +26,227 @@ import React, { useEffect, useRef } from 'react';
 interface ForensicAnalysisHeroProps {
   onBeginAnalysis?: () => void;
   onSignUp?: () => void;
+}
+
+function CountUp({ value, suffix = '', start }: { value: number; suffix?: string; start: boolean }) {
+  const [count, setCount] = useState(0);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (!start) return;
+    if (reduce) {
+      setCount(value);
+      return;
+    }
+    const duration = 2000;
+    const begin = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const p = Math.min((now - begin) / duration, 1);
+      setCount(value * p);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [start, value, reduce]);
+
+  return <>{Number.isInteger(value) ? Math.round(count).toLocaleString() : count.toFixed(1)}{suffix}</>;
+}
+
+function StorySections({ onBeginAnalysis, onSignUp }: { onBeginAnalysis?: () => void; onSignUp?: () => void }) {
+  const reduce = useReducedMotion();
+  const statsRef = useRef<HTMLDivElement>(null);
+  const statsInView = useInView(statsRef, { once: true, amount: 0.3 });
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [scanProgress, setScanProgress] = useState(0);
+
+  useEffect(() => {
+    if (reduce) return;
+    let raf = 0;
+    const start = performance.now();
+    const run = (t: number) => {
+      const p = Math.min((t - start) / 4000, 1);
+      const up = Math.min(p * 1.7, 1);
+      const sc = p > 0.35 ? Math.min((p - 0.35) / 0.55, 1) : 0;
+      setUploadProgress(Math.round(up * 100));
+      setScanProgress(Math.round(sc * 100));
+      if (p < 1) raf = requestAnimationFrame(run);
+    };
+    raf = requestAnimationFrame(run);
+    return () => cancelAnimationFrame(raf);
+  }, [reduce]);
+
+  const sectionBg = {
+    background:
+      'radial-gradient(circle at 50% 38%, rgba(80,80,80,0.1), transparent 42%), repeating-radial-gradient(circle at 50% 58%, transparent 0, transparent 36px, rgba(255,255,255,0.04) 37px, transparent 38px), #0a0a0a'
+  } as const;
+
+  return (
+    <div style={sectionBg} className="text-[#e0e0e0]">
+      <section className="min-h-screen px-6 md:px-10 py-24 flex items-center justify-center border-t border-white/5">
+        <div className="max-w-5xl w-full text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="text-3xl md:text-5xl font-['Oswald']"
+          >
+            Digital Evidence is Everywhere. Finding It is the Challenge.
+          </motion.h2>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6"
+          >
+            {[Fingerprint, Folder, Smartphone, FileText, Fingerprint, Folder, Smartphone, FileText].map((Icon, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.8, rotate: i % 2 ? -10 : 10 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
+                className="mx-auto h-16 w-16 rounded-xl border border-red-900/50 bg-black/40 flex items-center justify-center"
+              >
+                <Icon className="w-7 h-7 text-red-300/85" />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5">
+        <h3 className="text-center text-3xl md:text-5xl font-['Oswald'] mb-14">How It Works</h3>
+        <div className="max-w-4xl mx-auto space-y-9">
+          {[
+            { icon: Smartphone, t: 'COLLECT', d: 'Securely ingest device images and cloud snapshots.' },
+            { icon: Search, t: 'ANALYZE', d: 'AI-assisted triage prioritizes high-value artifact clusters.' },
+            { icon: Database, t: 'EXTRACT', d: 'Targeted extraction pipelines stream validated evidence.' },
+            { icon: FileText, t: 'REPORT', d: 'Generate defensible reports with complete provenance trails.' }
+          ].map((s, i) => (
+            <motion.div
+              key={s.t}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }}
+              className="relative pl-16"
+            >
+              {i < 3 && <div className="absolute left-6 top-11 w-px h-14 bg-red-400/70" />}
+              <div className="absolute left-0 top-1 rounded-full p-2 border border-red-400/70 bg-red-900/20"><s.icon className="w-5 h-5 text-red-300" /></div>
+              <h4 className="font-['Oswald'] text-2xl">{s.t}</h4>
+              <p className="text-gray-300">{s.d}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5">
+        <h3 className="text-center text-3xl md:text-5xl font-['Oswald'] mb-14">Capabilities</h3>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[
+            { icon: Smartphone, t: 'Mobile Forensics' },
+            { icon: Monitor, t: 'Computer Analysis' },
+            { icon: Cloud, t: 'Cloud Extraction' },
+            { icon: Lock, t: 'Encrypted Recovery' },
+            { icon: Database, t: 'Timeline Reconstruction' },
+            { icon: FileText, t: 'Report Generation' }
+          ].map((f, i) => (
+            <motion.div
+              key={f.t}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
+              whileHover={{ y: -6 }}
+              className="rounded-2xl border border-red-900/50 bg-black/40 p-6 backdrop-blur-sm"
+            >
+              <f.icon className="w-7 h-7 text-red-300 mb-3" />
+              <h4 className="font-['Oswald'] text-2xl mb-2">{f.t}</h4>
+              <p className="text-gray-300 text-sm">High-confidence, court-defensible workflows optimized for investigative speed.</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
+        <div className="max-w-5xl mx-auto w-full rounded-3xl border border-red-900/50 bg-black/45 p-6 md:p-10">
+          <h3 className="text-3xl md:text-5xl font-['Oswald'] mb-8">Live Process Demo</h3>
+          <div className="space-y-6">
+            <div>
+              <div className="flex items-center justify-between text-sm mb-2">
+                <span className="inline-flex items-center gap-2"><UploadCloud className="w-4 h-4" />File Upload</span>
+                <span>{uploadProgress}%</span>
+              </div>
+              <div className="h-2 rounded bg-slate-800 overflow-hidden"><div className="h-full bg-red-300 transition-all duration-300" style={{ width: `${uploadProgress}%` }} /></div>
+            </div>
+            <p className="text-gray-300">Scanning{'.'.repeat((scanProgress % 3) + 1)} {scanProgress}%</p>
+            <ul className="space-y-2">
+              {['Messages database parsed', 'Deleted media index recovered', 'Location timeline reconstructed', 'Suspicious keyword clusters detected'].map((item, i) => (
+                <motion.li key={item} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.12 * i }} className={`rounded-lg px-4 py-2 ${i === 3 ? 'bg-red-600/20 text-red-300' : 'bg-slate-800/70 text-slate-200'}`}>{item}</motion.li>
+              ))}
+            </ul>
+            <button className="rounded-full bg-red-700 px-6 py-3 font-semibold">Generate Report</button>
+          </div>
+        </div>
+      </section>
+
+      <section ref={statsRef} className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-7 w-full">
+          {[
+            { v: 10000000, s: '+', l: 'Evidence Files Analyzed' },
+            { v: 99.7, s: '%', l: 'Recovery Rate' },
+            { v: 500, s: '+', l: 'Law Enforcement Agencies' },
+            { v: 2, s: 'min', l: 'Average Analysis Time' }
+          ].map((x) => (
+            <div key={x.l} className="rounded-2xl border border-red-900/40 bg-black/40 p-8 text-center">
+              <p className="text-4xl md:text-5xl font-['Oswald'] text-red-300 mb-2"><CountUp value={x.v} suffix={x.s} start={statsInView} /></p>
+              <p className="text-gray-300">{x.l}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 space-y-14">
+        {[
+          { icon: FileWarning, t: 'Criminal Investigation', d: 'Recover deleted messages, location history, call logs, and multimedia evidence from seized devices.' },
+          { icon: Building2, t: 'Corporate Security', d: 'Investigate data breaches, insider threats, and policy violations with comprehensive device analysis.' },
+          { icon: Scale, t: 'Legal Discovery', d: 'Support litigation with compliant evidence collection, chain of custody, and detailed forensic reports.' }
+        ].map((u, i) => (
+          <motion.div key={u.t} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }} className={`max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center ${i % 2 ? 'md:[&>div:first-child]:order-2' : ''}`}>
+            <div className="h-72 rounded-2xl border border-red-900/50 bg-black/40 flex items-center justify-center"><u.icon className="w-16 h-16 text-red-300" /></div>
+            <div><h4 className="font-['Oswald'] text-3xl mb-3">{u.t}</h4><p className="text-gray-300">{u.d}</p></div>
+          </motion.div>
+        ))}
+      </section>
+
+      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
+        <div className="max-w-5xl mx-auto w-full">
+          <h3 className="text-center text-3xl md:text-5xl font-['Oswald'] mb-12">Technology & Security</h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+            {[{ i: Shield, t: 'AES-256 Encrypted' }, { i: BadgeCheck, t: 'Chain of Custody' }, { i: FileText, t: 'Court-Admissible Reports' }, { i: Shield, t: 'GDPR Compliant' }, { i: BadgeCheck, t: 'SOC 2 Certified' }, { i: Database, t: 'Open Source Tools' }].map((b, i) => (
+              <motion.div key={b.t} initial={{ opacity: 0, scale: 0.75 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }} whileHover={{ rotate: 5, scale: 1.03 }} className="aspect-square rounded-full border border-red-800/60 bg-black/50 flex flex-col items-center justify-center text-center p-4">
+                <b.i className="w-6 h-6 text-red-300 mb-2" />
+                <span className="text-sm">{b.t}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center justify-center bg-gradient-to-b from-transparent to-[#320b14]/80">
+        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="text-center">
+          <h3 className="font-['Oswald'] text-4xl md:text-6xl mb-7">Ready to Uncover the Truth?</h3>
+          <div className="flex flex-wrap justify-center gap-4">
+            <button onClick={onBeginAnalysis} className="rounded-full px-8 py-4 bg-[#7b0e18] text-white border border-red-400/40" type="button">LOGIN</button>
+            <button onClick={onSignUp} className="rounded-full px-8 py-4 border border-white/35 text-white" type="button">SIGN UP</button>
+          </div>
+        </motion.div>
+      </section>
+    </div>
+  );
 }
 
 const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnalysis, onSignUp }) => {
@@ -56,6 +295,15 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
     };
   }, []);
 
+  useEffect(() => {
+    const html = document.documentElement;
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'smooth';
+    return () => {
+      html.style.scrollBehavior = prev;
+    };
+  }, []);
+
   return (
     <>
       <style>{`
@@ -72,7 +320,7 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
           font-family: 'Syncopate', sans-serif;
           overflow: hidden;
           height: 100vh;
-          width: 100vw;
+          width: 100%;
           margin: 0;
           display: flex;
           align-items: center;
@@ -89,7 +337,7 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
 
         .forensic-viewport {
           perspective: 2000px;
-          width: 100vw; height: 100vh;
+          width: 100%; height: 100vh;
           display: flex; align-items: center; justify-content: center;
           overflow: hidden;
         }
@@ -137,7 +385,7 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
         }
 
         .forensic-interface-grid {
-          position: fixed;
+          position: absolute;
           inset: 0;
           padding: 4rem;
           display: grid;
@@ -306,6 +554,7 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
 
         <div className="forensic-scroll-hint"></div>
       </div>
+      <StorySections onBeginAnalysis={onBeginAnalysis} onSignUp={onSignUp} />
     </>
   );
 };

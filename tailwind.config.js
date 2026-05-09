@@ -52,8 +52,16 @@ export default {
   			}
   		},
   		fontFamily: {
+  			sans: [
+  				'Outfit',
+  				'ui-sans-serif',
+  				'system-ui',
+  				'sans-serif'
+  			],
   			mono: [
-  				'Courier New',
+  				'JetBrains Mono',
+  				'ui-monospace',
+  				'SFMono-Regular',
   				'monospace'
   			]
   		},

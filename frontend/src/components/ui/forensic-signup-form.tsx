@@ -1,14 +1,25 @@
 import * as React from "react"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { useAuth } from "@/lib/auth-context"
+import {
+  User,
+  Mail,
+  Shield,
+  ChevronDown,
+  Fingerprint,
+  Cpu,
+  Lock,
+  Building2,
+} from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
 
 interface KmitSignupFormProps {
-  onComplete?: () => void;
+  onComplete?: () => void
+  onLoginClick?: () => void
+  onBackClick?: () => void
 }
 
-export default function KmitSignupForm({ onComplete }: KmitSignupFormProps) {
-  const { signUp, signIn } = useAuth()
+export default function KmitSignupForm({ onComplete, onLoginClick, onBackClick }: KmitSignupFormProps) {
+  const { signIn } = useAuth()
   const [email, setEmail] = React.useState("")
   const [fullName, setFullName] = React.useState("")
   const [department, setDepartment] = React.useState("")
@@ -93,180 +104,242 @@ export default function KmitSignupForm({ onComplete }: KmitSignupFormProps) {
   }
 
   return (
-    <div
-      className="w-full max-w-md mx-auto border rounded-lg overflow-hidden p-8 flex flex-col gap-6"
-      style={{
-        background: 'rgba(10, 10, 10, 0.85)',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
-        backdropFilter: 'blur(12px)',
-        fontFamily: "'Courier Prime', monospace",
-      }}
-    >
-      {/* Header */}
-      <div className="text-center mb-2">
-        <p className="text-xs tracking-[0.25em] uppercase mb-1" style={{ color: 'rgba(255,255,255,0.4)' }}>
-          FORENSIC CORE v2.1
-        </p>
-        <h2 className="text-2xl font-bold tracking-widest uppercase" style={{ color: '#e0e0e0', fontFamily: "'Oswald', sans-serif" }}>
-          {success ? 'ACCOUNT CREATED' : 'NEW USER SIGNUP'}
-        </h2>
+    <div className="signup-theme min-h-screen w-full flex items-center justify-center p-4 font-sans relative overflow-hidden">
+      <button
+        type="button"
+        onClick={onBackClick}
+        className="fixed top-6 left-6 z-20 flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/15 text-white/60 hover:text-white hover:border-blue-400/40 rounded-lg text-sm font-mono font-semibold transition-all duration-200"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back
+      </button>
+
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-35">
+        <div className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2">
+          <Fingerprint size={400} className="text-white/15" strokeWidth={0.5} />
+        </div>
+        <div className="absolute bottom-1/4 right-1/4 transform translate-x-1/2 translate-y-1/2">
+          <Fingerprint size={350} className="text-white/15" strokeWidth={0.5} />
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <Cpu size={800} className="text-white/10" strokeWidth={0.2} />
+        </div>
       </div>
 
-      {/* Success View */}
-      {success && credentials && (
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col items-center gap-4 py-4">
-            <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: 'rgba(34, 197, 94, 0.1)', border: '2px solid rgba(34, 197, 94, 0.3)' }}>
-              <svg className="w-8 h-8" style={{ color: '#22c55e' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="w-full max-w-[500px] bg-[#0a0a0a]/90 backdrop-blur-xl border border-blue-500/30 rounded-lg overflow-hidden glow-blue z-10"
+      >
+        <div className="flex items-center justify-between px-6 py-4 border-b border-blue-500/20 bg-blue-500/5">
+          <div className="flex items-center gap-3">
+            <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+            <span className="text-sm font-mono font-medium tracking-[0.2em] text-blue-100 uppercase">
+              {success ? "Agent Enrolled" : "New Agent Enrollment"}
+            </span>
           </div>
-
-          <div className="p-4 rounded space-y-3" style={{ background: 'rgba(34, 197, 94, 0.1)', border: '1px solid rgba(34, 197, 94, 0.3)' }}>
-            <p className="text-sm font-bold tracking-wide uppercase" style={{ color: '#22c55e' }}>
-              📌 SAVE THESE CREDENTIALS
-            </p>
-            
-            <div className="space-y-2 pt-2 border-t" style={{ borderColor: 'rgba(34, 197, 94, 0.2)' }}>
-              <p className="text-xs" style={{ color: 'rgba(255,255,255,0.7)' }}>
-                <strong style={{ color: '#22c55e' }}>UID:</strong>{' '}
-                <code className="px-2 py-1 rounded" style={{ background: 'rgba(0,0,0,0.4)', color: '#fbbf24' }}>
-                  {credentials.uid}
-                </code>
-              </p>
-              <p className="text-xs" style={{ color: 'rgba(255,255,255,0.7)' }}>
-                <strong style={{ color: '#22c55e' }}>Email:</strong> {credentials.email}
-              </p>
-              <p className="text-xs" style={{ color: 'rgba(255,255,255,0.7)' }}>
-                <strong style={{ color: '#22c55e' }}>Today's Password:</strong>{' '}
-                <code className="px-2 py-1 rounded" style={{ background: 'rgba(0,0,0,0.4)', color: '#fbbf24' }}>
-                  {credentials.password}
-                </code>
-              </p>
-            </div>
-
-            <div className="pt-3 text-xs space-y-1" style={{ color: 'rgba(255,255,255,0.5)' }}>
-              <p>⚠️ Your password changes daily for security.</p>
-              <p>💡 Use your UID to login and get new passwords.</p>
-            </div>
+          <div className="flex items-center gap-2 px-3 py-1 bg-orange-500/10 border border-orange-500/30 rounded">
+            <Shield size={12} className="text-orange-400" />
+            <span className="text-[10px] font-mono font-bold text-orange-400 tracking-tighter uppercase whitespace-nowrap">
+              Security Level: Restricted
+            </span>
           </div>
-
-          <button
-            className="w-full py-2 rounded text-sm font-bold tracking-widest uppercase transition-all duration-200"
-            onClick={handleProceed}
-            style={{
-              background: '#22c55e',
-              color: '#000',
-              border: 'none',
-              letterSpacing: '0.15em',
-            }}
-          >
-            PROCEED TO ANALYSIS →
-          </button>
         </div>
-      )}
 
-      {/* Signup Form */}
-      {!success && (
-        <div className="flex flex-col gap-4">
-          {/* Instructions */}
-          <div className="p-3 rounded text-xs" style={{ background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', color: '#60a5fa' }}>
-            <strong>🎓 KMIT Students/Faculty Only</strong><br />
-            Use your official @kmit.edu.in email address
+        <div className="p-8 space-y-8">
+          <motion.div
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3 }}
+            className="relative px-6 py-4 border border-blue-400/40 rounded bg-blue-500/5"
+          >
+            <div className="absolute -top-[1px] -left-[1px] w-4 h-4 border-t-2 border-l-2 border-blue-400" />
+            <div className="absolute -bottom-[1px] -right-[1px] w-4 h-4 border-b-2 border-r-2 border-blue-400" />
+
+            <div className="text-center space-y-1">
+              <p className="text-xs font-mono font-medium text-blue-300 tracking-wide">
+                KMIT Students / Faculty Only
+              </p>
+              <p className="text-[10px] font-mono text-blue-400/80">
+                Use your official @kmit.edu.in email address
+              </p>
+            </div>
+          </motion.div>
+
+          <div className="text-center space-y-1">
+            <h3 className="text-xs font-mono font-semibold text-white/40 tracking-[0.3em] uppercase">
+              Forensic_Core V2.1
+            </h3>
+            <h2 className="text-3xl font-mono font-bold text-white tracking-tight text-glow-blue uppercase">
+              {success ? "Account Created" : "New Agent Signup"}
+            </h2>
           </div>
 
-          {/* Error */}
           {error && (
-            <div className="p-3 rounded text-sm" style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#ef4444' }}>
+            <div className="px-4 py-3 rounded border border-red-500/40 bg-red-500/10 text-red-300 text-xs font-mono">
               {error}
             </div>
           )}
 
-          {/* Email */}
-          <Label htmlFor="email" className="text-xs tracking-widest uppercase" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            KMIT Email Address *
-          </Label>
-          <Input
-            id="email"
-            type="email"
-            placeholder="yourname@kmit.edu.in"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={loading}
-            style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.12)',
-              color: '#e0e0e0',
-              borderRadius: '4px',
-            }}
-          />
+          {success && credentials ? (
+            <div className="space-y-4">
+              <div className="p-4 rounded border border-green-500/40 bg-green-500/10 text-xs font-mono text-green-200 space-y-2">
+                <p className="font-semibold tracking-wide">SAVE THESE CREDENTIALS</p>
+                <p>
+                  UID: <span className="text-green-100">{credentials.uid}</span>
+                </p>
+                <p>
+                  Email: <span className="text-green-100">{credentials.email}</span>
+                </p>
+                <p>
+                  Password: <span className="text-green-100">{credentials.password}</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                className="w-full h-12 rounded bg-green-600 hover:bg-green-500 text-white font-mono font-bold tracking-wider uppercase transition-colors"
+                onClick={() => handleProceed()}
+              >
+                Proceed to Analysis
+              </button>
+            </div>
+          ) : (
+            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-mono font-bold text-white/50 tracking-widest uppercase flex items-center gap-2">
+                    KMIT Email Address <span className="text-orange-500">*</span>
+                  </label>
+                  <div className="relative group">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/30 group-focus-within:text-blue-400 transition-colors">
+                      <Mail size={18} />
+                    </div>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="yourname@kmit.edu.in"
+                      disabled={loading}
+                      className="w-full bg-white/5 border border-white/10 rounded px-12 py-3.5 text-sm font-mono placeholder:text-white/20 focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5 transition-all text-white disabled:opacity-60"
+                    />
+                  </div>
+                </div>
 
-          {/* Full Name */}
-          <Label htmlFor="fullName" className="text-xs tracking-widest uppercase" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            Full Name (Optional)
-          </Label>
-          <Input
-            id="fullName"
-            type="text"
-            placeholder="John Doe"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            disabled={loading}
-            style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.12)',
-              color: '#e0e0e0',
-              borderRadius: '4px',
-            }}
-          />
+                <div className="space-y-2">
+                  <label className="text-[10px] font-mono font-bold text-white/50 tracking-widest uppercase">
+                    Full Name (Optional)
+                  </label>
+                  <div className="relative group">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/30 group-focus-within:text-blue-400 transition-colors">
+                      <User size={18} />
+                    </div>
+                    <input
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="John Doe"
+                      disabled={loading}
+                      className="w-full bg-white/5 border border-white/10 rounded px-12 py-3.5 text-sm font-mono placeholder:text-white/20 focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5 transition-all text-white disabled:opacity-60"
+                    />
+                  </div>
+                </div>
 
-          {/* Department */}
-          <Label htmlFor="department" className="text-xs tracking-widest uppercase" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            Department (Optional)
-          </Label>
-          <select
-            id="department"
-            value={department}
-            onChange={(e) => setDepartment(e.target.value)}
-            disabled={loading}
-            className="w-full px-3 py-2 rounded text-sm"
-            style={{
-              background: '#0a0a0a',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              color: '#e0e0e0',
-              borderRadius: '4px',
-              cursor: 'pointer',
-            }}
-          >
-            <option value="" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Select Department</option>
-            <option value="CSE" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Computer Science & Engineering</option>
-            <option value="ECE" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Electronics & Communication Engg.</option>
-            <option value="EEE" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Electrical & Electronics Engg.</option>
-            <option value="MECH" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Mechanical Engineering</option>
-            <option value="CIVIL" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Civil Engineering</option>
-            <option value="IT" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Information Technology</option>
-            <option value="MBA" style={{ background: '#0a0a0a', color: '#e0e0e0' }}>Management Studies</option>
-          </select>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-mono font-bold text-white/50 tracking-widest uppercase">
+                    Department (Optional)
+                  </label>
+                  <div className="relative group">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/30 group-focus-within:text-blue-400 transition-colors">
+                      <Building2 size={18} />
+                    </div>
+                    <select
+                      value={department}
+                      onChange={(e) => setDepartment(e.target.value)}
+                      disabled={loading}
+                      className="w-full bg-white/5 border border-white/10 rounded pl-12 pr-10 py-3.5 text-sm font-mono appearance-none focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5 transition-all text-white/80 disabled:opacity-60"
+                    >
+                      <option value="" className="bg-[#0a0a0a]">
+                        Select Department
+                      </option>
+                      <option value="cs" className="bg-[#0a0a0a]">
+                        Computer Science
+                      </option>
+                      <option value="forensics" className="bg-[#0a0a0a]">
+                        Digital Forensics
+                      </option>
+                      <option value="cyber" className="bg-[#0a0a0a]">
+                        Cyber Security
+                      </option>
+                    </select>
+                    <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-white/30 group-focus-within:text-blue-400 transition-colors">
+                      <ChevronDown size={18} />
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-          {/* Signup Button */}
-          <button
-            className="mt-2 w-full py-2 rounded text-sm font-bold tracking-widest uppercase transition-all duration-200"
-            onClick={handleSignup}
-            disabled={loading}
-            style={{
-              background: loading ? '#6b2509' : '#b7410e',
-              color: '#fff',
-              border: 'none',
-              letterSpacing: '0.15em',
-              opacity: loading ? 0.7 : 1,
-              cursor: loading ? 'not-allowed' : 'pointer',
-            }}
-          >
-            {loading ? 'CREATING ACCOUNT...' : 'CREATE ACCOUNT'}
-          </button>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={handleSignup}
+                disabled={loading}
+                className="w-full group relative overflow-hidden rounded bg-orange-600 transition-all duration-300 glow-orange disabled:opacity-70"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-orange-600 opacity-80" />
+                <div className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12" />
+                <div className="absolute inset-0 bg-scanlines opacity-20 pointer-events-none" />
+
+                <div className="relative h-14 flex items-center justify-center">
+                  <span className="text-sm font-mono font-black text-white tracking-[0.25em] uppercase flex items-center gap-2">
+                    {loading ? "Creating Account..." : "Create Account"}
+                  </span>
+                  <AnimatePresence>
+                    {email && (
+                      <motion.div
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0, opacity: 0 }}
+                        className="absolute right-6"
+                      >
+                        <Lock size={16} className="text-white/80" />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.button>
+
+              <div className="pt-4 text-center">
+                <button
+                  type="button"
+                  onClick={onLoginClick}
+                  className="group text-[11px] font-mono font-bold tracking-widest text-white/40 hover:text-white transition-colors uppercase"
+                >
+                  Already have an account?{" "}
+                  <span className="text-orange-500/80 group-hover:text-orange-400 transition-colors underline underline-offset-4 decoration-orange-500/30">
+                    Login
+                  </span>
+                </button>
+              </div>
+            </form>
+          )}
         </div>
-      )}
+      </motion.div>
+
+      <div className="absolute bottom-6 w-full px-6 flex justify-between items-end opacity-30 pointer-events-none z-0">
+        <div className="font-mono text-[10px] space-y-1">
+          <p>SYSTEM_STATUS: NOMINAL</p>
+          <p>ENCRYPTION: AES_256_GCM</p>
+          <p>LOCATION: KMIT_MAIN_CAMPUS</p>
+        </div>
+        <div className="font-mono text-[10px] text-right space-y-1">
+          <p>FOR_OFFICIAL_USE_ONLY</p>
+          <p>© 2024 FORENSIC_CORE_SYSTEMS</p>
+        </div>
+      </div>
     </div>
   )
 }
