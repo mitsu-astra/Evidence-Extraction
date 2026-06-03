@@ -182,6 +182,9 @@ Read in this order:
 4. COMPONENT_STRUCTURE_GUIDE.txt (optional)
    Learn best practices for components
 
+5. FEATURES_OVERVIEW.md
+   Current feature summary, case history, deleted file recovery
+
 See each file for details.
 
 

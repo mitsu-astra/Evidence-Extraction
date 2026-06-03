@@ -144,7 +144,7 @@ const fileData = await content.json();
    - Stores analyzer for later access
 
 ### Files Created:
-1. **`DELETED_FILE_RECOVERY.md`** - Comprehensive usage guide
+1. **`../guides/DELETED_FILE_RECOVERY.md`** - Comprehensive usage guide
 2. **`DELETED_FILE_RECOVERY_IMPLEMENTATION.md`** - This file
 
 ## 🧪 Testing the Implementation

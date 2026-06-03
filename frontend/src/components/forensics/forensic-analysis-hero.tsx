@@ -2,11 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import {
   Smartphone,
-  Search,
   Database,
   FileText,
-  Fingerprint,
-  Folder,
   Monitor,
   Cloud,
   Lock,
@@ -15,8 +12,76 @@ import {
   Scale,
   UploadCloud,
   Shield,
-  BadgeCheck
+  BadgeCheck,
+  HardDrive,
+  Crosshair,
+  GitBranch,
+  FileCheck,
+  Terminal
 } from 'lucide-react';
+
+const WORKFLOW_STEPS = [
+  {
+    icon: HardDrive,
+    t: 'COLLECT',
+    d: 'Bit-stream imaging & cloud snapshots. Maintain absolute data integrity from minute one.'
+  },
+  {
+    icon: Crosshair,
+    t: 'ANALYZE',
+    d: 'Automated triage. Let AI surface high-value artifact clusters and hidden patterns instantly.'
+  },
+  {
+    icon: GitBranch,
+    t: 'EXTRACT',
+    d: 'Stream validated evidence. Pull targeted carving paths without altering underlying metadata.'
+  },
+  {
+    icon: FileCheck,
+    t: 'REPORT',
+    d: 'Court-admissible exports. Generate defensible reporting with automated cryptographic hashing.'
+  }
+] as const;
+
+const CAPABILITY_CARDS = [
+  {
+    icon: Smartphone,
+    t: 'Mobile Forensics',
+    d: 'Bypass hardware locks and extract SQLite databases from iOS & Android.'
+  },
+  {
+    icon: Monitor,
+    t: 'Computer Analysis',
+    d: 'Parse NTFS, APFS, and ext4 volumes with partition-aware filesystem recovery.'
+  },
+  {
+    icon: Cloud,
+    t: 'Cloud Extraction',
+    d: 'Ingest cloud snapshots and mailbox exports while preserving acquisition metadata.'
+  },
+  {
+    icon: Lock,
+    t: 'Encrypted Recovery',
+    d: 'GPU-accelerated brute-forcing and known-key decryption pipelines.'
+  },
+  {
+    icon: Database,
+    t: 'Timeline Reconstruction',
+    d: 'Correlate file system, registry, and artifact timestamps into unified event lines.'
+  },
+  {
+    icon: FileText,
+    t: 'Report Generation',
+    d: 'Export investigator-grade PDF and DOCX reports with hash-verified evidence tables.'
+  }
+] as const;
+
+const DEMO_LOG_LINES = [
+  { label: 'Messages database parsed', doneAt: 28 },
+  { label: 'Deleted media index recovered', doneAt: 52 },
+  { label: 'Location timeline reconstructed', doneAt: 76 },
+  { label: 'Suspicious keyword clusters detected', doneAt: 94, alert: true }
+] as const;
 
 /**
  * Forensic Analysis Hero Component
@@ -83,77 +148,61 @@ function StorySections({ onBeginAnalysis, onSignUp }: { onBeginAnalysis?: () => 
 
   return (
     <div style={sectionBg} className="text-[#e0e0e0]">
-      <section className="min-h-screen px-6 md:px-10 py-24 flex items-center justify-center border-t border-white/5">
-        <div className="max-w-5xl w-full text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="text-3xl md:text-5xl font-['Oswald']"
-          >
+      <section id="workflow" className="min-h-screen px-6 md:px-10 py-24 flex items-center justify-center border-t border-white/5">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-6xl w-full text-center"
+        >
+          <h2 className="text-3xl md:text-5xl font-['Oswald'] mb-4">
             Digital Evidence is Everywhere. Finding It is the Challenge.
-          </motion.h2>
+          </h2>
+          <p className="text-gray-400 text-sm md:text-base mb-10 font-['Sora']">How It Works</p>
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6"
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="relative mt-4"
           >
-            {[Fingerprint, Folder, Smartphone, FileText, Fingerprint, Folder, Smartphone, FileText].map((Icon, i) => (
+            <div
+              aria-hidden
+              className="hidden md:block absolute top-7 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-red-500/60 to-transparent"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
+            {WORKFLOW_STEPS.map((s, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.8, rotate: i % 2 ? -10 : 10 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                key={s.t}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
-                className="mx-auto h-16 w-16 rounded-xl border border-red-900/50 bg-black/40 flex items-center justify-center"
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }}
+                className="relative flex flex-col items-center text-center"
               >
-                <Icon className="w-7 h-7 text-red-300/85" />
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  className="relative mb-4 flex h-14 w-14 items-center justify-center rounded-lg border border-red-500/50 bg-[#121214] shadow-[0_0_24px_rgba(255,60,0,0.12)]"
+                >
+                  <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-700/90 text-[10px] font-mono font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <s.icon className="h-6 w-6 text-red-300" strokeWidth={1.5} />
+                </motion.div>
+                <h4 className="font-['Oswald'] text-lg mb-1">{s.t}</h4>
+                <p className="text-xs text-gray-400 leading-relaxed px-1">{s.d}</p>
               </motion.div>
             ))}
+            </div>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
-      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5">
-        <h3 className="text-center text-3xl md:text-5xl font-['Oswald'] mb-14">How It Works</h3>
-        <div className="max-w-4xl mx-auto space-y-9">
-          {[
-            { icon: Smartphone, t: 'COLLECT', d: 'Securely ingest device images and cloud snapshots.' },
-            { icon: Search, t: 'ANALYZE', d: 'AI-assisted triage prioritizes high-value artifact clusters.' },
-            { icon: Database, t: 'EXTRACT', d: 'Targeted extraction pipelines stream validated evidence.' },
-            { icon: FileText, t: 'REPORT', d: 'Generate defensible reports with complete provenance trails.' }
-          ].map((s, i) => (
-            <motion.div
-              key={s.t}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }}
-              className="relative pl-16"
-            >
-              {i < 3 && <div className="absolute left-6 top-11 w-px h-14 bg-red-400/70" />}
-              <div className="absolute left-0 top-1 rounded-full p-2 border border-red-400/70 bg-red-900/20"><s.icon className="w-5 h-5 text-red-300" /></div>
-              <h4 className="font-['Oswald'] text-2xl">{s.t}</h4>
-              <p className="text-gray-300">{s.d}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5">
+      <section id="capabilities" className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5">
         <h3 className="text-center text-3xl md:text-5xl font-['Oswald'] mb-14">Capabilities</h3>
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { icon: Smartphone, t: 'Mobile Forensics' },
-            { icon: Monitor, t: 'Computer Analysis' },
-            { icon: Cloud, t: 'Cloud Extraction' },
-            { icon: Lock, t: 'Encrypted Recovery' },
-            { icon: Database, t: 'Timeline Reconstruction' },
-            { icon: FileText, t: 'Report Generation' }
-          ].map((f, i) => (
+          {CAPABILITY_CARDS.map((f, i) => (
             <motion.div
               key={f.t}
               initial={{ opacity: 0, y: 20 }}
@@ -165,47 +214,110 @@ function StorySections({ onBeginAnalysis, onSignUp }: { onBeginAnalysis?: () => 
             >
               <f.icon className="w-7 h-7 text-red-300 mb-3" />
               <h4 className="font-['Oswald'] text-2xl mb-2">{f.t}</h4>
-              <p className="text-gray-300 text-sm">High-confidence, court-defensible workflows optimized for investigative speed.</p>
+              <p className="text-gray-300 text-sm">{f.d}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
-      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
-        <div className="max-w-5xl mx-auto w-full rounded-3xl border border-red-900/50 bg-black/45 p-6 md:p-10">
-          <h3 className="text-3xl md:text-5xl font-['Oswald'] mb-8">Live Process Demo</h3>
-          <div className="space-y-6">
-            <div>
-              <div className="flex items-center justify-between text-sm mb-2">
-                <span className="inline-flex items-center gap-2"><UploadCloud className="w-4 h-4" />File Upload</span>
-                <span>{uploadProgress}%</span>
-              </div>
-              <div className="h-2 rounded bg-slate-800 overflow-hidden"><div className="h-full bg-red-300 transition-all duration-300" style={{ width: `${uploadProgress}%` }} /></div>
+      <section id="demo" className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
+        <div className="max-w-5xl mx-auto w-full">
+          <h3 className="text-3xl md:text-5xl font-['Oswald'] mb-6">Live Process Demo</h3>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+            className="rounded-xl border border-emerald-900/40 bg-[#0a0f0d] shadow-[inset_0_1px_0_rgba(52,211,153,0.08),0_24px_48px_rgba(0,0,0,0.5)] overflow-hidden"
+          >
+            <div className="flex items-center gap-2 border-b border-emerald-900/30 bg-[#071210] px-4 py-2.5">
+              <Terminal className="h-3.5 w-3.5 text-emerald-500/80" />
+              <span className="font-mono text-[11px] text-emerald-600/90 tracking-wide">forensic@sandbox — analysis_session</span>
+              <span className="ml-auto font-mono text-[10px] text-emerald-700/70">PID 4421</span>
             </div>
-            <p className="text-gray-300">Scanning{'.'.repeat((scanProgress % 3) + 1)} {scanProgress}%</p>
-            <ul className="space-y-2">
-              {['Messages database parsed', 'Deleted media index recovered', 'Location timeline reconstructed', 'Suspicious keyword clusters detected'].map((item, i) => (
-                <motion.li key={item} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.12 * i }} className={`rounded-lg px-4 py-2 ${i === 3 ? 'bg-red-600/20 text-red-300' : 'bg-slate-800/70 text-slate-200'}`}>{item}</motion.li>
-              ))}
-            </ul>
-            <button className="rounded-full bg-red-700 px-6 py-3 font-semibold">Generate Report</button>
-          </div>
+            <motion.div className="p-4 md:p-6 font-mono text-[13px] leading-relaxed text-emerald-400/95 space-y-4">
+              <div>
+                <div className="flex items-center justify-between text-emerald-500/80 text-xs mb-1.5">
+                  <span className="inline-flex items-center gap-2">
+                    <UploadCloud className="w-3.5 h-3.5" />
+                    <span className="text-sky-400/90">$</span> ingest --image evidence.dd
+                  </span>
+                  <span className="text-sky-300/80">{uploadProgress}%</span>
+                </div>
+                <div className="h-1.5 rounded-sm bg-emerald-950/80 overflow-hidden border border-emerald-900/30">
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-sky-600 to-emerald-400 transition-all duration-300"
+                    style={{ width: `${uploadProgress}%` }}
+                  />
+                </div>
+              </div>
+              <p className="text-sky-300/90">
+                <span className="text-emerald-600/70">$</span> scan --deep
+                <span className="inline-block w-2 animate-pulse">_</span>
+                <span className="text-emerald-600/60 ml-2">{scanProgress}%</span>
+              </p>
+              <ul className="space-y-2.5 pl-1">
+                {DEMO_LOG_LINES.map((line, i) => {
+                  const complete = scanProgress >= line.doneAt;
+                  const isAlert = 'alert' in line && line.alert;
+                  return (
+                    <motion.li
+                      key={line.label}
+                      initial={{ opacity: 0, x: 12 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.45, delay: 0.1 * i }}
+                      className={`flex flex-col gap-1 rounded px-2 py-1.5 -mx-2 ${
+                        isAlert ? 'text-amber-400/95' : complete ? 'text-emerald-300/90' : 'text-emerald-700/50'
+                      }`}
+                    >
+                      <div className="flex items-start gap-2">
+                        <span className={`shrink-0 text-xs ${complete ? 'text-emerald-400' : 'text-emerald-800'}`}>
+                          {complete ? '[ ✓ ]' : '[ · ]'}
+                        </span>
+                        <span>{line.label}</span>
+                      </div>
+                      {complete && (
+                        <div className="ml-6 h-0.5 w-full max-w-[180px] rounded-sm bg-emerald-950 overflow-hidden">
+                          <motion.div
+                            className={`h-full ${isAlert ? 'bg-amber-500/70' : 'bg-emerald-500/60'}`}
+                            initial={{ width: 0 }}
+                            animate={{ width: '100%' }}
+                            transition={{ duration: 0.5, ease: 'easeOut' }}
+                          />
+                        </div>
+                      )}
+                    </motion.li>
+                  );
+                })}
+              </ul>
+              <p className="text-emerald-700/50 text-xs pt-1">
+                <span className="text-emerald-600/70">$</span> awaiting operator...
+              </p>
+            </motion.div>
+          </motion.div>
+          <button type="button" className="mt-6 rounded-full bg-red-700/90 px-6 py-3 font-semibold text-sm hover:bg-red-600 transition-colors">
+            Generate Report
+          </button>
         </div>
       </section>
-
-      <section ref={statsRef} className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-7 w-full">
-          {[
-            { v: 10000000, s: '+', l: 'Evidence Files Analyzed' },
-            { v: 99.7, s: '%', l: 'Recovery Rate' },
-            { v: 500, s: '+', l: 'Law Enforcement Agencies' },
-            { v: 2, s: 'min', l: 'Average Analysis Time' }
-          ].map((x) => (
-            <div key={x.l} className="rounded-2xl border border-red-900/40 bg-black/40 p-8 text-center">
-              <p className="text-4xl md:text-5xl font-['Oswald'] text-red-300 mb-2"><CountUp value={x.v} suffix={x.s} start={statsInView} /></p>
-              <p className="text-gray-300">{x.l}</p>
-            </div>
-          ))}
+      <section ref={statsRef} id="metrics" className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
+        <div className="max-w-5xl mx-auto w-full rounded-2xl border border-white/[0.06] bg-[#121214] p-8 md:p-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
+            {[
+              { v: 10000000, s: '+', l: 'Evidence Files Analyzed', accent: 'text-[#ff3c00]' },
+              { v: 99.7, s: '%', l: 'Recovery Rate', accent: 'text-amber-400' },
+              { v: 500, s: '+', l: 'Law Enforcement Agencies', accent: 'text-[#ff3c00]' },
+              { v: 2, s: 'min', l: 'Average Analysis Time', accent: 'text-amber-400' }
+            ].map((x) => (
+              <div key={x.l} className="rounded-xl border border-white/[0.04] bg-[#0a0a0a]/60 p-8 text-center">
+                <p className={`text-4xl md:text-5xl font-['Oswald'] mb-2 ${x.accent}`}>
+                  <CountUp value={x.v} suffix={x.s} start={statsInView} />
+                </p>
+                <p className="text-gray-400 text-sm">{x.l}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -484,6 +596,41 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
           animation: forensic-flow 2s infinite ease-in-out;
         }
 
+                .forensic-header-nav {
+          display: flex;
+          align-items: center;
+          gap: 1.25rem;
+          pointer-events: auto;
+          font-family: 'Sora', sans-serif;
+          font-size: 0.72rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+        .forensic-header-nav a {
+          color: rgba(224, 224, 224, 0.75);
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+        .forensic-header-nav a:hover {
+          color: var(--silver);
+        }
+        .forensic-hero-overlay {
+          position: absolute;
+          top: 1.25rem;
+          right: 1.25rem;
+          z-index: 20;
+          pointer-events: none;
+          text-align: right;
+          font-family: monospace;
+          font-size: 0.65rem;
+          color: var(--accent);
+          line-height: 1.5;
+          padding: 0.5rem 0.75rem;
+          border: 1px solid rgba(255, 60, 0, 0.25);
+          background: rgba(10, 10, 10, 0.72);
+          backdrop-filter: blur(4px);
+        }
+
         @keyframes forensic-flow {
           0%, 100% { transform: scaleY(0); transform-origin: top; }
           50% { transform: scaleY(1); transform-origin: top; }
@@ -504,10 +651,12 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
 
         <div className="forensic-interface-grid">
           <div style={{ fontWeight: 700 }}>FORENSIC_CORE v2.1</div>
-          <div style={{ textAlign: 'right', fontFamily: 'monospace', color: 'var(--accent)', fontSize: '0.7rem' }}>
-            <div>ANALYSIS_ID: 034.0522-80MM</div>
-            <div>CHAIN_OF_CUSTODY: VERIFIED</div>
-          </div>
+          <nav className="forensic-header-nav" style={{ justifySelf: 'end' }}>
+            <a href="#workflow">Workflow</a>
+            <a href="#capabilities">Capabilities</a>
+            <a href="#demo">Demo</a>
+            <a href="#metrics">Metrics</a>
+          </nav>
 
           <h1 className="forensic-title">EVIDENCE<br />EXTRACTION</h1>
 
@@ -549,6 +698,10 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
             <div className="forensic-layer forensic-layer-2" ref={(el) => (layersRef.current[1] = el!)}></div>
             <div className="forensic-layer forensic-layer-3" ref={(el) => (layersRef.current[2] = el!)}></div>
             <div className="forensic-contours"></div>
+            <div className="forensic-hero-overlay">
+              <div>ANALYSIS_ID: 034.0522-80MM</div>
+              <div>CHAIN_OF_CUSTODY: VERIFIED</div>
+            </div>
           </div>
         </div>
 

@@ -18,7 +18,7 @@ Your Evidence-Extraction project can now **recover and display deleted files** f
 
 ### Documentation
 ✅ **DELETED_FILE_RECOVERY.md** - Complete usage guide with examples
-✅ **DELETED_FILE_RECOVERY_IMPLEMENTATION.md** - Technical implementation details
+✅ **../architecture/DELETED_FILE_RECOVERY_IMPLEMENTATION.md** - Technical implementation details
 
 ---
 
@@ -78,7 +78,7 @@ curl http://localhost:5000/api/file/content/2048?max_bytes=524288
 
 ### New Files
 - `DELETED_FILE_RECOVERY.md` - Complete usage guide
-- `DELETED_FILE_RECOVERY_IMPLEMENTATION.md` - Technical details
+- `../architecture/DELETED_FILE_RECOVERY_IMPLEMENTATION.md` - Technical details
 - `frontend/DeletedFileViewer.tsx` - React component
 
 ---
@@ -189,7 +189,7 @@ console.log(content.content.substring(0, 500));
 
 For complete details:
 - **Usage Guide**: See `DELETED_FILE_RECOVERY.md`
-- **Technical Details**: See `DELETED_FILE_RECOVERY_IMPLEMENTATION.md`
+- **Technical Details**: See `../architecture/DELETED_FILE_RECOVERY_IMPLEMENTATION.md`
 - **API Docs**: See DELETED_FILE_RECOVERY.md → API Endpoints section
 
 ---

@@ -21,10 +21,10 @@
    ✅ Copy & Download buttons
 
 📚 DOCUMENTATION:
-   ✅ DELETED_FILE_RECOVERY.md - Usage guide & examples
-   ✅ DELETED_FILE_RECOVERY_IMPLEMENTATION.md - Technical details
-   ✅ QUICK_START_DELETED_FILES.md - Quick reference
-   ✅ DELETED_FILES_FEATURE_COMPLETE.md - Full summary
+  ✅ ../guides/DELETED_FILE_RECOVERY.md - Usage guide & examples
+  ✅ DELETED_FILE_RECOVERY_IMPLEMENTATION.md - Technical details
+  ✅ ../guides/QUICK_START_DELETED_FILES.md - Quick reference
+  ✅ DELETED_FILES_FEATURE_COMPLETE.md - Full summary
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🚀 HOW TO USE
@@ -156,9 +156,9 @@ Modified:
 
 Created:
   frontend/src/components/forensics/DeletedFileViewer.tsx
-  DELETED_FILE_RECOVERY.md
+  ../guides/DELETED_FILE_RECOVERY.md
   DELETED_FILE_RECOVERY_IMPLEMENTATION.md
-  QUICK_START_DELETED_FILES.md
+  ../guides/QUICK_START_DELETED_FILES.md
   DELETED_FILES_FEATURE_COMPLETE.md
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -186,10 +186,10 @@ curl "http://localhost:5000/api/file/content/2048?max_bytes=262144"
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Start Here:
-  👉 QUICK_START_DELETED_FILES.md - 30-second overview
+  👉 ../guides/QUICK_START_DELETED_FILES.md - 30-second overview
 
 Complete Guide:
-  📚 DELETED_FILE_RECOVERY.md - Full API docs + examples
+  📚 ../guides/DELETED_FILE_RECOVERY.md - Full API docs + examples
 
 Technical Details:
   🔧 DELETED_FILE_RECOVERY_IMPLEMENTATION.md - Architecture

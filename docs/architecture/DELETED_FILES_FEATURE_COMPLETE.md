@@ -254,9 +254,9 @@ curl "http://localhost:5000/api/file/content/2048?max_bytes=262144"
 - ✏️ `backend/web/forensic_web_app.py` (+70 lines)
 
 ### Created
-- 📄 `DELETED_FILE_RECOVERY.md` - Complete usage guide
-- 📄 `DELETED_FILE_RECOVERY_IMPLEMENTATION.md` - Technical details
-- 📄 `QUICK_START_DELETED_FILES.md` - Quick reference
+ - 📄 `../guides/DELETED_FILE_RECOVERY.md` - Complete usage guide
+ - 📄 `DELETED_FILE_RECOVERY_IMPLEMENTATION.md` - Technical details
+ - 📄 `../guides/QUICK_START_DELETED_FILES.md` - Quick reference
 - 📄 `frontend/src/components/forensics/DeletedFileViewer.tsx` - React component
 
 ---
@@ -358,9 +358,9 @@ curl "http://localhost:5000/api/file/content/2048?max_bytes=262144"
 ## 📞 Documentation Reference
 
 For more detailed information:
-- **Full Usage Guide**: `DELETED_FILE_RECOVERY.md`
+- **Full Usage Guide**: `../guides/DELETED_FILE_RECOVERY.md`
 - **Implementation Details**: `DELETED_FILE_RECOVERY_IMPLEMENTATION.md`
-- **Quick Start**: `QUICK_START_DELETED_FILES.md`
+- **Quick Start**: `../guides/QUICK_START_DELETED_FILES.md`
 
 ---
 

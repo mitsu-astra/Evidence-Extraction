@@ -42,13 +42,13 @@ npm run dev
 
 | **If you want to...** | **Read this** |
 |---|---|
-| Set up the database | [DATABASE_MIGRATION.md](DATABASE_MIGRATION.md) |
-| Understand the full workflow | [CASE_WORKFLOW_MOCKUP.md](CASE_WORKFLOW_MOCKUP.md) |
+| Set up the database | [../setup/DATABASE_MIGRATION.md](../setup/DATABASE_MIGRATION.md) |
+| Understand the full workflow | [../architecture/CASE_WORKFLOW_MOCKUP.md](../architecture/CASE_WORKFLOW_MOCKUP.md) |
 | Test the case workflow | [TEST_CASE_WORKFLOW.md](TEST_CASE_WORKFLOW.md) |
-| View API docs interactively | [docs/api/](docs/api/) (Swagger UI) |
+| View API docs interactively | [../api/](../api/) (Swagger UI) |
 | Use test credentials | [TEST_CREDENTIALS.md](TEST_CREDENTIALS.md) |
-| Review security practices | [docs/SECURITY_GUIDE.md](docs/SECURITY_GUIDE.md) |
-| Get project overview | [README.md](README.md) |
+| Review security practices | [../SECURITY_GUIDE.md](../SECURITY_GUIDE.md) |
+| Get project overview | [../../README.md](../../README.md) |
 
 ---
 

@@ -173,7 +173,7 @@ npm run dev
 ### 6. **Authentication**
 - **KMIT email-based** signup with auto-generated UID and password
 - **Session-based** authentication with Flask sessions
-- **Test credentials** available (see `TEST_CREDENTIALS.md`)
+- **Test credentials** available (see `docs/guides/TEST_CREDENTIALS.md`)
 
 **Location:** `backend/services/forensic_auth.py`
 
@@ -228,8 +228,8 @@ npm run dev
 ## 📖 Documentation
 
 - **[API Documentation](docs/api/)** — Complete REST API reference (OpenAPI/Swagger)
-- **[Database Migration](DATABASE_MIGRATION.md)** — Supabase schema setup
-- **[Test Credentials](TEST_CREDENTIALS.md)** — Permanent test accounts
+- **[Database Migration](docs/setup/DATABASE_MIGRATION.md)** — Supabase schema setup
+- **[Test Credentials](docs/guides/TEST_CREDENTIALS.md)** — Permanent test accounts
 - **[Security Guide](docs/SECURITY_GUIDE.md)** — Best practices and secrets management
 - **[Architecture Docs](docs/architecture/)** — System design documents
 
