@@ -7,22 +7,22 @@ Your Evidence-Extraction project can now **recover and display deleted files** f
 ## What Was Added
 
 ### Backend (Python/Flask)
-✅ **File extraction method** - Read content from deleted/active files by inode
-✅ **API endpoints** - Two new REST endpoints to get deleted files and content
-✅ **Analyzer storage** - Analyzer object preserved for file recovery
+ **File extraction method** - Read content from deleted/active files by inode
+ **API endpoints** - Two new REST endpoints to get deleted files and content
+ **Analyzer storage** - Analyzer object preserved for file recovery
 
 ### Frontend (React/TypeScript)
-✅ **DeletedFileViewer component** - Complete UI for browsing and viewing deleted files
-✅ **Content display** - Text and binary (hex dump) preview
-✅ **Quick actions** - Copy and download buttons
+ **DeletedFileViewer component** - Complete UI for browsing and viewing deleted files
+ **Content display** - Text and binary (hex dump) preview
+ **Quick actions** - Copy and download buttons
 
 ### Documentation
-✅ **DELETED_FILE_RECOVERY.md** - Complete usage guide with examples
-✅ **../architecture/DELETED_FILE_RECOVERY_IMPLEMENTATION.md** - Technical implementation details
+ **DELETED_FILE_RECOVERY.md** - Complete usage guide with examples
+ **../architecture/DELETED_FILE_RECOVERY_IMPLEMENTATION.md** - Technical implementation details
 
 ---
 
-## 📝 How to Use
+## How to Use
 
 ### Option 1: Simple API Usage
 
@@ -64,7 +64,7 @@ curl http://localhost:5000/api/file/content/2048?max_bytes=524288
 
 ---
 
-## 📂 Files Modified/Created
+## Files Modified/Created
 
 ### Modified Files
 - `backend/core/forensic_pipeline_advanced.py` (+120 lines)
@@ -83,7 +83,7 @@ curl http://localhost:5000/api/file/content/2048?max_bytes=524288
 
 ---
 
-## 🎯 Key Features
+##  Key Features
 
 | Feature | Details |
 |---------|---------|
@@ -95,7 +95,7 @@ curl http://localhost:5000/api/file/content/2048?max_bytes=524288
 
 ---
 
-## 🧪 Test It Now
+##  Test It Now
 
 ### 1. Start Analysis
 ```javascript
@@ -160,21 +160,21 @@ console.log(content.content.substring(0, 500));
 
 ---
 
-## 🔒 Important Notes
+## Important Notes
 
-✅ **Forensically Sound**
+**Forensically Sound**
 - Read-only operations
 - No data modification
 - Evidence chain preserved
 
-⚠️ **Recovery Limitations**
+**Recovery Limitations**
 - Depends on whether sectors reallocated
 - Fragmented files may be incomplete
 - Works best on NTFS (vs FAT32)
 
 ---
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 | Problem | Solution |
 |---------|----------|
@@ -185,7 +185,7 @@ console.log(content.content.substring(0, 500));
 
 ---
 
-## 📖 Full Documentation
+## Full Documentation
 
 For complete details:
 - **Usage Guide**: See `DELETED_FILE_RECOVERY.md`
@@ -194,7 +194,7 @@ For complete details:
 
 ---
 
-## ✨ Next Steps (Optional)
+## Next Steps (Optional)
 
 Want to extend this further? Consider:
 
@@ -204,18 +204,7 @@ Want to extend this further? Consider:
 4. **Timeline View** - Show deleted files on investigation timeline
 5. **Hex Editor** - Edit recovered binary data
 
----
-
-## 📞 Questions?
-
-Check the documentation files or review:
-- `backend/core/forensic_pipeline_advanced.py` - Core implementation
-- `frontend/DeletedFileViewer.tsx` - UI integration example
-- Example endpoints: `/api/files/deleted`, `/api/file/content/<inode>`
-
----
-
-**Status**: ✅ Production Ready
+**Status**: Production Ready
 **Version**: 1.0
 **Date**: April 24, 2026
 

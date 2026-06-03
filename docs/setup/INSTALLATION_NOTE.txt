@@ -1,6 +1,4 @@
-================================================================================
 PYTSK3 INSTALLATION ISSUE & SOLUTION
-================================================================================
 
 PROBLEM: 
   When running: pip install pytsk3
@@ -13,7 +11,6 @@ CAUSE:
 SOLUTIONS:
 
 Option 1: Install Microsoft C++ Build Tools (Recommended)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Step 1: Download from:
   https://visualstudio.microsoft.com/downloads/
@@ -32,10 +29,8 @@ Step 5: After installation, try again:
 
 This will compile pytsk3 successfully.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Option 2: Use Pre-built Wheel (If Available)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Some projects provide pre-built wheels for Windows:
 
@@ -48,10 +43,8 @@ Some projects provide pre-built wheels for Windows:
 3. Install it:
    pip install path\to\pytsk3-20250801-cp313-cp313-win_amd64.whl
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Option 3: Use Docker (If Windows Toolchain Unavailable)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Run the script in a Linux Docker container where compilation is easier:
 
@@ -61,10 +54,8 @@ Run the script in a Linux Docker container where compilation is easier:
 
 This eliminates the build tools requirement.
 
-================================================================================
 
 FOR NOW: Creating a Demo Output File
-================================================================================
 
 To show you what the script would produce, I'm creating sample output files
 that demonstrate the expected format.

@@ -721,9 +721,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
         content = []
         section_num = 0  # dynamic section counter
 
-        # ══════════════════════════════════════════════════════════════
+       
         # COVER PAGE
-        # ══════════════════════════════════════════════════════════════
+       
         content.append(Spacer(1, 2.0*inch))
         content.append(Paragraph("FORENSIC ANALYSIS REPORT", cover_title))
         content.append(Spacer(1, 0.15*inch))
@@ -746,9 +746,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
                            textColor=colors.HexColor('#c62828'), alignment=1, fontName='Helvetica-Bold')))
         content.append(PageBreak())
 
-        # ══════════════════════════════════════════════════════════════
+        
         # SECTION: EVIDENCE INFORMATION
-        # ══════════════════════════════════════════════════════════════
+     
         section_num += 1
         content.append(Paragraph(f"{section_num}. EVIDENCE INFORMATION", heading_style))
         case_data = [
@@ -765,9 +765,8 @@ No significant network logs or suspicious routing table manipulation artifacts w
         content.append(case_table)
         content.append(Spacer(1, 0.2*inch))
 
-        # ══════════════════════════════════════════════════════════════
         # SECTION: EXECUTIVE SUMMARY (LLM)
-        # ══════════════════════════════════════════════════════════════
+       
         section_num += 1
         content.append(Paragraph(f"{section_num}. EXECUTIVE SUMMARY", heading_style))
         for para in exec_summary.split('\n\n'):
@@ -776,9 +775,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
                 content.append(Paragraph(para.replace('\n', '<br/>'), normal_style))
         content.append(Spacer(1, 0.15*inch))
 
-        # ══════════════════════════════════════════════════════════════
+        
         # SECTION: ANALYSIS STATISTICS
-        # ══════════════════════════════════════════════════════════════
+    
         section_num += 1
         content.append(Paragraph(f"{section_num}. ANALYSIS STATISTICS", heading_style))
         stats_data = [
@@ -795,9 +794,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
         content.append(stats_table)
         content.append(Spacer(1, 0.2*inch))
 
-        # ══════════════════════════════════════════════════════════════
+
         # SECTION: FILE EXTENSION DISTRIBUTION
-        # ══════════════════════════════════════════════════════════════
+     
         section_num += 1
         content.append(Paragraph(f"{section_num}. FILE EXTENSION DISTRIBUTION", heading_style))
         extensions = data.get('file_extension_statistics', {})
@@ -814,9 +813,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
             content.append(Paragraph("No file extension data available.", normal_style))
         content.append(Spacer(1, 0.2*inch))
 
-        # ══════════════════════════════════════════════════════════════
+  
         # SECTION: SUSPICIOUS FILES
-        # ══════════════════════════════════════════════════════════════
+       
         files = data.get('files', {})
         suspicious_files = [
             f for f in files.values()
@@ -847,9 +846,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
                 normal_style))
         content.append(Spacer(1, 0.15*inch))
 
-        # ══════════════════════════════════════════════════════════════
+       
         # SECTION: DELETED FILES
-        # ══════════════════════════════════════════════════════════════
+        
         deleted_files = [f for f in files.values() if f.get('is_deleted')]
         section_num += 1
         content.append(Paragraph(f"{section_num}. DELETED FILES", heading_style))
@@ -867,9 +866,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
             content.append(Paragraph("No deleted files were found in this disk image.", normal_style))
         content.append(Spacer(1, 0.15*inch))
 
-        # ══════════════════════════════════════════════════════════════
+  
         # SECTION: ENCRYPTED ITEMS
-        # ══════════════════════════════════════════════════════════════
+    
         encrypted = data.get('encrypted_items', [])
         section_num += 1
         content.append(Paragraph(f"{section_num}. ENCRYPTED ITEMS", heading_style))
@@ -889,9 +888,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
             content.append(Paragraph("No encrypted items were found in this disk image.", normal_style))
         content.append(Spacer(1, 0.15*inch))
 
-        # ══════════════════════════════════════════════════════════════
+      
         # SECTION: NETWORK ARTIFACTS
-        # ══════════════════════════════════════════════════════════════
+  
         network = data.get('network_artifacts', [])
         section_num += 1
         content.append(Paragraph(f"{section_num}. NETWORK ARTIFACTS", heading_style))
@@ -911,9 +910,8 @@ No significant network logs or suspicious routing table manipulation artifacts w
             content.append(Paragraph("No network artifacts were found in this disk image.", normal_style))
         content.append(Spacer(1, 0.15*inch))
 
-        # ══════════════════════════════════════════════════════════════
         # SECTION: DETAILED FINDINGS (LLM)
-        # ══════════════════════════════════════════════════════════════
+
         content.append(PageBreak())
         section_num += 1
         content.append(Paragraph(f"{section_num}. DETAILED FINDINGS", heading_style))
@@ -923,9 +921,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
                 content.append(Paragraph(para.replace('\n', '<br/>'), normal_style))
         content.append(Spacer(1, 0.2*inch))
 
-        # ══════════════════════════════════════════════════════════════
+       
         # DISCLAIMER
-        # ══════════════════════════════════════════════════════════════
+       
         content.append(Spacer(1, 0.4*inch))
         content.append(Paragraph(
             "<i>DISCLAIMER: This report was generated automatically by the Forensic Analysis Suite. "
@@ -1207,9 +1205,9 @@ No significant network logs or suspicious routing table manipulation artifacts w
         print(f"[-] DOC Generation Error: {str(e)}")
         return None
 
-# ============================================================================
+
 # LAZY-LOAD RAG ENGINE (only when needed to avoid slow startup)
-# ============================================================================
+
 _rag_loaded = False
 _vectorize_and_store = None
 _rag_ask = None
@@ -1235,9 +1233,8 @@ def _ensure_rag_loaded():
         _rag_loaded = True
         print("[+] RAG engine loaded.")
 
-# ============================================================================
 # FLASK ROUTES
-# ============================================================================
+
 
 @app.route('/')
 def index():
@@ -1599,9 +1596,9 @@ def reset_analysis():
     return jsonify({'success': True, 'message': 'Analysis reset'})
 
 
-# ============================================================================
+
 # RAG CHATBOT ENDPOINTS
-# ============================================================================
+
 
 @app.route('/api/rag/load-report', methods=['POST'])
 def load_existing_report():
@@ -1815,9 +1812,9 @@ def rag_status():
     })
 
 
-# ═══════════════════════════════════════════════════════════════════════════
+
 #  SUPABASE API ENDPOINTS
-# ═══════════════════════════════════════════════════════════════════════════
+
 
 @app.route('/api/supabase/status', methods=['GET'])
 def supabase_status():
@@ -2027,9 +2024,8 @@ def _warmup_models():
         print(f"[!] Model warmup warning (non-fatal): {e}")
 
 
-# ═══════════════════════════════════════════════════════════════════════════
 #  FORENSIC PLATFORM AUTHENTICATION API
-# ═══════════════════════════════════════════════════════════════════════════
+
 
 @app.route('/api/auth/signup', methods=['POST'])
 def forensic_signup():

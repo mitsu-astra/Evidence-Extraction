@@ -1,8 +1,8 @@
-# 🔐 Security Best Practices Guide
+#  Security Best Practices Guide
 
 Comprehensive security guidelines for the Evidence Extraction Platform.
 
-## 🚨 GitGuardian Alert Response
+##  GitGuardian Alert Response
 
 If you received a GitGuardian alert about exposed secrets:
 
@@ -67,9 +67,9 @@ Click **"Mark as false positive"** in GitGuardian email. This tells the system i
 
 ---
 
-## 🛡️ Prevention: Never Commit Secrets
+##  Prevention: Never Commit Secrets
 
-### ✅ DO This (Correct Practices)
+###  DO This (Correct Practices)
 
 #### 1. Use Environment Variables
 
@@ -83,8 +83,8 @@ smtp_password = os.getenv("SENDER_PASSWORD")
 
 **Bad:**
 ```python
-api_key = "gsk_abc123xyz456"  # ❌ NEVER DO THIS
-smtp_password = "mypassword123"  # ❌ EXPOSED!
+api_key = "gsk_abc123xyz456"  #  NEVER DO THIS
+smtp_password = "mypassword123"  #  EXPOSED!
 ```
 
 #### 2. Use .env Files (Properly)
@@ -92,9 +92,9 @@ smtp_password = "mypassword123"  # ❌ EXPOSED!
 **Project structure:**
 ```
 .
-├── .env                # ✅ In .gitignore (actual secrets)
-├── .env.example        # ✅ Committed (placeholders only)
-└── .gitignore          # ✅ Must contain .env
+ .env                #  In .gitignore (actual secrets)
+ .env.example        #  Committed (placeholders only)
+ .gitignore          #  Must contain .env
 ```
 
 **.gitignore should include:**
@@ -165,26 +165,26 @@ pre-commit install
 pre-commit run --all-files
 ```
 
-### ❌ DON'T Do This (Common Mistakes)
+###  DON'T Do This (Common Mistakes)
 
 #### 1. Hardcoding Secrets
 
 ```python
-# ❌ BAD: Hardcoded
+#  BAD: Hardcoded
 GROQ_API_KEY = "gsk_abc123"
 
-# ✅ GOOD: Environment variable
+#  GOOD: Environment variable
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 ```
 
 #### 2. Committing .env Files
 
 ```powershell
-# ❌ BAD
+#  BAD
 git add .env
 git commit -m "Add environment config"
 
-# ✅ GOOD
+#  GOOD
 git add .env.example
 git commit -m "Add environment template"
 ```
@@ -192,13 +192,13 @@ git commit -m "Add environment template"
 #### 3. Secrets in Config Files
 
 ```json
-// ❌ BAD: config.json (committed to Git)
+//  BAD: config.json (committed to Git)
 {
   "api_key": "gsk_abc123",
   "password": "secret123"
 }
 
-// ✅ GOOD: config.json (template)
+//  GOOD: config.json (template)
 {
   "api_key": "${GROQ_API_KEY}",
   "password": "${SENDER_PASSWORD}"
@@ -208,18 +208,18 @@ git commit -m "Add environment template"
 #### 4. Secrets in Documentation
 
 ```markdown
-<!-- ❌ BAD: Real key in README -->
+<!--  BAD: Real key in README -->
 ## Setup
 Run: `export GROQ_API_KEY=gsk_abc123xyz456`
 
-<!-- ✅ GOOD: Placeholder -->
+<!--  GOOD: Placeholder -->
 ## Setup  
 Run: `export GROQ_API_KEY=your-groq-api-key-here`
 ```
 
 ---
 
-## 🔍 Detecting Exposed Secrets
+##  Detecting Exposed Secrets
 
 ### Manual Scan
 
@@ -273,7 +273,7 @@ detect-secrets audit .secrets.baseline
 
 ---
 
-## 🏢 Production Security Checklist
+##  Production Security Checklist
 
 ### Environment Configuration
 
@@ -333,11 +333,11 @@ detect-secrets audit .secrets.baseline
 
 ---
 
-## 🚀 Secrets Management Solutions
+##  Secrets Management Solutions
 
 ### For Small Teams (Current Project)
 
-**✅ .env files + .gitignore**
+** .env files + .gitignore**
 - Simple, no external dependencies
 - Good for 1-5 developers
 - **Current recommendation**
@@ -383,7 +383,7 @@ GROQ_API_KEY = secret['data']['data']['groq_api_key']
 
 ---
 
-## 📚 Additional Resources
+##  Additional Resources
 
 ### Tools
 - **GitGuardian:** https://www.gitguardian.com/
@@ -402,7 +402,7 @@ GROQ_API_KEY = secret['data']['data']['groq_api_key']
 
 ---
 
-## 🆘 Emergency Response Plan
+##  Emergency Response Plan
 
 ### If API Key Compromised
 

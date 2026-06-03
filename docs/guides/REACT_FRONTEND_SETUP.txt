@@ -9,9 +9,9 @@
 ╚════════════════════════════════════════════════════════════════════════════════╝
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 1. PREREQUISITES
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 Before starting, ensure you have:
 
@@ -40,11 +40,9 @@ If not installed, download Node.js from https://nodejs.org/
 ═══════════════════════════════════════════════════════════════════════════════════
 
 STEP 1: Navigate to Project
-───────────────────────────
 cd "D:\Forensics Application"
 
 STEP 2: Install Dependencies
-─────────────────────────────
 npm install
 
 This will:
@@ -53,7 +51,6 @@ This will:
   • Generate lock file (package-lock.json)
 
 STEP 3: Start Development Server
-────────────────────────────────
 npm run dev
 
 Expected output:
@@ -63,7 +60,6 @@ Expected output:
   ➜  press h to show help
 
 STEP 4: Open in Browser
-──────────────────────
 Visit: http://localhost:5173/
 
 You should see the Forensic Analysis Hero landing page with:
@@ -80,14 +76,12 @@ You should see the Forensic Analysis Hero landing page with:
 You need TWO terminal windows running in parallel:
 
 TERMINAL 1 - React Frontend
-──────────────────────────
 cd "D:\Forensics Application"
 npm run dev
 
 The frontend will run at: http://localhost:5173
 
 TERMINAL 2 - Flask Backend
-──────────────────────────
 cd "D:\Forensics Application"
 .\.venv\Scripts\Activate.ps1
 python forensic_web_app.py

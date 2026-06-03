@@ -1,13 +1,9 @@
-================================================================================
 .E01 FORENSIC IMAGE SUPPORT - QUICK SETUP GUIDE
-================================================================================
 
 The forensic_pipeline.py script now supports both RAW and .E01 (Encase) image
 formats. The script auto-detects the format and processes accordingly.
 
-================================================================================
 WHAT IS .E01?
-================================================================================
 
 .E01 is the Encase image format:
   • Proprietary forensic image format from Guidance Software (now OpenText)
@@ -23,14 +19,11 @@ Examples of .E01 files:
   image.E02          - Segmented image (part 2 of 3)
   image.E03          - Segmented image (part 3 of 3)
 
-================================================================================
 INSTALLATION REQUIREMENTS
-================================================================================
 
 To use .E01 images, you need pyewf (Python bindings for libewf):
 
 Step 1: Install pyewf
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Windows (Recommended Method 1 - Binaries):
   pip install pyewf
@@ -54,7 +47,6 @@ Alternative (Windows - Using Pre-built Wheels):
     pip install path\to\pyewf-20140608.win-amd64.whl
 
 Step 2: Verify Installation
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Test in PowerShell:
   python -c "import pyewf; print('pyewf version:', pyewf.__version__)"
@@ -64,12 +56,9 @@ Expected output:
 
 If it fails, pyewf is not installed correctly.
 
-================================================================================
 USAGE WITH .E01 FILES
-================================================================================
 
 Option 1: Single .E01 File
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Edit forensic_pipeline.py (lines 368-374):
 
@@ -78,7 +67,6 @@ Edit forensic_pipeline.py (lines 368-374):
 That's it! The script auto-detects the format and uses pyewf automatically.
 
 Option 2: Segmented .E01 Files (E01, E02, E03, etc.)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 If you have a segmented image:
   image.E01
@@ -93,7 +81,6 @@ pyewf automatically reads the related segments (E02, E03, etc.) if they are
 in the same directory. No additional configuration needed.
 
 Option 3: Still Using RAW Images
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 The script works exactly as before with RAW images:
 
@@ -101,9 +88,7 @@ The script works exactly as before with RAW images:
 
 No pyewf required for RAW format.
 
-================================================================================
 RUNNING THE ANALYSIS
-================================================================================
 
 1. Prepare your image:
    • Place the .E01 file in a known location
@@ -131,12 +116,9 @@ RUNNING THE ANALYSIS
    • forensic_report.json - Complete metadata
    • forensic_summary.txt - Human-readable report
 
-================================================================================
 TROUBLESHOOTING
-================================================================================
 
 Issue 1: "ModuleNotFoundError: No module named 'pyewf'"
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Solution: pyewf is not installed
 
@@ -148,7 +130,6 @@ If that fails:
   • Try: pip install pyewf --upgrade
 
 Issue 2: ".E01 format requires pyewf library"
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Solution: Script detected .E01 but pyewf failed to import
 
@@ -160,7 +141,6 @@ If "OK" prints, the issue is elsewhere. If it fails, reinstall:
   pip install pyewf --upgrade --no-cache-dir
 
 Issue 3: "Error opening .E01 with pyewf: [error details]"
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Common causes:
   • File missing or permission denied
@@ -179,7 +159,6 @@ Solutions:
   4. Try opening with Encase or FTK to verify image integrity
 
 Issue 4: Analysis runs but produces incomplete data
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Possible causes:
   • pyewf opened the image but with read errors
@@ -191,9 +170,7 @@ Solutions:
   2. Check console output for warnings or errors
   3. Enable verbose logging if available
 
-================================================================================
 PERFORMANCE NOTES
-================================================================================
 
 Comparison: RAW vs .E01
 
@@ -215,9 +192,7 @@ For a 500 GB drive:
   • RAW image: ~500 GB file
   • .E01 image: ~150-250 GB file (compressed)
 
-========================================================================= 
 ADVANCED: Converting .E01 to RAW (If Needed)
-================================================================================
 
 If you want to work with RAW format instead:
 
@@ -232,9 +207,7 @@ Option 3: Using The Sleuth Kit
 
 This is optional - the pipeline handles .E01 directly.
 
-================================================================================
 SECURITY & LEGAL NOTES
-================================================================================
 
 • Chain of Custody: Document image hash before and after analysis
 • Timestamp: .E01 files preserve acquisition timestamps
@@ -244,9 +217,7 @@ SECURITY & LEGAL NOTES
 
 This ensures no tampering occurred during processing.
 
-================================================================================
 SUPPORT FOR SEGMENTED IMAGES
-================================================================================
 
 The script handles segmented .E01 files automatically:
 
@@ -267,6 +238,4 @@ pyewf automatically:
 
 No special configuration needed.
 
-================================================================================
 END OF SETUP GUIDE
-================================================================================

@@ -238,11 +238,11 @@ Add this section after your button:
 
 Once integrated, users can:
 
-✅ **Click button** → See list of deleted files
-✅ **Select a file** → View its recovered content
-✅ **See file info** → Inode, size, path, modification date
-✅ **Copy content** → Copy to clipboard button
-✅ **Download** → Download recovered file
+**Click button** → See list of deleted files
+ **Select a file** → View its recovered content
+ **See file info** → Inode, size, path, modification date
+ **Copy content** → Copy to clipboard button
+ **Download** → Download recovered file
 
 ---
 

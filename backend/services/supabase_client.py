@@ -63,9 +63,9 @@ def is_configured() -> bool:
     return HAS_SUPABASE and bool(SUPABASE_URL) and bool(SUPABASE_KEY)
 
 
-# ═══════════════════════════════════════════════════════════════════════════
+
 #  CASE MANAGEMENT OPERATIONS
-# ═══════════════════════════════════════════════════════════════════════════
+
 
 def create_case(case_number: str, investigator_uid: str, case_name: Optional[str] = None) -> Dict[str, Any]:
     """
@@ -120,9 +120,9 @@ def get_user_cases(investigator_uid: str) -> List[Dict[str, Any]]:
         print(f"[Supabase] Error fetching cases: {e}")
         return []
 
-# ═══════════════════════════════════════════════════════════════════════════
+
 #  DATABASE OPERATIONS
-# ═══════════════════════════════════════════════════════════════════════════
+
 
 def save_analysis_report(
     analysis_id: str,
@@ -294,9 +294,8 @@ def save_rag_query(
         raise
 
 
-# ═══════════════════════════════════════════════════════════════════════════
 #  DATABASE SCHEMA SETUP (Run once to create tables)
-# ═══════════════════════════════════════════════════════════════════════════
+
 
 def get_schema_sql() -> str:
     """

@@ -5,7 +5,7 @@ This document contains permanent test credentials for the Forensic Analysis Plat
 
 ---
 
-## 📋 Test User Accounts
+## Test User Accounts
 
 ### 1. Test Admin User
 - **UID**: `FORN000001`
@@ -30,7 +30,7 @@ This document contains permanent test credentials for the Forensic Analysis Plat
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Option 1: Using Built-in Test Mode (Recommended)
 **No setup required!** Just use the credentials above to login. The backend automatically recognizes these test UIDs and validates them without database queries.
@@ -38,7 +38,7 @@ This document contains permanent test credentials for the Forensic Analysis Plat
 1. Go to: http://localhost:5173
 2. Enter UID (e.g., `FORN000001`)
 3. Enter Password (e.g., `Test@1234`)
-4. Click Login ✅
+4. Click Login 
 
 ### Option 2: Add to Supabase Database
 If you want these users in your Supabase database for full features:
@@ -50,7 +50,7 @@ If you want these users in your Supabase database for full features:
 
 ---
 
-## 🔧 For Developers
+##  For Developers
 
 ### Password Hash Generation
 To regenerate password hashes (if needed):
@@ -78,7 +78,7 @@ Edit `scripts/generate_test_credentials.py` to add/modify test users, then run t
 
 ---
 
-## ✅ Verification
+## Verification
 
 After setup, verify test users:
 ```sql
@@ -89,7 +89,7 @@ WHERE uid IN ('FORN000001', 'FORN000002', 'FORN999999');
 
 ---
 
-## 🔄 Reset Test Credentials
+## Reset Test Credentials
 
 To reset a test user's password back to default:
 1. Run the SQL script again (uses `ON CONFLICT` to update)

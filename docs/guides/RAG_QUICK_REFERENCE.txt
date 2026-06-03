@@ -3,7 +3,7 @@
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ 1️⃣  SETUP (One-time)                                                        │
+│ 1️ SETUP (One-time)                                                        │
 └──────────────────────────────────────────────────────────────────────────────┘
 
 # Install LLM client
@@ -18,7 +18,7 @@ $env:OPENAI_API_KEY="sk-..."    # Windows PowerShell
 
 
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ 2️⃣  CHOOSE CLOUD PROVIDER (No Local Hosting Needed!)                       │
+│ 2️ CHOOSE CLOUD PROVIDER (No Local Hosting Needed!)                       │
 └──────────────────────────────────────────────────────────────────────────────┘
 
 from rag_engine import configure_llm
@@ -40,12 +40,11 @@ configure_llm(
     model="meta-llama/llama-3.1-70b-instruct:free"
 )
 
-📖 See CLOUD_LLM_OPTIONS.md for 6+ more options!
+See CLOUD_LLM_OPTIONS.md for 6+ more options!
 
 
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 3️⃣  QUERY WITH FULL PIPELINE                                               │
-└──────────────────────────────────────────────────────────────────────────────┘
+3️ QUERY WITH FULL PIPELINE                                               
+
 
 from rag_engine import query_forensic_report_enhanced
 
@@ -60,9 +59,8 @@ answer, metadata = query_forensic_report_enhanced(
 print(answer)
 
 
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 4️⃣  INDIVIDUAL LAYERS (Manual Control)                                     │
-└──────────────────────────────────────────────────────────────────────────────┘
+4️INDIVIDUAL LAYERS (Manual Control)                                     
+
 
 from rag_engine import (
     rewrite_query,          # Layer 1
@@ -85,9 +83,7 @@ answer = generate_llm_answer(better_query, chunks)
 final_answer = verify_answer(answer, better_query, chunks)
 
 
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 📊 PERFORMANCE METRICS                                                       │
-└──────────────────────────────────────────────────────────────────────────────┘
+ PERFORMANCE METRICS                                                       
 
                         Basic RAG    3-Layer RAG
                         ─────────    ───────────
@@ -97,27 +93,24 @@ Hallucination Rate         15%           2% ⬇
 Cost (per 1K queries)      $0          $2.50
 
 
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 💰 COST CALCULATOR                                                           │
-└──────────────────────────────────────────────────────────────────────────────┘
+  COST CALCULATOR                                                           
+
 
 Provider          Free Tier         Monthly Cost (100 queries/day)
-─────────         ─────────         ──────────────────────────────
-Groq              ✅ 30 req/min     FREE (recommended!)
-Gemini            ✅ 60 req/min     FREE
-OpenRouter        ✅ Many models    FREE (many models)
-OpenAI            ❌ Pay-as-you-go  ~$7
-Anthropic         ❌ Pay-as-you-go  ~$15
-Ollama (local)    ✅ Unlimited*     $0 (*requires 24/7 device + GPU)
+Groq               30 req/min     FREE (recommended!)
+Gemini             60 req/min     FREE
+OpenRouter         Many models    FREE (many models)
+OpenAI             Pay-as-you-go  ~$7
+Anthropic          Pay-as-you-go  ~$15
+Ollama (local)     Unlimited*     $0 (*requires 24/7 device + GPU)
 
 💡 Recommendation: Start with Groq (FREE), upgrade to OpenAI if needed
 
 
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 🎛️  CONFIGURATION OPTIONS (All Cloud-Based)                                │
-└──────────────────────────────────────────────────────────────────────────────┘
+ CONFIGURATION OPTIONS (All Cloud-Based)                                
 
-# ⭐ FREE + FASTEST (Groq)
+
+# FREE + FASTEST (Groq)
 configure_llm(
     api_key="gsk_...",
     base_url="https://api.groq.com/openai/v1",
@@ -153,12 +146,10 @@ configure_llm(
    • OpenRouter: https://openrouter.ai/keys (many FREE models)
 
 
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 🔧 TROUBLESHOOTING                                                           │
-└──────────────────────────────────────────────────────────────────────────────┘
+ TROUBLESHOOTING                                                           
+
 
 Problem                     Solution
-───────                     ────────
 "OpenAI not installed"      pip install openai
 Slow responses              Use gpt-4o-mini, reduce top_k
 High costs                  Disable verification or use Ollama
@@ -166,9 +157,8 @@ Hallucinations              Enable verification: enable_verification=True
 Query not rewritten         Check LLM is configured with configure_llm()
 
 
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 📚 DOCUMENTATION                                                             │
-└──────────────────────────────────────────────────────────────────────────────┘
+  DOCUMENTATION                                                             
+
 
 Full docs:          RAG_ARCHITECTURE.md
 Code examples:      rag_demo_enhanced.py
@@ -176,9 +166,8 @@ API reference:      See end of rag_engine.py
 Architecture:       See "USAGE EXAMPLES" in rag_engine.py
 
 
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 🚀 INTEGRATION EXAMPLE (Flask)                                               │
-└──────────────────────────────────────────────────────────────────────────────┘
+ INTEGRATION EXAMPLE (Flask)                                               
+
 
 from flask import Flask, request, jsonify
 from rag_engine import configure_llm, query_forensic_report_enhanced
@@ -197,9 +186,8 @@ def query_endpoint():
     return jsonify({"answer": answer, "metadata": metadata})
 
 
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ ⚡ DEMO SCRIPT                                                               │
-└──────────────────────────────────────────────────────────────────────────────┘
+ DEMO SCRIPT                                                               
+
 
 Run the demo to see all features in action:
 
@@ -212,9 +200,8 @@ This will:
   ✓ Compare performance metrics
 
 
-╔══════════════════════════════════════════════════════════════════════════════╗
-║                           ARCHITECTURE DIAGRAM                               ║
-╚══════════════════════════════════════════════════════════════════════════════╝
+                       ARCHITECTURE DIAGRAM                               
+
 
     User Query: "show deleted files"
            ↓
@@ -246,9 +233,7 @@ This will:
     │ Check for hallucinations             │
     └──────────────────────────────────────┘
            ↓
-    ✅ Verified Final Answer
+    Verified Final Answer
 
 
-══════════════════════════════════════════════════════════════════════════════
-Last Updated: March 7, 2026
-For questions: See RAG_ARCHITECTURE.md
+

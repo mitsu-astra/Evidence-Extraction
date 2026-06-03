@@ -48,11 +48,11 @@ The main schema file already includes these columns:
 
 ## Security Improvements
 
-✅ **Passwords are hashed** - Never stored in plain text  
-✅ **Random passwords** - No predictable patterns  
-✅ **Rate limiting** - 1 request per hour  
-✅ **Email delivery only** - Password never displayed on screen  
-✅ **Hash verification** - Secure comparison using Werkzeug  
+ **Passwords are hashed** - Never stored in plain text  
+ **Random passwords** - No predictable patterns  
+ **Rate limiting** - 1 request per hour  
+ **Email delivery only** - Password never displayed on screen  
+ **Hash verification** - Secure comparison using Werkzeug  
 
 ## Code Changes
 

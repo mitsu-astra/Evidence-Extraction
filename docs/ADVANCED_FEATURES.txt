@@ -1,14 +1,10 @@
-================================================================================
 ADVANCED FORENSIC ANALYSIS PIPELINE - COMPLETE DOCUMENTATION
-================================================================================
 
 Version: 2.0 (Advanced Edition)
 Date: February 21, 2026
 Status: Production Ready
 
-================================================================================
 OVERVIEW
-================================================================================
 
 You now have a COMPLETE forensic analysis system with ALL FEATURES:
 
@@ -33,9 +29,7 @@ You now have a COMPLETE forensic analysis system with ALL FEATURES:
    - File extension distribution report
    - Local LLM integration (Ollama support)
 
-================================================================================
 GENERATED FILES (4 Reports)
-================================================================================
 
 1. forensic_report_advanced.json (11 KB)
    ├─ Image metadata
@@ -69,12 +63,9 @@ GENERATED FILES (4 Reports)
    ├─ Percentage for each type
    └─ Unique extension count
 
-================================================================================
 KEY FEATURES EXPLAINED
-================================================================================
 
 FEATURE 1: HASH COMPUTATION
-────────────────────────────────────────────────────────────────────────────
 
 What: Computes SHA256 hash for every file
 Why: 
@@ -97,7 +88,6 @@ Usage:
   }
 
 FEATURE 2: TIMELINE ANALYSIS
-────────────────────────────────────────────────────────────────────────────
 
 What: Creates chronological reconstruction of file modifications
 Why:
@@ -117,7 +107,6 @@ Analysis:
   - Suggests after-hours installation or automated schedule
 
 FEATURE 3: FILE EXTENSION DISTRIBUTION
-────────────────────────────────────────────────────────────────────────────
 
 What: Statistical breakdown of all file types
 Why:
@@ -139,7 +128,6 @@ Red Flags:
   - Unusual extensions = suspicious
 
 FEATURE 4: SUSPICIOUS FILE DETECTION
-────────────────────────────────────────────────────────────────────────────
 
 What: Highlights 16 file extensions associated with malware/attacks
 Suspicious Extensions:
@@ -153,7 +141,6 @@ Example Detection:
   ✓ ransomware.dll (System32/drivers/) ← DLL in drivers = High privilege
 
 FEATURE 5: ENCRYPTION DETECTION
-────────────────────────────────────────────────────────────────────────────
 
 What: Identifies encrypted volumes and protected archives
 Detects:
@@ -173,7 +160,6 @@ Example Detection:
     - Could contain evidence or stolen data
 
 FEATURE 6: NETWORK ARTIFACTS
-────────────────────────────────────────────────────────────────────────────
 
 What: Identifies network-related files and configurations
 Detected Artifacts:
@@ -192,12 +178,9 @@ Example:
     - Could contain DNS redirects for malware C&C
     - Check for suspicious IP mappings
 
-================================================================================
 HOW TO USE WITH REAL DISK IMAGES
-================================================================================
 
 Step 1: Install Dependencies
-────────────────────────────────────────────────────────────────────────────
 
 # Option A: RAW images only
 pip install pytsk3
@@ -210,7 +193,6 @@ pip install pytsk3 pyewf
 # Select: Visual Studio Build Tools 2022 → Desktop development with C++
 
 Step 2: Update Configuration
-────────────────────────────────────────────────────────────────────────────
 
 Edit forensic_pipeline_advanced.py:
 
@@ -223,7 +205,6 @@ Edit forensic_pipeline_advanced.py:
   EXTENSION_OUTPUT = r"D:\path\extensions.txt"
 
 Step 3: Run Analysis
-────────────────────────────────────────────────────────────────────────────
 
 python forensic_pipeline_advanced.py
 
@@ -235,23 +216,19 @@ Monitor console output:
   [+] All reports generated!
 
 Step 4: Review Reports
-────────────────────────────────────────────────────────────────────────────
 
 1. Open forensic_summary_advanced.txt for quick overview
 2. Check forensic_timeline.txt for activity timeline
 3. Review forensic_extensions.txt for file distribution
 4. Use forensic_report_advanced.json for detailed analysis
 
-================================================================================
 OPTIONAL: ENABLE LOCAL LLM ANALYSIS
-================================================================================
 
 What is Ollama?
   Open-source tool to run large language models (LLMs) locally
   No cloud, no API charges, complete privacy
 
 Installation:
-────────────────────────────────────────────────────────────────────────────
 1. Download: https://ollama.ai
 
 2. Install and configure:
@@ -284,9 +261,7 @@ Performance:
   GPU: Returns in 5-30 seconds
   CPU: Returns in 30-120 seconds
 
-================================================================================
 SAMPLE FORENSIC FINDINGS (From Demo)
-================================================================================
 
 CASE: Suspected Compromise Assessment
 
@@ -363,9 +338,7 @@ Recommendations:
   6. IMPORTANT: Recover encryption key/password
   7. IMPORTANT: Timeline correlation with incident reports
 
-================================================================================
 TROUBLESHOOTING
-================================================================================
 
 Problem: "ModuleNotFoundError: No module named 'pytsk3'"
 Solution: pip install pytsk3
@@ -392,9 +365,7 @@ Problem: LLM takes too long
 Solution: Use smaller model
   ollama pull mistral (7B instead of 13B+)
 
-================================================================================
 PRODUCTION CHECKLIST
-================================================================================
 
 Before running on critical evidence:
 
@@ -415,9 +386,7 @@ Media Recommendations:
   • Archive all analysis in forensic case file
   • Use write-blockers for all evidence handling
 
-================================================================================
 FILES YOU NOW HAVE
-================================================================================
 
 1. forensic_pipeline.py (23 KB)
    └─ Original production version (with pytsk3 only)
@@ -449,9 +418,7 @@ FILES YOU NOW HAVE
    ├─ forensic_extensions.txt
    └─ sample_forensic_report.json
 
-================================================================================
 NEXT STEPS
-================================================================================
 
 Choose one:
 
@@ -485,9 +452,7 @@ Choose one:
    ├─ Add additional analyses
    └─ Integrate with your case management system
 
-================================================================================
 SUPPORT & REFERENCES
-================================================================================
 
 Sleuth Kit (pytsk3):
   • GitHub: https://github.com/py-forensics/pytsk3
@@ -511,6 +476,4 @@ Local LLM (Ollama):
   • Models: https://ollama.ai/library
   • Documentation: https://github.com/jmorganca/ollama
 
-================================================================================
 END OF DOCUMENTATION
-================================================================================

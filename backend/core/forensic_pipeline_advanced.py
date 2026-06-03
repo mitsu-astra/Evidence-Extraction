@@ -42,9 +42,9 @@ try:
 except ImportError:
     HAS_PYEWF = False
 
-# ============================================================================
+
 # ADVANCED FORENSIC ANALYSIS PIPELINE - PYTSK3 IMPLEMENTATION
-# ============================================================================
+
 # Complete forensic analysis with:
 # - File metadata extraction
 # - Hash computation (SHA256)
@@ -54,7 +54,6 @@ except ImportError:
 # - Encryption detection
 # - Local LLM integration
 # - Multiple report formats
-# ============================================================================
 
 class AdvancedForensicAnalyzer:
     """Advanced forensic disk analyzer with comprehensive features."""
@@ -177,9 +176,9 @@ class AdvancedForensicAnalyzer:
                 'size': file_data['size']
             })
     
-    # -----------------------------------------------------------------------
+   
     # EWF (E01) image wrapper — connects pyewf handle to pytsk3
-    # -----------------------------------------------------------------------
+    
     class EWFImgInfo(pytsk3.Img_Info if HAS_PYTSK3 else object):
         """Wrapper that feeds a pyewf handle into pytsk3."""
         def __init__(self, ewf_handle):
@@ -1083,9 +1082,9 @@ class AdvancedForensicAnalyzer:
 def main():
     """Main execution function."""
 
-    # =========================================================================
+    
     # CONFIGURATION
-    # =========================================================================
+    
     IMAGE_PATH = r"C:\forensics\image.raw"
     _USE_DEMO_MODE = True  # Private constant - set to False when using real image with pytsk3
 
@@ -1094,9 +1093,9 @@ def main():
     TIMELINE_OUTPUT = r"D:\Forensics Application\forensic_timeline.txt"
     EXTENSION_OUTPUT = r"D:\Forensics Application\forensic_extensions.txt"
 
-    # =========================================================================
+   
     # STARTUP CHECK
-    # =========================================================================
+   
     print("\n" + "="*80)
     print(" FORENSIC ANALYSIS PIPELINE - STARTING")
     print("="*80 + "\n")
@@ -1123,9 +1122,9 @@ def main():
         print("[+] All required forensic libraries are installed!")
         print("    Running with REAL forensic analysis capability\n")
 
-    # =========================================================================
+
     # EXECUTION
-    # =========================================================================
+
     
     try:
         analyzer = AdvancedForensicAnalyzer(IMAGE_PATH, use_demo=_USE_DEMO_MODE)

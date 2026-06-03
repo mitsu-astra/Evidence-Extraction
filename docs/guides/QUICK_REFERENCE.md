@@ -110,7 +110,7 @@ npm run dev
 
 ---
 
-## 🏗️ Architecture Summary
+## Architecture Summary
 
 ```
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
@@ -142,7 +142,7 @@ npm run dev
 
 ---
 
-## 📊 Database Tables
+##  Database Tables
 
 | Table | Key Columns |
 |-------|-------------|
@@ -154,7 +154,7 @@ npm run dev
 
 ---
 
-## ✅ Feature Checklist
+## Feature Checklist
 
 ### Implemented
 - [x] E01/RAW/DD disk image analysis (multi-partition)

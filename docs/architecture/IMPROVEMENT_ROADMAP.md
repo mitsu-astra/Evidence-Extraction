@@ -350,9 +350,9 @@ on:
     branches: [main]
 
 jobs:
-  # ──────────────────────────────────────────────────────────────
+  
   # Backend Tests
-  # ──────────────────────────────────────────────────────────────
+  
   backend-tests:
     runs-on: ubuntu-latest
     
@@ -387,10 +387,9 @@ jobs:
         uses: codecov/codecov-action@v3
         with:
           file: ./coverage.xml
-  
-  # ──────────────────────────────────────────────────────────────
+
   # Frontend Tests
-  # ──────────────────────────────────────────────────────────────
+ 
   frontend-tests:
     runs-on: ubuntu-latest
     
@@ -412,9 +411,9 @@ jobs:
       - name: Build
         run: npm run build
   
-  # ──────────────────────────────────────────────────────────────
+
   # Code Quality
-  # ──────────────────────────────────────────────────────────────
+ 
   code-quality:
     runs-on: ubuntu-latest
     
@@ -433,9 +432,8 @@ jobs:
           npm ci
           npm run lint
   
-  # ──────────────────────────────────────────────────────────────
   # Security Scanning
-  # ──────────────────────────────────────────────────────────────
+
   security-scan:
     runs-on: ubuntu-latest
     
@@ -457,10 +455,9 @@ jobs:
           path: ./
           base: ${{ github.event.repository.default_branch }}
           head: HEAD
-  
-  # ──────────────────────────────────────────────────────────────
+
   # Docker Build
-  # ──────────────────────────────────────────────────────────────
+  
   docker-build:
     runs-on: ubuntu-latest
     needs: [backend-tests, frontend-tests]
@@ -479,10 +476,9 @@ jobs:
           tags: forensic-platform:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-  
-  # ──────────────────────────────────────────────────────────────
+
   # Deploy (Production)
-  # ──────────────────────────────────────────────────────────────
+
   deploy-production:
     runs-on: ubuntu-latest
     needs: [backend-tests, frontend-tests, security-scan, docker-build]

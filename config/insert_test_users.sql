@@ -1,22 +1,22 @@
--- ═══════════════════════════════════════════════════════════════════════════
+
 -- INSERT PERMANENT TEST USERS FOR FORENSIC PLATFORM
--- ═══════════════════════════════════════════════════════════════════════════
+
 -- Run this in your Supabase SQL Editor to create test accounts
 -- These accounts have permanent passwords that never expire
--- ═══════════════════════════════════════════════════════════════════════════
+
 
 -- Helper function to hash passwords (using pbkdf2:sha256)
 -- Note: Replace these hashes with actual hashed values from Python
 -- Generate hash in Python: from werkzeug.security import generate_password_hash
 --                          print(generate_password_hash('test123'))
 
--- ═══════════════════════════════════════════════════════════════════════════
+
 -- TEST USER 1: Admin/Investigator
--- ═══════════════════════════════════════════════════════════════════════════
+
 -- UID: FORN000001
 -- Email: test.admin@kmit.edu.in
 -- Password: Test@1234
--- ═══════════════════════════════════════════════════════════════════════════
+
 
 INSERT INTO forensic_users (
     uid,
@@ -45,13 +45,13 @@ ON CONFLICT (uid) DO UPDATE SET
     password_updated_at = EXCLUDED.password_updated_at;
 
 
--- ═══════════════════════════════════════════════════════════════════════════
+
 -- TEST USER 2: Regular User
--- ═══════════════════════════════════════════════════════════════════════════
+
 -- UID: FORN000002
 -- Email: test.user@kmit.edu.in
 -- Password: Test@5678
--- ═══════════════════════════════════════════════════════════════════════════
+
 
 INSERT INTO forensic_users (
     uid,
@@ -80,13 +80,12 @@ ON CONFLICT (uid) DO UPDATE SET
     password_updated_at = EXCLUDED.password_updated_at;
 
 
--- ═══════════════════════════════════════════════════════════════════════════
 -- TEST USER 3: Demo Account
--- ═══════════════════════════════════════════════════════════════════════════
+
 -- UID: FORN999999
 -- Email: demo@kmit.edu.in  
 -- Password: Demo@2024
--- ═══════════════════════════════════════════════════════════════════════════
+
 
 INSERT INTO forensic_users (
     uid,
@@ -115,9 +114,9 @@ ON CONFLICT (uid) DO UPDATE SET
     password_updated_at = EXCLUDED.password_updated_at;
 
 
--- ═══════════════════════════════════════════════════════════════════════════
+
 -- VERIFY TEST USERS
--- ═══════════════════════════════════════════════════════════════════════════
+
 
 SELECT 
     uid,

@@ -7,20 +7,18 @@
 ╚════════════════════════════════════════════════════════════════════════════════╝
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 1. ENABLE CORS IN FLASK
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 The React frontend (http://localhost:5173) needs to communicate with the Flask backend 
 (http://localhost:5000). This requires enabling CORS (Cross-Origin Resource Sharing).
 
 STEP 1: Install Flask-CORS
-──────────────────────────
 .\.venv\Scripts\Activate.ps1
 pip install flask-cors
 
 STEP 2: Update forensic_web_app.py
-─────────────────────────────────
 Add these lines at the top of forensic_web_app.py:
 
   from flask_cors import CORS
@@ -44,9 +42,8 @@ EXAMPLE:
   # ... rest of the code
 
 
-═══════════════════════════════════════════════════════════════════════════════════
 2. VERIFY API ENDPOINTS
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 The following endpoints should be present in forensic_web_app.py:
 
@@ -90,9 +87,9 @@ GET /api/analysis/<id>/export/docx
   Returns: DOCX binary file
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 3. UPDATE REQUIREMENTS
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 Add flask-cors to requirements_web.txt:
 
@@ -104,33 +101,30 @@ Add flask-cors to requirements_web.txt:
   ...
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 4. RUNNING INTEGRATED SYSTEM
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 Open THREE terminals:
 
 TERMINAL 1 - React Frontend
-──────────────────────────
 cd "D:\Forensics Application"
 npm run dev
 # Output: ➜  Local:   http://localhost:5173/
 
 TERMINAL 2 - Flask Backend
-──────────────────────────
 cd "D:\Forensics Application"
 .\.venv\Scripts\Activate.ps1
 python forensic_web_app.py
 # Output: Running on http://localhost:5000
 
 TERMINAL 3 - (Optional) Monitor Backend
-──────────────────────────────────────
 Watch the Flask terminal for log messages
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 5. TESTING THE INTEGRATION
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 1. Open http://localhost:5173 in your browser
 2. Click "BEGIN ANALYSIS"
@@ -142,9 +136,8 @@ Watch the Flask terminal for log messages
 5. Frontend should show progress bar and results
 
 
-═══════════════════════════════════════════════════════════════════════════════════
 6. HANDLING ANALYSIS STATE
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 The React components track analysis state with polling:
 
@@ -163,9 +156,8 @@ ForensicReportViewer
   → Handles PDF/DOCX export calls
 
 
-═══════════════════════════════════════════════════════════════════════════════════
 7. EXAMPLE MINIMAL FLASK INTEGRATION
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 Minimal example to make React work with existing Flask:
 
@@ -225,9 +217,9 @@ if __name__ == '__main__':
 ```
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 8. TROUBLESHOOTING CORS ERRORS
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 Error: "No 'Access-Control-Allow-Origin' header"
   Solution: Ensure CORS(app) is called in Flask
@@ -245,9 +237,9 @@ To debug, check browser DevTools:
   3. Check Response headers for 'Access-Control-*'
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 9. PRODUCTION DEPLOYMENT
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 For production:
 
@@ -273,6 +265,4 @@ For production:
 4. Use environment variables for configuration:
    import os
    FLASK_ENV = os.getenv('FLASK_ENV', 'production')
-
-
-═══════════════════════════════════════════════════════════════════════════════════
+═

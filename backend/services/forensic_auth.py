@@ -131,9 +131,9 @@ def generate_daily_password(uid: str, target_date: Optional[date] = None) -> str
     return generate_random_password()
 
 
-# ═══════════════════════════════════════════════════════════════════════════
+
 #  NEW USER SIGNUP
-# ═══════════════════════════════════════════════════════════════════════════
+
 
 def signup_new_user(email: str, full_name: Optional[str] = None, department: Optional[str] = None) -> Dict[str, Any]:
     """
@@ -313,9 +313,9 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
         }
 
 
-# ═══════════════════════════════════════════════════════════════════════════
+
 #  EXISTING USER LOGIN
-# ═══════════════════════════════════════════════════════════════════════════
+
 
 def login_existing_user(uid: str) -> Dict[str, Any]:
     """
@@ -521,9 +521,9 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
         }
 
 
-# ═══════════════════════════════════════════════════════════════════════════
+
 #  VERIFY PASSWORD
-# ═══════════════════════════════════════════════════════════════════════════
+
 
 def verify_password(uid: str, password: str) -> bool:
     """
@@ -588,9 +588,8 @@ def verify_password(uid: str, password: str) -> bool:
         return False
 
 
-# ═══════════════════════════════════════════════════════════════════════════
 #  UTILITY FUNCTIONS
-# ═══════════════════════════════════════════════════════════════════════════
+
 
 def get_user_by_uid(uid: str) -> Optional[Dict[str, Any]]:
     """Fetch user details by UID. Checks test credentials first if enabled."""

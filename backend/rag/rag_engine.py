@@ -142,9 +142,9 @@ def _text_id(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-# ══════════════════════════════════════════════════════════════════════════════
+
 #  LLM LAYERS — Query Rewriting, Reasoning, Verification
-# ══════════════════════════════════════════════════════════════════════════════
+
 
 def rewrite_query(query: str) -> str:
     """
@@ -400,9 +400,9 @@ def query_forensic_report_enhanced(
     return answer, metadata
 
 
-# ══════════════════════════════════════════════════════════════════════════════
+
 #  LEGACY INTERFACE (backward compatible)
-# ══════════════════════════════════════════════════════════════════════════════
+
 
 def query_forensic_report(
     collection_name: str,
@@ -425,9 +425,9 @@ def query_forensic_report(
     return answer
 
 
-# ══════════════════════════════════════════════════════════════════════════════
+
 #  ARTIFACT CLASSIFICATION (Step 1 & 2: metadata + query detection)
-# ══════════════════════════════════════════════════════════════════════════════
+
 
 # Maps text patterns → artifact_type for both chunk classification and query detection
 _ARTIFACT_RULES: List[Dict[str, Any]] = [
@@ -546,9 +546,8 @@ def _detect_query_artifact(query: str) -> Optional[str]:
     return None  # no specific category detected → use normal search
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 #  1. CHUNKING
-# ══════════════════════════════════════════════════════════════════════════════
+
 
 def chunk_forensic_report(report_json: Dict[str, Any]) -> List[Dict[str, str]]:
     """
@@ -662,9 +661,8 @@ def _human_size(nbytes: int) -> str:
     return f"{size:.1f} PB"
 
 
-# ══════════════════════════════════════════════════════════════════════════════
+
 #  2. VECTORISE & STORE
-# ══════════════════════════════════════════════════════════════════════════════
 
 def vectorize_and_store(
     analysis_id: str,
@@ -729,9 +727,8 @@ def vectorize_and_store(
     return collection_name
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 #  3. RETRIEVAL  (hybrid + hierarchical + context compression)
-# ══════════════════════════════════════════════════════════════════════════════
+
 
 DISTANCE_THRESHOLD = 0.75  # cosine distance: 0 = identical, 2 = opposite
 
@@ -948,9 +945,8 @@ def retrieve_context(
     return compressed
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 #  4. PROMPT BUILDER  (for Llama 3 / any local LLM)
-# ══════════════════════════════════════════════════════════════════════════════
+
 
 SYSTEM_PROMPT = """\
 You are a digital forensics assistant for analysts. Be conversational, clear, and professional.
@@ -1194,9 +1190,8 @@ def generate_fallback_answer(query: str, context_chunks: List[Dict[str, Any]]) -
     return answer.strip()
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 #  5. PUBLIC API  — single-call convenience
-# ══════════════════════════════════════════════════════════════════════════════
+
 
 def _rewrite_query_with_llm(query: str) -> str:
     """
@@ -1369,9 +1364,9 @@ def ask(
     }
 
 
-# ------------------------------------------------------------------------------
+
 #  USAGE EXAMPLES � 3-Layer LLM-Augmented RAG
-# ------------------------------------------------------------------------------
+
 
 """
 QUICK START GUIDE

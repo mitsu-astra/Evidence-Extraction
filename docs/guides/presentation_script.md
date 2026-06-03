@@ -249,19 +249,16 @@ Human-Readable Legal Report (PDF / DOCX) + Interactive Chat
 
 ```
 Step 1: INPUT
-────────────
 Analyst uploads a disk image via the React web interface.
 Supported formats: .E01, .raw, .dd, .img, .iso, .bin, .dmg
 POST /api/upload → file saved to /uploads/
 
 Step 2: TRIGGER ANALYSIS
-─────────────────────────
 Analyst clicks "Analyze". Frontend sends:
 POST /api/analyze → { image_path: "..." }
 Backend spawns a background thread (non-blocking).
 
 Step 3: FORENSIC EXTRACTION (AdvancedForensicAnalyzer)
-───────────────────────────────────────────────────────
 Sub-step 3a: Open Disk Image
   - If .E01 → pyewf.handle() wraps the EWF file → EWFImgInfo feeds it to pytsk3
   - If .raw/.dd → pytsk3.Img_Info() reads directly
@@ -288,7 +285,6 @@ Sub-step 3g: Network Artifact Detection
     Windows temp dirs, Apache/Nginx logs) are flagged
 
 Step 4: REPORT GENERATION
-──────────────────────────
 All extracted data is serialized to:
   - JSON report: analysis_output/{id}_report.json
   - Timeline report: _timeline.txt
@@ -296,7 +292,6 @@ All extracted data is serialized to:
   - Summary report: _summary.txt
 
 Step 5: CHUNKING
-─────────────────
 The JSON report is broken into meaningful text chunks by chunk_forensic_report():
   - Chunk 1: Overview (image path, filesystem info, summary statistics)
   - Chunk 2: File extension statistics
@@ -306,13 +301,11 @@ The JSON report is broken into meaningful text chunks by chunk_forensic_report()
   - Chunk: Timeline events (batches of 5)
 
 Step 6: EMBEDDING GENERATION
-──────────────────────────────
 Each chunk's text is passed to the all-MiniLM-L6-v2 sentence-transformer model.
 Output: 384-dimensional float32 vector per chunk.
 This runs locally with NO external API calls.
 
 Step 7: VECTOR STORAGE (ChromaDB)
-───────────────────────────────────
 Vectors are upserted into a ChromaDB collection named:
 "forensic_{analysis_id}"
 Each vector is stored with metadata:
@@ -321,7 +314,6 @@ Each vector is stored with metadata:
   - analysis_id, source_file, page_id
 
 Step 8: RAG QUERY HANDLING (3-Layer Pipeline)
-──────────────────────────────────────────────
 When analyst asks a question via the chatbot:
 POST /api/rag/chat → { query: "What suspicious files were found?" }
 
@@ -346,7 +338,6 @@ POST /api/rag/chat → { query: "What suspicious files were found?" }
     Any unsupported claim is removed or flagged. Prevents hallucinations.
 
 Step 9: LLM REPORT GENERATION (for PDF/DOCX)
-──────────────────────────────────────────────
 On export request: GET /api/export/pdf or /api/export/doc
 LLM generates:
   - Executive Summary (3-5 paragraphs, facts-only)
@@ -355,7 +346,6 @@ STRICT prompts ensure the LLM only uses actual data from the analysis.
 ReportLab / python-docx assemble the final document.
 
 Step 10: OUTPUT
-────────────────
   - Interactive chatbot answers in the web UI
   - Downloadable PDF with cover page, statistical tables, LLM narrative, confidentiality banner
   - Downloadable DOCX for court filing edits

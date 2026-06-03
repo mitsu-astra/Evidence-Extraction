@@ -9,14 +9,12 @@
 ═══════════════════════════════════════════════════════════════════════════════
 
 Step 1: Get API Key (1 min)
-────────────────────────────
    1. Visit: https://console.groq.com
    2. Click "Sign Up" (free, no credit card)
    3. Click "API Keys" → "Create API Key"
    4. Copy the key (starts with "gsk_")
 
 Step 2: Test It (1 min)
-────────────────────────────
    python test_groq.py
    [Paste your API key when prompted]
 
@@ -88,11 +86,9 @@ Context Window:     128K tokens
 ═══════════════════════════════════════════════════════════════════════════════
 
 Quick Test:
-───────────
 python test_groq.py
 
 Full Demo:
-───────────
 python rag_demo_enhanced.py
 
 
@@ -103,15 +99,12 @@ python rag_demo_enhanced.py
 Don't hardcode API keys! Use environment variables:
 
 Windows PowerShell:
-───────────────────
 $env:GROQ_API_KEY = "gsk_..."
 
 Linux/Mac:
-──────────
 export GROQ_API_KEY="gsk_..."
 
 Then in code:
-─────────────
 import os
 configure_llm(
     api_key=os.environ['GROQ_API_KEY'],

@@ -1121,7 +1121,6 @@ Scan Timestamp: 2026-02-28 09:49:21
 Analysis Duration: 12 minutes 34 seconds
 
 FILESYSTEM INFORMATION:
-────────────────────────────────────────────────────────────────────────────
 Filesystem Type: NTFS
 Block Size: 4,096 bytes
 Block Count: 263,626,752
@@ -1130,7 +1129,6 @@ Used Space: 750 GB (75%)
 Free Space: 250 GB (25%)
 
 FILE STATISTICS:
-────────────────────────────────────────────────────────────────────────────
 Total Partitions: 1
 Total Files Found: 15,432
 ├─ Regular files: 14,800
@@ -1143,7 +1141,6 @@ Encrypted Items: 3 (potential data hiding)
 Network Artifacts: 8 (connection history)
 
 SUSPICIOUS FILES DETECTED:
-────────────────────────────────────────────────────────────────────────────
 1. malware.exe
    ├─ Location: /Users/Admin/Downloads/malware.exe
    ├─ Size: 2.0 MB
@@ -1157,7 +1154,6 @@ SUSPICIOUS FILES DETECTED:
 [... 11 more suspicious files ...]
 
 ENCRYPTED CONTAINERS:
-────────────────────────────────────────────────────────────────────────────
 1. encrypted.img (10.0 GB)
    ├─ Location: /Users/Admin/Documents/encrypted.img
    ├─ Encryption Type: BitLocker
@@ -1167,7 +1163,6 @@ ENCRYPTED CONTAINERS:
 [... 2 more encrypted containers ...]
 
 FILE EXTENSION DISTRIBUTION (Top 20):
-────────────────────────────────────────────────────────────────────────────
 .exe:   234 files (3.8%)
 .dll:   567 files (9.2%)
 .txt:  1,234 files (20.1%)
@@ -1175,7 +1170,6 @@ FILE EXTENSION DISTRIBUTION (Top 20):
 [...]
 
 TIMELINE (Recent Activity - Last 30 Days):
-────────────────────────────────────────────────────────────────────────────
 2026-02-21 14:20:00 - Modified: /pagefile.sys (2.0 GB)
 2026-02-21 09:10:00 - Accessed: /Windows/System32/ntdll.dll
 2026-02-21 08:15:30 - Accessed: /Windows/explorer.exe
@@ -1184,7 +1178,6 @@ TIMELINE (Recent Activity - Last 30 Days):
 [... 15,000 more events ...]
 
 LLM ANALYSIS & SECURITY ASSESSMENT:
-────────────────────────────────────────────────────────────────────────────
 SECURITY ASSESSMENT: HIGH RISK
 
 Critical Findings:

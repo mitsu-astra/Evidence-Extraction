@@ -1,15 +1,14 @@
-================================================================================
+
 FORENSIC ANALYSIS PIPELINE - HOW IT WORKS
-================================================================================
+
 
 PROJECT: Pytsk3-Based Disk Image Forensic Analysis
 PURPOSE: Extract, analyze, and report on file metadata from RAW disk images
 AUTHOR: Forensic Analysis System
 DATE: February 2026
 
-================================================================================
 OVERVIEW
-================================================================================
+
 
 This pipeline implements a complete forensic analysis workflow using The Sleuth 
 Kit (pytsk3) bindings. It takes a RAW disk image as input and produces two 
@@ -21,12 +20,10 @@ output files:
 The pipeline executes in three main phases with optimized error handling and
 detailed logging at each stage.
 
-================================================================================
 PART 1: DISK & FILESYSTEM ANALYSIS
-================================================================================
+
 
 Phase 1.1 - IMAGE OPENING
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 The pipeline begins by opening the RAW disk image using pytsk3.Img_open().
 This creates an image handle that allows bytewise access to the entire disk.
@@ -42,7 +39,6 @@ Input: Absolute path to .raw file (e.g., C:\forensics\image.raw)
 Output: pytsk3 Image object stored in self.img
 
 Phase 1.2 - PARTITION DETECTION
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 The pipeline then detects partition boundaries using the Volume System (VS) 
 interface. This reads the MBR (Master Boot Record) or GPT (GUID Partition Table)
@@ -65,7 +61,6 @@ Output: List of partition dictionaries with addresses and offsets
 Fallback: If no partition system is detected, uses entire image as one partition
 
 Phase 1.3 - FILESYSTEM OPENING
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 With partition information, the pipeline opens the filesystem from the first
 valid partition. This gives access to the file allocation table, inode structure,
@@ -85,7 +80,6 @@ Output: pytsk3 Filesystem object with type information
 Supported FS: NTFS, FAT32, FAT16, exFAT, ext4, ext3, ext2, HFS+, ISO9660
 
 Phase 1.4 - RECURSIVE FILE SCANNING
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 The pipeline recursively descends into the directory tree, examining every file
 and subdirectory. For each entry, it extracts complete metadata.
@@ -125,12 +119,10 @@ Input: Filesystem object, starting directory
 Output: self.files_metadata dictionary containing all file records
 Performance: Builds a complete filesystem snapshot regardless of size
 
-================================================================================
+
 PART 2: JSON EXPORT
-================================================================================
 
 Phase 2.1 - DATA STRUCTURE ORGANIZATION
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 After scanning, the pipeline structures all collected data into a nested 
 dictionary that mirrors the logical organization of a forensic report:
@@ -174,7 +166,6 @@ Why This Structure?
   • Maintains full path for filesystem reconstruction
 
 Phase 2.2 - JSON SERIALIZATION
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 The pipeline converts the Python dictionary to JSON format with specific options:
 
@@ -188,12 +179,11 @@ Input: Dictionary with all file metadata
 Output: forensic_report.json file
 Size: Typically 10-50MB for a full system drive analysis
 
-================================================================================
+
 PART 3: HUMAN-READABLE REPORT & LLM INTEGRATION
-================================================================================
+
 
 Phase 3.1 - STRUCTURED SUMMARY GENERATION
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 The generate_summary_from_model() function processes the JSON data to produce
 a formatted text report. This function includes a placeholder for LLM integration.
@@ -213,9 +203,9 @@ Current Implementation (Placeholder):
   6. Formats into a readable ASCII text report
 
 Output Format Example:
-  ======================================================================
+
   FORENSIC ANALYSIS REPORT
-  ======================================================================
+
   
   Image Path: C:\forensics\image.raw
   Scan Timestamp: 2026-02-21 14:30:00
@@ -251,7 +241,6 @@ Output Format Example:
     ...
 
 Phase 3.2 - LOCAL LLM INTEGRATION (OPTIONAL)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 To integrate with a local LLM (e.g., Ollama, LLaMA.cpp), uncomment the code in
 the function and ensure:
@@ -279,7 +268,6 @@ The LLM would then:
   • Suggest timeline (e.g., "Evidence of activity between 2-4 AM")
 
 Phase 3.3 - FRIENDLY TEXT REPORT GENERATION
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 The summary is saved to forensic_summary.txt with:
   • Clear section headers with visual separators
@@ -292,9 +280,9 @@ Function: save_summary(summary_text, output_path)
 Input: Generated summary string
 Output: forensic_summary.txt file
 
-================================================================================
+
 WORKFLOW DIAGRAM
-================================================================================
+
 
 ┌─────────────────────────────────────────────────────────────────────┐
 │                     FORENSIC ANALYSIS PIPELINE                     │
@@ -341,9 +329,9 @@ OUTPUT:
   ├─ forensic_report.json (structured data)
   └─ forensic_summary.txt (human-readable report)
 
-================================================================================
+
 ERROR HANDLING STRATEGY
-================================================================================
+
 
 The pipeline implements defensive programming at every stage:
 
@@ -367,9 +355,9 @@ Level 4: Status Reporting
   • Return codes indicate pipeline status (0=success, 1=failure)
   • Detailed logging for debugging
 
-================================================================================
+
 FORENSIC SIGNIFICANCE
-================================================================================
+
 
 Why This Matters:
 1. DELETED FILE RECOVERY
@@ -398,9 +386,9 @@ Why This Matters:
    • Can be hashed to verify integrity
    • Provides reproducible results for legal proceedings
 
-================================================================================
+
 USAGE EXAMPLE
-================================================================================
+
 
 1. Update Configuration in forensic_pipeline.py:
    IMAGE_PATH = r"C:\forensics\image.raw"
@@ -421,9 +409,8 @@ USAGE EXAMPLE
    • Check forensic_report.json for complete data
    • Read forensic_summary.txt for quick overview
 
-================================================================================
 TECHNICAL NOTES
-================================================================================
+
 
 pytsk3 API Primer:
   • Img_open(path) - Opens a disk image
@@ -450,6 +437,4 @@ Windows Considerations:
   • Escape backslashes are handled automatically
   • Forward slashes work in file paths after reading from disk
 
-================================================================================
-END OF EXPLANATION
-================================================================================
+

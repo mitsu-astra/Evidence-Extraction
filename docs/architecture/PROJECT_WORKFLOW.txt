@@ -1,13 +1,7 @@
-================================================================================
-                    FORENSIC ANALYSIS PLATFORM — PROJECT WORKFLOW
-                         Complete Technical Documentation
-                           Generated: March 2026
-================================================================================
 
 
-================================================================================
   1. PROJECT OVERVIEW
-================================================================================
+
 
 Project Name   : Forensic Analysis Platform
 Version        : 2.1.0
@@ -32,9 +26,9 @@ Key capabilities:
   - Demo mode (no pytsk3/pyewf required) for testing and development
 
 
-================================================================================
+
   2. ARCHITECTURE
-================================================================================
+
 
   ┌──────────────────────────────────────────────────────────────────────────┐
   │                          FRONTEND (Client)                              │
@@ -83,9 +77,9 @@ Communication:
   - RAG chat uses POST /api/rag/chat with JSON body { query, top_k, use_llm }
 
 
-================================================================================
+
   3. FOLDER STRUCTURE
-================================================================================
+
 
 Evidence-Extraction/
 │
@@ -162,13 +156,12 @@ Evidence-Extraction/
 └── __pycache__/                   Python bytecode cache (gitignored)
 
 
-================================================================================
-  4. FILE-BY-FILE EXPLANATION
-================================================================================
 
---------------------------------------------------------------------------------
+  4. FILE-BY-FILE EXPLANATION
+
+
   4.1  BACKEND FILES
---------------------------------------------------------------------------------
+
 
 FILE: forensic_web_app.py  (1188 lines)
 PURPOSE: Main Flask web server — the central orchestrator of the entire backend.
@@ -320,9 +313,9 @@ INTERACTIONS:
   - Calls Ollama at localhost:11434 for Llama 3 responses
   - Falls back to rule-based answers when Ollama is unavailable
 
---------------------------------------------------------------------------------
+
   4.2  FRONTEND FILES
---------------------------------------------------------------------------------
+
 
 FILE: src/main.tsx  (12 lines)
 PURPOSE: React application entry point.
@@ -433,9 +426,9 @@ PURPOSE: Standard shadcn/ui utility function.
   - Exports cn() — combines clsx() and twMerge() for Tailwind class composition
   - Used by virtually every component for conditional class names
 
---------------------------------------------------------------------------------
+
   4.3  CONFIGURATION FILES
---------------------------------------------------------------------------------
+
 
 FILE: vite.config.ts  (76 lines)
 PURPOSE: Vite bundler configuration.
@@ -478,21 +471,18 @@ FILE: tsconfig.json / tsconfig.node.json
 PURPOSE: TypeScript compiler settings for app code and tooling.
 
 
-================================================================================
+
   5. API ENDPOINT DOCUMENTATION
-================================================================================
+
 
 All endpoints are served by forensic_web_app.py at http://127.0.0.1:5000.
 The Vite dev server proxies /api/* from :5173 to :5000.
-
---------------------------------------------------------------------------------
 
   GET /
   Purpose: Render main dashboard (Flask template fallback).
   Response: HTML page (templates/index.html)
   Called by: Direct browser access to :5000
 
---------------------------------------------------------------------------------
 
   GET /api/status
   Purpose: Get current analysis status (global state).
@@ -508,7 +498,6 @@ The Vite dev server proxies /api/* from :5173 to :5000.
   Called by: forensic-file-upload.tsx (health check),
              App.tsx (restore state on mount)
 
---------------------------------------------------------------------------------
 
   POST /api/upload
   Purpose: Upload a forensic disk image file.
@@ -524,7 +513,7 @@ The Vite dev server proxies /api/* from :5173 to :5000.
   Error: 400 (no file / invalid type), 500 (server error)
   Called by: forensic-file-upload.tsx
 
---------------------------------------------------------------------------------
+
 
   POST /api/analyze
   Purpose: Start forensic analysis on an uploaded image.
@@ -538,7 +527,7 @@ The Vite dev server proxies /api/* from :5173 to :5000.
   Error: 400 (no path / file not found), 500 (server error)
   Called by: forensic-file-upload.tsx
 
---------------------------------------------------------------------------------
+
 
   GET /api/analysis/<analysis_id>/status
   Purpose: Poll status of a specific running analysis.
@@ -554,7 +543,6 @@ The Vite dev server proxies /api/* from :5173 to :5000.
   Called by: forensic-file-upload.tsx (polling every 2 seconds),
              forensic-analysis-dashboard.tsx
 
---------------------------------------------------------------------------------
 
   GET /api/results
   Purpose: Get the latest completed analysis results (summary only).
@@ -570,7 +558,6 @@ The Vite dev server proxies /api/* from :5173 to :5000.
   Error: 400 (no results available)
   Called by: forensic-analysis-dashboard.tsx
 
---------------------------------------------------------------------------------
 
   GET /api/export/<format>
   Purpose: Generate and download a PDF or DOCX report.
@@ -585,15 +572,12 @@ The Vite dev server proxies /api/* from :5173 to :5000.
              forensic-file-upload.tsx,
              forensic-report-viewer.tsx
 
---------------------------------------------------------------------------------
-
   GET /api/reset
   Purpose: Reset analysis state for a new analysis.
   Action: Clears global analysis_status to initial idle state
   Response: JSON { success: true, message: "Analysis reset" }
   Called by: Frontend (before new upload)
 
---------------------------------------------------------------------------------
 
   POST /api/rag/chat
   Purpose: Send a question to the RAG chatbot.
@@ -619,7 +603,6 @@ The Vite dev server proxies /api/* from :5173 to :5000.
   Error: 400 (no query / no collection), 500 (server error)
   Called by: forensic-rag-chat.tsx
 
---------------------------------------------------------------------------------
 
   GET /api/rag/status
   Purpose: Check if RAG engine is ready (ChromaDB collection exists).
@@ -630,17 +613,17 @@ The Vite dev server proxies /api/* from :5173 to :5000.
   Called by: forensic-rag-chat.tsx (polls until ready = true)
 
 
-================================================================================
+
   6. RAG PIPELINE EXPLANATION
-================================================================================
+
 
 The RAG (Retrieval-Augmented Generation) system is implemented entirely in
 rag_engine.py and enables investigators to ask natural-language questions
 about the forensic evidence.
 
---------------------------------------------------------------------------------
+
   6.1  DOCUMENT CHUNKING (chunk_forensic_report)
---------------------------------------------------------------------------------
+
 
 The JSON analysis report is split into meaningful, self-contained text chunks:
 
@@ -660,9 +643,8 @@ Each chunk is classified into an artifact_type using rule-based pattern matching
   - browser_history, usb_logs, login_events, installed_programs,
     network_connections, filesystem, general
 
---------------------------------------------------------------------------------
   6.2  EMBEDDING GENERATION (vectorize_and_store)
---------------------------------------------------------------------------------
+
 
   Model: sentence-transformers "all-MiniLM-L6-v2"
   - 384-dimensional vectors
@@ -675,9 +657,9 @@ Each chunk is classified into an artifact_type using rule-based pattern matching
   2. Deterministic IDs generated via SHA-256 of chunk text
   3. Metadata attached: source, analysis_id, artifact_type, source_file, page_id
 
---------------------------------------------------------------------------------
+
   6.3  VECTOR DATABASE STORAGE (ChromaDB)
---------------------------------------------------------------------------------
+
 
   Database: ChromaDB PersistentClient
   Storage path: ./chromadb_store/
@@ -692,9 +674,8 @@ Each chunk is classified into an artifact_type using rule-based pattern matching
 
   Old collections with the same name are deleted before re-indexing.
 
---------------------------------------------------------------------------------
   6.4  RETRIEVAL (retrieve_context) — 5-step pipeline
---------------------------------------------------------------------------------
+
 
   Step A: Semantic Search (always)
     - Encode user query into 384-dim vector
@@ -723,9 +704,8 @@ Each chunk is classified into an artifact_type using rule-based pattern matching
     - Returns top 8 most relevant sentences, grouped by source
     - Skips compression for small result sets (< 500 chars)
 
---------------------------------------------------------------------------------
   6.5  LLM RESPONSE GENERATION (ask)
---------------------------------------------------------------------------------
+
 
   Step 0: Relevance Guard
     - Rejects off-topic queries (greetings, jokes, general knowledge)
@@ -754,9 +734,8 @@ Each chunk is classified into an artifact_type using rule-based pattern matching
     - collection: ChromaDB collection name
     - rejected: Whether query was off-topic
 
---------------------------------------------------------------------------------
   6.6  COMPLETE RAG FLOW DIAGRAM
---------------------------------------------------------------------------------
+
 
   User types question in forensic-rag-chat.tsx
     │
@@ -803,9 +782,8 @@ Each chunk is classified into an artifact_type using rule-based pattern matching
   forensic-rag-chat.tsx renders answer with source citations
 
 
-================================================================================
   7. END-TO-END WORKFLOW
-================================================================================
+
 
 STEP 1: USER OPENS APPLICATION
   - Navigates to http://localhost:5173 (Vite dev server)
@@ -897,9 +875,9 @@ STEP 10: NEW ANALYSIS (optional)
   - New upload starts the cycle again from Step 3
 
 
-================================================================================
+
   8. DATA FLOW DIAGRAM
-================================================================================
+
 
   ┌────────┐     ┌──────────────┐     ┌────────────────────┐
   │  User  │────>│  React SPA   │────>│  Flask Backend     │
@@ -955,13 +933,10 @@ STEP 10: NEW ANALYSIS (optional)
        → LLM Prompt → Ollama/Llama 3 → AI Answer → Chat UI
 
 
-================================================================================
   9. DEPENDENCIES
-================================================================================
 
---------------------------------------------------------------------------------
   9.1  PYTHON LIBRARIES (requirements.txt)
---------------------------------------------------------------------------------
+
 
   Package               Version    Purpose
   ────────────────────  ─────────  ───────────────────────────────────────────
@@ -979,9 +954,9 @@ STEP 10: NEW ANALYSIS (optional)
   pytsk3                >= 20231007  The Sleuth Kit Python bindings (disk parsing)
   pyewf                 >= 20231119  EnCase E01 image format support (libewf)
 
---------------------------------------------------------------------------------
+
   9.2  NODE.JS PACKAGES (package.json)
---------------------------------------------------------------------------------
+
 
   Package                   Type    Purpose
   ────────────────────────  ──────  ──────────────────────────────────────────
@@ -1003,9 +978,8 @@ STEP 10: NEW ANALYSIS (optional)
   @types/react              Dev     TypeScript type definitions
   @types/react-dom          Dev     TypeScript type definitions
 
---------------------------------------------------------------------------------
   9.3  VECTOR DATABASE
---------------------------------------------------------------------------------
+
 
   ChromaDB (PersistentClient)
   - Storage: ./chromadb_store/ (SQLite + vector index files)
@@ -1013,9 +987,9 @@ STEP 10: NEW ANALYSIS (optional)
   - Collection naming: "forensic_{analysis_id}"
   - Persistence: survives server restarts
 
---------------------------------------------------------------------------------
+
   9.4  EMBEDDING MODEL
---------------------------------------------------------------------------------
+
 
   Model: all-MiniLM-L6-v2 (sentence-transformers)
   - Dimensions: 384
@@ -1023,9 +997,9 @@ STEP 10: NEW ANALYSIS (optional)
   - Speed: ~100 sentences/second on CPU
   - Runs 100% locally — no API key or internet required after download
 
---------------------------------------------------------------------------------
+
   9.5  LLM MODEL (Optional)
---------------------------------------------------------------------------------
+
 
   Model: Llama 3 via Ollama
   - Endpoint: http://localhost:11434/api/generate
@@ -1035,9 +1009,9 @@ STEP 10: NEW ANALYSIS (optional)
   - Fallback: Rule-based pattern matching when Ollama is unavailable
   - Install: https://ollama.ai → ollama pull llama3
 
---------------------------------------------------------------------------------
+
   9.6  STARTUP COMMANDS
---------------------------------------------------------------------------------
+
 
   Backend:
     cd Evidence-Extraction
@@ -1059,6 +1033,3 @@ STEP 10: NEW ANALYSIS (optional)
     http://localhost:5000                 # Flask backend directly
 
 
-================================================================================
-  END OF DOCUMENTATION
-================================================================================

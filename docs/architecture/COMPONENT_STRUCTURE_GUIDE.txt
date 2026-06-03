@@ -7,9 +7,9 @@
 ╚════════════════════════════════════════════════════════════════════════════════╝
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 1. WHY /components/ui IS CRITICAL FOR shadcn
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 shadcn/ui is NOT a package manager - it's a CLI tool that copies component code 
 directly into your project. The /components/ui folder is the standard location 
@@ -22,9 +22,7 @@ because:
 ✓ IDE Support: Import paths are predictable and autocomplete-friendly
 
 
-═══════════════════════════════════════════════════════════════════════════════════
-2. CURRENT PROJECT STRUCTURE
-═══════════════════════════════════════════════════════════════════════════════════
+2. CURRENT PROJECT Structure
 
 Your project is organized as follows:
 
@@ -66,12 +64,10 @@ WHAT GOES WHERE:
   • Shared constants
 
 
-═══════════════════════════════════════════════════════════════════════════════════
 3. SHADCN BEST PRACTICES
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 RULE 1: Keep shadcn Components Unmodified
-────────────────────────────────────────
 Don't modify files in /components/ui unless you're extending base shadcn.
 Instead, create wrapper components in /components/forensics/:
 
@@ -113,7 +109,6 @@ Example wrapper component:
 
 
 RULE 2: Always Use Path Aliases
-───────────────────────────────
 Use @/ alias for all imports instead of relative paths:
 
 ❌ BAD: import { cn } from '../../../lib/utils'
@@ -127,7 +122,6 @@ The @ alias is configured in tsconfig.json:
 
 
 RULE 3: Organize by Feature, Not by Type
-───────────────────────────────────────
 Don't do: components/buttons/, components/cards/, components/dialogs/
 Do this: components/forensics/upload/, components/forensics/analysis/
 
@@ -150,9 +144,9 @@ Better structure:
   │       └── footer.tsx
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 4. ADDING SHADCN COMPONENTS
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 The CLI automatically handles installation:
 
@@ -184,9 +178,8 @@ npx shadcn-ui@latest add input
 npx shadcn-ui@latest add button card form input
 
 
-═══════════════════════════════════════════════════════════════════════════════════
 5. COMPONENT LIFECYCLE IN YOUR PROJECT
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 How components work together:
 
@@ -218,9 +211,9 @@ How components work together:
    └─ Fetches /api/analysis/{id}/export/{format}
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 6. TYPESCRIPT COMPONENT TEMPLATE
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 Use this template for all new components:
 
@@ -272,9 +265,8 @@ export default ComponentName;
 ```
 
 
-═══════════════════════════════════════════════════════════════════════════════════
 7. STYLING WITH TAILWIND + SHADCN
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 shadcn components use Tailwind CSS classes. Combine with cn() for dynamic styles:
 
@@ -310,9 +302,8 @@ Customizing shadcn components:
   • Create wrapper components
 
 
-═══════════════════════════════════════════════════════════════════════════════════
 8. FORENSIC-SPECIFIC STYLING GUIDE
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 Your project has forensic theme colors:
 
@@ -338,9 +329,9 @@ For dynamic colors, use inline styles or CSS variables:
   </div>
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 9. CURRENT FORENSICS COMPONENTS
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 ForensicAnalysisHero
   File: src/components/forensics/forensic-analysis-hero.tsx
@@ -383,9 +374,9 @@ ForensicReportViewer
   Dependencies: React hooks, fetch API
 
 
-═══════════════════════════════════════════════════════════════════════════════════
+
 10. EXTENDING THE COMPONENTS
-═══════════════════════════════════════════════════════════════════════════════════
+
 
 To add new forensic components:
 
@@ -415,4 +406,3 @@ Then in App.tsx:
   <TimelineViewer analysisId={currentAnalysisId} />
 
 
-═══════════════════════════════════════════════════════════════════════════════════

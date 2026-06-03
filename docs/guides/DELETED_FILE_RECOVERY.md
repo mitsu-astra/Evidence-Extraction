@@ -309,11 +309,11 @@ curl "http://localhost:5000/api/file/content/2048?max_bytes=524288"
 
 ## Security Considerations
 
-- ✅ Read-only operations (no data modification)
-- ✅ Forensically sound (preserves evidence)
-- ✅ No network transmission of raw file content
-- ⚠️ Ensure proper access controls on API endpoints
-- ⚠️ Handle sensitive file content appropriately
+- Read-only operations (no data modification)
+- Forensically sound (preserves evidence)
+- No network transmission of raw file content
+- Ensure proper access controls on API endpoints
+- Handle sensitive file content appropriately
 
 ## API Response Codes
 

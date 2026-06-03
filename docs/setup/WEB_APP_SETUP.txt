@@ -13,18 +13,15 @@
 ═══════════════════════════════════════════════════════════════════════════════════
 
 STEP 1: Install Dependencies
-────────────────────────────
 cd D:\Forensics Application
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements_web.txt
 
 STEP 2: Run the Web Application
-──────────────────────────────
 python forensic_web_app.py
 
 STEP 3: Open in Browser
-──────────────────────
 • Open: http://localhost:5000
 • Enter disk image path: C:\forensics\image.raw
 • Click "START ANALYSIS"
@@ -47,41 +44,34 @@ STEP 3: Open in Browser
 ═══════════════════════════════════════════════════════════════════════════════════
 
 STEP 1A: Open PowerShell
-──────────────────────
 Press: Windows Key + R
 Type: powershell
 Press: Enter
 
 STEP 1B: Navigate to Project
-────────────────────────────
 cd "D:\Forensics Application"
 
 STEP 1C: Create Virtual Environment (if not exists)
-───────────────────────────────────────────────────
 python -m venv .venv
 
 STEP 1D: Activate Virtual Environment
-──────────────────────────────────────
 .\.venv\Scripts\Activate.ps1
 
 Note: If you get an execution policy error, run:
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 STEP 1E: Install Required Packages
-──────────────────────────────────
 pip install -r requirements_web.txt
 
 Expected output:
   Successfully installed Flask reportlab python-docx requests ...
 
 STEP 1F: Install Build Tools (if pytsk3 fails)
-──────────────────────────────────────────────
 Download: https://visualstudio.microsoft.com/downloads/
 Select: "Desktop development with C++"
 Install and retry Step 1E
 
 STEP 2: Run the Web Application
-───────────────────────────────
 python forensic_web_app.py
 
 Expected output:
@@ -95,7 +85,6 @@ Expected output:
   [+] Output Folder: D:\Forensics Application\analysis_output
 
 STEP 3: Open Web Application
-─────────────────────────────
 Open your browser and go to: http://localhost:5000
 
 Expected: Beautiful futuristic dark interface with cyan/teal colors
@@ -152,7 +141,6 @@ Expected: Beautiful futuristic dark interface with cyan/teal colors
 ═══════════════════════════════════════════════════════════════════════════════════
 
 WORKFLOW:
-─────────
 
 1. INPUT PHASE
    ┌─────────────────────────────────────────────┐
@@ -252,7 +240,6 @@ USB/External Drive (as image):
 ═══════════════════════════════════════════════════════════════════════════════════
 
 PDF REPORT
-──────────
 📄 forensic_report_[ID].pdf
 
 Features:
@@ -278,7 +265,6 @@ Sections:
 
 
 WORD DOCUMENT (DOCX)
-────────────────────
 📝 forensic_report_[ID].docx
 
 Features:
@@ -307,7 +293,6 @@ Sections:
 ═══════════════════════════════════════════════════════════════════════════════════
 
 PROBLEM: "Port 5000 already in use"
-──────────────────────────────────
 Solution: Kill existing Flask process
   netstat -ano | findstr :5000
   taskkill /PID [PID] /F
@@ -317,7 +302,6 @@ Or change port in forensic_web_app.py line 392:
 
 
 PROBLEM: "pytsk3 installation fails"
-────────────────────────────────────
 Solution: Install Microsoft C++ Build Tools
   1. Download: https://visualstudio.microsoft.com/downloads/
   2. Select: "Desktop development with C++"
@@ -326,7 +310,6 @@ Solution: Install Microsoft C++ Build Tools
 
 
 PROBLEM: "Cannot find disk image path"
-──────────────────────────────────────
 Solution: Verify path format
   ✗ Wrong: C:\forensics\image.raw (missing backslash in code)
   ✓ Correct: C:\forensics\image.raw (in web form, direct path works)
@@ -336,7 +319,6 @@ Solution: Verify path format
 
 
 PROBLEM: "Browser shows 'Connection refused'"
-──────────────────────────────────────────────
 Solution: 
   1. Verify Flask is running (check terminal)
   2. Check firewall isn't blocking port 5000
@@ -345,7 +327,6 @@ Solution:
 
 
 PROBLEM: "Analysis never completes"
-───────────────────────────────────
 Solution:
   1. Check disk image file is valid
   2. Verify sufficient disk space for temp files
@@ -355,7 +336,6 @@ Solution:
 
 
 PROBLEM: "PDF/DOC export fails"
-───────────────────────────────
 Solution:
   1. Verify reportlab installed: pip list | findstr reportlab
   2. Verify python-docx installed: pip list | findstr docx
@@ -369,11 +349,9 @@ Solution:
 ═══════════════════════════════════════════════════════════════════════════════════
 
 Option 1: Run with nohup (Linux/WSL)
-─────────────────────────────────────
 nohup python forensic_web_app.py > web_app.log 2>&1 &
 
 Option 2: Create Windows Service
-────────────────────────────────
 Save as run_service.ps1:
   Start-Process python "forensic_web_app.py" -WindowStyle Hidden
 
@@ -385,7 +363,6 @@ Then schedule with Task Scheduler:
   5. Script: C:\path\to\run_service.ps1
 
 Option 3: Use screen multiplexer
-─────────────────────────────────
 screen -S forensic python forensic_web_app.py
 # Detach: Ctrl+A then D
 # Reattach: screen -r forensic
@@ -504,28 +481,24 @@ Terminal Tips:
 ═══════════════════════════════════════════════════════════════════════════════════
 
 TEST 1: DEMO MODE (No dependencies)
-────────────────────────────────────
 Input Path: C:\forensics\image.raw (fake path, used for demo)
 Expected: System uses simulated data
 Time: ~2-3 seconds
 Output: All 4 reports generated with demo data
 
 TEST 2: SMALL DISK IMAGE (100MB)
-─────────────────────────────────
 Input Path: C:\forensics\small_test.raw
 Expected: Quick analysis of small image
 Time: ~5-15 seconds
 Files Found: Likely 50-500 files
 
 TEST 3: MEDIUM DISK IMAGE (1-10GB)
-──────────────────────────────────
 Input Path: D:\evidence\usb_backup.dd
 Expected: Complete forensic analysis
 Time: ~1-5 minutes
 Files Found: Likely 1000-50000 files
 
 TEST 4: LARGE DISK IMAGE (100GB+)
-─────────────────────────────────
 Input Path: E:\forensics\system_drive.raw
 Expected: Comprehensive analysis with timeline
 Time: ~30-60 minutes (depending on I/O)
