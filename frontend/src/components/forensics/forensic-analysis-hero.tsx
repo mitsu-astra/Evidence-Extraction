@@ -1,86 +1,111 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
-  Smartphone,
   Database,
   FileText,
   Monitor,
-  Cloud,
-  Lock,
-  FileWarning,
-  Building2,
-  Scale,
   UploadCloud,
+  HardDrive,
+  FolderOpen,
+  MessageSquare,
+  Trash2,
+  FileWarning,
+  History,
   Shield,
   BadgeCheck,
-  HardDrive,
-  Crosshair,
-  GitBranch,
   FileCheck,
-  Terminal
+  Terminal,
+  Search
 } from 'lucide-react';
 
 const WORKFLOW_STEPS = [
   {
+    icon: FolderOpen,
+    t: 'CREATE CASE',
+    d: 'Open a case with a case number and investigator UID. History is stored in Supabase.'
+  },
+  {
+    icon: UploadCloud,
+    t: 'UPLOAD IMAGE',
+    d: 'Upload E01, RAW, DD, or related disk image formats to the analysis pipeline.'
+  },
+  {
     icon: HardDrive,
-    t: 'COLLECT',
-    d: 'Bit-stream imaging & cloud snapshots. Maintain absolute data integrity from minute one.'
-  },
-  {
-    icon: Crosshair,
     t: 'ANALYZE',
-    d: 'Automated triage. Let AI surface high-value artifact clusters and hidden patterns instantly.'
-  },
-  {
-    icon: GitBranch,
-    t: 'EXTRACT',
-    d: 'Stream validated evidence. Pull targeted carving paths without altering underlying metadata.'
+    d: 'pytsk3 scans partitions, extracts file metadata, flags suspicious files, and lists deleted items.'
   },
   {
     icon: FileCheck,
-    t: 'REPORT',
-    d: 'Court-admissible exports. Generate defensible reporting with automated cryptographic hashing.'
+    t: 'QUERY & REPORT',
+    d: 'Chat with the forensic RAG assistant and export PDF or DOCX investigator reports.'
   }
 ] as const;
 
 const CAPABILITY_CARDS = [
   {
-    icon: Smartphone,
-    t: 'Mobile Forensics',
-    d: 'Bypass hardware locks and extract SQLite databases from iOS & Android.'
-  },
-  {
     icon: Monitor,
-    t: 'Computer Analysis',
-    d: 'Parse NTFS, APFS, and ext4 volumes with partition-aware filesystem recovery.'
+    t: 'Disk Image Analysis',
+    d: 'Process E01, RAW, and DD images with pytsk3 and libewf. Multi-partition filesystem parsing.'
   },
   {
-    icon: Cloud,
-    t: 'Cloud Extraction',
-    d: 'Ingest cloud snapshots and mailbox exports while preserving acquisition metadata.'
+    icon: Trash2,
+    t: 'Deleted File Recovery',
+    d: 'Enumerate and review deleted files recovered from supported filesystems.'
   },
   {
-    icon: Lock,
-    t: 'Encrypted Recovery',
-    d: 'GPU-accelerated brute-forcing and known-key decryption pipelines.'
+    icon: FileWarning,
+    t: 'Suspicious File Detection',
+    d: 'Highlight executables, scripts, and other extensions flagged by the forensic pipeline.'
   },
   {
-    icon: Database,
-    t: 'Timeline Reconstruction',
-    d: 'Correlate file system, registry, and artifact timestamps into unified event lines.'
+    icon: Search,
+    t: 'Encryption & Network Artifacts',
+    d: 'Detect likely encrypted items and network-related files (pcap, logs, databases).'
+  },
+  {
+    icon: MessageSquare,
+    t: 'Forensic RAG Chat',
+    d: 'Ask questions about indexed reports using ChromaDB retrieval and Groq-powered answers.'
   },
   {
     icon: FileText,
-    t: 'Report Generation',
-    d: 'Export investigator-grade PDF and DOCX reports with hash-verified evidence tables.'
+    t: 'Reports & Export',
+    d: 'Generate investigator-grade summaries and export to PDF or DOCX.'
   }
 ] as const;
 
 const DEMO_LOG_LINES = [
-  { label: 'Messages database parsed', doneAt: 28 },
-  { label: 'Deleted media index recovered', doneAt: 52 },
-  { label: 'Location timeline reconstructed', doneAt: 76 },
-  { label: 'Suspicious keyword clusters detected', doneAt: 94, alert: true }
+  { label: 'Partition scan completed', doneAt: 28 },
+  { label: 'File metadata extracted', doneAt: 52 },
+  { label: 'Deleted files enumerated', doneAt: 76 },
+  { label: 'Suspicious extensions flagged', doneAt: 94, alert: true }
+] as const;
+
+const PLATFORM_HIGHLIGHTS = [
+  {
+    icon: History,
+    t: 'Case Management',
+    d: 'Track investigations by case number and investigator UID. Reopen past cases, dashboards, and RAG transcripts from history.'
+  },
+  {
+    icon: Database,
+    t: 'Evidence Q&A',
+    d: 'Vectorize analysis JSON into ChromaDB and query findings in natural language with multi-turn chat context.'
+  },
+  {
+    icon: Shield,
+    t: 'Institutional Access',
+    d: 'KMIT email signup with UID-based login, session auth, and optional Supabase-backed user records.'
+  }
+] as const;
+
+const TECH_STACK = [
+  { icon: HardDrive, t: 'pytsk3 & libewf' },
+  { icon: Database, t: 'ChromaDB + embeddings' },
+  { icon: MessageSquare, t: 'Groq LLM (RAG)' },
+  { icon: FileText, t: 'PDF & DOCX export' },
+  { icon: Database, t: 'Supabase storage' },
+  { icon: BadgeCheck, t: 'Flask + React' }
 ] as const;
 
 /**
@@ -93,35 +118,8 @@ interface ForensicAnalysisHeroProps {
   onSignUp?: () => void;
 }
 
-function CountUp({ value, suffix = '', start }: { value: number; suffix?: string; start: boolean }) {
-  const [count, setCount] = useState(0);
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    if (!start) return;
-    if (reduce) {
-      setCount(value);
-      return;
-    }
-    const duration = 2000;
-    const begin = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const p = Math.min((now - begin) / duration, 1);
-      setCount(value * p);
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [start, value, reduce]);
-
-  return <>{Number.isInteger(value) ? Math.round(count).toLocaleString() : count.toFixed(1)}{suffix}</>;
-}
-
 function StorySections({ onBeginAnalysis, onSignUp }: { onBeginAnalysis?: () => void; onSignUp?: () => void }) {
   const reduce = useReducedMotion();
-  const statsRef = useRef<HTMLDivElement>(null);
-  const statsInView = useInView(statsRef, { once: true, amount: 0.3 });
   const [uploadProgress, setUploadProgress] = useState(0);
   const [scanProgress, setScanProgress] = useState(0);
 
@@ -157,9 +155,9 @@ function StorySections({ onBeginAnalysis, onSignUp }: { onBeginAnalysis?: () => 
           className="max-w-6xl w-full text-center"
         >
           <h2 className="text-3xl md:text-5xl font-['Oswald'] mb-4">
-            Digital Evidence is Everywhere. Finding It is the Challenge.
+            From Disk Image to Investigator Report
           </h2>
-          <p className="text-gray-400 text-sm md:text-base mb-10 font-['Sora']">How It Works</p>
+          <p className="text-gray-400 text-sm md:text-base mb-10 font-['Sora']">Platform workflow</p>
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -222,7 +220,7 @@ function StorySections({ onBeginAnalysis, onSignUp }: { onBeginAnalysis?: () => 
 
       <section id="demo" className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
         <div className="max-w-5xl mx-auto w-full">
-          <h3 className="text-3xl md:text-5xl font-['Oswald'] mb-6">Live Process Demo</h3>
+          <h3 className="text-3xl md:text-5xl font-['Oswald'] mb-6">Analysis Pipeline Preview</h3>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -296,37 +294,22 @@ function StorySections({ onBeginAnalysis, onSignUp }: { onBeginAnalysis?: () => 
               </p>
             </motion.div>
           </motion.div>
-          <button type="button" className="mt-6 rounded-full bg-red-700/90 px-6 py-3 font-semibold text-sm hover:bg-red-600 transition-colors">
-            Generate Report
+          <button
+            type="button"
+            onClick={onBeginAnalysis}
+            className="mt-6 rounded-full bg-red-700/90 px-6 py-3 font-semibold text-sm hover:bg-red-600 transition-colors"
+          >
+            Start Investigation
           </button>
         </div>
       </section>
-      <section ref={statsRef} id="metrics" className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
-        <div className="max-w-5xl mx-auto w-full rounded-2xl border border-white/[0.06] bg-[#121214] p-8 md:p-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
-            {[
-              { v: 10000000, s: '+', l: 'Evidence Files Analyzed', accent: 'text-[#ff3c00]' },
-              { v: 99.7, s: '%', l: 'Recovery Rate', accent: 'text-amber-400' },
-              { v: 500, s: '+', l: 'Law Enforcement Agencies', accent: 'text-[#ff3c00]' },
-              { v: 2, s: 'min', l: 'Average Analysis Time', accent: 'text-amber-400' }
-            ].map((x) => (
-              <div key={x.l} className="rounded-xl border border-white/[0.04] bg-[#0a0a0a]/60 p-8 text-center">
-                <p className={`text-4xl md:text-5xl font-['Oswald'] mb-2 ${x.accent}`}>
-                  <CountUp value={x.v} suffix={x.s} start={statsInView} />
-                </p>
-                <p className="text-gray-400 text-sm">{x.l}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 space-y-14">
-        {[
-          { icon: FileWarning, t: 'Criminal Investigation', d: 'Recover deleted messages, location history, call logs, and multimedia evidence from seized devices.' },
-          { icon: Building2, t: 'Corporate Security', d: 'Investigate data breaches, insider threats, and policy violations with comprehensive device analysis.' },
-          { icon: Scale, t: 'Legal Discovery', d: 'Support litigation with compliant evidence collection, chain of custody, and detailed forensic reports.' }
-        ].map((u, i) => (
+      <section id="platform" className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 space-y-14">
+        <h3 className="text-center text-3xl md:text-5xl font-['Oswald'] mb-4">What You Can Do</h3>
+        <p className="text-center text-gray-400 text-sm mb-10 font-['Sora'] max-w-2xl mx-auto">
+          Features available in this build — disk forensics, case workflow, and AI-assisted report review.
+        </p>
+        {PLATFORM_HIGHLIGHTS.map((u, i) => (
           <motion.div key={u.t} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }} className={`max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center ${i % 2 ? 'md:[&>div:first-child]:order-2' : ''}`}>
             <div className="h-72 rounded-2xl border border-red-900/50 bg-black/40 flex items-center justify-center"><u.icon className="w-16 h-16 text-red-300" /></div>
             <div><h4 className="font-['Oswald'] text-3xl mb-3">{u.t}</h4><p className="text-gray-300">{u.d}</p></div>
@@ -334,13 +317,16 @@ function StorySections({ onBeginAnalysis, onSignUp }: { onBeginAnalysis?: () => 
         ))}
       </section>
 
-      <section className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
+      <section id="stack" className="min-h-screen px-6 md:px-10 py-24 border-t border-white/5 flex items-center">
         <div className="max-w-5xl mx-auto w-full">
-          <h3 className="text-center text-3xl md:text-5xl font-['Oswald'] mb-12">Technology & Security</h3>
+          <h3 className="text-center text-3xl md:text-5xl font-['Oswald'] mb-4">Technology Stack</h3>
+          <p className="text-center text-gray-400 text-sm mb-12 font-['Sora']">
+            Libraries and services used in this repository
+          </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            {[{ i: Shield, t: 'AES-256 Encrypted' }, { i: BadgeCheck, t: 'Chain of Custody' }, { i: FileText, t: 'Court-Admissible Reports' }, { i: Shield, t: 'GDPR Compliant' }, { i: BadgeCheck, t: 'SOC 2 Certified' }, { i: Database, t: 'Open Source Tools' }].map((b, i) => (
+            {TECH_STACK.map((b, i) => (
               <motion.div key={b.t} initial={{ opacity: 0, scale: 0.75 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }} whileHover={{ rotate: 5, scale: 1.03 }} className="aspect-square rounded-full border border-red-800/60 bg-black/50 flex flex-col items-center justify-center text-center p-4">
-                <b.i className="w-6 h-6 text-red-300 mb-2" />
+                <b.icon className="w-6 h-6 text-red-300 mb-2" />
                 <span className="text-sm">{b.t}</span>
               </motion.div>
             ))}
@@ -655,7 +641,8 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
             <a href="#workflow">Workflow</a>
             <a href="#capabilities">Capabilities</a>
             <a href="#demo">Demo</a>
-            <a href="#metrics">Metrics</a>
+            <a href="#platform">Platform</a>
+            <a href="#stack">Stack</a>
           </nav>
 
           <h1 className="forensic-title">EVIDENCE<br />EXTRACTION</h1>
@@ -699,8 +686,8 @@ const ForensicAnalysisHero: React.FC<ForensicAnalysisHeroProps> = ({ onBeginAnal
             <div className="forensic-layer forensic-layer-3" ref={(el) => (layersRef.current[2] = el!)}></div>
             <div className="forensic-contours"></div>
             <div className="forensic-hero-overlay">
-              <div>ANALYSIS_ID: 034.0522-80MM</div>
-              <div>CHAIN_OF_CUSTODY: VERIFIED</div>
+              <div>FORENSIC_CORE v2.1</div>
+              <div>DISK · RAG · CASES</div>
             </div>
           </div>
         </div>
