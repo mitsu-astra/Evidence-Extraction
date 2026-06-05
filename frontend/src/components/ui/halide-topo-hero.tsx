@@ -9,6 +9,7 @@ export const Component = () => {
   const [count, setCount] = useState(0);
 
   return (
+    <>
     <style>{`
       .halide-card {
         background: rgba(10, 10, 10, 0.8);
@@ -70,6 +71,7 @@ export const Component = () => {
       </div>
       <p className="halide-text text-xs opacity-60 font-mono">INTERACTION_COUNTER</p>
     </div>
+    </>
   );
 };
 
