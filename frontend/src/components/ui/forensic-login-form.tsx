@@ -11,6 +11,7 @@ import {
   UserSearch,
 } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
+import { apiUrl } from "@/lib/api"
 
 interface KmitLoginFormProps {
   onLogin?: () => void
@@ -43,8 +44,7 @@ export default function KmitLoginForm({ onLogin, onSignupClick, onBackClick }: K
     setLoggingIn(true)
     setError(null)
     try {
-      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
-      const verifyResponse = await fetch(`${apiBaseUrl}/api/auth/verify`, {
+      const verifyResponse = await fetch(apiUrl('/api/auth/verify'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ uid: uid.toUpperCase(), password }),
@@ -55,7 +55,7 @@ export default function KmitLoginForm({ onLogin, onSignupClick, onBackClick }: K
         setLoggingIn(false)
         return
       }
-      const userResponse = await fetch(`${apiBaseUrl}/api/auth/user/${uid.toUpperCase()}`)
+      const userResponse = await fetch(apiUrl(`/api/auth/user/${uid.toUpperCase()}`))
       const userData = await userResponse.json()
       if (!userData.success) {
         setError("Failed to fetch user data")
@@ -63,7 +63,7 @@ export default function KmitLoginForm({ onLogin, onSignupClick, onBackClick }: K
         return
       }
       await signIn(userData.email, password)
-      await fetch(`${apiBaseUrl}/api/auth/login`, {
+      await fetch(apiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -88,8 +88,7 @@ export default function KmitLoginForm({ onLogin, onSignupClick, onBackClick }: K
     setError(null)
     setPasswordSent(false)
     try {
-      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
-      const response = await fetch(`${apiBaseUrl}/api/auth/login`, {
+      const response = await fetch(apiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ uid: uid.toUpperCase() }),
@@ -123,8 +122,7 @@ export default function KmitLoginForm({ onLogin, onSignupClick, onBackClick }: K
     setFindUidError(null)
     setFindUidMessage(null)
     try {
-      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
-      const response = await fetch(`${apiBaseUrl}/api/auth/find-uid`, {
+      const response = await fetch(apiUrl('/api/auth/find-uid'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: findUidEmail.toLowerCase() }),

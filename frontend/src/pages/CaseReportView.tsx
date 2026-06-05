@@ -3,6 +3,7 @@ import { useParams, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Download, Share2, Calendar, FileText, HardDrive } from 'lucide-react';
 import ForensicAnalysisDashboard from '../components/forensics/forensic-analysis-dashboard';
 import { AnalysisResultData } from '../App';
+import { apiUrl } from '@/lib/api';
 
 /**
  * Case Report View - Shows formal forensic report for a specific case
@@ -48,7 +49,7 @@ const CaseReportView: React.FC = () => {
 
         // Try active analysis status
         try {
-          const res = await fetch('http://localhost:5001/api/status');
+          const res = await fetch(apiUrl('/api/status'));
           if (res.ok) {
             const data = await res.json();
             if (data.status === 'completed' && data.results) {
@@ -70,7 +71,7 @@ const CaseReportView: React.FC = () => {
 
         // Fallback to Supabase
         if (caseId) {
-          const resDetails = await fetch(`http://localhost:5001/api/supabase/cases/${caseId}/details`);
+          const resDetails = await fetch(apiUrl(`/api/supabase/cases/${caseId}/details`));
           if (resDetails.ok) {
             const detailsData = await resDetails.json();
             if (detailsData.success && detailsData.results) {
@@ -98,7 +99,7 @@ const CaseReportView: React.FC = () => {
   const handleDownload = async (format: 'pdf' | 'docx') => {
     setIsDownloading(true);
     try {
-      const response = await fetch(`http://localhost:5001/api/export/${format}`);
+      const response = await fetch(apiUrl(`/api/export/${format}`));
       if (!response.ok) throw new Error('Download failed');
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);

@@ -51,10 +51,17 @@ except ImportError:
     REPORTLAB_AVAILABLE = False
 
 app = Flask(__name__)
-app.secret_key = 'forensic-analysis-secret-key-2026'
-app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.secret_key = os.getenv('SECRET_KEY', 'forensic-analysis-secret-key-2026')
+is_production = os.getenv('FLASK_ENV', '').lower() == 'production'
+app.config['SESSION_COOKIE_SAMESITE'] = os.getenv(
+    'SESSION_COOKIE_SAMESITE',
+    'None' if is_production else 'Lax',
+)
 app.config['SESSION_COOKIE_HTTPONLY'] = True
-app.config['SESSION_COOKIE_SECURE'] = False
+app.config['SESSION_COOKIE_SECURE'] = os.getenv(
+    'SESSION_COOKIE_SECURE',
+    'true' if is_production else 'false',
+).lower() == 'true'
 # Get allowed CORS origins from environment, with sensible defaults for local development
 cors_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173,http://127.0.0.1:3000").split(",")
 CORS(app, 

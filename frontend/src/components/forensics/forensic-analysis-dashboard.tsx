@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { apiUrl } from '@/lib/api';
 import type { AnalysisResultData } from '../../App';
 import Modal from '@/components/ui/Modal';
 import DeletedFileViewer from './DeletedFileViewer';
@@ -85,7 +86,7 @@ export const ForensicAnalysisDashboard: React.FC<ForensicAnalysisDashboardProps>
 
       // 2. Otherwise try fetching from the live /api/results endpoint
       try {
-        const res = await fetch('http://localhost:5001/api/results');
+        const res = await fetch(apiUrl('/api/results'));
         if (!res.ok) return;
         const data = await res.json();
         buildDisplay(data);
@@ -118,7 +119,7 @@ export const ForensicAnalysisDashboard: React.FC<ForensicAnalysisDashboardProps>
 
     const interval = setInterval(async () => {
       try {
-        const response = await fetch(`http://localhost:5001/api/analysis/${selectedAnalysis.id}/status`);
+        const response = await fetch(apiUrl(`/api/analysis/${selectedAnalysis.id}/status`));
         if (!response.ok) throw new Error('Failed to fetch status');
 
         const data = await response.json();

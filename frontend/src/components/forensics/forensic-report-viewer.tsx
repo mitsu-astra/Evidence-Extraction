@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { apiUrl } from '@/lib/api';
 
 interface ForensicReport {
   id: string;
@@ -33,7 +34,7 @@ export const ForensicReportViewer: React.FC<{ analysisId?: string }> = ({ analys
     const fetchReport = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`http://localhost:5001/api/analysis/${analysisId}/report`);
+        const response = await fetch(apiUrl(`/api/analysis/${analysisId}/report`));
         if (!response.ok) throw new Error('Failed to fetch report');
         const data = await response.json();
         setReport(data);
@@ -50,7 +51,7 @@ export const ForensicReportViewer: React.FC<{ analysisId?: string }> = ({ analys
   const handleExportPDF = async () => {
     if (!analysisId) return;
     try {
-      const response = await fetch(`http://localhost:5001/api/export/pdf`);
+      const response = await fetch(apiUrl('/api/export/pdf'));
       if (!response.ok) throw new Error('Failed to download PDF');
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
@@ -69,7 +70,7 @@ export const ForensicReportViewer: React.FC<{ analysisId?: string }> = ({ analys
   const handleExportDOCX = async () => {
     if (!analysisId) return;
     try {
-      const response = await fetch(`http://localhost:5001/api/export/docx`);
+      const response = await fetch(apiUrl('/api/export/docx'));
       if (!response.ok) throw new Error('Failed to download DOCX');
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);

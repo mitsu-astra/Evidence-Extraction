@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth-context';
 import { Clock, FolderOpen, ArrowLeft, Search } from 'lucide-react';
+import { apiUrl } from '@/lib/api';
 
 interface CaseHistory {
   id: number;
@@ -28,7 +29,7 @@ const CaseHistoryPage: React.FC = () => {
         return;
       }
       try {
-        const response = await fetch(`http://localhost:5001/api/supabase/cases/${uid}`);
+        const response = await fetch(apiUrl(`/api/supabase/cases/${uid}`));
         if (!response.ok) throw new Error('Failed to fetch case history');
         const data = await response.json();
         if (data.success) {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, BarChart3, FileText, Download, Share2, Calendar, HardDrive, Files } from 'lucide-react';
+import { apiUrl } from '@/lib/api';
 
 interface CaseDashboardProps {
   caseId: string;
@@ -43,7 +44,7 @@ const CaseDashboard: React.FC<CaseDashboardProps> = ({
 
   const handleExport = async (format: 'pdf' | 'docx') => {
     try {
-      const response = await fetch(`http://localhost:5001/api/export/${format}`);
+      const response = await fetch(apiUrl(`/api/export/${format}`));
       if (!response.ok) throw new Error('Export failed');
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);

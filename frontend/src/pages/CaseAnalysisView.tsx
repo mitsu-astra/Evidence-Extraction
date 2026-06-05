@@ -4,6 +4,7 @@ import { ArrowLeft, Download, Share2 } from 'lucide-react';
 import ForensicAnalysisDashboard from '../components/forensics/forensic-analysis-dashboard';
 import ForensicRagChat from '../components/forensics/forensic-rag-chat';
 import { AnalysisResultData } from '../App';
+import { apiUrl } from '@/lib/api';
 
 /**
  * Case Analysis View - Shows forensic analysis for a specific case
@@ -47,7 +48,7 @@ const CaseAnalysisView: React.FC = () => {
 
         // 2. Try to fetch from backend current status (if analysis just finished)
         try {
-            const resStatus = await fetch('http://localhost:5001/api/status');
+            const resStatus = await fetch(apiUrl('/api/status'));
             if (resStatus.ok) {
               const data = await resStatus.json();
               if (data.status === 'completed' && data.results && (data.current === caseId || !caseId)) {
@@ -68,7 +69,7 @@ const CaseAnalysisView: React.FC = () => {
 
         // 3. Fallback to Supabase past database record
         if (caseId) {
-            const resDetails = await fetch(`http://localhost:5001/api/supabase/cases/${caseId}/details`);
+            const resDetails = await fetch(apiUrl(`/api/supabase/cases/${caseId}/details`));
             if (resDetails.ok) {
                 const detailsData = await resDetails.json();
                 if (detailsData.success && detailsData.results) {
@@ -96,7 +97,7 @@ const CaseAnalysisView: React.FC = () => {
 
   const handleExport = async (format: 'pdf' | 'docx') => {
     try {
-      const response = await fetch(`http://localhost:5001/api/export/${format}`);
+      const response = await fetch(apiUrl(`/api/export/${format}`));
       if (!response.ok) throw new Error('Export failed');
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);

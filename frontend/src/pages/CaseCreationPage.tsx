@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CaseFirUpload, { FirData } from '../components/forensics/case-fir-upload';
 import CaseEvidenceUpload from '../components/forensics/case-evidence-upload';
+import { apiUrl } from '@/lib/api';
 
 type CaseCreationStep = 'fir' | 'evidence' | 'analyzing';
 
@@ -33,7 +34,7 @@ const CaseCreationPage: React.FC = () => {
       const uid = localStorage.getItem('kmit_uid');
       if (!uid) throw new Error('User UID missing - please relogin');
 
-      const createCaseResponse = await fetch('http://localhost:5001/api/supabase/cases', {
+      const createCaseResponse = await fetch(apiUrl('/api/supabase/cases'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -56,7 +57,7 @@ const CaseCreationPage: React.FC = () => {
       const uploadFormData = new FormData();
       uploadFormData.append('file', firstFile);
       
-      const uploadResponse = await fetch('http://localhost:5001/api/upload', {
+      const uploadResponse = await fetch(apiUrl('/api/upload'), {
         method: 'POST',
         body: uploadFormData,
       });
@@ -69,7 +70,7 @@ const CaseCreationPage: React.FC = () => {
       setProgress(30);
 
       // Step 3: Start analysis
-      const analyzeResponse = await fetch('http://localhost:5001/api/analyze', {
+      const analyzeResponse = await fetch(apiUrl('/api/analyze'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -89,7 +90,7 @@ const CaseCreationPage: React.FC = () => {
       // Step 3: Poll for progress
       const pollInterval = setInterval(async () => {
         try {
-          const statusResponse = await fetch('http://localhost:5001/api/status');
+          const statusResponse = await fetch(apiUrl('/api/status'));
           if (statusResponse.ok) {
             const statusData = await statusResponse.json();
             

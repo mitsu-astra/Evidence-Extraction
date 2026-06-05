@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useLocation } from 'react-router-dom';
 import CaseDashboard from '../components/forensics/case-dashboard';
+import { apiUrl } from '@/lib/api';
 
 const CaseDashboardPage: React.FC = () => {
   const { caseId } = useParams<{ caseId: string }>();
@@ -12,7 +13,7 @@ const CaseDashboardPage: React.FC = () => {
     const fetchCaseDetails = async () => {
       if (!caseId || state.results) return;
       try {
-        const response = await fetch(`http://localhost:5001/api/supabase/cases/${caseId}/details`);
+        const response = await fetch(apiUrl(`/api/supabase/cases/${caseId}/details`));
         if (!response.ok) throw new Error('Network response was not ok');
         const data = await response.json();
         if (data.success && data.results) {

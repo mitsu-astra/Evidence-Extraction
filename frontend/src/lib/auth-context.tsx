@@ -4,6 +4,7 @@
  */
 
 import React, { createContext, useContext, useEffect, useState } from 'react'
+import { apiUrl } from './api'
 
 interface User {
   email: string
@@ -33,8 +34,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     
     if (savedEmail && savedUid) {
       // Verify session is still valid with backend
-      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001';
-      fetch(`${apiBaseUrl}/api/auth/me`, {
+      fetch(apiUrl('/api/auth/me'), {
         credentials: 'include' // Send session cookies
       })
         .then(res => res.json())

@@ -12,6 +12,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Download, Copy, FileText, Binary } from 'lucide-react';
+import { apiUrl } from '@/lib/api';
 
 const DEFAULT_PREVIEW_BYTES = 2 * 1024 * 1024; // 2MB
 const LARGE_PREVIEW_BYTES = 10 * 1024 * 1024; // 10MB
@@ -60,7 +61,7 @@ const DeletedFileViewer: React.FC<{ analysisId?: string }> = ({ analysisId }) =>
       try {
         // Use explicit port 5001 for backend API
         const query = analysisId ? `?analysis_id=${encodeURIComponent(analysisId)}` : '';
-        const response = await fetch(`http://localhost:5001/api/files/deleted${query}`);
+        const response = await fetch(apiUrl(`/api/files/deleted${query}`));
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
           throw new Error(errorData.error || `HTTP ${response.status}`);
@@ -103,10 +104,9 @@ const DeletedFileViewer: React.FC<{ analysisId?: string }> = ({ analysisId }) =>
       if (analysisId) {
         query.set('analysis_id', analysisId);
       }
-      const response = await fetch(
-        `http://localhost:5001/api/file/content/${file.inode}?${query.toString()}`,
-        { signal: controller.signal }
-      );
+      const response = await fetch(apiUrl(`/api/file/content/${file.inode}?${query.toString()}`), {
+        signal: controller.signal,
+      });
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(errorData.error || `HTTP ${response.status}`);
