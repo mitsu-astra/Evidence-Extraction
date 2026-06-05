@@ -22,13 +22,13 @@ except ImportError:
 # Import email service
 try:
     from .email_service import send_credentials_email
-    EMAIL_ENABLED = True
+    EMAIL_SERVICE_AVAILABLE = True
 except ImportError:
     try:
         from email_service import send_credentials_email
-        EMAIL_ENABLED = True
+        EMAIL_SERVICE_AVAILABLE = True
     except ImportError:
-        EMAIL_ENABLED = False
+        EMAIL_SERVICE_AVAILABLE = False
         # Stub function when email service not available
         def send_credentials_email(to_email: str, uid: str, password: str, full_name: Optional[str] = None) -> Dict[str, Any]:
             return {"success": False, "message": "Email service not configured"}
@@ -48,6 +48,7 @@ load_dotenv(dotenv_path=env_path, override=True)
 # Test mode: Enable permanent test credentials for development/testing
 # These work WITHOUT needing Supabase database setup
 TEST_MODE_ENABLED = os.getenv("TEST_MODE_ENABLED", "true").lower() == "true"
+EMAIL_ENABLED = EMAIL_SERVICE_AVAILABLE and os.getenv("EMAIL_ENABLED", "true").lower() == "true"
 
 # Permanent test credentials that never expire
 TEST_CREDENTIALS = {
@@ -463,6 +464,15 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
         
         # Send plain password to user's email
         email_sent = False
+        if not EMAIL_ENABLED and not TEST_MODE_ENABLED:
+            return {
+                "success": False,
+                "error": "Email service is disabled. Ask an administrator to enable SMTP or use the verified password login flow.",
+                "uid": uid,
+                "email": user.get("email"),  # type: ignore
+                "full_name": user.get("full_name"),  # type: ignore
+            }
+
         if EMAIL_ENABLED:
             try:
                 print(f"[*] Sending login code to {user.get('email')}...")
