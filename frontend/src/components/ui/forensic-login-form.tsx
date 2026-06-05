@@ -63,7 +63,7 @@ export default function KmitLoginForm({ onLogin, onSignupClick, onBackClick }: K
         return
       }
       await signIn(userData.email, password)
-      await fetch(apiUrl('/api/auth/login'), {
+      await fetch(apiUrl('/api/auth/session'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

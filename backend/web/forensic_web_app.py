@@ -2227,6 +2227,45 @@ def forensic_get_current_user():
         return jsonify({'logged_in': False, 'error': 'Authentication service unavailable'}), 200
 
 
+@app.route('/api/auth/session', methods=['POST'])
+def forensic_create_session():
+    """Create a browser session after UID/password verification succeeds."""
+    try:
+        data = request.get_json()
+        uid = data.get('uid', '').strip().upper()
+
+        if not uid:
+            return jsonify({
+                'success': False,
+                'error': 'UID is required'
+            }), 400
+
+        user = forensic_auth.get_user_by_uid(uid)
+
+        if not user:
+            return jsonify({
+                'success': False,
+                'error': 'User not found'
+            }), 404
+
+        session['uid'] = uid
+        session['email'] = user['email']
+        return jsonify({
+            'success': True,
+            'uid': uid,
+            'email': user['email'],
+            'full_name': user.get('full_name'),
+            'department': user.get('department'),
+            'message': 'Session created'
+        }), 200
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+
 @app.route('/api/auth/user/<uid>', methods=['GET'])
 def forensic_get_user_by_uid(uid):
     """
