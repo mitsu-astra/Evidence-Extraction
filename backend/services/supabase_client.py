@@ -32,9 +32,20 @@ except ImportError:
     create_client = None  # type: ignore
     Client = None  # type: ignore
 
-# Supabase configuration
-SUPABASE_URL = os.getenv("SUPABASE_URL", "")
-SUPABASE_KEY = os.getenv("SUPABASE_SERVICE_KEY", os.getenv("SUPABASE_KEY", ""))
+# Supabase configuration (read fresh from env — avoids stale values if .env loads late)
+def _supabase_url() -> str:
+    return (os.getenv("SUPABASE_URL") or "").strip()
+
+
+def _supabase_key() -> str:
+    return (
+        os.getenv("SUPABASE_SERVICE_KEY") or os.getenv("SUPABASE_KEY") or ""
+    ).strip()
+
+
+# Legacy module-level names (kept for imports); prefer _supabase_url/_supabase_key
+SUPABASE_URL = _supabase_url()
+SUPABASE_KEY = _supabase_key()
 
 _supabase_client: Any = None
 
@@ -44,23 +55,25 @@ def get_supabase_client() -> Any:
     if not HAS_SUPABASE:
         raise ImportError("Supabase not installed. Run: pip install supabase")
     
-    if not SUPABASE_URL or not SUPABASE_KEY:
+    url = _supabase_url()
+    key = _supabase_key()
+    if not url or not key:
         raise ValueError(
             "Supabase credentials not configured. "
-            "Please add SUPABASE_URL and SUPABASE_KEY to .env file"
+            "Please add SUPABASE_URL and SUPABASE_SERVICE_KEY to .env file"
         )
     
     global _supabase_client
     if _supabase_client is None:
-        _supabase_client = create_client(SUPABASE_URL, SUPABASE_KEY)  # type: ignore
+        _supabase_client = create_client(url, key)  # type: ignore
         print("[Supabase] Connected successfully")
     
     return _supabase_client
 
 
 def is_configured() -> bool:
-    """Check if Supabase is properly configured."""
-    return HAS_SUPABASE and bool(SUPABASE_URL) and bool(SUPABASE_KEY)
+    """Check if Supabase is properly configured (reads .env on each call)."""
+    return HAS_SUPABASE and bool(_supabase_url()) and bool(_supabase_key())
 
 
 

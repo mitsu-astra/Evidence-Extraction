@@ -17,6 +17,14 @@ from datetime import datetime
 from pathlib import Path
 import sys
 
+# Load project-root .env before any service imports read credentials
+try:
+    from dotenv import load_dotenv
+    _project_root = Path(__file__).resolve().parent.parent.parent
+    load_dotenv(_project_root / ".env", override=True)
+except ImportError:
+    pass
+
 # Add parent directories to path for imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'core'))
@@ -2392,6 +2400,18 @@ if __name__ == '__main__':
         print("    [OK] pytsk3: INSTALLED")
         print("    [OK] libewf-python: INSTALLED")
         print("    [OK] Results will be real forensic analysis\n")
+
+    # Supabase connectivity (cases, history, real passwords)
+    try:
+        if supabase_client.is_configured():
+            supabase_client.get_supabase_client()
+            print("[+] Supabase: configured and connected")
+        else:
+            print("[!] Supabase: NOT configured — check SUPABASE_URL and SUPABASE_SERVICE_KEY in .env")
+            if os.getenv("TEST_MODE_ENABLED", "true").lower() == "true":
+                print("    Test mode is ON: built-in accounts FORN000001 / FORN000002 / FORN999999 still work")
+    except Exception as sup_err:
+        print(f"[!] Supabase: configuration error — {sup_err}")
 
     print("="*80 + "\n")
 

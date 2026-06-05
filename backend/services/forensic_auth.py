@@ -364,12 +364,16 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
     
     if not is_configured():
         if TEST_MODE_ENABLED:
+            print(f"[TEST MODE] No DB, providing mock login for {uid.upper()}")
             return {
-                "success": False,
-                "error": f"UID '{uid}' not found in test accounts and database is not configured.",
-                "uid": uid,
-                "email": None,
-                "full_name": None,
+                "success": True,
+                "uid": uid.upper(),
+                "email": f"{uid.lower()}@kmit.edu.in",
+                "full_name": f"Mock User ({uid.upper()})",
+                "department": "External",
+                "password": "Test@Pass(Mock)",
+                "message": "Test mode: Login successful (database not configured).",
+                "error": None,
             }
         return {
             "success": False,
@@ -613,13 +617,49 @@ def get_user_by_uid(uid: str) -> Optional[Dict[str, Any]]:
         from supabase_client import is_configured, get_supabase_client
     
     if not is_configured():
+        # Match verify_password / login mock behavior when DB is unavailable
+        if TEST_MODE_ENABLED:
+            return {
+                "uid": uid.upper(),
+                "email": f"{uid.lower()}@kmit.edu.in",
+                "full_name": f"Mock User ({uid.upper()})",
+                "department": "External",
+                "is_active": True,
+                "created_at": "2024-01-01T00:00:00+00:00",
+                "last_login": None,
+                "is_test_user": True,
+            }
         return None
     
     try:
         supabase = get_supabase_client()
         result = supabase.table("forensic_users").select("*").eq("uid", uid.upper()).execute()
-        return result.data[0] if result.data else None  # type: ignore
+        if result.data:  # type: ignore
+            return result.data[0]  # type: ignore
+        if TEST_MODE_ENABLED:
+            return {
+                "uid": uid.upper(),
+                "email": f"{uid.lower()}@kmit.edu.in",
+                "full_name": f"Mock User ({uid.upper()})",
+                "department": "External",
+                "is_active": True,
+                "created_at": "2024-01-01T00:00:00+00:00",
+                "last_login": None,
+                "is_test_user": True,
+            }
+        return None
     except Exception:
+        if TEST_MODE_ENABLED:
+            return {
+                "uid": uid.upper(),
+                "email": f"{uid.lower()}@kmit.edu.in",
+                "full_name": f"Mock User ({uid.upper()})",
+                "department": "External",
+                "is_active": True,
+                "created_at": "2024-01-01T00:00:00+00:00",
+                "last_login": None,
+                "is_test_user": True,
+            }
         return None
 
 
