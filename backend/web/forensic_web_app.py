@@ -62,8 +62,20 @@ app.config['SESSION_COOKIE_SECURE'] = os.getenv(
     'SESSION_COOKIE_SECURE',
     'true' if is_production else 'false',
 ).lower() == 'true'
-# Get allowed CORS origins from environment, with sensible defaults for local development
-cors_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173,http://127.0.0.1:3000").split(",")
+# Get allowed CORS origins from environment, with sensible defaults for local
+# development and the current Render frontend.
+default_cors_origins = ",".join([
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:3000",
+    "https://evidence-extraction-frontendd.onrender.com",
+])
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", default_cors_origins).split(",")
+    if origin.strip()
+]
 CORS(app, 
      resources={r"/api/*": {"origins": cors_origins}},
      supports_credentials=True,
@@ -100,6 +112,12 @@ carve_cache = {}
 carve_span_cache = {}
 # Cache analyzer instances by analysis ID for on-demand inode extraction.
 analysis_analyzer_cache = {}
+
+
+@app.route('/api/health', methods=['GET'])
+def health_check():
+    """Lightweight endpoint for deployment health checks."""
+    return jsonify({'ok': True, 'service': 'forensic-api'}), 200
 
 # Signature map for common file families (best-effort carving fallback).
 FILE_SIGNATURES = {
