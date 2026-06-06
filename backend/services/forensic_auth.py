@@ -548,10 +548,13 @@ def verify_password(uid: str, password: str) -> bool:
     Returns:
         True if password is correct, False otherwise
     """
+    print(f"[VERIFY] TEST_MODE_ENABLED={TEST_MODE_ENABLED}, UID={uid}, password={password}")
+    
     # Check test credentials first (if test mode is enabled)
     if TEST_MODE_ENABLED and uid.upper() in TEST_CREDENTIALS:
         test_user = TEST_CREDENTIALS[uid.upper()]
         is_valid = password == test_user["password"]
+        print(f"[TEST MODE] Expected password: {test_user['password']}, Got: {password}, Valid: {is_valid}")
         if is_valid:
             print(f"[TEST MODE] [SUCCESS] Test credential verified: {uid.upper()}")
         return is_valid
