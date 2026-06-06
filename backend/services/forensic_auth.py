@@ -274,12 +274,15 @@ def signup_new_user(email: str, full_name: Optional[str] = None, department: Opt
                     to_email=email,
                     uid=new_uid,  # type: ignore
                     password=password,
-                    full_name=full_name
+                    full_name=full_name,
+                    async_mode=True  # Non-blocking email
                 )
                 email_sent = email_result.get("success", False)
                 email_message = email_result.get("message", "")
                 if not email_sent:
                     print(f"[!] Email failed: {email_message}")
+                else:
+                    print(f"[✓] {email_message}")
             except Exception as em_err:
                 print(f"[!] Critical email error: {em_err}")
                 email_message = str(em_err)
@@ -480,24 +483,16 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
                     to_email=user.get("email"),  # type: ignore
                     uid=uid.upper(),
                     password=password,
-                    full_name=user.get("full_name")  # type: ignore
+                    full_name=user.get("full_name"),  # type: ignore
+                    async_mode=True  # Always use async mode for non-blocking email
                 )
                 email_sent = email_result.get("success", False)
                 if not email_sent:
                     print(f"[!] Login email failed: {email_result.get('message')}")
-                    # Allow login to continue in test mode even if email fails
-                    if not TEST_MODE_ENABLED:
-                        return {
-                            "success": False,
-                            "error": f"Failed to send email: {email_result.get('message')}",
-                            "uid": uid,
-                            "email": user.get("email"),  # type: ignore
-                            "full_name": user.get("full_name"),  # type: ignore
-                        }
+                else:
+                    print(f"[✓] {email_result.get('message')}")
             except Exception as e:
                 print(f"[!] Email system error: {e}")
-                if not TEST_MODE_ENABLED:
-                    raise
         
         # Update last login time
         supabase.table("forensic_users").update({

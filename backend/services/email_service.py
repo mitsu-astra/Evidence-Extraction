@@ -5,6 +5,7 @@ Sends credentials to users after signup
 
 import os
 import smtplib
+import threading
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from typing import Optional
@@ -16,11 +17,37 @@ env_path = Path(__file__).parent.parent.parent / '.env'
 load_dotenv(dotenv_path=env_path, override=True)
 
 
+def _send_email_background(
+    smtp_server: str,
+    smtp_port: int,
+    timeout_seconds: int,
+    sender_email: str,
+    sender_password: str,
+    to_email: str,
+    message: MIMEMultipart
+) -> None:
+    """
+    Send email in background thread with timeout protection.
+    Errors are logged but don't block the main thread.
+    """
+    try:
+        with smtplib.SMTP(smtp_server, smtp_port, timeout=timeout_seconds) as server:
+            server.starttls()
+            server.login(sender_email, sender_password)
+            server.send_message(message)
+        print(f"[✓] Email sent successfully to {to_email}")
+    except smtplib.SMTPException as e:
+        print(f"[!] SMTP error sending to {to_email}: {str(e)}")
+    except Exception as e:
+        print(f"[!] Error sending email to {to_email}: {str(e)}")
+
+
 def send_credentials_email(
     to_email: str,
     uid: str,
     password: str,
-    full_name: Optional[str] = None
+    full_name: Optional[str] = None,
+    async_mode: bool = True
 ) -> dict:
     """
     Send UID and password to user's email after signup.
@@ -30,6 +57,7 @@ def send_credentials_email(
         uid: Generated UID
         password: Today's password
         full_name: User's name (optional)
+        async_mode: If True, send email in background thread (default). If False, send synchronously.
     
     Returns:
         {"success": bool, "message": str}
@@ -38,7 +66,7 @@ def send_credentials_email(
     # Email configuration from environment variables
     SMTP_SERVER = os.getenv("SMTP_SERVER", "smtp.gmail.com")
     SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
-    SMTP_TIMEOUT_SECONDS = int(os.getenv("SMTP_TIMEOUT_SECONDS", "10"))
+    SMTP_TIMEOUT_SECONDS = int(os.getenv("SMTP_TIMEOUT_SECONDS", "5"))
     SENDER_EMAIL = os.getenv("SENDER_EMAIL", "")
     SENDER_PASSWORD = os.getenv("SENDER_PASSWORD", "")
     FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
@@ -167,21 +195,34 @@ def send_credentials_email(
         message.attach(part1)
         message.attach(part2)
         
-        # Send email via SMTP
-        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=SMTP_TIMEOUT_SECONDS) as server:
-            server.starttls()
-            server.login(SENDER_EMAIL, SENDER_PASSWORD)
-            server.send_message(message)
-        
-        return {
-            "success": True,
-            "message": f"Credentials sent to {to_email}"
-        }
+        # Send email
+        if async_mode:
+            # Start background thread to send email (non-blocking)
+            email_thread = threading.Thread(
+                target=_send_email_background,
+                args=(SMTP_SERVER, SMTP_PORT, SMTP_TIMEOUT_SECONDS, SENDER_EMAIL, SENDER_PASSWORD, to_email, message),
+                daemon=True
+            )
+            email_thread.start()
+            return {
+                "success": True,
+                "message": f"Credentials queued for delivery to {to_email}"
+            }
+        else:
+            # Send synchronously (original behavior)
+            with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=SMTP_TIMEOUT_SECONDS) as server:
+                server.starttls()
+                server.login(SENDER_EMAIL, SENDER_PASSWORD)
+                server.send_message(message)
+            return {
+                "success": True,
+                "message": f"Credentials sent to {to_email}"
+            }
         
     except Exception as e:
         return {
             "success": False,
-            "message": f"Failed to send email: {str(e)}"
+            "message": f"Failed to queue email: {str(e)}"
         }
 
 
