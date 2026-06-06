@@ -420,6 +420,7 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
         
         # Check if user is active
         if not user.get("is_active"):  # type: ignore
+            print(f"[!] Account is disabled for {uid}")
             return {
                 "success": False,
                 "error": "Account is disabled. Contact administrator.",
@@ -437,9 +438,10 @@ def login_existing_user(uid: str) -> Dict[str, Any]:
                 time_since_last_request = datetime.utcnow() - last_login_time.replace(tzinfo=None)
                 
                 # Prevent requesting password more than once per hour
-                cooldown_minutes = 60  # 1 hour cooldown
+                cooldown_minutes = 5  # 5 minute cooldown for testing (reduce from 60)
                 if time_since_last_request.total_seconds() < (cooldown_minutes * 60):
                     minutes_remaining = cooldown_minutes - int(time_since_last_request.total_seconds() / 60)
+                    print(f"[!] Rate limit: {uid} requested too soon ({minutes_remaining}min remaining)")
                     return {
                         "success": False,
                         "error": f"Password already sent recently. Please wait {minutes_remaining} minutes before requesting again.",

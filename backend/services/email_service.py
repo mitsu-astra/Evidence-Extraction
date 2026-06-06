@@ -7,6 +7,8 @@ import os
 import smtplib
 import threading
 import traceback
+import requests
+import json
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from typing import Optional
@@ -52,6 +54,67 @@ def _send_email_background(
         print(f"[!] Timeout connecting to SMTP {smtp_server}:{smtp_port}: {str(e)}")
     except Exception as e:
         print(f"[!] Error sending email to {to_email}: {type(e).__name__}: {str(e)}")
+        print(f"[!] Traceback: {traceback.format_exc()}")
+
+
+def _send_email_sendgrid(
+    to_email: str,
+    subject: str,
+    html_content: str,
+    text_content: str,
+    sender_email: str
+) -> None:
+    """
+    Send email via SendGrid API (HTTPS-based, works on Render).
+    Errors are logged but don't block the main thread.
+    """
+    try:
+        sendgrid_api_key = os.getenv("SENDGRID_API_KEY", "")
+        if not sendgrid_api_key:
+            print(f"[!] SendGrid API key not configured")
+            return
+        
+        print(f"[📧] SendGrid: Sending email to {to_email}")
+        
+        url = "https://api.sendgrid.com/v3/mail/send"
+        headers = {
+            "Authorization": f"Bearer {sendgrid_api_key}",
+            "Content-Type": "application/json"
+        }
+        
+        payload = {
+            "personalizations": [
+                {
+                    "to": [{"email": to_email}],
+                    "subject": subject
+                }
+            ],
+            "from": {
+                "email": sender_email,
+                "name": "Forensic Portal"
+            },
+            "content": [
+                {
+                    "type": "text/plain",
+                    "value": text_content
+                },
+                {
+                    "type": "text/html",
+                    "value": html_content
+                }
+            ]
+        }
+        
+        response = requests.post(url, headers=headers, json=payload, timeout=10)
+        
+        if response.status_code in [200, 201, 202]:
+            print(f"[✓] Email sent successfully to {to_email} via SendGrid")
+        else:
+            print(f"[!] SendGrid error {response.status_code}: {response.text}")
+    except requests.exceptions.Timeout:
+        print(f"[!] SendGrid timeout sending to {to_email}")
+    except Exception as e:
+        print(f"[!] SendGrid error sending to {to_email}: {type(e).__name__}: {str(e)}")
         print(f"[!] Traceback: {traceback.format_exc()}")
 
 
@@ -210,15 +273,30 @@ def send_credentials_email(
         
         # Send email
         if async_mode:
-            # Start background thread to send email (non-blocking)
-            email_thread = threading.Thread(
-                target=_send_email_background,
-                args=(SMTP_SERVER, SMTP_PORT, SMTP_TIMEOUT_SECONDS, SENDER_EMAIL, SENDER_PASSWORD, to_email, message),
-                daemon=True,
-                name=f"email-{to_email}"
-            )
-            email_thread.start()
-            print(f"[📧] Background thread started: {email_thread.name}")
+            # Try SendGrid first (HTTPS-based, works on Render)
+            sendgrid_api_key = os.getenv("SENDGRID_API_KEY", "")
+            
+            if sendgrid_api_key:
+                # Use SendGrid API
+                email_thread = threading.Thread(
+                    target=_send_email_sendgrid,
+                    args=(to_email, subject, html_content, text_content, SENDER_EMAIL),
+                    daemon=True,
+                    name=f"email-sendgrid-{to_email}"
+                )
+                email_thread.start()
+                print(f"[📧] SendGrid thread started: {email_thread.name}")
+            else:
+                # Fall back to SMTP
+                email_thread = threading.Thread(
+                    target=_send_email_background,
+                    args=(SMTP_SERVER, SMTP_PORT, SMTP_TIMEOUT_SECONDS, SENDER_EMAIL, SENDER_PASSWORD, to_email, message),
+                    daemon=True,
+                    name=f"email-smtp-{to_email}"
+                )
+                email_thread.start()
+                print(f"[📧] SMTP thread started: {email_thread.name}")
+            
             return {
                 "success": True,
                 "message": f"Credentials queued for delivery to {to_email}"
