@@ -1,10 +1,39 @@
 """Compute accuracy and evaluation metrics from real analysis data."""
+import argparse
 import json
 import os
+import sys
+from pathlib import Path
 
-report_path = os.path.join(os.path.dirname(__file__), '..', 'analysis_output', '20260424_183227_report.json')
 
-with open(report_path, 'r', encoding='utf-8') as f:
+def _resolve_report_path(path_arg: str | None) -> Path:
+    if path_arg:
+        candidate = Path(path_arg).expanduser().resolve()
+        if candidate.exists():
+            return candidate
+        raise FileNotFoundError(f"Report file not found: {candidate}")
+
+    analysis_output_dir = (Path(__file__).resolve().parent / ".." / "analysis_output").resolve()
+    candidates = sorted(analysis_output_dir.glob("*_report.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if candidates:
+        return candidates[0]
+    raise FileNotFoundError(
+        f"No report JSON files found in {analysis_output_dir}. "
+        "Pass one using --report /absolute/path/to/report.json."
+    )
+
+
+parser = argparse.ArgumentParser(description="Compute forensic metrics from a report JSON file.")
+parser.add_argument("--report", help="Absolute or relative path to the report JSON file.")
+args = parser.parse_args()
+
+try:
+    report_path = _resolve_report_path(args.report)
+except FileNotFoundError as exc:
+    print(str(exc), file=sys.stderr)
+    sys.exit(1)
+
+with report_path.open('r', encoding='utf-8') as f:
     d = json.load(f)
 
 r = d['forensic_report']
