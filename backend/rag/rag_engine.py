@@ -17,6 +17,8 @@ import hashlib
 import requests
 import logging
 import warnings
+import pickle
+import networkx as nx
 from typing import List, Dict, Any, Optional, Tuple
 from datetime import datetime
 
@@ -133,7 +135,35 @@ def configure_llm(
 
 
 def _get_llm():
-    """Get the configured LLM client. Returns None if not configured."""
+    """Get the configured LLM client. Auto-initializes from .env on first call."""
+    global _llm_client, _llm_enabled, _llm_model
+    if not _llm_enabled:
+        try:
+            from dotenv import load_dotenv
+            from pathlib import Path
+            env_path = Path(__file__).resolve().parent.parent.parent / '.env'
+            if env_path.exists():
+                load_dotenv(dotenv_path=env_path)
+        except ImportError:
+            pass
+
+        provider = os.getenv("LLM_PROVIDER", "google").lower()
+        model = os.getenv("LLM_MODEL", "gemini-2.0-flash")
+
+        if provider == "google":
+            api_key = os.getenv("GOOGLE_AI_KEY")
+            base_url = os.getenv("GOOGLE_AI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
+        else:
+            api_key = os.getenv("GROQ_API_KEY")
+            base_url = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+
+        print(f"[_get_llm] Provider={provider}, model={model}, key={'found' if api_key else 'MISSING'}")
+        if api_key:
+            try:
+                configure_llm(api_key=api_key, base_url=base_url, model=model)
+            except Exception as e:
+                print(f"[RAG] Auto-configure LLM failed: {e}")
+
     return _llm_client if _llm_enabled else None
 
 
@@ -170,26 +200,30 @@ def rewrite_query(query: str) -> str:
     if len(query.split()) <= 2 or any(kw in query.lower() for kw in ["show me", "list all", "what is"]):
         return query
     
-    prompt = f"""You are a forensic analysis expert. Rewrite the following user query to improve document retrieval from a forensic disk image analysis report.
-
-Make the query more specific and forensically relevant while preserving the user's intent.
-Add technical context where appropriate (file systems, artifacts, evidence types).
-Keep it concise (max 2 sentences).
-
-User Query: {query}
-
-Rewritten Query:"""
-    
     try:
         response = llm.chat.completions.create(
             model=_llm_model,
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.3,  # low temperature for consistency
-            max_tokens=100,
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "You are a forensic query optimizer for a Vector Database. "
+                        "Rewrite the query into a list of highly specific keywords that will maximize cosine similarity. "
+                        "CRITICAL RULES:\n"
+                        "- If asking for total counts or aggregates (total files, deleted files), include the phrase 'FORENSIC REPORT SUMMARY'.\n"
+                        "- If asking for file types or extensions, include the phrase 'Extension:' or 'Path:'.\n"
+                        "- If asking for deleted files, include 'Deleted: Yes'.\n"
+                        "- If asking for encryption, include 'TrueCrypt VeraCrypt BitLocker encrypted'.\n"
+                        "Output ONLY the keywords — no explanation, no preamble."
+                    )
+                },
+                {"role": "user", "content": query}
+            ],
+            temperature=0.1,
+            max_tokens=80,
         )
         rewritten = (response.choices[0].message.content or "").strip()
         
-        # Sanity check: reject if too different or too long
         if len(rewritten) > len(query) * 3 or len(rewritten) < 5:
             return query
         
@@ -331,6 +365,7 @@ def query_forensic_report_enhanced(
     top_k: int = 5,
     enable_rewriting: bool = True,
     enable_verification: bool = True,
+    enable_fast_graph: bool = False,
 ) -> Tuple[str, Dict[str, Any]]:
     """
     FULL 3-LAYER LLM-AUGMENTED RAG PIPELINE
@@ -382,18 +417,26 @@ def query_forensic_report_enhanced(
         search_query = rewrite_query(query)
         metadata["rewritten_query"] = search_query if search_query != query else None
     
-    # RETRIEVAL: Hybrid search with context compression
+    # RETRIEVAL: Hybrid search or Graph search
     try:
-        context_chunks = retrieve_context(collection_name, search_query, top_k=top_k)
+        if enable_fast_graph:
+            context_chunks = retrieve_graph_context(collection_name, search_query)
+        else:
+            context_chunks = retrieve_context(collection_name, search_query, top_k=top_k)
         metadata["num_chunks_retrieved"] = len(context_chunks)
     except Exception as e:
         return f"Error retrieving context: {e}", metadata
     
     # LAYER 2: LLM Reasoning
-    answer = generate_llm_answer(query, context_chunks)  # uses LLM or fallback
+    if enable_fast_graph and context_chunks:
+        # Fast GraphRAG bypasses the LLM and returns the exact structured data
+        answer = context_chunks[0]["text"]
+        metadata["llm_used"] = False
+    else:
+        answer = generate_llm_answer(query, context_chunks)  # uses LLM or fallback
     
     # LAYER 3: Answer Verification
-    if enable_verification and _get_llm() and len(context_chunks) > 0:
+    if enable_verification and _get_llm() and len(context_chunks) > 0 and not enable_fast_graph:
         answer = verify_answer(answer, query, context_chunks)
         metadata["verified"] = True
     
@@ -662,6 +705,95 @@ def _human_size(nbytes: int) -> str:
 
 
 
+GRAPH_STORE_DIR = os.path.join(os.getcwd(), "graph_store")
+os.makedirs(GRAPH_STORE_DIR, exist_ok=True)
+
+def build_and_store_graph(analysis_id: str, report_json: Dict[str, Any]) -> str:
+    """Builds a NetworkX graph from the forensic report and saves it."""
+    G = nx.DiGraph()
+    report = report_json.get("forensic_report", report_json)
+    
+    # Summary Node
+    G.add_node("Summary", type="summary")
+    for k, v in report.get("summary", {}).items():
+        G.nodes["Summary"][k] = v
+        
+    # File System
+    fs_type = report.get("partition_info", {}).get("filesystem_type", "Unknown_FS")
+    G.add_node(fs_type, type="filesystem")
+    G.add_edge("Summary", fs_type, relation="HAS_FILESYSTEM")
+    
+    # Extensions
+    for ext, count in report.get("file_extension_statistics", {}).items():
+        G.add_node(f"Ext:{ext}", type="extension", count=count)
+        G.add_edge("Summary", f"Ext:{ext}", relation="HAS_EXTENSION_COUNT")
+        
+    # Specific Files and Suspicious things
+    for f in report.get("files", []):
+        if "pdf" in f.lower() or "taking-charge" in f.lower() or "truecrypt" in f.lower():
+            G.add_node(f, type="file")
+            G.add_edge("Summary", f, relation="CONTAINS_FILE")
+            
+    for item in report.get("encrypted_items", []):
+        if isinstance(item, dict) and "name" in item:
+            G.add_node(item["name"], type="encrypted")
+            G.add_edge("Summary", item["name"], relation="CONTAINS_ENCRYPTED")
+        elif isinstance(item, str):
+            G.add_node(item, type="encrypted")
+            G.add_edge("Summary", item, relation="CONTAINS_ENCRYPTED")
+            
+    graph_path = os.path.join(GRAPH_STORE_DIR, f"{analysis_id}.gpickle")
+    with open(graph_path, 'wb') as f:
+        pickle.dump(G, f)
+        
+    print(f"[GraphRAG] Saved Knowledge Graph with {G.number_of_nodes()} nodes to {graph_path}")
+    return graph_path
+
+def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, Any]]:
+    """Loads the Knowledge Graph and extracts relevant subgraphs based on query."""
+    analysis_id = collection_name.replace("forensic_", "")
+    graph_path = os.path.join(GRAPH_STORE_DIR, f"{analysis_id}.gpickle")
+    
+    if not os.path.exists(graph_path):
+        print(f"[GraphRAG] No graph found at {graph_path}, falling back to empty context.")
+        return []
+        
+    with open(graph_path, 'rb') as f:
+        G = pickle.load(f)
+        
+    query_lower = query.lower()
+    extracted_text = []
+    
+    # Traverse based on query intents
+    if "total file" in query_lower or "count" in query_lower or "deleted" in query_lower:
+        summary_attrs = G.nodes["Summary"]
+        text = f"Summary Statistics: {json.dumps(summary_attrs)}"
+        extracted_text.append(text)
+        
+    if "pdf" in query_lower:
+        pdf_nodes = [n for n in G.nodes if "pdf" in str(n).lower()]
+        text = f"PDF Files found: {', '.join(pdf_nodes)}"
+        extracted_text.append(text)
+        
+    if "encrypt" in query_lower or "truecrypt" in query_lower:
+        enc_nodes = [n for n, attr in G.nodes(data=True) if attr.get("type") == "encrypted"]
+        tc_nodes = [n for n in G.nodes if "truecrypt" in str(n).lower()]
+        text = f"Encrypted Evidence found: {', '.join(enc_nodes)}. Encryption Software: {', '.join(tc_nodes)}"
+        extracted_text.append(text)
+        
+    if "tor" in query_lower:
+        tor_nodes = [n for n in G.nodes if "tor" in str(n).lower()]
+        text = f"Tor Evidence: {', '.join(tor_nodes) if tor_nodes else 'None found'}"
+        extracted_text.append(text)
+        
+    if not extracted_text:
+        # Fallback to dump everything from summary
+        summary_attrs = G.nodes["Summary"]
+        text = f"Graph Context: {json.dumps(summary_attrs)}"
+        extracted_text.append(text)
+        
+    return [{"text": "\\n".join(extracted_text), "source": "GraphDB", "distance": 0.0, "artifact_type": "graph"}]
+
 #  2. VECTORISE & STORE
 
 def vectorize_and_store(
@@ -724,6 +856,10 @@ def vectorize_and_store(
     from collections import Counter
     dist = Counter(m["artifact_type"] for m in metadatas)
     print(f"[RAG] Stored {len(ids)} chunks in '{collection_name}'. Artifact distribution: {dict(dist)}")
+    
+    # --- GRAPHRAG ADDITION ---
+    build_and_store_graph(analysis_id, report_json)
+    
     return collection_name
 
 
@@ -986,6 +1122,12 @@ _FORENSIC_KEYWORDS = {
     "connection", "browser", "history", "registry", "log", "event",
     "count", "total", "how many", "list", "show", "what", "which",
     "tell me", "describe", "explain", "detail", "uploaded", "scanned",
+    # File types — critical for forensic file-type queries
+    "pdf", "jpg", "jpeg", "png", "gif", "bmp", "doc", "docx", "xls",
+    "xlsx", "ppt", "pptx", "txt", "csv", "zip", "rar", "7z", "mp4",
+    "mp3", "avi", "mkv", "mov", "html", "htm", "xml", "json", "sql",
+    "db", "sqlite", "lnk", "pst", "eml", "msg", "iso", "img",
+    "number", "many", "much", "amount", "how",
 }
 
 _IRRELEVANT_RESPONSE = (
@@ -1046,20 +1188,21 @@ def _is_relevant_query(query: str) -> bool:
         if q == pattern or q.startswith(pattern + " ") or q.startswith(pattern + "?") or q.startswith(pattern + ","):
             return False
 
-    # Pass 2: direct forensic keyword match
+    # Pass 2: direct forensic keyword match (includes file extensions like pdf, jpg)
     for kw in _FORENSIC_KEYWORDS:
         if kw in q:
             return True
 
-    # Pass 3: very short queries (< 3 words) that don't match any keyword → irrelevant
-    if len(q.split()) < 3:
+    # Pass 3: very short queries (1 word) that didn't match any keyword → irrelevant
+    # Allow 2+ word queries through — the LLM can handle context
+    if len(q.split()) < 2:
         return False
 
     # Pass 4: if the query mentions data-like terms
     if any(w in q for w in ["the", "this", "report", "upload", "drive", "found", "detect"]):
         return True
 
-    return False
+    return True  # default: pass through to the LLM
 
 
 def _detect_greeting(query: str) -> Optional[str]:

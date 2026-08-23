@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Gmail</title>
+<meta http-equiv="X-UA-Compatible" content="IE=9, IE=8">
+<meta name="application-name" content="Gmail">
+<meta name="description" content="Google&#39;s approach to email">
+<meta name="application-url" content="https://mail.google.com/mail">
+<meta name="google" content="notranslate">
+<link rel="canonical" href="https://mail.google.com/mail/" />
+<link rel="icon" href="images/2/mail_icon_32.png" sizes="32x32">
+<link rel="shortcut icon" href="/mail/images/favicon.ico" type="image/x-icon">
+<link rel="alternate" type="application/atom+xml" title="Gmail Atom Feed" href="feed/atom">
+<script>
+var GM_START_TIME=(new Date).getTime();var GM_MOOSE_URL="?ui=html&zy=b";var GM_NO_COOKIE_URL="html/nocookies.html";var GM_NO_ACTIVEX_URL="html/noactivex.html";var GM_CA_ENABLED=0;var GM_APP_NAME="Gmail";var GM_ICON_URL="images/2/mail_icon_32.png";
+</script>
+<script>
+(function(){var f=null,h=false;function i(a,b,c){return a.call.apply(a.bind,arguments)}function k(a,b,c){if(!a)throw Error();if(arguments.length>2){var d=Array.prototype.slice.call(arguments,2);return function(){var c=Array.prototype.slice.call(arguments);Array.prototype.unshift.apply(c,d);return a.apply(b,c)}}else return function(){return a.apply(b,arguments)}}function l(a,b,c){l=Function.prototype.bind&&Function.prototype.bind.toString().indexOf("native code")!=-1?i:k;return l.apply(f,arguments)}
+function m(a,b){for(var c=0,d=String(a).replace(/^[\s\xa0]+|[\s\xa0]+$/g,"").split("."),e=String(b).replace(/^[\s\xa0]+|[\s\xa0]+$/g,"").split("."),g=Math.max(d.length,e.length),j=0;c==0&&j<g;j++){var O=d[j]||"",P=e[j]||"",Q=RegExp("(\\d*)(\\D*)","g"),R=RegExp("(\\d*)(\\D*)","g");do{var n=Q.exec(O)||["","",""],o=R.exec(P)||["","",""];if(n[0].length==0&&o[0].length==0)break;c=p(n[1].length==0?0:parseInt(n[1],10),o[1].length==0?0:parseInt(o[1],10))||p(n[2].length==0,o[2].length==0)||p(n[2],o[2])}while(c==
+0)}return c}function p(a,b){if(a<b)return-1;else if(a>b)return 1;return 0}function q(a,b){var c=a.search(r),d;a:{d=0;for(var e=b.length;(d=a.indexOf(b,d))>=0&&d<c;){var g=a.charCodeAt(d-1);if(g==38||g==63)if(g=a.charCodeAt(d+e),!g||g==61||g==38||g==35)break a;d+=e+1}d=-1}if(d<0)return f;else{e=a.indexOf("&",d);if(e<0||e>c)e=c;d+=b.length+1;return decodeURIComponent(a.substr(d,e-d).replace(/\+/g," "))}}function s(){return t.navigator?t.navigator.userAgent:f}function u(a){return v[a]||(v[a]=m(w,a)>=
+0)}function x(a,b,c,d){if(a.reduce)return d?a.reduce(l(b,d),c):a.reduce(b,c);var e=c;y(a,function(c,j){e=b.call(d,e,c,j,a)});return e}function z(){var a=x(A,function(a,c){return a!==void 0?a:c()},void 0);return a!==void 0?a:B&&u("7.0")||C&&u("1.5")||D&&u("522")||E&&u("9.5")||F()}function F(){var a=(s()||"").toLowerCase();return B&&a.indexOf("windows nt 5.0")==-1&&a.indexOf("windows 2000")==-1&&a.indexOf("windows 98")==-1&&u("6.0")&&m(G,"5.6.8834")>=0}function H(){if(!t.GM_CA_ENABLED||!window.chrome)return f;
+if(q(top.location.href,"view"))return f;var a=q(top.location.href,"cam"),a=a&&+a,b=!!window.localStorage.getItem("mail.google.com.bgLaunched");if(!I()&&(b&&a!=0||a==1)){var a=top.location,b=a.pathname.match("/mail/(?:a?ca/)?(.*)"),c="/mail/aca/";b&&b.length==2&&(c+=b[1]);var b=a.protocol+"//"+a.host+c,c=a.search,d="?view=fstf";c.length>0&&(d+="&"+c.substr(1));a=b+d+a.hash}else a=f;return a}function I(){var a=top.location.pathname,b=top.location.search;return!!top.location.hostname.match(/\.google\.com$/)&&
+a=="/mail/aca/"&&b=="?cabg"}var t=this,aa=Date.now||function(){return+new Date};Function.prototype.bind=Function.prototype.bind||function(a,b){if(arguments.length>1){var c=Array.prototype.slice.call(arguments,1);c.unshift(this,a);return l.apply(f,c)}else return l(this,a)};var r=/#|$/;var J,K,L,M;M=L=K=J=h;var N;if(N=s()){var ba=t.navigator;J=N.indexOf("Opera")==0;K=!J&&N.indexOf("MSIE")!=-1;L=!J&&N.indexOf("WebKit")!=-1;M=!J&&!L&&ba.product=="Gecko"}var E=J,B=K,C=M,D=L,S;a:{var T="",U;if(E&&t.opera)var V=
+t.opera.version,T=typeof V=="function"?V():V;else if(C?U=/rv\:([^\);]+)(\)|;)/:B?U=/MSIE\s+([^\);]+)(\)|;)/:D&&(U=/WebKit\/(\S+)/),U)var W=U.exec(s()),T=W?W[1]:"";if(B){var X,Y=t.document;X=Y?Y.documentMode:void 0;if(X>parseFloat(T)){S=String(X);break a}}S=T}var w=S,v={};var Z=Array.prototype,y=Z.forEach?function(a,b,c){Z.forEach.call(a,b,c)}:function(a,b,c){for(var d=a.length,e=typeof a=="string"?a.split(""):a,g=0;g<d;g++)g in e&&b.call(c,e[g],g,a)};var G="ScriptEngine"in t&&t.ScriptEngine()=="JScript"?
+t.ScriptEngineMajorVersion()+"."+t.ScriptEngineMinorVersion()+"."+t.ScriptEngineBuildVersion():"0";var A=[];t._ValidateBrowser=function $(){var b=window.location.href,c;if(!(c=I()?f:window!=top||window.frameElement!=f?b:f)){if(!(b=b.indexOf("nocheckbrowser")==-1&&!z()?t.GM_MOOSE_URL:f))if(document.cookie="jscookietest=valid",document.cookie.indexOf("jscookietest=valid")!=-1?(document.cookie="jscookietest=valid;expires=Thu, 01 Jan 1970 00:00:00 GMT",b=f):b=t.GM_NO_COOKIE_URL,!b){a:{if(B)try{new ActiveXObject("Msxml2.XMLHTTP")}catch(d){b=
+t.GM_NO_ACTIVEX_URL;break a}b=f}b=b||H()}c=b}if(b=c)I()?window.location=b:top.location=b};_ValidateBrowser()})();
+</script>
+<script>
+var ssm=0;
+</script>
+<style>
+body{margin:0;width:100%;height:100%} body,td,input,textarea,select{font-family:arial,sans-serif} input,textarea,select{font-size:100%} #loading{position:absolute;width:100%;height:100%;z-index:1000;background-color:#fff} .cmsg{margin:1em} .msg{font-weight:bold} .lpb{margin:2px 0;border:1px solid #949dad;width:300px;height:0.5em;overflow:hidden;padding:1px} #lpt{background:#d4e4ff;width:0;height:100%;font-size:0} .invfr{position:absolute;left:0;top:0;z-index:-1;width:0;height:0;border:0}
+</style>
+</head>
+<body >
+<div style="font-size:0px;color:white;z-index:-9;position:absolute;left:-999px">
+If you are using a screen reader, you may wish to switch to <a style="color:white" href="?ui=html&zy=s">basic HTML</a> for a better experience.
+</div>
+<noscript>
+<style>
+#loading {display:none}
+</style>
+<font face=arial>JavaScript must be enabled in order for you to use Gmail in standard view. However, it seems JavaScript is either disabled or not supported by your browser. To use standard view, enable JavaScript by changing your browser options, then <a href="">try again</a>. <p>To use Gmail's basic HTML view, which does not require JavaScript, <a href="?ui=html&zy=c">click here</a>.</p></font><p><font face=arial>If you want to view Gmail on a mobile phone or similar device <a href="?ui=mobile&zyp=c">click here</a>.</font></p>
+</noscript>
+<div id="loading">
+<div class="cmsg">
+<div class="msg">
+Loading victor.bushell@gmail.com&hellip;
+</div>
+<div class="lpb">
+<div id="lpt"></div>
+</div>
+</div>
+<div id="loadingError" class="cmsg" style="clear:left;display:none">
+<p style="font-size:larger;margin:40px 0">
+This is taking longer than usual.
+<a href="" onclick="sc('GMAIL_SL','rld');"><b>Try reloading the page</b></a>.
+</p>
+<div>
+If that doesn't work, you can:
+<ol>
+<li><a href="?ui=2&ik=a81951dd18&view=cm&fs=1&tf=1&ver=457hRWYDuLU.en.&am=!9bk8nsFn4WBlJX3SSfQiXONHs8tdNgg8iELnYpEBGyX6o_fUyNnYtXZuBzVzlcFr&labs=0">Disable Labs and try again</a>.
+<li>If you're on a slow connection, try <a href="?ui=html&zy=d">basic HTML view</a>.
+<li>For more troubleshooting tips, visit the <a href="http://mail.google.com/support/bin/answer.py?answer=8767&src=sl&hl=en">help center</a>.
+</ol>
+</div>
+</div>
+</div>
+<div id=mainElement></div>
+<input type=text name=hist_state id=hist_state style=display:none>
+<script>
+var GLOBALS=[,,"24593279","gmail_fe_111005.00_p7","457hRWYDuLU.en.","8","!9bk8nsFn4WBlJX3SSfQiXONHs8tdNgg8iELnYpEBGyX6o_fUyNnYtXZuBzVzlcFr","/mail",50,"a81951dd18","victor.bushell@gmail.com",["?ui=2&view=ss&mset=main&ver=-mfyzdblzr9nn&am=!9bk8nsFn4WBlJX3SSfQiXONHs8tdNgg8iELnYpEBGyX6o_fUyNnYtXZuBzVzlcFr&fri","?ui=2&view=ss&mset=main&ver=-mfyzdblzr9nn&am=!9bk8nsFn4WBlJX3SSfQiXONHs8tdNgg8iELnYpEBGyX6o_fUyNnYtXZuBzVzlcFr&fri","?ui=2&view=ss&mset=main&ver=-mfyzdblzr9nn&am=!9bk8nsFn4WBlJX3SSfQiXONHs8tdNgg8iELnYpEBGyX6o_fUyNnYtXZuBzVzlcFr&fri"],
+"http://mail.google.com/support/?ctx=%67mail&hl=en",,0,"Gmail","Gmail",,"",["https://www.google.com",[["https://www.google.com/accounts/OfflineWorkerJS",1],["http://gmail.com/http_gmail.com_redirect_worker.jsg",0],["https://gmail.com/https_gmail.com_redirect_worker.jsg",0],["http://www.gmail.com/http_www.gmail.com_redirect_worker.jsg",0],["https://www.gmail.com/https_www.gmail.com_redirect_worker.jsg",0]],"GAUSR","/mail","GoogleMail","GoogleMail","GX,/mail","https://www.google.com/accounts/OfflineLogout",
+,"KQ4xQNuK2Ns.en.","?ui=2&view=jsm&mset=lse&name=lsjs&ver=KQ4xQNuK2Ns.en.","I9B7oJl0FE4.en.","?ui=2&view=jsm&mset=lsy&name=lsyjs&ver=I9B7oJl0FE4.en.","GoogleMail",0,"GoogleMail","JFpZgLy6jzA.en.","https://mail-attachment.googleusercontent.com/attachment?ui=2&view=jsm&mset=lsatt&name=lsattjs&ver=JFpZgLy6jzA.en.&saduie=AG9B_P_xbzyyg89AXWeeuLmwj3X8&sadet=1319036944003&sads=llFGWRhd9PqwNhfVIijA68UTYiA&lsapd=https://mail.google.com&lsapds=PZt5cm3DSVmrmyeSb0G71SMNbYQ",1306249744003,0],"?ui=2&view=bsp&ver=ohhl4rw8mbn4",
+[69,402,412,452,523,640,793,811,850,896,915,916,928,934,940,944,958,976,980,988,1044,1066,1080,1089,1105,1113,1123,1186],1318950544004,,[5108,5184,5503,5379,5039,5101,5321,5267,5259,5194,5381,5010,5279,5377,5041,5008,5153,5174,5166,5568,5374,5344,5044,5026,5301,5324,5255,10015,1E4,5042,5192,5494,5413,5372,5237,5007,5369,5460,5309,5207,5390,5038,5122,5095,5111,5143,5523,5335,5352,5028,5443,5444,5326,5021,5130,5119,5500,5469,5342,5191,5380,5126,5384,5387,5081,5078,5421,5203,5250,5190,5378,5351,5289,
+5185,10024,5304,5489,5264,5068,5287,5058,5310,5296,5236,5442,5001,5371,5022,5550,10013,5499,5051,5113,5019,5133,5284],"1s4dmo0mhdqld","_44_48_125340_44_436380","","c525",0,"_44_48_125340_44_436380",,,"530.17","3.6","8","",1];GLOBALS[0]=GM_START_TIME;var pr=0;var lp=0;var npc=0;function sc(k,v){document.cookie=k+"="+v+";path="+GLOBALS[7]}
+function onLoadTimeout(){if(ssm)return;if(pr>lp){lp=pr;npc=0;loadTimeout=setTimeout(onLoadTimeout,1E4);return}var d=document;npc++;if(npc<2){loadTimeout=setTimeout(onLoadTimeout,2E4);return}d.getElementById("loadingError").style.display="";ssm=1;if(!window._jsl){sc("GMAIL_CB",GM_START_TIME);si("jscc")}si("jsle");apsl()}function apsl(){}function apsc(){}function si(i){(new Image).src="?ui=2&view=jsle&ik="+GLOBALS[9]+"&imp="+i+"&val="+pr+"&random="+GM_START_TIME}
+var loadTimeout=setTimeout(onLoadTimeout,1E4);GLOBALS[1]=(new Date).getTime();
+</script>
+<iframe id=js_frame class=invfr name="j1m8c6gqxl2k9q" src="?ui=2&amp;view=js&amp;name=compose&amp;ver=457hRWYDuLU.en.&amp;am=!9bk8nsFn4WBlJX3SSfQiXONHs8tdNgg8iELnYpEBGyX6o_fUyNnYtXZuBzVzlcFr" tabindex=-1 title="empty" aria-hidden="true"></iframe>
+<iframe id=sound_frame class=invfr name="s1m8c6gqxl2k9q" src="?ui=2&amp;view=bsp&amp;ver=ohhl4rw8mbn4" tabindex=-1 title="empty" aria-hidden="true"></iframe>
+<iframe id=hist_frame class=invfr name="h1m8c6gqxl2k9q" src="?ui=2&amp;view=bsp&amp;ver=ohhl4rw8mbn4" tabindex=-1 title="empty" aria-hidden="true"></iframe>
+<iframe id=canvas_frame frameborder=0 name="c1m8c6gqxl2k9q" src="?ui=2&amp;view=bsp&amp;ver=ohhl4rw8mbn4"  title="main"></iframe>
+<script>
+var GM_TIMING_END_CHUNK1=(new Date).getTime();
+</script>
+</body></html>

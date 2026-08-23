@@ -1,0 +1,7 @@
+body{
+	margin:0;
+	color:#000;
+	font:12px "lucida sans unicode", "lucida grande", sans-serif;
+	background:#000000;
+}
+body.home {background:#000;}

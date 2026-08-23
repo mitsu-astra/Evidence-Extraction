@@ -1,0 +1,1373 @@
+.mstheme
+{
+}
+.mstheme-bannertxt
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(102, 102, 153);
+	font-size: 4;
+	font-style: normal;
+	font-weight: normal;
+	text-align: center;
+	vertical-align: top;
+}
+.mstheme-horiz-navtxt
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-vert-navtxt
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxthome
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxtnext
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxtprev
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxtup
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+ul
+{
+}
+ul ul
+{
+}
+ul ul ul
+{
+}
+a:link
+{
+	color: rgb(102, 0, 102);
+}
+a:active
+{
+	color: rgb(0, 255, 255);
+}
+a:visited
+{
+	color: rgb(153, 102, 153);
+}
+body
+{
+	background-color: rgb(255, 255, 240);
+	width: 1024px;
+	margin: 0 auto;
+	padding: 0;	
+	color: rgb(0, 0, 0);
+}
+table
+{
+	table-border-color-light: rgb(153, 153, 51);
+	table-border-color-dark: rgb(153, 153, 51);
+	border-color: rgb(153, 153, 51);
+}
+th
+{
+	border-color: rgb(153, 153, 51);
+}
+td
+{
+	border-color: rgb(153, 153, 51);
+}
+h1
+{
+	color: rgb(0, 0, 128);
+}
+h2
+{
+	color: rgb(102, 102, 153);
+}
+h3
+{
+	color: rgb(0, 0, 128);
+}
+h4
+{
+	color: rgb(102, 102, 153);
+}
+h5
+{
+	color: rgb(153, 153, 204);
+}
+h6
+{
+	color: rgb(102, 102, 153);
+}
+hr
+{
+	color: rgb(51, 0, 153);
+}
+button
+{
+	background-color: rgb(0, 0, 0);
+	color: rgb(255, 255, 255);
+}
+label
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-text
+{
+	background-color: rgb(0, 0, 0);
+	color: rgb(11, 0, 0);
+}
+textarea
+{
+	color: rgb(0, 0, 0);
+}
+fieldset
+{
+	color: rgb(0, 0, 0);
+}
+legend
+{
+	color: rgb(0, 0, 0);
+}
+select
+{
+	color: rgb(0, 0, 0);
+}
+caption
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-bannertxt a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-bannertxt a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-bannertxt a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-bannertxt-g
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 6;
+	font-style: normal;
+	font-weight: normal;
+	vertical-align: top;
+}
+.mstheme-bannertxt-g a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-bannertxt-g a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-bannertxt-g a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-bannertxt-s
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 6;
+	font-style: normal;
+	font-weight: normal;
+	vertical-align: top;
+}
+.mstheme-bannertxt-s a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-bannertxt-s a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-bannertxt-s a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-horiz-navtxt a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-horiz-navtxt a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-horiz-navtxt a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-horiz-navtxt-g
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-horiz-navtxt-g a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-horiz-navtxt-g a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-horiz-navtxt-g a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-horiz-navtxt-gs
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-horiz-navtxt-gs a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-horiz-navtxt-gs a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-horiz-navtxt-gs a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxthome a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxthome a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxthome a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxthome-g
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxthome-g a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxthome-g a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxthome-g a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxthome-gs
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxthome-gs a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxthome-gs a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxthome-gs a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxtnext a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxtnext a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxtnext a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxtnext-g
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxtnext-g a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxtnext-g a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxtnext-g a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxtnext-gs
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxtnext-gs a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxtnext-gs a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxtnext-gs a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxtprev a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxtprev a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxtprev a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxtprev-g
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxtprev-g a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxtprev-g a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxtprev-g a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxtprev-gs
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxtprev-gs a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxtprev-gs a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxtprev-gs a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxtup a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxtup a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxtup a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxtup-g
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxtup-g a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxtup-g a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxtup-g a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-navtxtup-gs
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-navtxtup-gs a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-navtxtup-gs a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-navtxtup-gs a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-topbar-font a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-topbar-font a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-topbar-font a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-topbar-font-g
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0,0,0);
+	font-size: 8pt;
+}
+.mstheme-topbar-font-g a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-topbar-font-g a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-topbar-font-g a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-vert-navtxt a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-vert-navtxt a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-vert-navtxt a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-vert-navtxt-g
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-vert-navtxt-g a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-vert-navtxt-g a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-vert-navtxt-g a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.mstheme-vert-navtxt-gs
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	color: rgb(0, 0, 0);
+	font-size: 1;
+	font-style: normal;
+	font-weight: normal;
+}
+.mstheme-vert-navtxt-gs a:link
+{
+	color: rgb(0, 0, 0);
+}
+.mstheme-vert-navtxt-gs a:active
+{
+	color: rgb(255, 0, 0);
+}
+.mstheme-vert-navtxt-gs a:visited
+{
+	color: rgb(0, 0, 255);
+}
+.ms-addnew
+{
+	font-weight: normal;
+	font-size: .68em;
+	text-decoration: none;
+	font-family: Trebuchet MS, sans-serif;
+	color: #666666;
+}
+.ms-announcementtitle
+{
+	font-weight: normal;
+}
+.ms-appt
+{
+	height: 18px;
+	border-bottom-width: 2px;
+	border-left-style: solid;
+	border-bottom-color: #cc0033;
+	background-color: #cccccc;
+	border-left-color: #cc0033;
+	border-top-style: solid;
+	overflow: hidden;
+	border-bottom-style: solid;
+	border-right-width: 2px;
+	text-align: center;
+	vertical-align: middle;
+	border-top-width: 2px;
+	border-right-color: #cc0033;
+	border-top-color: #cc0033;
+	font-size: 8pt;
+	color: black;
+	border-left-width: 2px;
+	border-right-style: solid;
+}
+.ms-appt a
+{
+	color: #000000;
+}
+.ms-appt a:hover
+{
+	color: red;
+}
+.ms-authoringcontrols
+{
+	font-family: Trebuchet MS, sans-serif;
+	background-color: #cccccc;
+	color: #000000;
+	font-size: 9pt;
+}
+.ms-banner
+{
+	font-family: Trebuchet MS, sans-serif;
+	color: #000000;
+	font-size: 9pt;
+}
+.ms-banner a:link
+{
+	color: #000000;
+	text-decoration: none;
+	font-weight: normal;
+	font-family: Trebuchet MS, sans-serif;
+	font-size: 9pt;
+}
+.ms-banner a:visited
+{
+	font-size: 9pt;
+	font-family: Trebuchet MS, sans-serif;
+	text-decoration: none;
+	color: #000000;
+	font-weight: normal;
+}
+.ms-bannerframe
+{
+	border-bottom-style: solid;
+	background-color: #cccccc;
+	border-bottom-width: 4px;
+	border-bottom-color: #cc0033;
+}
+.ms-cal
+{
+	border-collapse: collapse;
+	cursor: default;
+	font-family: Arial, sans-serif;
+	table-layout: fixed;
+}
+.ms-navigation
+{
+	border-collapse: collapse;
+	cursor: default;
+	font-family: Arial, sans-serif;
+	table-layout: fixed;
+}
+.ms-calbot
+{
+	border-right-width: 1px;
+	border-bottom-width: 1px;
+	height: 2px;
+	border-right-color: black;
+	border-top-style: none;
+	border-left-width: 1px;
+	border-bottom-color: black;
+	border-left-color: black;
+	border-top-width: medium;
+	border-right-style: solid;
+	border-top-color: inherit;
+	border-bottom-style: solid;
+	border-left-style: solid;
+}
+.ms-caldow
+{
+	border-left-width: 1px;
+	border-right-style: solid;
+	border-left-color: black;
+	font-weight: bold;
+	vertical-align: top;
+	border-right-width: 1px;
+	text-align: center;
+	border-left-style: solid;
+	height: 20px;
+	border-right-color: black;
+	border-top-width: 1px;
+	border-top-color: #cc0033;
+	border-top-style: solid;
+	font-size: 10pt;
+}
+.ms-caldowdown
+{
+	vertical-align: middle;
+	font-family: Arial, sans-serif;
+	text-align: center;
+	font-weight: bold;
+}
+.ms-caldown
+{
+	vertical-align: top;
+	color: #000000;
+	text-align: left;
+	font-size: 8pt;
+}
+.ms-calhead
+{
+	border-bottom-width: medium;
+	font-size: 16pt;
+	border-bottom-color: inherit;
+	border-top-width: medium;
+	padding-top: 2px;
+	border-top-color: inherit;
+	padding-right: 2px;
+	border-bottom-style: none;
+	background-color: #cccccc;
+	border-right-width: medium;
+	border-left-style: none;
+	font-family: Arial, sans-serif;
+	border-right-color: inherit;
+	padding-left: 2px;
+	text-align: center;
+	border-top-style: none;
+	border-left-width: medium;
+	padding-bottom: 2px;
+	border-right-style: none;
+	border-left-color: inherit;
+	color: #cc0033;
+}
+.ms-calmid
+{
+	height: 20px;
+	border-right-style: solid;
+	border-right-color: black;
+	border-left-width: 1px;
+	border-left-color: black;
+	border-left-style: solid;
+	border-right-width: 1px;
+}
+.ms-calspacer
+{
+	border-left-width: 1px;
+	border-left-color: black;
+	height: 4px;
+	border-left-style: solid;
+	border-right-width: 1px;
+	border-right-color: black;
+	border-right-style: solid;
+}
+.ms-caltop
+{
+	border-top-style: solid;
+	border-left-width: 1px;
+	border-left-color: black;
+	width: 14%;
+	border-right-width: 1px;
+	border-right-color: black;
+	border-left-style: solid;
+	height: 30px;
+	font-size: 10pt;
+	border-right-style: solid;
+	vertical-align: top;
+	border-top-width: 1px;
+	border-top-color: black;
+}
+.ms-datepicker
+{
+	border-right-style: outset;
+	background-color: #ffffff;
+	border-right-width: 2px;
+	cursor: default;
+	border-bottom-width: 2px;
+	border-top-style: outset;
+	border-right-color: activeborder;
+	border-bottom-color: activeborder;
+	border-left-style: outset;
+	font-family: Arial, sans-serif;
+	border-top-width: 2px;
+	border-left-width: 2px;
+	border-bottom-style: outset;
+	border-top-color: activeborder;
+	border-left-color: activeborder;
+}
+.ms-datepickeriframe
+{
+	background:white; display: none;
+	position: absolute;
+	
+}
+.ms-descriptiontext
+{
+	color: #000000;
+	font-family: Trebuchet MS, sans-serif;
+	font-size: 9pt;
+}
+.ms-descriptiontext a
+{
+	font-family: Trebuchet MS, sans-serif;
+	font-size: 9pt;
+	color: #333399;
+}
+.ms-discussiontitle
+{
+	font-weight: bold;
+	color: #000000;
+	font-family: Trebuchet MS, sans-serif;
+	font-size: 10pt;
+}
+.ms-dpday
+{
+	border-top-style: none;
+	border-left-color: inherit;
+	border-left-style: none;
+	border-bottom-width: medium;
+	border-top-color: inherit;
+	border-right-width: medium;
+	font-size: 8pt;
+	border-bottom-color: inherit;
+	border-right-color: inherit;
+	border-left-width: medium;
+	text-align: center;
+	border-bottom-style: none;
+	border-right-style: none;
+	border-top-width: medium;
+}
+.ms-dpdow
+{
+	border-bottom-width: 1px;
+	border-left-color: inherit;
+	border-bottom-color: black;
+	border-right-width: medium;
+	font-size: 8pt;
+	font-weight: bold;
+	border-right-color: inherit;
+	border-left-style: none;
+	vertical-align: top;
+	border-bottom-style: solid;
+	border-top-style: none;
+	border-left-width: medium;
+	text-align: center;
+	border-right-style: none;
+	border-top-width: medium;
+	border-top-color: inherit;
+}
+.ms-dpfoot
+{
+	border-top-style: solid;
+	text-align: center;
+	border-left-width: medium;
+	border-right-width: medium;
+	border-left-color: inherit;
+	font-size: 8pt;
+	border-right-color: inherit;
+	border-bottom-width: medium;
+	border-left-style: none;
+	border-bottom-color: inherit;
+	border-right-style: none;
+	height: 24px;
+	border-bottom-style: none;
+	font-style: italic;
+	border-top-width: 1px;
+	border-top-color: inherit;
+}
+.ms-dphead
+{
+	border-bottom-style: none;
+	border-left-color: inherit;
+	border-top-width: medium;
+	border-top-color: inherit;
+	border-left-style: none;
+	border-right-style: none;
+	font-weight: bold;
+	color: #ffffff;
+	border-top-style: none;
+	border-left-width: medium;
+	border-right-width: medium;
+	text-align: center;
+	border-right-color: inherit;
+	border-bottom-width: medium;
+	font-size: 8pt;
+	background-color: #cc0033;
+	border-bottom-color: inherit;
+}
+.ms-dpnonmonth
+{
+	border-top-width: medium;
+	border-bottom-style: none;
+	border-top-color: inherit;
+	font-size: 8pt;
+	color: gray;
+	border-bottom-width: medium;
+	border-left-style: none;
+	border-right-style: none;
+	border-top-style: none;
+	border-bottom-color: inherit;
+	border-left-width: medium;
+	border-right-width: medium;
+	border-left-color: inherit;
+	text-align: center;
+	border-right-color: inherit;
+}
+.ms-dpselectedday
+{
+	border-top-style: none;
+	border-left-width: medium;
+	border-right-width: medium;
+	border-left-color: inherit;
+	border-right-color: inherit;
+	font-size: 8pt;
+	border-top-color: inherit;
+	border-left-style: none;
+	background-color: #cccccc;
+	border-right-style: none;
+	border-bottom-width: medium;
+	border-bottom-color: inherit;
+	border-top-width: medium;
+	text-align: center;
+	border-bottom-style: none;
+}
+.ms-filedialog td
+{
+	height: 16px;
+}
+.ms-formbody
+{
+	text-align: left;
+	color: #000000;
+	font-size: 9pt;
+	font-family: Trebuchet MS, sans-serif;
+}
+.ms-formdescription
+{
+	font-size: 9pt;
+	font-family: Trebuchet MS, sans-serif;
+	color: #000000;
+}
+.ms-formdescription a
+{
+	text-decoration: underline;
+	color: #333399;
+}
+.ms-formlabel
+{
+	color: #000000;
+	text-align: left;
+	font-family: Trebuchet MS, sans-serif;
+	font-size: 9pt;
+	font-weight: normal;
+}
+.ms-homepagetitle
+{
+	font-family: Trebuchet MS, sans-serif;
+	font-weight: bold;
+	font-size: 11pt;
+	color: #000000;
+	text-decoration: none;
+}
+:hover.ms-homepagetitle
+{
+	text-decoration: underline;
+	color: #000000;
+}
+.ms-input
+{
+	vertical-align: baseline;
+	font-family: Arial, sans-serif;
+	font-size: 9pt;
+}
+.ms-itemheader a
+{
+	font-family: Trebuchet MS, sans-serif;
+	font-weight: normal;
+	font-size: 10pt;
+	color: #333399;
+	text-decoration: none;
+}
+.ms-itemheader a:hover
+{
+	text-decoration: underline;
+	color: #cc0033;
+}
+.ms-itemheader a:visited
+{
+	color: #666666;
+	text-decoration: none;
+}
+.ms-itemheader a:visited:hover
+{
+	text-decoration: underline;
+}
+.ms-long
+{
+	font-family: Arial, sans-serif;
+	width: 300px;
+	font-size: 9pt;
+}
+.ms-main
+{
+	border-right-style: solid;
+	border-right-color: #cccccc;
+	border-right-width: 50px;
+}
+.ms-nav a
+{
+	font-size: 9pt;
+	font-weight: normal;
+	color: #333399;
+	text-decoration: none;
+	font-family: Trebuchet MS, sans-serif;
+}
+.ms-nav a:hover
+{
+	text-decoration: underline;
+	color: #cc0033;
+}
+.ms-nav a:visited
+{
+	color: #666666;
+}
+.ms-nav td
+{
+	font-weight: normal;
+	font-size: 9pt;
+	font-family: Trebuchet MS, sans-serif;
+	color: #000000;
+}
+.ms-nav th
+{
+	text-align: left;
+	font-family: Trebuchet MS, sans-serif;
+	font-weight: normal;
+	color: #000000;
+	font-size: 9pt;
+}
+.ms-navframe
+{
+	border-left-width: 4px;
+	border-left-color: #cc0033;
+	border-left-style: solid;
+}
+.ms-pagetitle
+{
+	color: #cc0033;
+	font-weight: normal;
+	font-family: Trebuchet MS, sans-serif;
+	font-size: 14pt;
+}
+.ms-pagetitle a
+{
+	text-decoration: underline;
+	color: #cc0033;
+}
+.ms-pagetitle a:hover
+{
+	text-decoration: underline;
+	color: #cc0033;
+}
+.ms-propertysheet
+{
+	font-size: 9pt;
+	font-family: Trebuchet MS, sans-serif;
+}
+.ms-propertysheet a
+{
+	color: #333399;
+	text-decoration: none;
+}
+.ms-propertysheet a:hover
+{
+	color: #cc0033;
+	text-decoration: underline;
+}
+.ms-propertysheet a:visited
+{
+	color: #666666;
+	text-decoration: none;
+}
+.ms-propertysheet a:visited:hover
+{
+	text-decoration: underline;
+}
+.ms-propertysheet th
+{
+	font-size: 9pt;
+	font-family: Trebuchet MS, sans-serif;
+	font-weight: normal;
+	color: #000000;
+}
+.ms-radiotext
+{
+	text-align: left;
+	font-size: 10pt;
+	font-family: Arial, sans-serif;
+	cursor: default;
+	height: 19px;
+}
+.ms-searchbox
+{
+	width: 1023;
+}
+.ms-sectionheader
+{
+	font-family: Trebuchet MS, sans-serif;
+	color: #666666;
+	font-size: 10pt;
+}
+.ms-sectionline
+{
+	background-color: #cc0033;
+	height: 1px;
+}
+.ms-selected
+{
+	color: #666666;
+	background-color: #cccccc;
+}
+.ms-selected span
+{
+	color: #666666;
+}
+.ms-separator
+{
+	font-size: 10pt;
+	color: #cc0033;
+}
+.ms-titlearea
+{
+	font-family: Trebuchet MS, sans-serif;
+	font-size: 9pt;
+	color: #000000;
+}
+.ms-titleareaframe
+{
+	border-left-style: solid;
+	border-left-color: #cc0033;
+	color: #000000;
+	border-left-width: 4px;
+}
+.ms-toolbar
+{
+	font-size: 9pt;
+	text-decoration: none;
+	color: #666666;
+	font-family: Trebuchet MS, sans-serif;
+}
+.ms-vb
+{
+	font-family: Trebuchet MS, sans-serif;
+	height: 18px;
+	font-size: 9pt;
+	vertical-align: top;
+	color: #000000;
+}
+.ms-vb a
+{
+	text-decoration: none;
+	color: #333399;
+}
+.ms-vb a:hover
+{
+	color: #cc0033;
+	text-decoration: underline;
+}
+.ms-vb a:visited
+{
+	text-decoration: none;
+	color: #666666;
+}
+.ms-vb a:visited:hover
+{
+	text-decoration: underline;
+}
+.ms-verticaldots
+{
+	background-position: right 50%; background-repeat: repeat-y;
+	
+}
+.ms-vh
+{
+	font-family: Trebuchet MS, sans-serif;
+	color: #000000;
+	text-align: left;
+	font-weight: normal;
+	font-size: 9pt;
+	text-decoration: none;
+}
+.ms-vh a
+{
+	color: #333399;
+	text-decoration: none;
+}
+.ms-vh a:hover
+{
+	text-decoration: underline;
+}
+.ms-viewselect a:link
+{
+	font-family: Trebuchet MS, sans-serif;
+	font-size: 9pt;
+	color: #333399;
+}
+.ms-wvsel
+{
+	color: #3366cc;
+}
+.mstheme
+{
+	navbutton-background-color: rgb(255,255,255);
+}
+.mstheme-topbar-font
+{
+	color: rgb(0,0,0);
+	font-size: 8pt;
+	font-family: trebuchet ms, Arial, Helvetica;
+}
+a:active
+{
+	color: #00FFFF;
+}
+body
+{
+	font-family: Verdana, arial, helvetica, sans-serif;
+	width: 1024px;
+	margin: 0 auto;
+	padding: 0;
+	text-align: none;
+	vertical-align: none;
+	font-size: 10pt;
+	font-weight: normal;
+	font-style: normal
+}
+button
+{
+	border-top-style: solid;
+	border-left-width: 1pt;
+	border-right-style: solid;
+	font-size: 8pt;
+	border-bottom-width: 1pt;
+	border-left-style: solid;
+	font-style: normal;
+	border-bottom-style: solid;
+	border-top-width: 1pt;
+	font-family: trebuchet ms, Arial, Helvetica;
+	border-right-width: 1pt;
+}
+caption
+{
+	font-style: normal;
+	font-family: trebuchet ms, Arial, Helvetica;
+	font-size: 14pt;
+}
+fieldset
+{
+	border-top-width: 1pt;
+	font-style: normal;
+	border-bottom-style: solid;
+	border-left-style: solid;
+	font-size: 8pt;
+	border-right-style: solid;
+	border-bottom-width: 1pt;
+	font-family: trebuchet ms, Arial, Helvetica;
+	border-left-width: 1pt;
+	border-right-width: 1pt;
+	border-top-style: solid;
+}
+h1
+{
+	font-weight: bold;
+	text-align: left;
+	font-style: normal;
+	font-size: 14pt;
+	font-variant: small-caps;
+	vertical-align: none;
+	font-family: Trebuchet MS, arial, helvetica, sans-serif;
+}
+h2
+{
+	margin-right: 0;
+	font-style: normal;
+	margin-left: 0;
+	font-weight: bold;
+	text-align: left;
+	font-size: 12pt;
+	font-family: Trebuchet MS, arial, helvetica, sans-serif;
+	vertical-align: none;
+}
+h3
+{
+	margin-top: 0;
+	margin-left: 5;
+	font-variant: small-caps;
+	font-weight: bold;
+	margin-bottom: 0;
+	vertical-align: none;
+	text-align: none;
+	margin-right: 5;
+	font-family: Trebuchet MS, arial, helvetica, sans-serif;
+	font-size: 12pt;
+}
+h4
+{
+	font-weight: normal;
+	margin-bottom: 0;
+	font-style: normal;
+	line-height: 100%;
+	margin-top: 0;
+	font-family: Trebuchet MS, arial, helvetica, sans-serif;
+	font-size: 12pt;
+}
+h5
+{
+	font-weight: normal;
+	font-size: 10pt;
+	font-style: normal;
+	font-family: Trebuchet MS, arial, helvetica, sans-serif;
+}
+h6
+{
+	font-weight: normal;
+	font-style: normal;
+	font-size: 8pt;
+	font-family: Trebuchet MS, arial, helvetica, sans-serif;
+}
+img.ms-button
+{
+	cursor: hand;
+}
+label
+{
+	font-style: normal;
+	font-size: 8pt;
+	font-family: trebuchet ms, Arial, Helvetica;
+}
+label, .mstheme-label
+{
+	font-size: 8pt;
+	font-style: normal;
+	font-family: trebuchet ms, Arial, Helvetica;
+}
+legend
+{
+	font-style: normal;
+	font-size: 8pt;
+	font-family: trebuchet ms, Arial, Helvetica;
+}
+marquee
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	font-size: 14pt;
+}
+select
+{
+	border-style:solid; font-family: trebuchet ms, Arial, Helvetica;
+	font-style: normal;
+	font-size: 8pt
+}
+table
+{
+	font-weight: normal;
+	font-style: normal;
+	vertical-align: none;
+	font-size: 10pt;
+	font-family: Verdana, arial, helvetica, sans-serif;
+	text-align: none;
+}
+textarea
+{
+	border-style:solid; font-size: 8pt;
+	font-family: trebuchet ms, Arial, Helvetica;
+	font-style: normal;
+	
+}
+th
+{
+	font-family: trebuchet ms, Arial, Helvetica;
+	font-style: normal;
+}

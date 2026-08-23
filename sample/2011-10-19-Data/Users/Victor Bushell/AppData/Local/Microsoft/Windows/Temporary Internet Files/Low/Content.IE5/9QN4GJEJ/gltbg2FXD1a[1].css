@@ -1,0 +1,262 @@
+/*1318266994,176832696*/
+
+.familyWarning{background-color:#edeff4;border:1px solid #d8dfea}
+.familyMember .friendSelector{float:left}
+.familyMember .friendSelector img{width:20px;height:20px}
+.familyMember .friendSelector .uiTypeahead{margin-left:25px;width:190px}
+.familyMember .relationSelector{height:22px;margin-top:0;margin-right:5px;width:119px}
+.familyEmail .inputtext{width:100%}
+.familyEntry .remove{float:right;padding-top:2px}
+#familyEntryList{margin-top:-10px}
+.familySection .audienceSelector{margin-top:3px}
+.familySection .dummyFamilyEntry{padding-bottom:0;border-width:0}
+.familySection .uiListItem{border-width:0 0 1px 0}
+.familySection #add_family{border-width:0}
+.uiContextualDialog .familyMember .friendSelector .uiTypeahead{width:150px}
+.uiContextualDialog .familyMember .relationSelector{width:115px}
+.friendSelector img{float:left;margin-right:5px}
+.friendSelector .uiTypeahead{margin-left:55px;width:320px}
+.publicList .removeSection{width:25px}
+.publicList .faces li{margin:2px 2px 0 0}
+.publicList .faces li a{display:inline-block}
+#add_family .async_saving .add_family_link{display:none}
+#add_family .loader{display:none}
+#add_family .async_saving .loader{display:inline}
+#featuredListSection .label{padding-top:15px}
+.publicListContainer{width:374px;cursor:move}
+.publicListContainer.drag{border-style:none;background-color:#ececec}
+.relConnector{display:none}
+.relStatus_2 .relConnector_2,
+.relStatus_3 .relConnector_3,
+.relStatus_4 .relConnector_4,
+.relStatus_5 .relConnector_5,
+.relStatus_6 .relConnector_6,
+.relStatus_10 .relConnector_10,
+.relStatus_11 .relConnector_11{display:inline}
+.relationshipWarning .pendingPartner,
+.relationshipWarning .statusChange,
+.relationshipWarning .cancelExisting{background-color:#edeff4;border:1px solid #d8dfea;margin-bottom:5px}
+.relationSelector{height:22px;margin-top:0}
+.UITwoColumnLayout_Container{margin:0}
+.UITwoColumnLayout_Content{float:left}
+.UITwoColumnLayout_NarrowContent{float:right}
+.UITwoColumnLayout_LeftOrientation .UITwoColumnLayout_Content{float:right}
+.UITwoColumnLayout_LeftOrientation .UITwoColumnLayout_NarrowContent{float:left}
+.UITwoColumnLayout_TopMargin{padding:17px 0 0 0}
+.UIEditorTwoColumnLayout .UITwoColumnLayout_Content{padding:19px 0 15px 0}
+.UIEditorTwoColumnLayout .UITwoColumnLayout_NarrowContent{padding:11px 0 11px 0}
+.UIThreeColumnLayout_Container{margin:0}
+.UIThreeColumnLayout_Left{float:left;padding-right:20px}
+.UIThreeColumnLayout_Center{float:left}
+.UIThreeColumnLayout_Right{float:right}
+.UILiveStreamBox{padding:0}
+.UILiveStreamBox .livefeed_facebook_logo_menubar{background-color:#3b5998;border:1px solid #244588;border-top:none}
+.UILiveStreamBox .UIComposer{margin-bottom:0;padding:5px 5px 0 5px}
+.UILiveStreamBox .UIIntentionalStream_Content{margin-left:5px}
+.no_menubar .livefeed_content{border-top:1px solid #d7dae1}
+.UILiveStreamBox .livefeed_facebook_logo{display:block;padding:4px 0 3px 6px;float:left}
+.UILiveStreamBox .livefeed_facebook_logo span{background:transparent url(http://static.ak.fbcdn.net/rsrc.php/v1/yx/r/zZEOQP4uOC1.gif) no-repeat scroll 0 0;display:block;height:17px;width:90px}
+.UILiveStreamBox .livefeed_facebook_logo:hover span{background-position:left -17px}
+.UILiveStreamBox .livefeed_menu_options{display:block;float:right}
+.UILiveStreamBox .uiStream .profilePic{height:30px;width:30px}
+.UILiveStreamBox .livefeed_menu_link{display:block;float:left;height:17px;margin-right:5px;padding:5px 5px 3px 5px;color:#fff;font-size: 11px}
+.UILiveStreamBox .livefeed_menu_link:hover{background-color:#5c75aa;text-decoration:none}
+.UILiveStreamBox .signup_header{background-color:#edf0f5}
+.UILiveStreamBox .signup_text{font-size: 14px;font-weight:normal;line-height:20px;padding:10px 10px 50px 8px}
+.UILiveStreamBox .signup_options{float:right;margin:10px 10px 0 0}
+.UILiveStreamBox .signup_options .livefeed_connect_button{margin-bottom:3px}
+.UILiveStreamBox .signup_options .livefeed_or_signup_text{clear:left;padding-top:3px}
+.UILiveStreamBox .UIIntentionalStream{background-color:#fff;border-bottom:1px solid #b7c1d5;clear:left;overflow-x:hidden;overflow-y:auto;position:relative}
+.UILiveStreamBox .UIComposer,
+.UILiveStreamBox .UIIntentionalStream,
+.UILiveStreamBox .signup_header{border-left:1px solid #d7dae1;border-right:1px solid #d7dae1}
+.livefeed_widget_body{overflow:hidden}
+.livefeed_widget{padding:0;overflow:hidden}
+.livefeed_widget #content{overflow:hidden}
+.livefeed_widget #error{margin:0 10px 0 5px}
+.livefeed_widget .livefeed_facebook_logo_menubar{background-color:#3b5998;border:1px solid #244588;border-top:none}
+.no_menubar .livefeed_content{border-top:1px solid #d7dae1}
+.livefeed_widget .livefeed_facebook_logo{display:block;padding:4px 0 3px 6px;float:left}
+.livefeed_widget .livefeed_facebook_logo span{background:transparent url(http://static.ak.fbcdn.net/rsrc.php/v1/yx/r/zZEOQP4uOC1.gif) no-repeat scroll 0 0;display:block;height:17px;width:90px}
+.livefeed_widget .livefeed_facebook_logo:hover span{background-position:left -17px}
+.livefeed_widget .livefeed_menu_options{display:block;float:right}
+.livefeed_widget .livefeed_menu_link{display:block;float:left;height:17px;margin-right:5px;padding:5px 5px 3px 5px;color:#fff;font-size: 11px}
+.livefeed_widget .livefeed_menu_link:hover{background-color:#5c75aa;text-decoration:none}
+.livefeed_widget .signup_header{font-size: 14px;font-weight:normal;height:55px;line-height:20px;margin:1px 0 12px 10px;padding-top:10px}
+.livefeed_widget .signup_options{float:right;line-height:13px;margin:0 10px 0 15px}
+.livefeed_widget .signup_options .livefeed_connect_button{margin-bottom:3px}
+.livefeed_widget .signup_options .livefeed_or_signup_text{clear:left;font-size: 11px;padding-top:3px}
+.livefeed_widget .livefeed_content{background-color:#edf0f5;border-left:1px solid #d7dae1;border-right:1px solid #d7dae1}
+.livefeed_widget .UITwoColumnLayout_Content{float:none}
+.livefeed_widget_body .hovercard{left:5px !important}
+.livefeed_widget_body .hovercard .arrow i{margin:0 9px}
+.UIComposer{margin-bottom:10px;position:relative}
+#home_stream .UIComposer{border-bottom:1px solid #eee;margin-bottom:8px;padding-bottom:9px}
+.UIComposer_Upload_Iframe{height:1px;position:absolute;top:-10000px;width:1px}
+.UIComposer_Pic,.UIComposer_PicRounded{left:0;position:absolute}
+.UIComposer_Prompt{color:#696969;display:block;font-size: 13px;font-weight:bold;margin-bottom:5px;padding-left:1px}
+.UIComposer .UIComposer_Box{background-color:#f2f2f2;border-color:#b5b5b5;border-bottom-color:#cbcbcb;border-top:2px solid #919191;padding:7px 0}
+.UIComposer_Content{padding:0 7px}
+.NewHighLight .UIComposer_Content{padding:0}
+.UIComposer_InputArea_Base{background:#fff;display:block;position:relative}
+.UIComposer_InputArea{border:1px solid #bbb;border-top-color:#aeaeae}
+.UIComposer_InputShadow{border-top:1px solid #e8e8e8;padding:2px 5px 3px}
+.NewHighLight .UIComposer_InputShadow{padding:2px 4px 3px}
+.UIComposer_InputShadow .DOMControl_placeholder{line-height:21px}
+.UIComposer .UIComposer_TextArea{border:0 none;font-size: 13px;height:21px;margin:0;outline:none;overflow:hidden;padding:0;resize:none;vertical-align:bottom;width:100%}
+.UIComposer_AttachmentTitle{color:#666;font-weight:bold;padding-left:22px;background:no-repeat left center}
+.UIComposer_AttachmentArea{display:none;background:#fff;border:1px solid #bbb;border-top-color:#aeaeae;margin-top:6px}
+.UIComposer_AttachmentArea .app_content{overflow:auto;overflow-y:hidden}
+.UIComposer_AttachmentArea_Shadow{overflow:hidden;border-top:1px solid #e8e8e8;padding:3px 4px 4px 4px}
+.UIComposer_AttachmentArea_Header{line-height:18px;overflow:hidden;padding-bottom:4px;border-bottom:1px solid #dfdfdf;zoom:1}
+.UIComposer_AttachmentArea_CloseButton{background:no-repeat -150px -83px;float:right;height:18px;width:18px}
+.UIComposer_AttachmentArea_CloseButton:hover{background-position:-168px -83px}
+.UIComposer_AttachmentArea_Cache{overflow:hidden;padding-top:4px}
+.UIComposer .UIShareStage{padding:9px}
+.UIComposer_AttachmentArea_Loader{padding:6px 0;text-align:center}
+.UIComposer_Attachment_Cached{zoom:1;display:none}
+.UIComposer_Attachment .uiButtonSuppressed{height:17px}
+.UIComposer_ButtonArea{height:24px;margin-bottom:0;padding-top:7px}
+.UIComposer_ButtonArea ul{display:block}
+.UIComposer_Buttons li.UIComposer_FormButtons,.UIComposer_Buttons li.UIComposer_PrivacyEtc{float:right;margin-left:5px}
+.UIComposer_Attachments li{float:left}
+.UIComposer_AttachmentPrompt{color:#777;font-weight:bold;line-height:24px;padding-right:4px}
+.hide_buttons #composer_buttons{display:none}
+.UIComposer_AttachmentArea_CloseButton{background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/yi/r/8OjNXDy3pHp.gif)}
+.UIComposer_STATE_PIC_OUTSIDE .UIComposer_Box{padding-left:60px}
+.UIComposer_STATE_PIC_OUTSIDE .UIComposer_Pic{padding-left:14px;padding-top:10px}
+.UIComposer_STATE_PIC_INSIDE .UIComposer_Pic{padding:0}
+.UIComposer_STATE_PIC_INSIDE .UIComposer_InputArea{padding-left:60px}
+.UIComposer_STATE_INPUT_DISABLED .Mentions_Input,.UIComposer_STATE_INPUT_DISABLED .UIComposer_InputArea,.UIComposer_STATE_INPUT_DISABLED .UIComposer_InputShadow,.UIComposer_STATE_INPUT_DISABLED .UIComposer_TextArea{background-color:#ddd}
+.UIComposer_STATE_INPUT_EXPANDED .Mentions_Input,.UIComposer_STATE_INPUT_FOCUSED .Mentions_Input{min-height:36px}
+.UIComposer_STATE_INPUT_EXPANDED .UIComposer_TextArea,.UIComposer_STATE_INPUT_FOCUSED .UIComposer_TextArea{height:36px}
+.UIComposer_STATE_ATTACHMENT_AREA .UIComposer_AttachmentList,.UIComposer_STATE_ATTACHMENT_LOADED .UIComposer_AttachmentArea_Loader{display:none}
+.UIComposer_STATE_ATTACHMENT_AREA .UIComposer_AttachmentArea,.UIComposer_STATE_ATTACHMENT_LOADED .UIComposer_Attachment_Visible{display:block}
+.UIComposer_Buttons .UIComposer_PrivacyEtc{width:100px}
+.UIComposer_Buttons .UIComposer_PrivacyEtc .UIComposer_PrivacyEtcButton{float:right}
+.Mentions_Input{width:100%;margin:0;padding:0;font-size: 13px;min-height:20px;max-height:200px;cursor:text;border:none;outline:none;overflow:auto;overflow-x:hidden;background-color:#fff}
+.Mentions_Input a{cursor:default}
+.Mentions_Input a span{outline:none}
+.Mentions_Input a:hover{text-decoration:none}
+.UIComposer_PrivacyWidgetConfirmationBody{overflow:hidden}
+.UIComposer_PrivacyWidgetConfirmationBody p{margin:0 0 10px 0}
+.UIComposer_PrivacyWidgetConfirmationImage{float:right;margin-left:5px}
+.UIComposer_PrivacyCallout{background-color:transparent;margin-top:-5px;position:absolute;right:38px;width:180px;z-index:100}
+.UIComposer_PrivacyCallout_Title,.UIComposer_PrivacyCallout_Text{border:1px solid #467c2c}
+.UIComposer_PrivacyCallout_Arrow{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yL/r/CpHMi1OJYT4.gif) no-repeat scroll right top;height:7px;margin-right:40px;position:relative;top:1px}
+.UIComposer_PrivacyCallout_Arrow span{display:none}
+.UIComposer_PrivacyCallout_Title{background-color:#67a54b;border-bottom:medium none;color:#fff;font-size: 11px;margin:0;padding:3px 6px}
+.UIComposer_PrivacyCallout_Text{background-color:#fff;color:#666;margin:0;padding:6px 12px}
+.UIComposer_PrivacyCallout_Text a{display:block}
+.UIComposer_PrivacyCallout_CloseLink{float:right;padding:4px 6px}
+.UIComposer_PrivacyCallout_CloseLink a{color:#fff}
+.UIComposer_PrivacyWidget .uiTooltipWrap,.UIComposer_TargetedPrivacyWidget .uiTooltipWrap{bottom:23px;margin-left:4px;right:16px}
+div.pop_dialog .UIComposer{margin-bottom:0}
+div.pop_dialog .UIComposer .UIComposer_ButtonArea{display:none}
+div.pop_dialog .UIComposer_ButtonArea .UIComposer_FormButtons .uiButton{min-width:44px}
+.UIComposer_MentionsCallout{background-color:transparent;position:absolute;width:180px;left:-1px;margin-top:-4px;z-index:100}
+.UIComposer_MentionsCallout_Arrow{margin-right:150px}
+#profile_pic_upload_indicator{text-align:center;padding:10px 0}
+#profile_pic_upload_indicator .load_message{color:#333;font-size: 13px;font-weight:bold}
+.profile_pic_display_none{display:none}
+.profile_pic_upload .pfileselector{padding:8px 0 10px 0}
+#profile_pic_form .tos{border-top:1px solid #ccc;font-size: 9px;color:#555;padding:10px 0 0 0}
+.dialog_body #error{margin:0 0 10px 0}
+.profile_pic_camera .pop_content .dialog_body{border-bottom:none;padding:0}
+.profile_pic_camera .pop_content .dialog_buttons{border-top:1px solid #999}
+.profile_pic_new{padding:30px;width:400px;text-align:center}
+.profile_pic_new .tos{font-size: 9px;color:#555;padding:30px 0 10px}
+.profile_pic_new .profile_pic_upload{padding:10px 0}
+.profile_pic_new .overlap{background-color:#f2f2f2;color:#555;padding:0 10px}
+.profile_pic_new hr{margin:-8px 0 30px}
+.thumbnail_action{text-align:center;padding-top:5px}
+.NUXUploadPic{width:450px;margin:30px auto 0 auto}
+.NUXUploadPic img{float:left;width:212px}
+.NUXUploadPic div.options_container{width:210px;margin:25px auto 0 auto}
+.NUXUploadPic div.divider{background:transparent url(http://static.ak.fbcdn.net/rsrc.php/v1/yX/r/VhUL9TRdhxw.gif) repeat-x center;width:200px;margin:0 auto 15px auto;text-align:center}
+.NUXUploadPic div.divider span{background-color:#ededed;color:#777;margin:0 auto 0 auto;width:20px;padding:0 4px 0 4px}
+.NUXUploadPic div.options{margin:0 auto 15px auto;padding:0 10px 0 0}
+.NUXUploadPic div.link{font-size: 15px;font-weight:bold;text-align:center}
+.NUXUploadPic div.desc{font-size: 13px;color:#777;text-align:center}
+.fbPageEdit #globalContainer #content{min-height:150px}
+.fbPageEdit #bottomContent{display:none}
+.fbPageEdit #mainContainer #contentArea{padding:0;width:799px}
+.fbPageEdit #leftCol{padding-top:59px}
+.fbPageEdit .grayArea{min-height:253px;border-top:1px solid #b3b3b3}
+.fbPageEdit .hasRightCol .grayArea{border-right:1px solid #b3b3b3}
+.fbPageEdit #pageFooter #contentCurve{background-color:#f2f2f2}
+.manage_deal td.data{padding-bottom:5px}
+#editProfileForm input[type=text],#editProfileForm textarea{box-sizing:border-box;-ms-box-sizing:border-box}
+#editProfileForm .profileSaveErrorWrap{padding-top:4px}
+.uiInfoTable .genderInterestRow .data{padding-top:8px}
+.profileLanguagesField .profileLanguagesFieldPrivacy{padding-top:4px}
+.profileEditText{width:100%}
+.profilePhoneCountry{width:160px;white-space:nowrap}
+.profileTextareaField .profileTextareaFieldPrivacy{padding-top:2px}
+.findfriends_submit{background:#6D84B4 url(http://static.ak.fbcdn.net/rsrc.php/v1/yu/r/Y4_2_kJqyhn.gif) repeat-x scroll center top;border:1px solid #315091;display:block;float:left;margin:0 0 0 -1px;padding:1px 2px 0 2px}
+.findfriends_submit input{width:1px;height:1px;position:absolute;top:-1000px;overflow:hidden}
+.findfriends_glass{background:#6D84B4 url(http://static.ak.fbcdn.net/rsrc.php/v1/y9/r/Z6rULnd-GE-.png) no-repeat scroll 0 70%;display:block;height:19px;margin:0;padding:0 0 1px;width:19px}
+#nux_todos .search_query .inputtext{float:left;padding:4px 3px 3px 3px;line-height:14px;margin:0}
+.fbHubsTokenizer{border-bottom:1px solid #bdc7d8;position:relative;width:100%}
+.fbHubsTokenizer .uiTypeahead{border-bottom-width:0}
+.fbHubsTokenizer .tokenarea{border-color:#ccc #bdc7d8;border-width:1px 1px 0;border-style:dashed solid;clear:both;overflow:hidden;padding:8px 5px}
+.fbHubsTokenizer .eventsInput{background:#fff;border:0;height:0;left:1px;outline:0;position:absolute;top:1px;width:0}
+.fbHubsTokenizer .drag{z-index:1}
+.fbHubsTokenizer .droppable_placeholder{background:#ebebeb;border:0;padding:0}
+.fbHubsTokenizer .hidden,
+.fbHubsTokenizer .hovered .droppable_placeholder{display:none}
+.fbHubsTokenizer .expanded .hidden,
+.fbHubsTokenizer .expanded .droppable_placeholder{display:block}
+.fbHubsPhotoTokenizer .tokenarea{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yL/r/wErnZ_tAQMR.png) 10px 8px no-repeat;padding:8px 0 8px 10px}
+.fbHubsPhotoTokenizer .shown{background-color:transparent;border:0;color:#333;height:auto;margin:0;padding:0 10px 8px 0;width:62px;white-space:normal;word-wrap:break-word}
+.fbHubsPhotoTokenizer .shown .hubPhotoWrapper{background:#fff;display:block;margin-bottom:4px}
+.fbHubsPhotoTokenizer .shown .hubPhotoLoading{background:#f2f2f2;height:62px;width:62px}
+.fbHubsPhotoTokenizer .shown .hubPhoto{display:block;vertical-align:bottom}
+.fbHubsPhotoTokenizer .shown .text{display:block;height:28px;overflow:hidden}
+.fbHubsPhotoTokenizer .hidden .hubPhotoWrapper{display:none}
+.fbHubsPhotoTokenizer .uiTokenShownSelected{margin-top:-4px}
+.fbHubsPhotoTokenizer .uiTokenShownSelected .hubPhotoWrapper{border:3px solid #627aad;margin:0 -4px}
+.fbHubsPhotoTokenizer .uiTokenShownSelected .hubPhoto{border:1px solid #9daccb}
+.fbHubsPhotoTokenizer .shownPlaceholder{height:62px !important;margin:0 10px 40px 0;width:62px !important;background:#f2f2f2}
+.fbHubsPhotoTokenizer .hiddenPlaceholder{height:16px !important}
+.fbHubsPhotoTokenizer .divider{margin-left:-10px;border-top-width:0}
+.fbHubsPhotoTokenizer .noneShown .divider{background-color:transparent;padding-top:59px}
+.fbHubsPhotoTokenizer .hovered .divider{background:#6d84b4;padding-top:1px}
+.fbProfileEditPhilosophy .philosophyDescription{width:374px}
+.editLikesRow th.label{padding-top:7px}
+.editLikesRow div.audienceSelector{margin-top:3px}
+.fbProfileEditExperiences .hovered{background:#ececec;cursor:pointer}
+.sortableExperienceList .drag{width:619px;border-width:0}
+.fbEditProfileExperienceSection .addExperience{width:374px}
+.fbProfileEditExperiences .experience .profileImg{height:32px;width:32px}
+.fbProfileEditExperiences .experience .experienceTitle{border-bottom:1px solid #e0e0e0}
+.fbProfileEditExperiences .experience .editTableWrapper{padding-right:103px}
+.fbProfileEditExperiences .experience .experienceContent{padding-top:2px;vertical-align:top}
+.fbProfileEditExperiences .experience .experienceActions{padding:2px 0 0 0}
+.fbProfileEditExperiences .experience .experienceActions .edit{line-height:16px}
+.fbProfileEditExperiences .editExperienceForm{background:#ececec}
+.fbProfileEditExperiences .editFormLoading .fadeDuringLoad{opacity:.33}
+.fbProfileEditExperiences .editExperienceForm textarea,.fbProfileEditExperiences .editSubexperienceForm textarea{width:366px}
+.fbProfileEditExperiences .editingExperience{margin-bottom:5px}
+.fbProfileEditExperiences .editingExperience .editExperienceForm{display:block}
+.fbProfileEditExperiences .editingExperience .fbEditProfileViewExperience{display:none}
+.fbProfileEditExperiences .editTableWrapper td{padding-bottom:5px}
+.fbProfileEditExperiences .editExperienceActions{border-top:1px solid #e0e0e0}
+.fbProfileEditExperiences label.edit{padding-left:18px}
+.fbProfileEditExperiences .hovered label.edit{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yI/r/4DVNAxs9NoZ.gif) no-repeat left -38px}
+.fbProfileEditExperiences label.edit input{padding-top:1px}
+.fbProfileEditExperiences .highlight{background-color:#fffbe4}
+.editExperienceActions .throbber{display:none}
+.async_saving .editExperienceActions .throbber{display:inline}
+.fbEditProfileSubexperiences{margin:0 0 10px 0}
+.fbEditProfileSubexperiences .subexperienceBullet{display:list-item;list-style-type:square;color:#3b5998;margin-left:12px}
+.fbEditProfileSubexperiences .subexperience{line-height:14px;padding:5px 5px 5px 47px}
+.fbEditProfileSubexperiences .editingExperience{border-top:1px solid #d5d5d5;list-style:none;padding:0}
+.fbEditProfileSubexperiences .editingExperience .subexperienceTitle{border-bottom:1px solid #e0e0e0;margin-bottom:3px}
+.fbEditProfileSubexperiences .editingExperience .subexperienceBullet{margin:-1px 0 0 54px}
+.fbEditProfileSubexperiences .editSubexperienceForm{background:#ececec}
+.fbEditProfileExperienceSection .audienceSelector{position:relative;float:right;margin-top:-27px;left:-182px}
+.fbEditProfileOtherSection .audienceSelector{margin-top:-1px}
+.fbMixedSaveButton{padding-left:140px}
+
+#bootloader_Rasoi { height: 42px; }

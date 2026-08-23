@@ -1,0 +1,41 @@
+/* ############################### HOME PAGE ############################### */
+#homepage {width:581px; font-size:12px;}
+
+#homepage p {line-height:13pt;}
+#homepage p strong {color:#cc0000;}
+
+/* ############################### CATEGORY BOXES */
+#categories {margin-bottom:20px;}
+
+#categories .box {margin:0 4px 5px 0; width:113px; text-align:center; font-size:11px; float:left;}
+#categories .box img {margin-bottom:2px;}
+#categories .box_end {margin-right:0;}
+
+#categories .box a {color:#666; text-decoration:none;}
+#categories .box a:hover {color:#cc0000; text-decoration:none;}
+
+/* ############################### SHOP BY BRAND */
+#shopby_brand {margin-bottom:10px; border:1px solid #ccc; border-top:none;}
+
+#shopby_brand img {margin:10px 3px; float:left;}
+
+/* ############################### THREE PARAGRAPHS */
+.paragraph {margin:0 5px 10px 0; padding:5px 7px; width:176px; background:url(../images/HomePage/paragraph_bg.gif) top no-repeat; float:left;}
+.paragraph h1 {margin:0 0 10px; padding:0; font-size:12px; color:#fff;}
+.paragraph p {margin:0; padding:0; font-size:10px; line-height:12pt !important;}
+.paragraph a {font-weight:bold;}
+.paragraph a:hover {color:#cc0000 !important;}
+
+#paragraph01 {}
+#paragraph02 {}
+#paragraph03 {margin-right:0;}
+
+/* ############################### BLADE OF THE DAY */
+#bladeoftheday {margin:10px 0 0;}
+
+#bladeoftheday p {margin:4px 0; padding:0; font-size:12px; line-height:13pt;}
+#bladeoftheday p a {color:#cc0000;}
+
+/* ############################### CHECK US OUT ON YOUTUBE */
+#youtube {margin:10px 0 0; padding:0 0 10px; text-align:center;}
+#youtube img {margin-bottom:8px;}

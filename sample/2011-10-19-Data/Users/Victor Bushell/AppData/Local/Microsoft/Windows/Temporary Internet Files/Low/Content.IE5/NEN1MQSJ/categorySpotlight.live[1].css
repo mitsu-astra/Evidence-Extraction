@@ -1,0 +1,48 @@
+#catSpotWrap {
+   position: relative;
+   margin-bottom: 15px;
+}
+#catSpotWrap > img {
+   background: url(http://i.i.com.com/cnwk.1d/i/tron/download/yoda/sponsored.gif) no-repeat scroll 0 0;
+   width: 69px;
+   height: 15px;
+   top: -7px !important;
+   left: 16px !important;
+}
+#ads_catSpotlight {
+   background: none repeat scroll 0 0 #FAFAFA;
+   border: 1px solid #E8E8E8;
+   border-radius: 3px;
+   width: 100%;
+}
+.ads_catDivLeft, .ads_catDivRight { 
+	float: left; 
+	margin: 20px 0 20px 20px;
+}
+
+#ads_catSpotlight li img {
+	position: relative !important; 
+	display: block; 
+	clear: both;
+}
+
+.ads_catTitle { 
+	font-size: 15px; 
+	color: #2964bf;
+	font-family: Helvetica, Arial, sans-serif;
+}
+.ads_catTitle a {
+	padding:0 !important;
+}
+.ads_catCopy {
+	font-size: 14px; 
+	width: 380px;
+	font-family: Helvetica, Arial, sans-serif;
+}
+.ads_catURLLink a {
+	color: #3a771f; 
+	font-size: 12px;
+	font-family: Helvetica, Arial, sans-serif;
+	padding-left: 16px; 
+	background: url("http://i.i.com.com/cnwk.1d/Ads/common/LaunchpadLinks/shuttlecock_tiburon.gif") no-repeat scroll 0 2px transparent;
+}

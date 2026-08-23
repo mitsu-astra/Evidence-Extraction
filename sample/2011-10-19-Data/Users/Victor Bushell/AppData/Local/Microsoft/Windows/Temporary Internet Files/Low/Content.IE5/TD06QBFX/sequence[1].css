@@ -1,0 +1,26 @@
+@charset "utf-8";
+/* CSS Document */
+
+a, a:visited, a:active {outline-style:none;}
+
+/*** Homepage Banners ***/
+.home-page-banner { margin-bottom:30px; position: relative; width:580px; height:163px; background:#000; }
+.home-page-banner .btns {
+	font:bold 10px Arial;
+	position:absolute;
+	z-index:299;
+	bottom:-22px;
+	right:-1px;
+	width: 189px;
+}
+.home-page-banner .btns div { width:17px; height:16px; float:left; margin:1px; position:relative; background:#575956; border:1px solid #000; }
+.home-page-banner .btns div a { color:#ccc !important; text-decoration:none; width:17px; height:16px; display:block; text-align:center; line-height:15px; background: url(../images/cs-home-imgs-btn-bg.png) no-repeat; }
+.home-page-banner .btns div.selected a { color:#000 !important; border:1px solid #000; background:#b3b3b5; margin:-1px; }
+#hp-banner1,
+#hp-banner2,
+#hp-banner3,
+#hp-banner4,
+#hp-banner5,
+#hp-banner6,
+#hp-banner7 { position: absolute; top:0; left:0; background-repeat:no-repeat; width:580px; height:163px; z-index:250; }
+#hp-banner1 { z-index:255; }

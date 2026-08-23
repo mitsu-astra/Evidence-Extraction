@@ -1,0 +1,29 @@
+.proshop-prod{
+	width:600px;
+}
+
+.proshop-prod-left{
+	float:left;
+	width:120px;
+	text-align:right;
+	font-variant:small-caps;
+	letter-spacing:2px;
+}
+
+.proshop-prod-left img{
+	border:1px solid #2d4551;
+	padding:2px 0 2px 0;
+	margin-bottom:10px;
+}
+
+.proshop-prod-right{
+	float:right;
+	width:430px;
+	padding-top:10px;
+	padding-left:50px;
+}
+
+.proshop-prod-bold
+{
+	font-weight:bold;
+}

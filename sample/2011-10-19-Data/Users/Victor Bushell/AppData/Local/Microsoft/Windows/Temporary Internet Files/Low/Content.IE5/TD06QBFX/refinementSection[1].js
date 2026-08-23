@@ -1,0 +1,1 @@
+function sb_t(a){while(a){var b=a.className,c="sb_tc",d="sb_to",e=b.indexOf(c)>=0;if(e||b.indexOf(d)>=0){a.className=e?b.replace(c,d):b.replace(d,c);break}a=a.parentNode}}

@@ -1,0 +1,1 @@
+if(typeof sa_inst.apiCB == 'function') sa_inst.apiCB({"AS":{"Query":"google maps istanb","FullResults":1,"Results":[{"Type":"AS","Suggests":[{"Txt":"google maps istanb<strong>ul</strong>","Type":"AS","Sk":""}]}]}} /* pageview_candidate */);

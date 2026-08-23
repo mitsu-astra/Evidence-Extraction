@@ -1,0 +1,6 @@
+
+   if(!dbugScripts("pers",["pers.tron.promo.js"])) {
+   /*	pers.tron.promo.js - packed	*/
+       var data=PageVars.data;function displayAte(J,A,D,E,B,C,G,I){var F=G?J.contains(data.siteId)&&D.contains(data.pageType):J.contains(data.siteId);var H=I?D.contains(data.pageType)&&B.contains(data.nodeId):D.contains(data.pageType)||B.contains(data.nodeId);if((F||H)&&!(A.contains(data.siteId)||E.contains(data.pageType)||C.contains(data.nodeId))){return true;}else{return false;}}var ateEvent=false;var promoOn=true;var display=false;if(ateEvent){display=displayAte(["102"],[],["2733","4505","2001"],["7731"],["3126"],[],false,true);var theMore="Join the conversation";}else{display=promoOn;var theMore="Shop now";}CnetToolbar.Promo={on:display,start:201108180800,end:201108182359,image:"http://i.i.com.com/cnwk.1d/i/tim/2011/08/17/CNETX_DellUltraSlim_51x36_R2.jpg",text:"High-def thrills in an ultra-slim display - get $20 off from Dell.",more:theMore,fixed:{header:"CNET Exclusives | Member Specials",href:"http://www.cnet.com/2748-32333_1-1227.html",cssid:"promoCallout"}};
+   }
+       

@@ -1,0 +1,60 @@
+#adsProdHighlight_wrap{
+	background-color: #F5F5F5;
+	border: 1px solid #ddd;
+	border-radius: 3px 3px 3px 3px;
+	font-size: inherit;
+	margin:none;
+	font-family: Helvetica,Arial,sans-serif;
+}
+#adsProdHighlight_header{ margin-bottom:10px; display:block; height:36px; }
+#adsProdHighlight_header h2{
+	background: #3C3C3E url("headerGradientBkg.gif") repeat-x;
+	border: 1px solid #3C3C3E;
+	border-radius: 3px 3px 0 0;
+	box-shadow: 0 1px 0 #212122, 0 1px 0 0 rgba(255, 255, 255, 0.4);
+	color: #FFFFFF;
+	font-family: Helvetica,Arial,sans-serif;
+	font-size: 20px;
+	font-weight: 700;
+	margin: 0 -1px 10px;
+	padding: 6px 20px 4px;
+	text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.adsProdHighlight_textWrap{}
+.adsProdHighlight_textWrap a, .adsProdHighlight_textWrap p{ float:left; }
+#adsProdHighlight_content li { 
+	clear:both; 
+	margin:7px 17px;
+	float:left;
+	padding-bottom:12px; 
+	border-bottom: 1px solid #ddd;
+}
+#adsProdHighlight_seats li:last-child{ border:none }
+.adsProdHighlight_description, .adsProdHighlight_title,.adsProdHighlight_downloadLink{ margin-left:10px; }
+.adsProdHighlight_title{
+	font-size:14px;
+	color: #2964BF;
+	font-weight:normal; 
+	}
+.adsProdHighlight_description{
+	color: #768696;
+	font-size: 12px; 
+	width:175px;
+	margin-bottom:5px;
+}
+.adsProdHighlight_downloadLink,.adsProdHighlight_learnLink{
+	font-size:10px;
+	font-weight:700;
+}
+.adsProdHighlight_downloadLink{ 
+	background:url("http://i.i.com.com/cnwk.1d/Ads/common/LaunchpadLinks/shuttlecock_tiburon.gif") no-repeat scroll 0 1px transparent; 
+	padding: 0 0 0 16px;
+}
+.adsProdHighlight_learnLink{
+	margin-left:10px; 
+	border-left:1px solid #ddd;
+	padding-left:10px;
+}
+
+#adsProdHighlight_footer{ clear:both; }

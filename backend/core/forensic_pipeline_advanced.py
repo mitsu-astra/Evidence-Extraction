@@ -13,30 +13,26 @@ import requests
 try:
     from .constants import (
         SUSPICIOUS_EXTENSIONS,
-        ENCRYPTION_SIGNATURES,
-        DEFAULT_LLM_ENDPOINT,
-        DEFAULT_LLM_TIMEOUT,
-        DEFAULT_LLM_MODEL,
-        DEFAULT_LLM_GENERATE_TIMEOUT
+        ENCRYPTION_SIGNATURES
     )
 except ImportError:
     from constants import (
         SUSPICIOUS_EXTENSIONS,
-        ENCRYPTION_SIGNATURES,
-        DEFAULT_LLM_ENDPOINT,
-        DEFAULT_LLM_TIMEOUT,
-        DEFAULT_LLM_MODEL,
-        DEFAULT_LLM_GENERATE_TIMEOUT
+        ENCRYPTION_SIGNATURES
     )
 
 # Try to import pyewf for .E01 support (optional)
 try:
+    # pyrefly: ignore [missing-import]
     import pytsk3
     HAS_PYTSK3 = True
+    _BaseImgInfo = pytsk3.Img_Info
 except ImportError:
     HAS_PYTSK3 = False
+    _BaseImgInfo = object
 
 try:
+    # pyrefly: ignore [missing-import]
     import pyewf
     HAS_PYEWF = True
 except ImportError:
@@ -90,20 +86,9 @@ class AdvancedForensicAnalyzer:
             print("!   2. Run: pip install -r requirements.txt")
             print("!")
             print("!"*80 + "\n")
-        self.check_llm_availability()
         
         if use_demo:
             self.generate_demo_data()
-    
-    def check_llm_availability(self):
-        """Check if local LLM is available (Ollama)."""
-        try:
-            response = requests.get(f'{DEFAULT_LLM_ENDPOINT}/api/tags', timeout=DEFAULT_LLM_TIMEOUT)
-            if response.status_code == 200:
-                self.llm_available = True
-                print(f"[+] Local LLM (Ollama) detected at {DEFAULT_LLM_ENDPOINT}")
-        except:
-            self.llm_available = False
     
     def generate_demo_data(self):
         """Generate realistic forensic data for demonstration."""
@@ -162,11 +147,11 @@ class AdvancedForensicAnalyzer:
                 self.deleted_files_count += 1
             
             # Count file extensions
-            ext = Path(file_data['name']).suffix.lower()
+            ext = Path(str(file_data['name'])).suffix.lower()
             self.file_extension_stats[ext if ext else '(no extension)'] += 1
             
             # Generate demo hash
-            self.file_hashes[unique_key] = hashlib.sha256(file_data['name'].encode()).hexdigest()[:16]
+            self.file_hashes[unique_key] = hashlib.sha256(str(file_data['name']).encode()).hexdigest()[:16]
             
             # Add to timeline
             self.timeline_events.append({
@@ -179,7 +164,8 @@ class AdvancedForensicAnalyzer:
    
     # EWF (E01) image wrapper — connects pyewf handle to pytsk3
     
-    class EWFImgInfo(pytsk3.Img_Info if HAS_PYTSK3 else object):
+    # pyrefly: ignore [invalid-inheritance]
+    class EWFImgInfo(_BaseImgInfo):
         """Wrapper that feeds a pyewf handle into pytsk3."""
         def __init__(self, ewf_handle):
             self._ewf_handle = ewf_handle
@@ -301,6 +287,7 @@ class AdvancedForensicAnalyzer:
 
                 # Populate partition_info from actual filesystem
                 try:
+                    # pyrefly: ignore [missing-attribute]
                     fs_info = self.filesystem.info
                     fs_type_map = {
                         pytsk3.TSK_FS_TYPE_NTFS: 'NTFS',
@@ -352,6 +339,7 @@ class AdvancedForensicAnalyzer:
             }
 
             if not self.use_demo:
+                # pyrefly: ignore [missing-attribute]
                 directory = self.filesystem.open_dir(path="/")
                 self._scan_directory(directory, "/", depth=0)
 
@@ -531,6 +519,7 @@ class AdvancedForensicAnalyzer:
                             continue
 
                         # Hash regular files using pytsk3's read_random method
+                        # pyrefly: ignore [missing-attribute]
                         inode_obj = self.filesystem.open_meta(inode)
                         hash_obj = hashlib.sha256()
                         offset = 0
@@ -589,6 +578,7 @@ class AdvancedForensicAnalyzer:
 
         try:
             # Open the file by inode
+            # pyrefly: ignore [missing-attribute]
             inode_obj = self.filesystem.open_meta(inode)
             file_size = inode_obj.info.meta.size if hasattr(inode_obj.info.meta, 'size') else 0
 
@@ -618,6 +608,8 @@ class AdvancedForensicAnalyzer:
                     'error': str(read_err),
                     'truncated': True
                 }
+
+
 
             # Determine if content is text or binary
             is_text = self._is_text_content(data)
@@ -751,6 +743,81 @@ class AdvancedForensicAnalyzer:
         self.network_artifacts = artifacts
         print(f"[+] Found {len(artifacts)} network artifacts")
         return artifacts
+
+    def detect_registry_artifacts(self) -> List[Dict[str, Any]]:
+        """Detect and parse Windows Registry Hives natively."""
+        print(f"\n[*] Scanning for Windows Registry hives...")
+        
+        registry_findings = []
+        target_hives = ['sam', 'software', 'system', 'ntuser.dat']
+        
+        for unique_key, file_meta in self.files_metadata.items():
+            filename = file_meta['name'].lower()
+            if filename in target_hives:
+                try:
+                    from Registry import Registry
+                    import io
+                    import struct
+                    import datetime
+                    
+                    # Read the file content
+                    # pyrefly: ignore [missing-attribute]
+                    inode_obj = self.filesystem.open_meta(file_meta['inode'])
+                    file_size = inode_obj.info.meta.size if hasattr(inode_obj.info.meta, 'size') else 0
+                    if file_size == 0: continue
+                    
+                    data = inode_obj.read_random(0, file_size)
+                    reg = Registry.Registry(io.BytesIO(data))
+                    
+                    finding = {
+                        'hive_name': file_meta['name'],
+                        'path': file_meta['path'],
+                        'details': []
+                    }
+                    
+                    if filename == 'sam':
+                        try:
+                            users_key = reg.open("SAM\\Domains\\Account\\Users")
+                            for user_key in users_key.subkeys():
+                                if user_key.name() == "Names": continue
+                                v_val = user_key.value("V").value()
+                                strings = v_val.decode('utf-16le', errors='ignore')
+                                clean_strings = ''.join(c if c.isprintable() else ' ' for c in strings)
+                                detail = f"User RID {user_key.name()}: {clean_strings}"
+                                
+                                try:
+                                    hint_val = user_key.value("UserPasswordHint").value()
+                                    detail += f" | Password Hint: {hint_val.decode('utf-16le', errors='ignore')}"
+                                except: pass
+                                
+                                try:
+                                    f_val = user_key.value("F").value()
+                                    last_login_ft = struct.unpack("<Q", f_val[8:16])[0]
+                                    if last_login_ft > 0:
+                                        dt = datetime.datetime(1601, 1, 1) + datetime.timedelta(microseconds=last_login_ft / 10)
+                                        detail += f" | Last Login: {dt} UTC"
+                                except: pass
+                                
+                                finding['details'].append(detail)
+                        except: pass
+                        
+                    elif filename == 'software' or filename == 'ntuser.dat':
+                        try:
+                            path = "Microsoft\\Windows\\CurrentVersion\\Run" if filename == 'software' else "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+                            run_key = reg.open(path)
+                            for val in run_key.values():
+                                finding['details'].append(f"Startup Program: {val.name()} = {val.value()}")
+                        except: pass
+                        
+                    if finding['details']:
+                        registry_findings.append(finding)
+                        
+                except Exception as e:
+                    print(f"[-] Failed to parse registry hive {file_meta['name']}: {e}")
+                    
+        self.registry_artifacts = registry_findings
+        print(f"[+] Parsed {len(registry_findings)} registry hives successfully")
+        return registry_findings
     
     def export_to_json(self, output_path: str) -> bool:
         """Export complete analysis data to JSON."""
@@ -764,7 +831,9 @@ class AdvancedForensicAnalyzer:
             ]
             
             encrypted_items = self.encrypted_items if self.encrypted_items else self.detect_encryption()
-
+            registry_artifacts = getattr(self, 'registry_artifacts', None)
+            if registry_artifacts is None:
+                registry_artifacts = self.detect_registry_artifacts()
             export_data = {
                 'forensic_report': {
                     'image_path': self.image_path,
@@ -783,6 +852,7 @@ class AdvancedForensicAnalyzer:
                     'file_hashes': self.file_hashes,
                     'encrypted_items': encrypted_items,
                     'network_artifacts': self.network_artifacts,
+                    'registry_artifacts': registry_artifacts,
                     'timeline_events': self.timeline_events[:100],  # Top 100 events
                 }
             }
@@ -864,35 +934,7 @@ class AdvancedForensicAnalyzer:
             print(f"[-] Error generating extension report: {str(e)}")
             return False
     
-    def call_local_llm(self, prompt: str) -> str:
-        """Call local LLM (Ollama) for analysis."""
-        if not self.llm_available:
-            return "Local LLM not available. Install Ollama from https://ollama.ai"
-        
-        try:
-            print(f"\n[*] Sending analysis to local LLM...")
-            
-            response = requests.post(
-                f'{DEFAULT_LLM_ENDPOINT}/api/generate',
-                json={
-                    'model': DEFAULT_LLM_MODEL,
-                    'prompt': prompt,
-                    'stream': False
-                },
-                timeout=DEFAULT_LLM_GENERATE_TIMEOUT
-            )
-            
-            if response.status_code == 200:
-                result = response.json().get('response', 'No response')
-                print(f"[+] LLM analysis completed")
-                return result
-            else:
-                print(f"[!] LLM returned status {response.status_code}")
-                return f"Error: LLM returned status {response.status_code}"
-        except Exception as e:
-            print(f"[-] Error calling LLM: {str(e)}")
-            return f"Error calling LLM: {str(e)}"
-    
+
     def generate_summary_report(self, json_path: str, output_path: str) -> bool:
         """Generate comprehensive forensic summary report."""
         try:
@@ -1012,13 +1054,7 @@ class AdvancedForensicAnalyzer:
             summary += "END OF REPORT\n"
             summary += "=" * 80 + "\n"
 
-            # Don't call LLM in generate_summary_report to avoid timeout delays
-            # LLM analysis (if needed) should be called separately/async
-            if self.llm_available:
-                summary += "\n[LLM-ASSISTED ANALYSIS]\n"
-                summary += "-" * 80 + "\n"
-                summary += "Note: LLM analysis is available but skipped during standard analysis.\n"
-                summary += "Use the RAG chat interface for detailed forensic insights.\n"
+
 
             with open(output_path, 'w', encoding='utf-8') as f:
                 f.write(summary)
@@ -1085,13 +1121,15 @@ def main():
     
     # CONFIGURATION
     
-    IMAGE_PATH = r"C:\forensics\image.raw"
-    _USE_DEMO_MODE = True  # Private constant - set to False when using real image with pytsk3
+    IMAGE_PATH = "sample/2011-10-19-Data/2011-10-19-Sample.E01"
+    _USE_DEMO_MODE = False  # Set to False to parse the real E01 image
 
-    JSON_OUTPUT = r"D:\Forensics Application\forensic_report_advanced.json"
-    SUMMARY_OUTPUT = r"D:\Forensics Application\forensic_summary_advanced.txt"
-    TIMELINE_OUTPUT = r"D:\Forensics Application\forensic_timeline.txt"
-    EXTENSION_OUTPUT = r"D:\Forensics Application\forensic_extensions.txt"
+    import os
+    os.makedirs("analysis_output", exist_ok=True)
+    JSON_OUTPUT = "analysis_output/victor_bushell_report.json"
+    SUMMARY_OUTPUT = "analysis_output/victor_bushell_summary.txt"
+    TIMELINE_OUTPUT = "analysis_output/victor_bushell_timeline.txt"
+    EXTENSION_OUTPUT = "analysis_output/victor_bushell_extensions.txt"
 
    
     # STARTUP CHECK

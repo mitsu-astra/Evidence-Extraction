@@ -1,0 +1,81 @@
+{
+
+var google_ads = new Array();
+var google_ad;
+var google_radlinks = new Array();
+var google_radlink;
+var google_info = new Object();
+google_radlink = new Object(); 
+google_radlink.n = 1; 
+google_radlink.url = ""; 
+google_radlink.line1 = "Computer Repair"; 
+google_radlink.term = "Computer Repair"; 
+google_radlink.url_escaped_term = "Computer+Repair"; 
+google_radlink.radlink_token = "ChBOnZdkAAkt4wp8EUPe0DFuEg9Db21wdXRlciBSZXBhaXIaCAHQujD7Vx_5KAFSEwjqsrO6wvKrAhUII3wKHa9gk3c"; 
+google_radlinks[0] = google_radlink; 
+google_radlink = new Object(); 
+google_radlink.n = 2; 
+google_radlink.url = ""; 
+google_radlink.line1 = "Laptop Computer"; 
+google_radlink.term = "Laptop Computer"; 
+google_radlink.url_escaped_term = "Laptop+Computer"; 
+google_radlink.radlink_token = "ChBOnZdkAAkt9wp8EUPe0DFuEg9MYXB0b3AgQ29tcHV0ZXIaCG8a8mm1RBAsKAFSEwjqsrO6wvKrAhUII3wKHa9gk3c"; 
+google_radlinks[1] = google_radlink; 
+google_radlink = new Object(); 
+google_radlink.n = 3; 
+google_radlink.url = ""; 
+google_radlink.line1 = "Clean Up My Computer"; 
+google_radlink.term = "Clean Up My Computer"; 
+google_radlink.url_escaped_term = "Clean+Up+My+Computer"; 
+google_radlink.radlink_token = "ChBOnZdkAAkt_Ap8EUPe0DFuEhRDbGVhbiBVcCBNeSBDb21wdXRlchoIqXfhgoB_kEsoAVITCOqys7rC8qsCFQgjfAodr2CTdw"; 
+google_radlinks[2] = google_radlink; 
+google_radlink = new Object(); 
+google_radlink.n = 4; 
+google_radlink.url = ""; 
+google_radlink.line1 = "Clean Windows"; 
+google_radlink.term = "Clean Windows"; 
+google_radlink.url_escaped_term = "Clean+Windows"; 
+google_radlink.radlink_token = "ChBOnZdkAAkuAQp8EUPe0DFuEg1DbGVhbiBXaW5kb3dzGgjIQXofafHjPSgBUhMI6rKzusLyqwIVCCN8Ch2vYJN3"; 
+google_radlinks[3] = google_radlink; 
+google_radlink = new Object(); 
+google_radlink.n = 5; 
+google_radlink.url = ""; 
+google_radlink.line1 = "Hard Drive Eraser"; 
+google_radlink.term = "Hard Drive Eraser"; 
+google_radlink.url_escaped_term = "Hard+Drive+Eraser"; 
+google_radlink.radlink_token = "ChBOnZdkAAkuBgp8EUPe0DFuEhFIYXJkIERyaXZlIEVyYXNlchoI7ebNucUtjxsoAVITCOqys7rC8qsCFQgjfAodr2CTdw"; 
+google_radlinks[4] = google_radlink; 
+google_radlink = new Object(); 
+google_radlink.n = 6; 
+google_radlink.url = ""; 
+google_radlink.line1 = "Computer Maintenance"; 
+google_radlink.term = "Computer Maintenance"; 
+google_radlink.url_escaped_term = "Computer+Maintenance"; 
+google_radlink.radlink_token = "ChBOnZdkAAkuCwp8EUPe0DFuEhRDb21wdXRlciBNYWludGVuYW5jZRoI54hXR0_PdwMoAVITCOqys7rC8qsCFQgjfAodr2CTdw"; 
+google_radlinks[5] = google_radlink; 
+google_radlink = new Object(); 
+google_radlink.n = 7; 
+google_radlink.url = ""; 
+google_radlink.line1 = "Computer History"; 
+google_radlink.term = "Computer History"; 
+google_radlink.url_escaped_term = "Computer+History"; 
+google_radlink.radlink_token = "ChBOnZdkAAkuEAp8EUPe0DFuEhBDb21wdXRlciBIaXN0b3J5Ggj-g3V1wL5Q6CgBUhMI6rKzusLyqwIVCCN8Ch2vYJN3"; 
+google_radlinks[6] = google_radlink; 
+google_radlink = new Object(); 
+google_radlink.n = 8; 
+google_radlink.url = ""; 
+google_radlink.line1 = "Computer Hardware"; 
+google_radlink.term = "Computer Hardware"; 
+google_radlink.url_escaped_term = "Computer+Hardware"; 
+google_radlink.radlink_token = "ChBOnZdkAAkuFQp8EUPe0DFuEhFDb21wdXRlciBIYXJkd2FyZRoIalfm8X5GxoIoAVITCOqys7rC8qsCFQgjfAodr2CTdw"; 
+google_radlinks[7] = google_radlink; 
+google_info.feedback_url = "http://www.google.com/url?ct\x3dabg\x26q\x3dhttps://www.google.com/adsense/support/bin/request.py%3Fcontact%3Dabg_afc%26url%3Dhttp://www.ehow.com/how_4451527_completely-wipe-computer-clean.html%26hl%3Den%26client%3Dca-ehow-radlinks_js%26gl%3DGB%26hideleadgen%3D1\x26usg\x3dAFQjCNEpUuSNRmsCyKZXFKF9h43WU1RJlQ";
+var google_attribution_text = "AdChoices";
+var google_is_rtl = false;
+if (window.google_ad_request_done) {
+google_ad_request_done(google_ads);
+}
+if (window.google_radlink_request_done) {
+google_radlink_request_done(google_radlinks);
+}
+}

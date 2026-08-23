@@ -1,0 +1,1028 @@
+﻿body{
+	margin:0;
+	padding:0;
+	background:#dedfe0 url(http://cache.filehippo.com/img/bgpattern3.png) center top repeat-x;
+}
+body,td,input,select,textarea{
+	font-family:Arial,Helvetica,sans-serif;
+	font-size:10pt;
+}
+.clear{
+	clear: both;
+	font-size: 1px;
+}
+.btm{vertical-align:bottom;}
+
+
+/* LINKS */
+a img{border:none;}
+a:link{
+	color:#025eb3;
+	text-decoration:none;
+}
+a:visited{
+	color:#025eb3;
+	text-decoration:none;
+}
+a:hover{
+	color:#025eb3;
+	text-decoration:underline;
+}
+a.black{
+	color:#000;
+	text-decoration:underline;
+}
+
+/* TITLES */
+h1{
+	font-size:1.5em;
+	line-height:22px;
+	color:#33302e;
+	margin:0;
+	padding:10px 0 2px 5px;
+	font-weight:bold;
+	letter-spacing:-0.4px;
+	border:0;
+}
+h2{
+	font-size:1.1em;
+	color:#33302e;
+	margin:0;
+	padding:8px;
+	font-weight:normal;
+	background:#e8e6df;
+}
+h2 a:link{
+	color:#33302e;
+	text-decoration:none;
+}
+h2 a:visited{
+	color:#33302e;
+	text-decoration:none;
+}
+h2 a:hover{
+	color:#33302e;
+	text-decoration:underline;
+}
+
+h3{
+	font-size:15px;
+	margin:0;
+	color:#025eb3;
+	font-weight:bold;
+}
+a.underline{
+	text-decoration:underline;
+}
+/* TOP SECTIONS */
+#space{
+	float: left;
+	width: 326px;
+	height: 20px;
+	padding: 3px 0px 0px 0px;
+	margin: 0px;
+	font-size: 14px;
+	line-height: 20px;
+	position: relative;
+}
+#langchoosebox{
+	float: left;
+	width: 47px;
+	height: 26px;
+	padding: 3px 0px 0px 0px;
+	margin: 1px 0 0 0;
+	font-size: 14px;
+	line-height: 20px;
+	z-index: 20;
+	position: relative;
+}
+#langchoosebox img{margin:0;padding:0;}
+#langchoosebox li a img{opacity: 0.7;}
+#langchoosebox li a:hover img{opacity: 1;}
+#langchoosebox li a{text-decoration: none;color: #c7ddff !important;}
+#langchoosebox li a:hover{text-decoration: none;color: #FFF !important;}
+#langchoose{
+	padding: 0px 3px 0px 3px;
+	margin: 0px;
+	border: solid 1px #A2C9F8;
+	list-style: none;
+	background-color: #6299EC;
+	position: relative;	
+	float: right;
+}
+#langlist
+{
+	padding: 0px 3px 0px 3px;
+	margin: -1px 0px 0px 0px;
+	border: solid 1px #A2C9F8;
+	list-style: none;
+	background-color: #6299EC;
+	position: relative;
+	float: right;
+	list-style: none;
+	display: none;
+	width: 80px;
+}
+#upperbar{
+	width:928px;
+	margin:0 auto;
+	margin-top: 5px;
+	margin-bottom: 0px;
+	height:25px;
+	background:url(http://cache.filehippo.com/img/upperbar.png);
+	font-family:Verdana,Arial,sans-serif;
+	line-height:1.8em;
+	padding:0px 10px 6px 30px;
+	white-space:nowrap;
+	color:#fff;
+}
+#upperbar #links{
+	float:left;
+	width: 345px;
+	margin-top: 1px;
+	padding-top: 1px;
+}
+#upperbar a:link,#upperbar a:visited{
+	color:#fff;
+	font-size:0.85em;
+	text-decoration:none;
+	font-weight:normal;
+}
+#upperbar a:hover{
+	text-decoration:underline;
+}
+#upperbar #searchbox{
+	width:200px;
+	text-align:center;
+	float: left;
+}
+#upperbar #searchbox form{
+	margin:0;
+	padding:0;
+}
+#upperbar #searchbox form input[type=text], .bottombar2 #searchbox2 form input[type=text]{
+	padding: 3px;
+	font-size: 12px;
+	width:144px;
+	color:#999;
+	border: solid 1px #587DBB;
+}
+#upperbar #searchbox form input[type=text]{
+	margin: 5px 0px 4px 0px;
+}
+.bottombar2 #searchbox2 form input[type=text]{
+	margin: 2px 2px 4px 0px;
+}
+#upperbar #searchbox form input[type=submit], .bottombar2 #searchbox2 form input[type=submit]{
+	padding: 1px 2px;
+	margin:0 0 4px 0;
+	color: #505050;
+	width: auto;
+	font-size: 12px;
+}
+#header{
+	width:960px;
+	height:53px;
+	margin:0 auto;
+	padding:0;
+	background:url(http://cache.filehippo.com/img/headbg3.png);
+	position:relative;
+	z-index: 10;
+}
+#head-logo{
+	position:absolute;
+	top:1px;
+	left:17px;
+}
+#head-right{
+	position:absolute;
+	top:10px;
+	right:10px;
+	text-align:right;
+}
+#head-right a{
+	color:#e5e5e5;
+	text-decoration:none;
+}
+#head-right a:hover{
+	text-decoration:underline;
+}
+#tabs
+{
+	float: right;
+	margin: 23px 23px 0px 0px;
+}
+.tab
+{
+	width:114px;
+	height: 30px;
+	float: left;
+	margin-right: 1px;
+}
+.pathbar{
+	height:22px;
+	font-family:Verdana,Arial,sans-serif;
+	font-size:0.85em;
+	line-height:1.8em;
+	padding:3px 25px;
+	margin:0;
+	white-space:nowrap;
+	color:#353535;
+	border-bottom:solid 1px #ababab;
+	background:#fff url(http://cache.filehippo.com/img/pathbg.png);
+	text-align:left;
+}
+.pathbar A:link,.pathbar A:visited{
+	padding-top:6px;
+	color:#353535;
+	text-decoration:none;
+}
+.pathbar A:hover{
+	text-decoration:underline;
+}
+
+.catdiv{
+    height:10px;
+	background:transparent url(http://cache.filehippo.com/img/cat-div.png) no-repeat scroll center;
+	color:#fff;
+	margin:3px;
+	padding:0;
+	border:0;
+}
+
+.ad{
+	margin:0 auto 10px;
+	padding:10px;
+	width:728px;
+	height:90px;
+	position:relative;
+	background:#f8f7f4;
+	border:1px solid #e8e6df;
+	clear:both;
+}
+
+.ad2
+{
+	margin:0 auto;
+	width:728px;
+	height:90px;
+	position:relative;
+	clear:both;
+}
+
+.adroot
+{
+	margin: 0px 0px 10px 10px;
+	padding:10px;
+	width:728px;
+	height:90px;
+	position:relative;
+	background:#f8f7f4;
+	border:1px solid #e8e6df;
+	float:left;
+}
+
+.adrootsky
+{
+	float: right;
+	margin: 0px 0 0 0;
+	width: 160px;
+}
+
+hr{
+	border:0;
+	margin:10px 0;
+	border-top:1px solid #ccc;
+}
+
+/* BG Borders */
+#entire{
+	border-left:1px solid #686868;
+	border-right:1px solid #686868;
+}
+
+/* Content */
+.shadow{
+	width:968px;
+	margin:0px auto;
+	padding:0px;
+	background:url(http://cache.filehippo.com/img/bgshadow.png) center top repeat-y;
+}
+#entire{
+	width:958px;
+	margin:0 auto;
+	padding:0;
+	overflow:hidden;
+	background-color:#fff;
+}
+#content{
+	width:958px;
+	margin:0 auto;
+	padding:0 0 10px 0;
+	overflow:hidden;
+}
+#content-full{
+	float:left;
+	width:936px;
+	position:relative;
+	margin:14px 12px;
+}
+#content-full .sitetext{
+	font-family:Verdana,Arial,sans-serif;
+	line-height:140%;
+	margin:20px 80px;
+}
+#content-full .sitetext h1{
+	color:#666;
+	font-size:135%;
+	padding:5px 0;
+	border-bottom:solid 1px #ccc;
+}
+#content-full td,#content-2col td{
+	vertical-align:top;
+}
+#content-3col .left{
+	float:left;
+	width:165px;
+	position:relative;
+	padding:2px 0 0 16px;
+}
+#content-2col .left{
+	float:left;
+	width:175px;
+	position:relative;
+	padding:2px 0 0 16px;
+}
+#content-2col .left2{
+	float:left;
+	width:590px;
+	position:relative;
+	padding:16px 0 0 70px;
+}
+#content-2col h1{
+	color:#666;
+	font-size:135%;
+	padding:5px 0;
+	margin-bottom:8px;
+	background:transparent url(http://cache.filehippo.com/img/cat-div.png) no-repeat left bottom;
+}
+#content-2col h2{
+	color:#000;
+	font-size:12pt;
+	font-weight:bold;
+	text-decoration:none;
+	background:0;
+	border:0;
+	padding:3px 0 6px 0;
+	line-height:12px;
+}
+#content-2col em{
+	font-family:Verdana,Arial,sans-serif;
+	font-style:normal;
+	font-size:0.75em;
+	margin:2px 0 3px 2px;
+	display:block;
+}
+#content-3col .middle{
+	float:left;
+	width:545px;
+	position:relative;
+	padding:8px 4px;
+}
+#content-3col .middle em{
+	padding:0 0 0 8px;
+}
+#content-3col .desc{
+	font-family:Verdana,Arial,sans-serif;
+	font-size:0.9em;
+	line-height:150%;
+	color:#222;
+	margin:0 8px 10px 12px;
+	clear:both;
+}
+#content-3col .desc p{
+	margin-top:0;
+}
+#content-3col .desc td{
+	font-family:Verdana,Arial,sans-serif;
+	font-size:0.9em;
+	padding:0 0 8px 8px;
+	vertical-align:top;
+}
+#content-3col .right{
+	float:right;
+	width:198px;
+	position:relative;
+}
+#content-2col .right{
+	float:left;
+	width:670px;
+	position:relative;
+	margin:12px 0;
+}
+#content-2col .right2{
+	float:right;
+	width:190px;
+	position:relative;
+}
+#content-2col .leftcat{
+	float:left;
+	width:194px;
+	position:relative;
+	padding:2px 16px 0 16px;
+	text-align: center;
+}
+.subcatbar{
+    width:195px;
+	font-size:0.9em;
+	white-space:nowrap;
+	color:#222;
+	text-align:left;
+	margin:8px 0 20px 0;
+}
+html>body .subcatbar h3{ /* Not IE6 */
+	background:url(http://cache.filehippo.com/img/sprite2.png) 0px -75px repeat-x;
+}
+.subcatbar h3{
+	padding:5px 10px;
+	font-size:12px;
+	font-weight:normal;
+	line-height:1.8em;
+	color:#fff;
+}
+.subcatbar h3 a:link,.subcatbar h3 a:visited{
+	color:#fff;
+}
+.subcatbar img{
+    _display:none; /* IE6 */
+}
+.subcatbar h3.s0{
+	background-color:#497cd1;
+}
+.subcatbar h3.s1{
+	background-color:#df9f23;
+}
+.subcatbar h3.s2{
+	background-color:#d04e4e;
+}
+.subcatbar h3.s3{
+	background-color:#689352;
+}
+.subcatbar .catlink{
+	border:solid 1px #ababab;
+	border-top:0;
+	line-height:1.4em;	
+}
+.catlink a:link,.catlink a:visited{
+	color:#222;
+	text-decoration:none;
+	display:block;
+	background-color:#eee;
+	padding:6px 10px;
+}
+.catlink a:hover{
+	background-color:#ccc;
+}
+
+
+/* Box */
+.box{
+	font-size:12px;
+	margin:0 10px 10px 10px;
+	padding:0;
+	background-color:#fff;
+}
+html>body .box h2{	/* Not IE6 */
+	background:url(http://cache.filehippo.com/img/sprite2.png) 0px -51px repeat-x;
+}
+.box .box-inner{
+	border-left:1px solid #ababab;
+	border-right:1px solid #ababab;
+}
+.box h2,.box h2 a,.box h2 a:visited,.box h2 a:hover{
+	color:#eee;
+	font-family:Trebuchet MS,Arial;
+	font-weight:normal;
+	/*-moz-border-radius-topleft:2px;
+	-moz-border-radius-topright:2px;
+	-webkit-border-top-left-radius:2px;
+	-webkit-border-top-right-radius:2px;*/
+	padding-left:5px;
+}
+.box h2.s0,.box h2.s0 a{
+	color:#eee;
+	font-family:Trebuchet MS,Arial;
+	font-weight:normal;
+}
+.box h2.s0{
+	background-color:#497cd1;
+	border: solid 1px #3c69bd;
+}
+.box h2.s1{
+	background-color:#df9f23;
+	border: solid 1px #9d6c0c;
+}
+.box h2.s2{
+	background-color:#d04e4e;
+	border: solid 1px #9d4141;
+}
+.box h2.s3{
+	background-color:#689352;
+	border: solid 1px #537442;
+}
+.box ul{
+	margin:0;
+	padding:4px 0;
+}
+.box ul li{
+	list-style:none;
+	padding:2px 0 2px 22px;
+	background:url(http://cache.filehippo.com/img/sprite2.png) 0px -160px no-repeat;
+}
+.box ol{
+	margin:0;
+	padding:4px 0;
+}
+.box ol li{
+	list-style:none;
+	padding:2px 0 2px 8px;
+}
+.box-two{
+	float:left;
+	width:385px;
+	margin:0;
+	padding:0 0 0 0px;
+}
+.box-two .box .box-inner{
+	height:130px;
+	overflow: hidden;
+	white-space: nowrap;
+}
+.box-two ul li{
+	background:0;
+	padding-left:14px;
+}
+.box-two img{
+	padding-right:3px;
+	vertical-align:top;
+	width:16px;
+	height:16px;
+}
+.box-two-feature{
+	float:left;
+	width:134px;
+	margin:0 0 0 10px;
+	padding:16px 4px;
+	border:solid 1px #ababab;
+	text-align:center;
+	height:142px;
+	background:transparent url(http://cache.filehippo.com/img/rcol-div.png) no-repeat right top;	
+}
+.box-two-feature img{
+	vertical-align:middle;
+	text-align:center;
+	border:0;
+	padding-right:3px;
+}
+.box-three{
+	float:left;
+	width:257px;
+	margin:0;
+	padding:0 0px;
+}
+
+.box h2 {padding:3px 0 2px 8px !important;}
+
+.box .more{
+	text-align:right;
+	margin:0;
+	padding:3px 10px 3px 22px;
+	background-color:#e6e8eb;
+	border-left:1px solid #ababab;
+	border-right:1px solid #ababab;
+	border-bottom:1px solid #ababab;
+}
+.box .more a{
+    color:#333;
+}
+
+.simplebox{
+	background-color:#eee;
+	border:solid 1px #ddd;
+	font-size:0.9em;
+	width:430px;
+	margin:5px 0px 15px 16px;
+	padding:5px 25px 5px 5px;
+	text-align:left;
+	line-height:1.3em;
+	float:left;
+}
+
+/* Prog Box */
+.progbox{
+	font-size:12px;
+	margin:15px 5px 10px 5px;
+	padding:0;
+	background-color:#fff;
+	border-bottom:1px solid #ababab;
+	position:relative;
+}
+html>body .progbox h2{	/* Not IE6 */
+    background:url(http://cache.filehippo.com/img/sprite2.png) 0px -110px repeat-x;
+}
+.progbox .box-inner{
+	border-left:1px solid #ababab;
+	border-right:1px solid #ababab;
+}
+.progbox h2{
+	background-color:#333;
+	-moz-border-radius-topleft:3px;
+	-moz-border-radius-topright:3px;
+	-webkit-border-top-left-radius:3px;
+	-webkit-border-top-right-radius:3px;
+	padding-left:12px;
+}
+.progbox h2,.progbox h2 a,.progbox h2 a:visited,.progbox h2 a:hover{
+	color:#eee;
+	font-family:Trebuchet MS,Arial;
+	font-weight:normal;
+	line-height:12px;
+	position:relative;
+}
+.progbox a.scr{
+    display:-moz-inline-box;
+    display:inline-block;
+	padding:12px;
+}
+.progbox a.scr:hover{
+	background-color:#e4e4e4;
+}
+.progbox ul{
+	margin:0;
+	padding:4px 0;
+}
+.progbox ul li{
+	list-style:none;
+	padding:2px 0 2px 22px;
+	background:url(http://cache.filehippo.com/img/sprite2.png) -192px -26px no-repeat;
+}
+.progbox ol{
+	margin:0;
+	padding:4px 0;
+}
+.progbox ol li{
+	list-style:none;
+	padding:2px 0 2px 8px;
+}
+.box-latest ul li{
+	background:0;
+	padding-left:14px;
+}
+.box-latest img{
+	padding-right:3px;
+	vertical-align:top;
+	width:16px;
+	height:16px;
+}
+.progbox .more{
+	text-align:right;
+	margin:0;
+	padding:3px 10px 3px 22px;
+	background-color:#e6e8eb;
+	border-left:1px solid #ababab;
+	border-right:1px solid #ababab;
+}
+.progbox .more a{
+    color:#333;
+}
+
+.progbox-simple{
+	margin:0 5px 10px 5px;
+	font-size:12px;
+	padding:15px;
+	background:#e6e8eb;
+	text-align:left;
+	border:1px solid #ababab;
+}
+
+.cssform{
+	margin:0;
+	padding:0;
+}
+.cssform input{
+	font-size:12px;
+	color:#0460ae;
+	padding:3px;
+	margin-top:10px;
+	border:1px solid #e8e6df;
+	background:#fff;
+	width:495px;
+	display:block;
+}
+
+/* Program Tabs */
+#head-nav{
+  float:left;
+  width:100%;
+  background:#FFF url(http://cache.filehippo.com/img/t4_bg.png) no-repeat bottom left;
+  font-size:93%;
+  line-height:normal;
+  margin:5px 0 15px 0;
+  padding: 10px 0 0 10px;
+  height:25px;
+}
+#head-nav .start{
+  float:left;
+  background:url(http://cache.filehippo.com/img/t4_left.png) no-repeat left top;
+  margin: 0 0 0 1px;
+  padding:0 0 0 9px;
+  height:24px;
+}
+#head-nav .end{
+  float:left;
+  background:url(http://cache.filehippo.com/img/t4_right.png) no-repeat right top;
+  margin:0 1px 0 0;
+  padding:5px 15px 0 6px;
+  height:19px;
+}
+#head-nav a{
+  float:left;
+  text-decoration:none;
+  font-weight:normal;
+  color:#333;
+}
+/* Commented Backslash Hack
+   hides rule from IE5-Mac \*/
+#head-nav a{float:none;}
+/* End IE5-Mac hack */
+#head-nav a:hover{
+  color:#333;
+}
+#head-nav .current{
+  background-image:url(http://cache.filehippo.com/img/t4_left_on.png);
+  height:25px;
+}
+#head-nav .currentend{
+  background-image:url(http://cache.filehippo.com/img/t4_right_on.png);
+  color:#333;
+  height:20px;
+}
+
+/* Footers */
+
+#feeds,#feeds img{
+	vertical-align:middle;
+	text-align:center;
+	border:0;
+	padding-right:3px;
+	clear:both;
+}
+#feeds a{
+	color:#666;
+	margin:0 10px;
+}
+
+.bottombar
+{
+	height:34px;
+	width:968px;
+	margin:0 auto;
+	padding:0;
+	background:url(http://cache.filehippo.com/img/bgfooter.png) no-repeat left top;
+	color:#FFF;
+	font-size:0.8em;
+	text-align:center;
+	line-height:2.4em;
+}
+.bottombar2{
+	height:25px;
+	width:968px;
+	margin:0 auto;
+	padding:3px;
+	/*background:url(http://cache.filehippo.com/img/bgprefooter.png) no-repeat center top;*/
+	background:url(../img/bgprefooter.png) no-repeat center top;
+	color:#FFF;
+	font-size:0.8em;
+	text-align:center;
+	line-height:2.4em;
+}
+.bottombar A:link,.bottombar A:visited{
+	font-family:Verdana,Arial,sans-serif;
+	color:#FFF;
+	padding:0 6px;
+}
+.copybar{
+	width:880px;
+	margin:0 auto;
+	font-size:0.75em;
+	padding:25px 5px 10px 5px;
+	margin-bottom:50px;
+}
+.copy-left{
+	color:#333;
+	text-align:left;
+	float:left;
+}
+.copy-right{
+	float:right;
+}
+.copy-right a,.copy-right a:visited{
+	text-decoration:none;
+	color:#333;
+}
+.copy-right a:hover{
+	text-decoration:underline;
+}
+.copy-right img{
+	margin-bottom:2px;
+}
+
+/* FILTER */
+body#filter{
+	background:#c2d7b0;
+	color:#006400;
+	margin:0;
+}
+body#filter td{
+	vertical-align:top;
+}
+#setlink{
+	position:relative;
+	float:right;
+	color:#333;
+	padding:0;
+	margin:0 0 0 10px;
+}
+#setarea{
+	display:none;
+	background-color:#c2d7b0;
+	color:#006400;
+	border-bottom:1px solid #92a780;
+	padding:0;
+	margin:0;
+}
+
+/* Download Box */
+#dlbox{
+	width: 188px;
+	padding:20px 5px;
+	background:transparent url(http://cache.filehippo.com/img/rcol-div.png) no-repeat left top;
+	position:relative;
+}
+#dlbox img{
+	float:left;
+	padding:0 7px;
+	position:relative;
+}
+#dlbox .hr{
+    height:15px;
+    width:88%;
+	background:transparent url(http://cache.filehippo.com/img/down_hr.png) no-repeat scroll center;
+	margin:6px;
+	padding:0;
+	border:0;
+}
+.dlflag {
+	display: inline;
+	float: none !important;
+	padding: 0px 0px 3px 5px !important;
+	vertical-align: middle;
+}
+html>body #dlbox hr{	/* Not IE6 */
+    height:15px;
+    width:88%;
+	background:transparent url(http://cache.filehippo.com/img/down_hr.png) no-repeat scroll center;
+	margin:6px;
+	padding:0;
+	border:0;
+	display:list-item;
+}
+
+/* Program Grouping */
+.subprograms{
+	margin:4px 0 0 2px;
+	line-height:1.4em;
+}
+.subprograms a.title{
+	color:black;
+	font-weight:bold;
+}
+
+/* sprites */
+.new_en  
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) 0px -15px no-repeat;
+	width: 22px;
+	height: 11px;
+	margin-right: 3px;
+}
+
+.new_es  
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -50px -15px no-repeat;
+	width: 30px;
+	height: 11px;
+	margin-right: 3px;
+}
+
+.new_jp  
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -100px -17px no-repeat;
+	width: 30px;
+	height: 11px;
+	margin-right: 3px;
+}
+
+.new_pl  
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -150px -17px no-repeat;
+	width: 36px;
+	height: 11px;
+	margin-right: 3px;
+}
+
+.rss_img
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) 0px -31px no-repeat;
+	width: 16px;
+	height: 16px;
+	vertical-align: middle;
+	margin-right: 2px;
+	margin-left: 1px;
+}
+
+.env_img
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -50px -31px no-repeat;
+	width: 16px;
+	height: 16px;
+	vertical-align: middle;
+	margin-right: 3px;
+	margin-left: 1px;
+}
+
+.twit_img
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -100px -31px no-repeat;
+	width: 14px;
+	height: 17px;
+	vertical-align: middle;
+	margin-right: 3px;
+	margin-left: 1px;
+}
+
+.fb_img
+{
+	margin:-1px 0 3px 0;
+}
+
+.down_img
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -150px -31px no-repeat;
+	width: 16px;
+	height: 16px;
+	vertical-align: top;
+	margin-right: 3px;
+	margin-left: 1px;
+}
+
+.o_img
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -200px -32px no-repeat;
+	width: 8px;
+	height: 8px;
+	vertical-align: top;
+	margin: 5px;
+}
+.treenode_img
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -25px -31px no-repeat;
+	width: 16px;
+	height: 16px;
+}
+.arr_l_img
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -78px -32px no-repeat;
+	width: 16px;
+	height: 16px;
+	vertical-align: bottom;
+}
+.arr_r_img
+{
+	background: url(http://cache.filehippo.com/img/sprite2.png) -127px -32px no-repeat;
+	width: 16px;
+	height: 16px;
+	vertical-align: bottom;
+}
+.flag_en, .flag_es, .flag_jp, .flag_pl, .flag_un
+{width: 18px;height: 14px;margin: 0px 0px 0px 0px;float:none !important;vertical-align:inherit !important;}
+.flag_en{background: url(http://cache.filehippo.com/img/sprite2.png) 0px 0px no-repeat;}
+.flag_es{background: url(http://cache.filehippo.com/img/sprite2.png) -50px 0px no-repeat;}
+.flag_jp{background: url(http://cache.filehippo.com/img/sprite2.png) -100px 0px no-repeat;}
+.flag_pl{background: url(http://cache.filehippo.com/img/sprite2.png) -150px 0px no-repeat;}
+.flag_un{background: url(http://cache.filehippo.com/img/sprite2.png) -200px 0px no-repeat;}
+
+/* AFC */
+.afc_dlbox{color:#000;margin:0px 0px 0px 10px;font-size:11px;}
+.afc_dlbox a{color:#025eb3;text-decoration:none;}
+.afc_dlbox a:hover{text-decoration:underline;}

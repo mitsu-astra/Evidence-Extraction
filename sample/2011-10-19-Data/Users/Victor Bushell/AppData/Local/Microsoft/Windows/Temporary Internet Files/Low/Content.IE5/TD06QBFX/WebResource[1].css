@@ -1,0 +1,37 @@
+﻿/* default layout */
+.ajax__tab_default .ajax__tab_header {white-space:nowrap;}
+.ajax__tab_default .ajax__tab_outer {display:-moz-inline-box;display:inline-block}
+.ajax__tab_default .ajax__tab_inner {display:-moz-inline-box;display:inline-block}
+.ajax__tab_default .ajax__tab_tab {margin-right:4px;overflow:hidden;text-align:center;cursor:pointer;display:-moz-inline-box;display:inline-block}
+
+/* xp theme */
+.ajax__tab_xp .ajax__tab_header {font-family:verdana,tahoma,helvetica;font-size:11px;background:url(WebResource.axd?d=ScAeuQXUQB6_traAoJjUghFET-tPZ_pWNDKk0WegrCl9C-KmKLuTBIdIBl2YDs_f-QYyKrzeGNb__UC_zVfqc78njmfDdb-9MPPnD-DQMaKhBE4-WlDgriaa3bk_pj3kxOXevzoVT-2Bpcgi70fYXXmRxDk1&t=633497653800000000) repeat-x bottom;}
+.ajax__tab_xp .ajax__tab_outer {padding-right:4px;background:url(WebResource.axd?d=EvTmeM9YuapxPApQxi7DA3XLMlMaplra9CzQJnLKICECWtqb4en7YSNxjuMXN7KCmwVExvs-8WOx5A7yM-yeobkDiu6pLQmy-eQBUOKQTLa5XpsEe5z5_hiJ-dUXwAqtlyJSbAIZ5_SrFWTrXLXO0tBkYAQ1&t=633497653800000000) no-repeat right;height:21px;}
+.ajax__tab_xp .ajax__tab_inner {padding-left:3px;background:url(WebResource.axd?d=Xuto6LLH0pLNZN4PEMugs1N4Ew3XnzkeLc794HOmGfu8sr7--XoMRPLWjOLtDs1Qd4LwNLsu2zR5pOTBjjY5-Qc45O_IMV6pNlxYv3VI2c-G-8hlM2tANR0LaPsVbR-KuKIo-kFiuAn2oil_wJ-yCCrM8Ww1&t=633497653800000000) no-repeat;}
+.ajax__tab_xp .ajax__tab_tab {height:13px;padding:4px;margin:0;background:url(WebResource.axd?d=JC02v8M7TJwvB-Q5-H-DVxq2-CFnIvrj0hrg5FCU0oocrcUxRrbl4xHCW7vCYw_jNtpEJFH3Hu5_tcnkfUk1K6Cwrq3e0ol41HMaox3V3aU66AmKwTzrYcIOK_PrRZBVrzFRUw2&t=633497653800000000) repeat-x;}
+.ajax__tab_xp .ajax__tab_hover .ajax__tab_outer {background:url(WebResource.axd?d=t62o598JEztV011cJSXWt8FTWlhW-V1XDBwfu6Ac1d6fdNrVSV1l1MiUNTCUX5gO0cbGEYO6SQqTvH7WXeBHDWO1Nba6ZGwiQB8SDOhn5ng2e4p6uwIlXxu0Fi82lJhAUGJtVtejjae-YcrMQwVoWf4TWvc1&t=633497653800000000) no-repeat right;}
+.ajax__tab_xp .ajax__tab_hover .ajax__tab_inner {background:url(WebResource.axd?d=RawyDj0DM7kCnmCLaw1Z_Doiy3BZ9zSzVbnsTwW8RIoSMf81XoYtIao8A9y4bwwMB4uw2mwGjAWgKPMx4Ng6rYh6a_KM099BruEx2pm0vsOef0ah7GuxmtT1misJCXzMyQ-VCfpXnvjjljSrGjZ-Z9_9SKA1&t=633497653800000000) no-repeat;}
+.ajax__tab_xp .ajax__tab_hover .ajax__tab_tab {background:url(WebResource.axd?d=QMEGtWy8FGNsG4ub4if0To49FbnWXY05-pxFwZ_peMB-bLRyKkPIN_72Taatp3e06Rx4GFq3bwWgJQHYICb6UsuANdL3Vw_sPXKddZJGU-Ff1ZDJXF1NY0z_jNhmma60tnavRAYIRDC3IhYqeNihegRyMPQ1&t=633497653800000000) repeat-x;}
+.ajax__tab_xp .ajax__tab_active .ajax__tab_outer {background:url(WebResource.axd?d=ZAX4JcewYGI-8xxgP5BK-IczFI-tWaZ15fQUri4eMAE0Gubuuj2FiNlSyq6mMkoxlkSmGLHw-K7cGvnrhIyQ5FEHPoGhbOc3yFYBpFa6cA--wFdICTJCZzuLb96Ggp_j7ZaGqlqWdloFK2bb7M5Z4-IWSYU1&t=633497653800000000) no-repeat right;}
+.ajax__tab_xp .ajax__tab_active .ajax__tab_inner {background:url(WebResource.axd?d=xKD3w1WKPjxBxGo2-I8gnM7FQjmRdU-6VYbdYQ4bmTBA6i2J8Jxausi934iPVvjt1R41JW8dF9nkEae5mgL4Uldj0eJ-ly2YefoXLk3Ml4oZ9-wC6uo5beaBfgncY894cf6Z2gYdHRGnheX17nTXsvFDO7I1&t=633497653800000000) no-repeat;}
+.ajax__tab_xp .ajax__tab_active .ajax__tab_tab {background:url(WebResource.axd?d=DtiBxhsahf7tWFnGxWbVoLOOMVac6AleMGOl8aOvfDA_xyVdpFC-REmpQCFczB0jGXAzTWE2bLWJYPCAN7-SgknpMb0J-LhourT_NVaLHuZuhze_KdJf5JSyM-7tUpPs1OjY-JhpzVVYkLeNfYvruva2KVM1&t=633497653800000000) repeat-x;}
+.ajax__tab_xp .ajax__tab_body {font-family:verdana,tahoma,helvetica;font-size:10pt;border:1px solid #999999;border-top:0;padding:8px;background-color:#ffffff;}
+
+/* my custom tab style */
+.mycustomtabstyle .ajax__tab_header {font-family:Arial, verdana,tahoma,helvetica; font-weight:bold; font-size:11px;background:url(WebResource.axd?d=ScAeuQXUQB6_traAoJjUghFET-tPZ_pWNDKk0WegrCl9C-KmKLuTBIdIBl2YDs_f-QYyKrzeGNb__UC_zVfqc78njmfDdb-9MPPnD-DQMaKhBE4-WlDgriaa3bk_pj3kxOXevzoVT-2Bpcgi70fYXXmRxDk1&t=633497653800000000) repeat-x bottom;}
+.mycustomtabstyle .ajax__tab_outer {padding-right:4px;background:url(WebResource.axd?d=EvTmeM9YuapxPApQxi7DA3XLMlMaplra9CzQJnLKICECWtqb4en7YSNxjuMXN7KCmwVExvs-8WOx5A7yM-yeobkDiu6pLQmy-eQBUOKQTLa5XpsEe5z5_hiJ-dUXwAqtlyJSbAIZ5_SrFWTrXLXO0tBkYAQ1&t=633497653800000000) no-repeat right;height:21px;}
+.mycustomtabstyle .ajax__tab_inner {padding-left:3px;background:url(WebResource.axd?d=Xuto6LLH0pLNZN4PEMugs1N4Ew3XnzkeLc794HOmGfu8sr7--XoMRPLWjOLtDs1Qd4LwNLsu2zR5pOTBjjY5-Qc45O_IMV6pNlxYv3VI2c-G-8hlM2tANR0LaPsVbR-KuKIo-kFiuAn2oil_wJ-yCCrM8Ww1&t=633497653800000000) no-repeat;}
+.mycustomtabstyle .ajax__tab_tab {height:13px;padding:4px;margin:0;background:url(WebResource.axd?d=JC02v8M7TJwvB-Q5-H-DVxq2-CFnIvrj0hrg5FCU0oocrcUxRrbl4xHCW7vCYw_jNtpEJFH3Hu5_tcnkfUk1K6Cwrq3e0ol41HMaox3V3aU66AmKwTzrYcIOK_PrRZBVrzFRUw2&t=633497653800000000) repeat-x;}
+.mycustomtabstyle .ajax__tab_hover .ajax__tab_outer {background:url(WebResource.axd?d=cO7l40pTFjwDQDU-AGeyRVX9pyFBmQh2BIh7e2656SKwRAWUDwdSA_tCstnoznavkN745NdKp-_FVwyO22s1Xtst0LeqIT37YlScWbBrTRLFjPI0Y6J3inFjFPPLgO4wT5Y3h8c8PjenyxIu6IYIK7lbXAY1&t=633497653800000000) no-repeat right;}
+.mycustomtabstyle .ajax__tab_hover .ajax__tab_inner {background:url(WebResource.axd?d=Qo9N2p5BuVj7Ntjke5A_2F8khqgRTvsipfAiavJ9G2diffhYzQkfBbN9rjLk6mBk6-Scd2e9CgsI8SqhlU0dSe6TAi-TnOtg7JWbiVz2ocheOx1Hyaf6_CEnGBLL1YoUF25PcY1IQ6fiaAwtF5xEmoi2Fko1&t=633497653800000000) no-repeat;}
+.mycustomtabstyle .ajax__tab_hover .ajax__tab_tab {background:url(WebResource.axd?d=DL0CK6OFLaAFv3rDbjBk9OV0Dq9SXZG86aeKv3JRaePVPOidYK7IfN3wIyePOXQU-0lynPr2eb1DbyJMljsJ47GO6SewDkcr1Q09hspT_xWFrnFJUiQjJ_37h9RWHjGlpP02ngM0PMRLSsFCFiu2k7_Kh7Q1&t=633497653800000000) repeat-x;}
+.mycustomtabstyle .ajax__tab_active .ajax__tab_outer {background:url(WebResource.axd?d=zLaAY3VNa_SnJOAo-WoXplbrPEWu0A9pCnlIrdu9mDqQ0qxSirtjPsk8vyGNjxaaGJHwaEShYC7ML34Srr8Tww5ZC-wroi52droEot08Y5-NXFNrOxL-LHA2kfWHwuen952p21c-qZoA6ZUwbDDuvphPxa81&t=633497653800000000) no-repeat right;}
+.mycustomtabstyle .ajax__tab_active .ajax__tab_inner {background:url(WebResource.axd?d=pI9YSdO1-NJ8ukvXxSIJH9UuQwxzvFqpmS9gRhFYNboUigSURmhwGUA77rEiA7LKgCXIXFi86Gk8oPyBXbJ4APk1u5XWDVrHh0WBFAeSP2IobI4TRaqAChGSp3NbIHZ6wpb7Jkk_l2-KdajntlaOANlZ53s1&t=633497653800000000) no-repeat;}
+.mycustomtabstyle .ajax__tab_active .ajax__tab_tab {background:url(WebResource.axd?d=-FKVY88Z9c6w3zviUwVBfjZjmSJultvpRbhSifZ4GDmVSZvMUMq21U-62U9ilfZYoSe1yo57u4T03h8QzKl7PEhr_SefOCqa1r4oOcuZ40slQ2ofYtfOD191aViuXuGEkifizgm2Kz2WtFG5Z_Dh_seKgyo1&t=633497653800000000) repeat-x;}
+.mycustomtabstyle .ajax__tab_body {font-family:Arial,verdana,tahoma,helvetica;font-size:12px;border:1px solid #999999;border-top:0;padding:8px;background-color:#ffffff;}
+
+/* scrolling */
+.ajax__scroll_horiz {overflow-x:scroll;}
+.ajax__scroll_vert {overflow-y:scroll;}
+.ajax__scroll_both {overflow:scroll}
+.ajax__scroll_auto {overflow:auto}

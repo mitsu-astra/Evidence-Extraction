@@ -1,0 +1,349 @@
+TD
+{
+	COLOR: #515151; FONT-FAMILY: Arial; FONT-SIZE: 12px; FONT-WEIGHT: normal;	TEXT-DECORATION: none
+}
+
+.blueNormal {
+	COLOR: #000099; TEXT-DECORATION: none
+}
+.blueBold {
+	COLOR: #000099; FONT-SIZE: 13px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+.blueBold2 {
+	COLOR: #003399; FONT-SIZE: 12px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+.blueBold3 {
+	COLOR: #003399; font-family: Times New Roman; FONT-SIZE: 12px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+
+.redNormal {
+	COLOR: #CC3300; TEXT-DECORATION: none
+}
+.redBold {
+	COLOR: #CC3300; FONT-SIZE: 13px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+.redBold2 {
+	COLOR: #CC3300; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+.redBold4 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #A40003;
+}
+
+.whiteNormal {
+	COLOR: #FFFFFF; TEXT-DECORATION: none
+}
+.whiteBold {
+	COLOR: #FFFFFF; FONT-SIZE: 13px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+
+.blackNormal {
+	COLOR: #000000; TEXT-DECORATION: none
+}
+.blackNormal A {
+	COLOR: #000000; TEXT-DECORATION: underline
+}
+.blackNormal1 {
+	COLOR: #000000; TEXT-DECORATION: none; font-family: Times New Roman
+}
+                                
+.blackBold {
+	COLOR: #000000; FONT-SIZE: 13px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+.blackBold2 {
+	COLOR: #000000; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+
+.greyNormal {
+	COLOR: #515151; TEXT-DECORATION: none
+}
+.greyBold {
+	COLOR: #515151; FONT-SIZE: 13px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+
+.linkBlue {
+	COLOR: #0041A2; FONT-FAMILY: Arial; FONT-SIZE: 13px; FONT-WEIGHT: bold
+}
+.linkBlue A {
+	COLOR: #0041A2; FONT-SIZE: 12px; FONT-WEIGHT: normal; TEXT-DECORATION: none
+}
+.linkBlue A:hover {
+	TEXT-DECORATION: none
+}
+
+
+/*following styles are kept for existing site. to be removed once whole site is revamped*/
+
+.blue_bldlink {  font-size: 13px; font-weight: bold;color: #000080}
+.blue_bldlink_leftpanel {  font-size: 13px; font-weight: bold;color: #000080; text-decoration: none}/*same as above but shows underline only on mouseover*/
+.red_boldlink{	font-size: 13px; font-weight: bold;color: #CC0000; text-decoration: none}
+.wht_boldlink{	font-size: 13px; font-weight: bold;color: #FFFFFF; text-decoration: none}
+.blk_boldlink{	font-size: 13px; font-weight: bold;color: #000000}
+.wht_link{	font-size: 13px; font-weight: normal;color: #FFFFFF; text-decoration: none}
+.blk_link{	font-size: 13px; font-weight: normal;color: #000000}
+
+/*following line formats all hyperlinks such that
+you get an underline only on mouseover*/
+a:hover {  text-decoration: underline }
+
+.topMenu {
+	COLOR: #000000; 
+	FONT-SIZE: 12px; 
+	FONT-WEIGHT: bold; 
+	TEXT-DECORATION: none; 
+	TEXT-TRANSFORM: none;
+	BACKGROUND-COLOR: #EBEBEB;
+}
+
+.login_links{
+	COLOR: #000000;
+	FONT-SIZE: 9px;	
+	FONT-WEIGHT: bold;
+}
+
+.whiteTitle{
+	COLOR: #FFFFFF; FONT-SIZE: 20px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+A.whiteTitle:hover{
+	TEXT-DECORATION: none; 
+}
+
+.whiteTitle2{
+	COLOR: #FFFFFF; FONT-SIZE: 25px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+A.whiteTitle2:hover{
+	TEXT-DECORATION: none; 
+}
+
+.remitHeader{
+	COLOR: #CC3300; FONT-SIZE: 18px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.remitTitle{
+	COLOR: #CC3300; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.sbmHeader{
+	COLOR: #3684DD; FONT-SIZE: 18px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.sbmTitle{
+	COLOR: #3684DD; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.msnHeader{
+	COLOR: #2979BD; FONT-SIZE: 18px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.msnTitle{
+	COLOR: #2979BD; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.ubiHeader{
+	COLOR: #FD802A; FONT-SIZE: 18px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.ubiTitle{
+	COLOR: #FD802A; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.kvbHeader{
+	COLOR: #007D18; FONT-SIZE: 18px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.kvbTitle{
+	COLOR: #007D18; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.iobHeader{
+	COLOR: #030F59; FONT-SIZE: 18px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.iobTitle{
+	COLOR: #030F59; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.hdfcHeader{
+	COLOR: #29308B; FONT-SIZE: 18px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.hdfcTitle{
+	COLOR: #29308B; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.taxHeader{
+	COLOR: #58588C; FONT-SIZE: 18px; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.taxTitle{
+	COLOR: #58588C; FONT-WEIGHT: bold; TEXT-DECORATION: none; TEXT-TRANSFORM: none
+}
+
+.greyBold2 {
+	COLOR: #515151; FONT-SIZE: 12px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+
+.greyBold3 {
+	COLOR: #515151; font-family: Times New Roman; FONT-SIZE: 12px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+
+.border {
+	border: 1px solid #CCCCCC;
+}
+
+.textBold {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #000000;
+}
+
+.disclaimer {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 9px;
+	font-weight: normal;
+	color: #000000;
+}
+
+.border1 {
+	border: thin solid #a3a3a3 1px;
+}
+
+.register {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: normal;
+	color: #A91110;
+}
+
+.textbody {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	TEXT-TRANSFORM: none;
+	COLOR: #525252;
+}
+
+/*This is for all form elements*/
+.formField { 
+	FONT-FAMILY: Verdana; FONT-SIZE: 9px
+}
+
+.formFieldTD { 
+	FONT-FAMILY: Times New Roman; FONT-SIZE: 12px
+}
+
+.redBoldTitle {
+	COLOR: #CC0000; font-family: Times New Roman; FONT-SIZE: 14px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+
+.TD-border {
+	border: 1px solid #909090;
+}
+
+.footer_dotted{
+ border-top-color:#999999;
+ border-top-style:dashed;
+ border-top-width:1px;
+}
+
+.linkBlue-Sml {
+	COLOR: #0041A2; FONT-SIZE: 11px; FONT-WEIGHT: bold; TEXT-DECORATION: none
+}
+.linkBlue-Sml:hover {
+	TEXT-DECORATION: none
+}
+
+.aria11 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: normal;
+	color: #333333;
+	text-decoration: none;
+	line-height: 14px;
+}
+
+.aria10 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: normal;
+	color: #333333;
+	text-decoration: none;
+	line-height: 12px;
+}
+.Border-LightGrey {
+	border: 1px solid #d3d3d3;
+}
+.FormField1 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: normal;
+	color: #333333;
+	text-decoration: none;
+	border: 1px solid #999999;
+	background-color:#FFFFA0;
+}
+.aria12 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #333333;
+	text-decoration: none;
+	line-height: 14px;
+}
+.whatsthis {
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:11px;
+	font-weight:normal;
+	color:#0262B9;
+	text-decoration:underline;
+}
+.registration{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:16px;
+	font-weight:bold;
+	color:#0262B9;
+}
+.borderOrange {
+	border-top-width: 0px;
+	border-right-width: 2px;
+	border-bottom-width: 0px;
+	border-left-width: 2px;
+	border-top-style: none;
+	border-right-style: solid;
+	border-bottom-style: none;
+	border-left-style: solid;
+	border-right-color: #fcaa35;
+	border-left-color: #fcaa35;
+	background-color: #FFFFFF;
+}
+.borderGreen {
+	border-top-width: 0px;
+	border-right-width: 2px;
+	border-bottom-width: 0px;
+	border-left-width: 2px;
+	border-top-style: none;
+	border-right-style: solid;
+	border-bottom-style: none;
+	border-left-style: solid;
+	border-right-color: #5fae45;
+	border-left-color: #5fae45;
+	background-color: #FFFFFF;
+}
+a.redLinks {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #CC0000;
+	text-decoration: none;
+}
+.FormEle {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #d95e11;
+	border: 1px solid #d95e11;
+}

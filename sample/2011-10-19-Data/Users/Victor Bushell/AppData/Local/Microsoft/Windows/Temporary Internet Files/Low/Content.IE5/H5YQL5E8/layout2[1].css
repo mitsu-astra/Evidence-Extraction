@@ -1,0 +1,381 @@
+body{margin:0; padding:0; background:#dcdcdc url(http://static.piriform.com/pf/v2/body_bg4.png) repeat-x top left; font-family:Verdana, Arial, Helvetica, sans-serif;}
+h1,h2,h3,h4,h5,h6,p,ul,li,form,input,fieldset,img{margin:0px; padding:0px;}
+.left{float:left;}
+.right{float:right;}
+.clear{clear:both;}
+img{border:0;}
+
+/* Icon Sprites */
+.spr{background: url(http://static.piriform.com/pf/spr-icon6.png) no-repeat top left; width: 16px; height: 16px;}
+.spr-arrow-l{background-position: 0 0;}
+.spr-arrow-r{background-position: 0 -56px;}
+.spr-icon_cc_16{background-position: 0 -582px;}
+.spr-icon_df_16{background-position: 0 -638px;}
+.spr-icon_rc_16{background-position: 0 -694px;}
+.spr-icon_sp_16{background-position: 0 -750px;}
+.spr-icon-ccn_16{background: url(http://static.piriform.com/pf/icon/ccn_16.png)}
+.spr-mini_cal{background-position: 0 -806px;}
+.spr-mini_camera{background-position: 0 -862px;}
+.spr-mini_computer{background-position: 0 -918px;}
+.spr-mini_discuss{background-position: 0 -974px;}
+.spr-mini_edit{background-position: 0 -1030px;}
+.spr-mini_email{background-position: 0 -1086px;}
+.spr-mini_server_go{background-position: 0 -1142px;}
+.spr-rss{background-position: 0 -385px;}
+.spr-twitter{background-position: 0 -419px;}
+.spr-facebook{background-position: 0 -453px;}
+#twitBtn{float:left;}
+#twitCount{float:left;font-size:11px;color:#333;margin: 3px 0 0px 15px}
+
+#out{margin:0 auto; width:844px;} /* width */
+
+#h{float:left; width:831px; padding:0 7px 0 6px;} /* width */
+#hi{float:left; width:831px;} /* width */
+#hi .lg{float:left; width:auto; padding:24px 0 0 20px;}
+#hi .lg img{border:0;}
+#hi .sh{float:right; width:158px; height:20px; padding:27px 4px 0 0;}
+#hi .sh fieldset{border:none;}
+#hi .sh span.input_outer{float:left; width:116px;border:solid 1px #b2b2b2; box-shadow:inset 0 0 2px #ccc;-moz-box-shadow:inset 0 0 1px #ccc;-webkit-box-shadow:inset 0 0 2px #ccc; border-radius:2px;-moz-border-radius:2px;-webkit-border-radius:2px; height:21px; margin:0;}
+#hi .sh input.text{float:left; width:108px; height:18px; margin-top:2px; padding:0 2px 0 18px; color:#333; font-size:11px; background:transparent url(http://static.piriform.com/pf/spr-icon6.png) no-repeat 0px -1290px; border:none;}
+#hi .sh input.go{float:left;position:relative;left:-4px;margin:0;background:transparent url(http://static.piriform.com/pf/spr-icon6.png) no-repeat 0px -1337px;width:29px;height:23px;border:0;}
+
+#navbar{clear:both;position:relative;z-index:1000;top:+24px;width:794px;height:43px;margin:0 auto;background:transparent url(http://static.piriform.com/pf/v2/navbar.png) no-repeat;}
+#navbar li{float:left; background:transparent url(http://static.piriform.com/pf/spr-icon6.png) no-repeat scroll right -1198px; list-style:none; padding:0;margin:0;height:43px;}
+#navbar li a{float:left; padding:12px 24px; font-family:Verdana; font-size:12px; color:#63665d; cursor:pointer; text-decoration:none;}
+#navbar li a:hover{color:#000;}
+#navbar .drop{clear:left !important;position:absolute;top:39px;display:none;border:1px solid #888;border-top:1px solid #999;padding:8px 30px 10px 10px;font-size:8pt;-moz-border-radius:0 0 5px 5px;-webkit-border-radius:0 0 5px 5px;border-radius:0 0 5px 5px;-moz-box-shadow: 0px 2px 4px #555;-webkit-box-shadow: 0px 2px 4px #555;box-shadow: 0px 2px 4px #555;background:#fff url(http://static.piriform.com/pf/v2/subpage_bg.png) repeat-x 0 -24px;}
+#navbar .drop h2{font-size:8pt;padding-bottom:8px;color:#666;clear:left;}
+#navbar .drop li{clear:both;background: url(http://static.piriform.com/pf/bullet.png) no-repeat scroll 0 6px transparent !important;margin-left:10px !important;padding-left:10px !important;height:auto !important;}
+#navbar .drop a{padding:3px !important;color:#82a91c !important;font-size:8pt !important;font-weight:bold;}
+#navbar .drop a:hover{text-decoration:underline !important;}
+
+#bn{float:left;overflow:hidden;width:831px; height:269px; margin:0 5px; background:url(http://static.piriform.com/pf/v2/feature_bg_ccn.jpg) no-repeat top left #6a9749;} /* width */
+#bn .bn_l{float:left;width:378px;height:269px;padding:70px 0 0 84px;}
+#bn .bn_r{float:left;}
+#bn_cc .bn_r{padding:45px 0 0 22px;}
+#bn_df .bn_r{padding:45px 0 0 42px;}
+#bn_rc .bn_r{padding:45px 0 0 1px;}
+#bn_sp .bn_r{padding:45px 0 0 23px;}
+#bn_ccn .bn_r{padding:45px 0 0 43px;}
+#bn h1{float:left; width:100%; font-size:40px; font-family:Times New Roman; color:#4b4b4b; font-weight:normal; line-height:40px;}
+#bn p{float:left; width:100%; font-size:12px; color:#444; line-height:20px; padding:10px 0 0 0;}
+#bn .bn_but{float:left; padding:16px 0 59px 0;}
+#bn .bn_but img{margin:0 8px 0 0; border:0;}
+
+#bc{float:left; width:843px;} /* width */
+
+#content{width:830px; padding:28px 0 22px 0;} /* width */
+#content,#content_blank{float:left;background:#fff url(http://static.piriform.com/pf/v2/subpage_bg.png) repeat-x top left;border-left:solid 1px #dbdbdb;border-right:solid 1px #dbdbdb; margin-left:5px;}
+#content_blank{width:789px; padding:38px 20px 22px 20px;} /* width */
+.noback{background:#fff !important; padding-top:0px !important}
+#content #lc{float:left; width:243px; min-height:450px; padding:0 0 0 16px;}
+#content .left_shadow{float:left; width:7px; height:100%; background:url(http://static.piriform.com/pf/content_left_bg.gif) repeat-y top left;}
+#content .right_shadow{float:right; width:7px; height:100%; background:url(http://static.piriform.com/pf/content_right_bg.gif) repeat-y top left;}
+
+#lc{float:left; border-left:solid 1px #ddd;}
+#lc .nav,#lc .nav2{float:left; width:212px; padding:16px 0 10px 0;}
+#lc .nav ul{list-style:none; margin: 0; padding:0;}
+#lc .nav li{display:inline;}
+#lc .nav li a:link, #lc .nav li a:visited{font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;text-decoration:none;font-size:12px;font-weight:bold;color:#333;display:block;background:0;padding:5px 0 6px 30px;}
+#lc .nav li a.navcc{background:transparent url(http://static.piriform.com/pf/spr-icon6.png) no-repeat 10px -578px;}
+#lc .nav li a.navccn{background:transparent url(http://static.piriform.com/pf/icon/ccn_16.png) no-repeat 9px 4px;}
+#lc .nav li a.navdf{background:transparent url(http://static.piriform.com/pf/spr-icon6.png) no-repeat 10px -634px;}
+#lc .nav li a.navrc{background:transparent url(http://static.piriform.com/pf/spr-icon6.png) no-repeat 10px -690px;}
+#lc .nav li a.navsp{background:transparent url(http://static.piriform.com/pf/spr-icon6.png) no-repeat 10px -746px;}
+#lc .nav li a:hover{color:white;background-color:#a2c93e;padding: 5px 0 6px 30px;}
+
+#lc .nav2 ul{margin:5px 10px; padding-left:0.2em;}
+#lc .nav2 li{font-size:12px; background:url(http://static.piriform.com/pf/spr-icon6.png) no-repeat scroll 0 -332px; padding:3px 13px; list-style: none;}
+#lc .nav2 li a{text-decoration:underline;font-weight:bold;}
+#lc .nav2 li a:hover{text-decoration:underline;}
+
+/* subMenu */
+#lc .nav li li a:link,#lc .nav li li a:visited{font-weight:normal;background:0;padding:2px 0 3px 60px;background:transparent url(http://static.piriform.com/pf/bullet_grey.gif) no-repeat 48px 6px;}
+#lc .nav li li a:hover{background-color:#a2c93e;color:White;padding: 2px 0 3px 60px;}
+
+#lc h2{height:25px;width:220px;background-color:#949494;padding:7px 0 0 12px;border-radius:2px 9px;-moz-border-radius:2px 9px;-webkit-border-radius:2px 9px 2px 9px;font-family:Tahoma, Arial, Helvetica, sans-serif; font-size:14px; color:#fff; font-weight:bold; margin-bottom:12px;}
+#lc h2 a{color:#fff;text-decoration:none;}
+#lc p{font-size:11px;line-height:1.4em;}
+#lc a{color:#82a91c;}
+#lc .sidebar{float:left; width:235px; padding:21px 0 21px 0;}
+#lc .bar{display:none;float:left; width:235px; padding:0; border-top:#cdcec7 solid 1px;}
+#lc .general{float:left; width:235px; padding:16px 0 22px 0; font-size:12px; color:#333;}
+#lc .general a{font-size:12px; color:#82a91c; font-weight:bold;}
+#lc .general img{padding-right:4px;}
+#lc .newsletter{float:left; width:235px; padding:16px 0 0 0;}
+#lc .newsletter span.input_outer{float:left; width:147px; border:solid 1px #999; box-shadow:inset 0 0 2px #ccc;-moz-box-shadow:inset 0 0 1px #ccc;-webkit-box-shadow:inset 0 0 2px #ccc; border-radius:2px;-moz-border-radius:2px;-webkit-border-radius:2px; height:23px; margin:0 0 0 2px;}
+#lc .newsletter form{float:left;}
+#lc .newsletter fieldset{border:none; float:left; padding:2px 0 23px 0;}
+#lc .newsletter input.text{float:left; width:140px; padding:3px 4px 0 3px; border:none; background:none; height:20px}
+#lc .newsletter input.submit{float:left; background-color:#999;border-left:1px solid #ccc;border-top:1px solid #ccc;border-right:1px solid #666;border-bottom:1px solid #666;color:#FFFFFF;font-size:11px;height:25px;padding:0 6px;margin-left:2px;}
+#lc .news{float:left; width:235px; padding:16px 0 0 0;}
+#lc .news ul{float:left; width:235px; padding:4px 0 0 0;}
+#lc .news li{float:left; width:235px; list-style:none; padding:0 0 14px 0;}
+#lc .news li h2{float:left; width:235px; font-size:12px; color:#999; font-weight:normal; font-style:italic; padding:0; margin:0; height:inherit; background:0;}
+#lc .news li h4{float:left; width:235px; font-size:12px; color:#82a91c; padding:5px 0 1px 0;}
+#lc .news li p{float:left; width:235px; font-size:12px; color:#382e23; line-height:17px;}
+#lc .news li a{font-size:12px; color:#82a91c; font-weight:bold;}
+#lc .news img{padding-right:4px;}
+#lc .blog{float:left; width:235px; padding:21px 0 0 0;}
+#lc .blog ul{float:left; width:235px; padding:0 10px 20px 10px; font-size:12px;}
+#lc .blog li{float:left; width:235px; list-style:none; padding:2px 0;}
+#lc .blog li a{color:#82a91c; font-weight:bold; padding-left:25px;background:transparent url(http://static.piriform.com/pf/spr-icon6.png) no-repeat scroll 9px -110px;}
+
+#rc_out{float:left; width:65%; padding:4px 0 0 24px;}
+#rc{float:left; width:90%; padding:5px 0 0 24px; color:#382e23;}
+#rc h1, #tinymce h1{width:100%; font-size:18px; color:#333; font-weight:normal; line-height:26px; border-bottom:#d6d6d6 solid 1px; padding:5px 0 6px 0; margin:0 0 12px 0;}
+#rc h1 span.green{color:#82a91c;}
+#rc h2,#rc h2 a, #tinymce h2, #tinymce h2 a{font-size:14px; color:#82a91c; font-weight:bold; line-height:20px; padding:5px 0 0 0; text-decoration:none;}
+#rc h3,#rc h3 a, #tinymce h3, #tinymce h3 a{font-size:12px; color:#999; font-weight:normal; font-style:italic; line-height:12px; padding:0;}
+#rc p,#rc td, #tinymce p, #tinymce td{padding:6px 0 6px 0; font-size:12px; line-height:1.5em;}
+#rc a, #tinymce a{font-size:12px; color:#82a91c;}
+#rc a:hover{text-decoration:underline;}
+#rc ul, #tinymce ul{margin:5px 10px; padding-left:0.2em; font-size:12px;}
+#rc li, #tinymce li{font-size:12px;}
+#rc ul li, #tinymce ul li{color:#382e23; background:url(http://static.piriform.com/pf/bullet2.png) no-repeat scroll 0px center; padding:3px 13px; list-style: none;}
+#rc ul li a{font-size:12px;}
+#rc .nested li, #tinymce .nested li{background-position: 0 7px;}
+#rc hr, #tinymce hr{height:1px;background-color:#d6d6d6;border:0;}
+#rc .versionHistory, #tinymce .versionHistory{margin:5px 0; padding:0;}
+#rc .versionHistory li, #tinymce .versionHistory li{background:none; padding:5px 0;}
+#rc .versionHistory li p, #tinymce .versionHistory li p{line-height:17px;font-size:11px;padding-top:2px;}
+#rc .quotation, #tinymce .quotation{padding:10px 0}
+#rc .quotation .quote, #tinymce .quotation .quote{clear:both;}
+#rc .quotation img.rightTop, #tinymce .quotation img.rightTop{float:right; clear:both; margin:4px 0 4px 8px;}
+#rc .contactform td{vertical-align:top;}
+
+#crumbs{float:left;height:19px;margin:0 0 8px 8px;}
+#crumbs ul{background:#82a91c url(http://static.piriform.com/pf/spr-icon6.png) no-repeat right -279px;padding-right:7px;}
+#crumbs ul, #crumbs li{float:left;height:19px;font-size:11px;list-style-type:none;color:#fff;}
+#crumbs li a{background:#8e8e8e url(http://static.piriform.com/pf/spr-icon6.png) no-repeat left -220px;display:block;padding:3px 10px 3px 19px;}
+#crumbs li a:link,#crumbs li a:visited{color:#fff;text-decoration:none;}
+#crumbs li a:hover,#crumbs li a:focus{color:#fff;text-decoration:underline;}
+#crumbs li a.first{background-image:none; padding-left:12px;}
+#crumbs li a.last{background:#82a91c url(http://static.piriform.com/pf/spr-icon6.png) no-repeat left -161px;}
+
+.box1{font-size:12px;border:solid 1px #82a91c;background-color:#ecf1dd;padding:20px;margin:20px;}
+
+.box2{margin:10px 5px 0px 0px; border:#d9d9d9 1px solid; padding:8px 5px; font-size:11px;}
+.box2 img{margin:1px; padding:1px; vertical-align:top;}
+.box2 p{margin:22px 5px 0 5px;position:relative;top:-10px;}
+.box2 h4{margin:0;position:relative;float:left;top:-14px;border:0;padding:0px 5px;font-size:11px;font-weight:normal;color:#999;display:inline;background-color:#fff;}
+
+.box3{border:solid 1px #ccc;padding:5px 15px 10px 15px;margin:10px 10px 20px 10px;-moz-border-radius:4px;-webkit-border-radius:4px;border-radius:4px;}
+.box3 img{padding:3px 10px 0 0; vertical-align:middle;}
+
+.inner_grad{background:-moz-linear-gradient(center top , #EEE, #FFF) repeat scroll 0 0 transparent;
+background: -webkit-gradient( linear, 0 30%, 0 100%, from(#EEE), to(#FFF) );}
+
+#blog_contents .post{border-bottom:solid 1px #d9d9d9;padding:0 0 20px 0;margin:0 0 20px 0;font-size:11px;color:#382e23;}
+#blog_contents .meta{font-size:9px;color:#999;padding-top:10px;}
+#blog_contents .meta a,#blog_contents .meta a:visited{color:#999;font-size:9px;text-decoration:none;}
+#blog_contents .meta a:hover{text-decoration:underline;}
+#blog_contents a.olderlink {float:right; font-size:18px; font-weight:normal;}
+#blog_contents a.newerlink {float:left; font-size:18px; font-weight:normal;}
+
+#press_releases .post{border-bottom:solid 1px #d9d9d9;padding:0 0 20px 0;margin:0 0 20px 0;font-size:11px;color:#382e23;}
+#press_releases .meta{font-size:9px;color:#999;padding-top:10px;}
+#press_releases .meta a,#press-releases .meta a:visited{color:#999;font-size:9px;text-decoration:none;}
+#press_releases .meta a:hover{text-decoration:underline;}
+#press_releases a.olderlink {float:right; font-size:18px; font-weight:normal;}
+#press_releases a.newerlink {float:left; font-size:18px; font-weight:normal;}
+
+.features p{float:left;width:450px;padding:0 !important;}
+.features img{float:left;padding-right:4px;}
+.features{padding-top:10px;padding-left:3px;clear:both;}
+#featurelist{font-size:12px;}
+#featurelist h2{font-size:12px;}
+#featurelist .item{margin:8px 0;}
+#featurelist .itemtext{line-height:1.5em;}
+
+h2.icon_edit,h2.icon_comp,h2.icon_server{background:#eaf0da url(http://static.piriform.com/pf/spr-icon6.png) no-repeat;color:#333 !important;font-family:Tahoma,Arial,Helvetica,sans-serif;font-size:13px !important;letter-spacing:0;margin:20px 0 0 0;padding:4px 0 4px 30px !important;}
+h2.icon_edit{background-position: 5px -1025px;}
+h2.icon_comp{background-position: 5px -913px;}
+h2.icon_server{background-position: 5px -1137px;}
+.indent{margin-left:16px}
+
+table.gridone {
+  width:90%;
+  border-top:1px solid #e5eff8;
+  border-right:1px solid #e5eff8;
+  margin:1em auto;
+  border-collapse:collapse;
+  }
+table.gridone tr.odd td  {
+  background:#f7fbff
+  }
+table.gridone tr.odd .column1  {
+  background:#f4f9fe;
+  }  
+table.gridone .column1  {
+  background:#f9fcfe;
+  }
+table.gridone td {
+  color:#678197;
+  border-bottom:1px solid #e5eff8;
+  border-left:1px solid #e5eff8;
+  padding:.3em 1em;
+  text-align:center;
+  }        
+table.gridone th {
+  font-weight:normal;
+  color: #678197;
+  text-align:left;
+  border-bottom: 1px solid #e5eff8;
+  border-left:1px solid #e5eff8;
+  padding:.3em 1em;
+  }              
+table.gridone thead th {
+  background:#f4f9fe;
+  text-align:center;
+  font:bold 0.9em "Century Gothic","Trebuchet MS",Arial,Helvetica,sans-serif;
+  color:#66a3d3;
+  }  
+
+#bottom_curve{float:left; width:843px; margin:0 6px} /* width */
+#bottom_curve_inner{float:left;width:830px;height:14px;background-color:#fff;border-bottom:solid 1px #d5d5d5;-moz-border-radius:0 0 8px 8px;-webkit-border-radius:0 0 8px 8px;border-radius:0 0 8px 8px;} /* width */
+
+#f{float:left; width:843px; padding:10px 0 20px 0;} /* width */
+#f a{color:#666; text-decoration:none;}
+#f a:hover{text-decoration:underline;}
+#fi{float:left; width:817px; padding:7px; margin:0 1px 0 6px; background-color:#aaa;-moz-border-radius:8px;-webkit-border-radius:0 0 8px 8px;border-radius:8px;} /* width */
+#fi ul{float:left; width:132px; border-right:#bbb solid 2px; padding:0 0 0 12px;}
+#fi li{float:left; width:132px; line-height:15px; list-style:none;}
+#fi li a{font-size:11px; line-height:15px; float:left; color:#eee;}
+#fc{float:left; width:825px; padding:6px 0 0 14px; background:url(http://static.piriform.com/pf/spr-icon6.png) no-repeat right -505px;} /* width */
+#fc .copyright{float:right; width:215px; padding:25px 40px 0 12px; font-size:11px; color:#666; line-height:15px; text-align:right;}
+
+#imageList{padding-top:20px}
+#imageList .galPic{clear:both;}
+#imageList .imgWrapper{float:left;padding:8px 14px 8px 0;}
+#imageList .textWrapper{float:left;width:70%;}
+#imageList .bigshot{width:761px;text-align:center} /* width */
+#imageList .floatLeft{float:left;padding:4px 14px 8px 0;}
+
+.loginform p,.loginform td{line-height:1.4em !important;padding:2px !important;}
+
+#xsltsearch_results .xsltsearch_result_title{padding:20px 0 0 0;}
+#xsltsearch_results .xsltsearch_result_title a{font-weight:bold; text-decoration:none;}
+#xsltsearch_results .xsltsearch_result_title a:hover{text-decoration:underline;}
+#xsltsearch_results .xsltsearch_result_description{padding:0;}
+#xsltsearch_results .xsltsearch_result_description strong{font-weight:normal; background-color:#DDE0D2;}
+#xsltsearch_results .xsltsearch_result_url{padding-top:3px;}
+#xsltsearch_results .xsltsearch_result_url a{color:#999; text-decoration:none;}
+#xsltsearch_results .xsltsearch_result_url a:hover{color:#82A91C; text-decoration:underline;}
+#xsltsearch span.input_outer{float:left; width:147px; border:solid 1px #999; box-shadow:inset 0 0 2px #ccc;-moz-box-shadow:inset 0 0 1px #ccc;-webkit-box-shadow:inset 0 0 2px #ccc; border-radius:2px;-moz-border-radius:2px;-webkit-border-radius:2px; height:23px; margin:0 0 0 2px;}
+#xsltsearch input.text{float:left; width:140px; padding:3px 4px 0 3px; border:none; background:none; height:20px}
+p#xsltsearch_navigation{padding:24px 0;}
+p#xsltsearch_navigation a.disabled{color:#bbb; text-decoration:none;}
+p#xsltsearch_stats{color:#bbb;}
+
+pre{font-family:consolas,Andale Mono,Courier New,monospace; font-size: 12px; width: 472px; border:1px solid #CCC; padding: 5px; margin-top: 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap !important;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+  }
+
+/* EDITOR */
+#tinymce, .mceContentBody{background-image: none;background-color: #FFF;}
+#holderBody{background: #fff;}
+#holder{border: 1px solid #eee; padding: 5px; margin: 5px; text-align: left;}
+
+/* LIKE IT etc. COUNTERS */
+/* this is for vertical bar only */
+/*.likesContainer { padding-top:20px;margin-left:-20px;width:80px;}
+.linkedCount, .twitCount, .googleCount {margin-bottom: 30px;}
+.fbCount {margin-bottom: 9px;}*/
+
+/* this is for horizontal */
+.likesContainer{margin-bottom:10px;}
+.linkedCount{margin-right: 26px;}
+.twitCount{margin-right: 16px;}
+
+/* TWEAKS */
+.inShareTweak a{font-size:1px !important;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* EDITOR PROPERTIES - PLEASE DON'T DELETE THIS LINE TO AVOID DUPLICATE PROPERTIES */
+h1 {
+
+}
+
+h2 {
+
+}
+
+h3 {
+
+}
+
+p {
+
+}
+
+pre {
+
+}
+

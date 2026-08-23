@@ -1,0 +1,391 @@
+a {text-decoration:none;}
+a, a:visited, a:active {outline-style:none;}
+a:hover {text-decoration:underline;}
+
+img {border:none !important;}
+.first {border: none !important;}
+.end {border:none !important;}
+.bold {font-weight: bold !important;}
+.highlight {color: red !important;}
+.left{float: left;}
+.right{float: right;}
+.clear { clear:both;}
+
+input{color: #5a5a5a;}
+input:focus{color: #000000;}
+
+
+/* ############################### WINTER 09 STYLES ############################### */
+.next_page_img{width:auto !important; height:auto !important;}
+.previous_page_img{width:auto !important; height:auto !important;}
+.soft_add_content_area span, .quantity{color:#000;}
+.soft_add_wrapper {z-index:999}
+
+/* ############################### PAGE WRAPPER ############################### */
+body{
+	background:url(../images/template/body_bg.gif) repeat-x 0 0;
+	font: normal 12px Arial, Helvetica, sans-serif;
+	line-height: 50px;
+	margin:0;
+	padding:0;
+	text-align:center;
+}
+#page_wrapper {
+	background:url(../images/template/page_wrapper_bg.gif) no-repeat 0 0;
+	width: 980px;
+	margin:0 auto;
+	padding:0;
+	text-align:center;
+}
+
+/* ############################### HEADER ############################### */
+#header{
+	background:transparent url("../images/template/header_bg.jpg") no-repeat 0 0;	
+	height:100px;
+	margin:0 auto;
+	padding:0;
+	position:relative;
+	text-align:left;
+	width:100%;
+}
+#header div#display_homepage_title{
+	height:59px;
+	left:0;
+	margin:0;
+	padding:0;
+	position:absolute;
+	bottom:0;
+	width:318px;
+}
+
+#header div#display_homepage_title a{
+	display:block;
+	height:100%;
+	left:0px;
+	margin:0;
+	padding:0;
+	position:absolute;
+	text-align:left;
+	text-indent:-9999px;
+	top:0;
+	width:100%;
+}
+#header div a#homepage_title{
+	background:none;
+	font:30px/50px Arial, Helvetica, sans-serif;	
+	text-indent:0;
+}
+
+#site_tools{	
+	color:#fff;
+	font:normal 12px Arial, Helvetica, sans-serif;	
+	height:30px;
+	margin:0;
+	padding:8px 0 0 0;
+	position:absolute;
+	right:0;
+	text-align:right;
+	top:0;	
+	width:100%;
+}
+#site_tools a{
+	background:url("../images/template/Menu1_divider.gif") no-repeat scroll 0 1px transparent;
+	display:inline-block;
+	color:#fff;
+	font:normal 12px/14px Arial, Helvetica, sans-serif;	
+	height:14px;
+	padding:0 10px 0 12px;
+	vertical-align:middle;
+}
+#site_tools a.first{background:none;}
+
+/* ############################### SEARCH BOX ############################### */
+#display_search_wrapper{
+	display:block;
+	margin:0;
+	padding:0;
+	position:absolute;
+	right:0;
+	top:54px;
+	width:268px;
+}
+#display_search{
+	margin:0;
+	padding:0;
+	text-align:right;
+}
+#display_search input{
+	background:url(../images/template/search_input_bg.gif) no-repeat 0 0;
+	border:none;
+	display:block;
+	float:left;
+	font:normal 12px Arial, Helvetica, sans-serif;	
+	height: 24px;
+	margin:1px 0 0 0;
+	padding:0px 5px;
+	*padding:5px 5px;
+	vertical-align:middle;
+	width:183px;
+}
+
+#display_search img{
+	cursor: pointer;
+	margin:0;
+	padding:0;
+	vertical-align:middle;
+}
+
+/* ############################### TOP NAVIGATION ############################### */
+#top_nav{
+	height:31px;
+	margin:0 auto;
+	padding:0;
+	text-align:right;
+	width:100%;
+}
+#top_nav #display_menu_1{
+	color:#fff !important;
+	font:normal 12px Arial, Helvetica, sans-serif !important;
+	float: right;
+	width:auto;
+	margin:0;
+	padding:8px 0;
+	text-align:center;
+}
+#top_nav a{
+	color:#fff;
+	padding:0 10px 0 15px;
+}
+/* ############################### TOP_NAV ROLLOVER COLORS ############################### */
+#top_nav .nav a img{display:none;}		
+
+#top_nav .colors_lines{background: url(../images/template/Menu1_divider.gif) no-repeat 0 center;}
+
+/* ############################### TOP_NAV ROLLOVER COLORS POPOUT ############################### */
+#top_nav table.milonictable td.nav a{
+	background:url(../images/template/Menu1_divider.gif) no-repeat 0 center !important;
+	color:#fff !important;
+	font:normal 12px Arial, Helvetica, sans-serif !important;
+	padding:0 10px 0 15px;
+}
+#top_nav table.milonictable td.nav_hover a{
+}	
+#top_nav table.milonictable td.subnav a{
+	background:#f7f7f7 !important;
+	border-bottom:1px solid #BFC5D0 !important;
+	color:#5c91bc !important;
+	padding:7px 10px !important;	 
+}
+#top_nav table.milonictable td.subnav_hover a{
+	background:#5c91bc !important;	
+	color:#fff !important;
+	text-decoration:none !important;
+}
+
+#top_nav table.milonictable td img{display:none !important;}		
+
+#top_nav table.milonictable #lnk0{background:none !important;}
+
+#top_nav #menu1, 
+#top_nav #menu2,
+#top_nav #menu3,
+#top_nav #menu4,
+#top_nav #menu5,
+#top_nav #menu6,
+#top_nav #menu7,
+#top_nav #menu8,
+#top_nav #menu9,
+#top_nav #menu10,
+#top_nav #menu11,
+#top_nav #menu12,
+#top_nav #menu13,
+#top_nav #menu14,
+#top_nav #menu15{
+	padding-top:8px !important;	
+}
+
+/* ############################### CONTENT ############################### */
+#content{
+	margin:0px auto;
+	padding:0px;
+	text-align:left;
+	width:981px;	
+}
+
+/* ############################### LEFT_NAV ############################### */
+#left_nav{
+	background:#fff url(../images/template/left_nav_bg.gif) no-repeat 0 0;
+	float:left;
+	margin:0 10px 0 0;
+	padding:0px;
+	text-align:left;	
+	width:161px;
+}
+#left_nav h3{
+	color:#075899;
+	font:bold 13px Arial, Helvetica, sans-serif;
+	margin:0px;
+	padding:20px 10px 20px 20px;
+	text-align:left;
+	text-transform:uppercase;
+	width:auto;	
+}
+
+/* ############################### LEFT_NAV LIST ITEMS ############################### */
+#left_nav ul {
+	color:#999;
+	font:normal 12px Arial, Helvetica, sans-serif;
+	list-style:none;	
+	margin:0px;
+	padding:0px;
+	width:100%;
+}
+#left_nav ul li.nav{
+	border-bottom:1px solid #bfc5d0;
+	margin:5px 12px 0px 12px;
+	padding:0 0 5px 0;
+}
+#left_nav ul li.nav a{
+	color:#000;
+	padding:0 10px 0 0;
+}
+#left_nav ul li.nav_hover a{
+	color:#075899;
+	text-decoration:none;
+}
+
+/* ############################### LEFT_NAV TREE EXPAND ############################### */
+#left_nav table {
+	color:#999;
+	font:normal 12px Arial, Helvetica, sans-serif;
+	margin:0px;
+	padding:0px;
+	width:100%;
+}
+#left_nav table td.nav a{
+	background: url(../images/template/left_nav_expand.gif) no-repeat right 11px;
+	border-bottom:1px solid #bfc5d0;	
+	color:#000;
+	display:block;
+	margin:0 11px;
+	padding:5px 16px 5px 8px;
+}
+#left_nav table td.nav_hover a{
+	color:#075899;
+	text-decoration:none;
+}
+#left_nav table td.subnav a{
+	background:none;
+	border-bottom:none;	
+	color:#075899;
+	display:block;
+	margin:0 20px;
+	padding:5px 8px;
+}
+#left_nav table td.nav img{display:none;}
+
+/* ############################### LEFT_NAV ROLLOVER COLORS POPOUT ############################### */
+/* ############################### MUST SET WIDTH IN NAVIGATION MENU INTERFACE - 161px ########### */
+#left_nav table.milonictable{
+	color:#999;
+	font:normal 12px Arial, Helvetica, sans-serif;
+	margin:0px;
+	padding:0px;
+	width:auto;
+}
+#left_nav table.milonictable td.nav a{
+	background: url(../images/template/left_nav_expand.gif) no-repeat right 11px !important;
+	border-bottom:1px solid #bfc5d0 !important;	
+	color:#000;
+	font:normal 12px Arial, Helvetica, sans-serif !important;
+	margin:0 11px;
+	padding:5px 16px 5px 8px;
+	width:114px;
+}
+#left_nav table.milonictable td.nav_hover a{
+	color:#075899;
+	text-decoration:none;
+}
+#left_nav table.milonictable td.subnav a{
+	background:#f7f7f7 !important;
+	border-bottom:none;	
+	color:#075899;
+	display:block;
+	font:normal 11px Arial, Helvetica, sans-serif !important;
+	margin:0;
+	padding:5px 8px;
+}
+#left_nav table.milonictable td.subnav_hover a{
+	background:#075899 !important;
+	color:#fff;
+}
+#left_nav table.milonictable td img{display:none !important;}
+
+/* ############################### PROMOTIONS ############################### */
+#display_promotions_999{
+	margin:0px;
+	padding:10px 0px;
+	text-align:center;
+	vertical-align:middle;
+	width:100%;
+}
+
+/* ############################### CONTENT AREA ############################### */
+#content_area{
+	background: #fff url(../images/template/content_area_bg.gif) no-repeat 0 0;
+	float:right;
+	margin:0px;
+	padding:10px;
+	text-align:left;
+	width:789px;
+}
+
+#content #content_area table{text-align:left;}
+
+/* ############################### FOOTER ############################### */
+#footer{
+	background:#fff url(../images/template/footer_bg.gif) no-repeat 0 0;
+	margin:0px auto;
+	padding:0px;
+	text-align:center;
+	width:100%;
+}
+#footer_top{
+	margin:0px;
+	padding:0px;
+	width:auto;
+}
+#footer_top ul{
+	list-style:none;
+	padding:16px 0px;
+	text-align:center;
+	width:auto;
+}
+#footer_top ul li{
+	display:inline;
+	text-align:center;
+}
+#footer_top ul li a{
+	border-right:1px solid #000;
+	color:#4c4d4e;
+	display:inline-block;
+	font:normal 11px/12px Arial, Helvetica, sans-serif;
+	height:11px;
+	padding:0px 10px 0px 10px;
+	text-transform:uppercase;
+}
+#footer_bottom{
+	color:#999;
+	font-size:11px;
+	margin:0px auto;
+	padding:10px 0px;
+	width:800px;
+}
+#footer_bottom p{
+	line-height: 16px;
+	margin:0;
+	padding:0;
+}
+#footer_bottom a{
+	color:#999;
+}

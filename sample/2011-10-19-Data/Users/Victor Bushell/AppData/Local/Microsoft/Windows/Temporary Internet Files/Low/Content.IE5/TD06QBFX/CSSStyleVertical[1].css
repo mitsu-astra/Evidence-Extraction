@@ -1,0 +1,186 @@
+ /*
+CSS Style for APNSoft Menu
+Version Vista.Vertical 1.1
+Created: 04/30/2007
+Updated: 04/30/2007
+Copyright 2003-2007 APNSoft. All rights reserved.
+http://www.apnsoft.com
+
+Free for commercial and non-commercial use.
+You can distribute and modify it freely.
+*/
+
+
+/*Main Menu Parent Table*/
+.ParentMainTab{
+     background-color:Transparent;
+     border:0px;
+}
+
+/*Main Menu Parent Table Td*/ 
+.ParentMainTd{
+     padding:0px;
+}
+
+/*Main Menu Table*/
+.MainTab{
+     color:Black;
+     cursor:pointer;
+}
+
+/*Main Menu Item Tr UnHovered*/
+.MainTrd{
+}
+
+/*Main Menu Item Tr Hovered*/
+.MainTre{
+     background-color:Transparent;
+}
+
+/*Main Menu Item Td*/
+.MainTd{
+     font-family:Verdana;
+     font-size:12px;
+     padding:0px;
+     white-space:nowrap;
+}
+
+/*Classes for the bordered item (ItemOverCustomization="True")*/
+.MainTd_1
+{
+     font-family:Tahoma,Verdana;
+     font-size:11px;
+     padding:3px 3px 3px 2px;
+     border-left:solid 1px #8DD8FB;
+     border-top:solid 1px #8DD8FB;
+     border-bottom:solid 1px #8DD8FB;
+}
+.MainTd_2
+{
+     font-family:Tahoma,Verdana;
+     font-size:11px;
+     padding:3px 3px 3px 3px;
+     border-top:solid 1px #8DD8FB;
+     border-bottom:solid 1px #8DD8FB;
+     white-space:nowrap;
+}
+.MainTd_3
+{
+     font-family:Tahoma,Verdana;
+     font-size:11px;
+     padding:3px 2px 3px 3px;
+     border-top:solid 1px #8DD8FB;
+     border-right:solid 1px #8DD8FB;
+     border-bottom:solid 1px #8DD8FB;
+}
+
+
+
+
+
+/*Parent SubMenu Table*/
+.ParentSubTab{
+     background-color:#454547;
+     border:solid 1px #303030;
+}
+
+/*Parent SubMenu Td*/
+.ParentSubTd{
+     padding:2px;
+}
+
+/*SubMenu Table*/
+.SubTab{
+     color:Black;
+     cursor:pointer;
+}
+
+/*SubMenu Tr UnOvered*/
+.SubTrd{
+}
+
+/*SubMenu Tr Overed*/
+.SubTre{
+     background-repeat:repeat-x;
+     background-color:#030303;
+     color:#030303;
+}
+
+/*SubMenu Td*/
+.SubTd{
+     font-family:Tahoma,Verdana;
+     font-size:12px;
+     padding:4px 3px 4px 3px;
+     white-space:nowrap;
+     text-align: left;
+     color: #FDFDFD;
+}
+
+/*Classes for the bordered item (ItemOverCustomization="True")*/
+.SubTd_1
+{
+     font-family:Tahoma,Verdana;
+     font-size:11px;
+     padding:3px 3px 3px 2px;
+     border-left:solid 1px #8DD8FB;
+     border-top:solid 1px #8DD8FB;
+     border-bottom:solid 1px #8DD8FB;
+}
+.SubTd_2
+{
+     font-family:Tahoma,Verdana;
+     font-size:11px;
+     padding:3px 3px 3px 3px;
+     border-top:solid 1px #8DD8FB;
+     border-bottom:solid 1px #8DD8FB;
+     white-space:nowrap;
+}
+.SubTd_3
+{
+     font-family:Tahoma,Verdana;
+     font-size:11px;
+     padding:3px 2px 3px 3px;
+     border-top:solid 1px #8DD8FB;
+     border-right:solid 1px #8DD8FB;
+     border-bottom:solid 1px #8DD8FB;
+}
+
+
+
+
+
+
+/*Main Menu And SubMenu Separator*/
+.Spr{
+     border-left: solid 1px #E0E0E0;
+     border-top: solid 1px #E0E0E0;
+     background-color:#FFFFFF;
+     height:1px;
+     padding:0px;
+     width:1px;
+}
+
+
+/*Tooltip DIV*/
+.Ttip{
+     font-family:Tahoma,Arial;
+     font-size:11px;
+     background-color:#FFFFE1;
+     border:solid 1px black;
+     padding:1px;
+     padding-left:3px;
+}
+
+
+/*Scroll Bar*/
+.ScrBar{
+     scrollbar-base-color: #F1F1F1;
+     scrollbar-arrow-color: #878787;
+     scrollbar-3dlight-color: #DBDBDB;
+     scrollbar-darkshadow-color: #B6B6B6;
+     scrollbar-face-color: #F1F1F1;
+     scrollbar-highlight-color: #F1F1F1;
+     scrollbar-shadow-color: #F1F1F1;
+     scrollbar-track-color: #F1F1F1;
+}
+ 

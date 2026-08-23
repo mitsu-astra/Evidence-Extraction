@@ -1,0 +1,28 @@
+/*1317111775,176820664*/
+
+.fbContextualHelp .columnHeader{font-size: 11px}
+.fbContextualHelp .messageContainer{background-color:#eceff5;border-color:#9daccb;font-size: 13px;height:130px;padding-top:8px}
+.blankMediaRow .blankMediaPortrait{line-height:14px;padding:0;text-align:center;width:75px}
+.blankMediaRow .blankMediaIcon{text-align:left}
+.blankMediaRow .blankMediaLoadingIndicator{position:relative;top:-90px}
+.fbProfileSilhouetteIcon{width:50px;height:50px;display:inline-block;background-color:#eceff5;border:1px solid #c5cde1}
+.fbProfileSilhouetteIcon:active{background-color:#d8deeb;border:1px solid #9daccb}
+.fbProfileSilhouetteIcon:hover{border:1px solid #9daccb}
+.fbProfileSilhouetteIcon .iconSpan{display:inline-block;width:50px;height:50px;border-top:1px solid #f2f4f8;border-bottom:1px solid #f6f7f9}
+.fbProfileSilhouetteIcon .iconSpan:active{border-top:1px solid #cdd5e6;border-bottom:1px solid #f7f9fb}
+.fbProfileSilhouetteIcon .iconImage{position:relative;left:1px;top:1px}
+.fbProfilePhotobarReset
+.fbProfilePhotoThumb i{background-color:#eceff6;background-position:center}
+.fbProfileInlineBlock{display:inline-block}
+.mediumFbProfileBlankIcon{width:50px;height:50px}
+.largeFbProfileBlankIcon{width:74px;height:74px}
+.fbProfileBlankStateIcon{background-color:#eceff5;border:1px solid #c5cde1}
+.fbProfileBlankStateIcon:hover{border:1px solid #9daccb}
+.fbProfileBlankStateIcon:active{background-color:#d8deeb;border:1px solid #9daccb}
+.fbProfileBlankStateIcon .iconSpan{border-top:1px solid #f2f4f8;border-bottom:1px solid #f6f7f9;text-align:center}
+.fbProfileBlankStateIcon .iconSpan:active{border-top:1px solid #cdd5e6;border-bottom:1px solid #f7f9fb}
+.fbProfileBlankStateIcon .iconImage{position:relative}
+.mediumFbProfileBlankIcon .iconImage{top:9px}
+.largeFbProfileBlankIcon .iconImage{top:21px}
+
+#bootloader_l8Gjj { height: 42px; }

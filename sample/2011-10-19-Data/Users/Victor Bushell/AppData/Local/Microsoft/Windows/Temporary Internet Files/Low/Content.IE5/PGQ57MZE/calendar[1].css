@@ -1,0 +1,23 @@
+#iframe {position:absolute;visibility:hidden;z-index:1000;display:none;}
+#calendar {position:absolute;visibility:hidden;background-color: #fff;border: 1px solid #333;width:165px; z-index: 1100;display:none;}
+#calendar table, #calendar p {font: 11px verdana, arial, helvetica, sans-serif; }
+#calendar img {border:0;}
+#calendar p {text-align:right;margin:2px;}
+#calendar p select {float:left;margin:4px 0 0 2px;font-size:12px;width:88px;}
+#calendar p a img {margin: 3px 8px 3px 6px;float:right;}
+#calendar p span#Left img {float:left;margin-top:5px;}
+#calendar p.Last {border-top:1px solid #ccc;margin:-2px 0 5px 7px;padding:5px 0;width:145px;}
+#calendar p.Last img {margin:0 0 0 2px ;padding:0;}
+#calendar a {color:#10218b;text-decoration:underline;display:block;border:1px solid #fff;}
+#calendar #calTable {border-collapse:separate;border-spacing:0;margin:5px 5px 5px 0;clear:left;}
+#calendar #calTable tbody, #calendar #calTable thead {margin:0; padding:0;}
+#calendar #calTable td,#calendar #calTable th { padding:2px;text-align:center;color:#ccc;font-size:1em;}
+#calendar #calTable td.Unavailable {padding:2px 4px;}
+#calendar #calTable th {font-weight:normal;color:#fff;background-color:#4a749d;border:0;padding-top:1px;border-bottom:3px solid #fff;}
+#calendar #calTable td.weekendLeft a,#calendar #calTable td.weekendRight a,#calendar #calTable td.weekendLeft a.Unavailable:hover, #calendar #calTable td.weekendRight a.Unavailable:hover {border:1px solid #cfdee7;color:#4a749d}
+#calendar #calTable td.weekendLeft, td.weekendLeftUnavailable {background-color: #cfdee7;border-left: 1px solid #cccccc;}
+#calendar #calTable td.weekendRight, td.weekendRightUnavailable{background-color: #cfdee7;border-right: 1px solid #cccccc;}
+#calendar #calTable td.weekendLeftUnavailable, #calendar #calTable td.weekendRightUnavailable {padding:2px 3px;}
+#calendar #calTable td a:hover {border:1px solid #4a749d}
+#calendar a.Unavailable, #calendar #calTable td.weekendLeft a.Unavailable, #calendar #calTable td.weekendRight a.Unavailable  {color:#ccc;text-decoration:none;}
+#calendar #calTable td a.Unavailable:hover {border:1px solid #fff;}

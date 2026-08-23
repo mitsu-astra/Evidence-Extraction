@@ -1,0 +1,395 @@
+/* CSS Document */
+
+body {
+	text-align:center;
+	margin:0;
+	padding:0;
+	color:#000;
+	font-size:12px;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	background:#fff;}
+	
+body img {border:none !important;}
+
+.clear {clear:both;}
+
+/*ul, ol, dl { position: relative;  }*/
+#body a {
+	text-decoration:none;
+	outline:none;
+	color:#000;}
+	
+#body li.last{
+	margin:0;
+	padding:0;
+	border:none;}
+	
+#body a:hover {text-decoration:underline;}
+#body #buttons {color:#000;}
+#body #buttons a {color:#000;}
+
+/* ############################### HEADER ############################### */
+#header{
+	width:782px;
+	height:148px;
+	padding:0;
+	margin:0px auto;	
+	position:relative;
+	text-align:left;
+	background:url(../images/template/header_bg.jpg) no-repeat left top;
+}
+	
+#header div#display_homepage_title {
+	margin:10px 0 0 30px;
+	padding:0;
+	width:150px;
+	height:90px;
+	text-align:left;
+	font-size:1em;
+	display:block;
+	float:left;}
+
+#header div#display_homepage_title a {
+	width:100%;
+	height:100%;
+	text-align:left;
+	text-indent:-99999px;
+	background:url(../images/template/logo.gif) no-repeat left top;
+	display:block;}
+
+#header div#display_homepage_title a#homepage_title {text-indent:0;}
+
+/* ############################### SITE TOOLS */
+#header ul#sitetools {
+	margin:13px 15px 0 0;
+	padding:0;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:10px;
+	color:#fff;
+	list-style:none;
+	float:right;}
+	
+#header ul#sitetools li {
+	margin:0 0 4px; padding:0;
+	width:140px;
+	height:14px;
+	text-align:left;
+	text-indent:-99999px;
+	display:block;}
+	
+#header ul#sitetools li a {width:100%; height:100%; display:block;}
+	
+#header li#home {}
+#header li#cart {}
+#header li#login {}
+#header li#help {}
+
+/* CART SUMMARY */
+#header ul#sitetools li#cartsummary {width:140px; text-indent:0 !important; text-align:right;}
+
+#display_cart_summary,
+.cartsummary_full,
+.cartsummary_empty {display:inline;}
+
+/* ############################### TOP NAVIGATION */
+#header #display_menu_1{
+	margin:0px;
+	padding:0px;
+	height:15px;
+	overflow:hidden;
+	position:absolute;
+	top:118px;
+	left:0px;
+}
+#header #display_menu_1 ul{
+	margin:0 20px; padding:0;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	color:#2D2A2A;
+	font-size:12px;
+	font-weight:bold;
+	text-align:left;
+	display:inline;
+}
+#header #display_menu_1 ul li{
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	color:#2D2A2A;
+	font-size:12px;
+	font-weight:bold;
+	list-style:none;
+	display:inline;	
+}
+#header #display_menu_1 ul li a{
+	color:#2D2A2A;
+	font-size:12px;
+	font-weight:bold;
+	text-decoration:none;
+	margin-left:10px;
+	margin-right:10px;
+	background:url(../images/Template/nav_top_bullet.gif) no-repeat 0 3px;
+	padding-left:23px;
+}
+	
+/* ############################### CONTENT ############################### */
+#content{
+	padding:0;
+	margin:0;
+	text-align:left;
+	margin:0px auto;
+	width:770px;
+}
+#content > *{text-align:left;}
+
+/* ############################### LEFT NAVIGATION */
+#left_nav{
+	margin:0;
+	height:100%;
+	width:182px;
+	padding-left:4px;
+}
+#left_nav div.nav_section{
+	margin:0px;
+	padding:0px;
+	width:171px;
+	margin-bottom:1em;
+}
+
+#left_nav div#second_nav {margin:0;}
+
+/* TITLES */
+#left_nav h3{
+	margin:0;
+	padding:0;
+	width:169px;
+	height:23px;
+	color:#fff;
+	font-size:12px;
+	font-family:Verdana, Arial, Helvetica, sans-serif;	
+	text-indent:-99999px;}
+
+#left_nav h3#Menu2_Title{background:url(../images/Template/first_nav_title.gif) no-repeat left top;}
+#left_nav h3#Menu3_Title{background:url(../images/Template/second_nav_title.gif) no-repeat left top;}
+#left_nav h3#Menu4_Title{background:url(../images/Template/first_nav_title.gif) no-repeat left top;}
+
+#left_nav ul{
+	list-style:none;
+	margin:0 auto;
+	padding:0 6px;	
+}
+
+#left_nav ul li{
+	margin:0;
+	padding-bottom:.4em;
+	margin-bottom:.5em;
+	margin-top:.5em;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-weight:bold;
+	border-bottom:1px solid #cecece;
+}
+
+#left_nav ul li a{
+	padding-bottom:.1em;
+	color:#000;
+	padding-left:19px;
+	background:url(../images/Template/left_nav_bullet.gif) no-repeat left center;
+	margin:3px;
+}
+#left_nav ul li.nav a{
+	padding-bottom:.1em;
+	color:#000;
+	font-weight:normal;
+}
+
+#left_nav #search_box.nav_section{
+	margin:0px;
+	padding:0px;
+	width:171px;
+	height:146px;
+	border:1px solid #605E5E;
+	position:relative;
+}
+
+/* SEARCH */
+#display_search_wrapper {margin:0; padding:0;}
+#display_search_title {}
+
+#display_search {margin:0 0 8px;}
+
+#display_search input {
+	margin:0 4px 0 0;
+	padding:2px;
+	width:135px;
+	height:14px;
+	font-size:10px;
+	border:1px solid #D4D0C8;}
+
+#display_search img {margin:0; padding:0;}
+
+/* SHOP BY */
+#DropDown_ShopBy_Manufacturer select,
+#DropDown_ShopBy_Category select,
+#DropDown_ShopBy_Price select {
+	margin:3px 0 3px 10px;
+	padding:0;
+	width:150px;
+	font-size:11px;}
+	
+#DropDown_ShopBy_Manufacturer select {
+	margin:3px 0 10px 10px;}
+	
+/* NAV MENU PROMOTIONS */
+#Display_Promotions_999{
+	padding:0px;
+	text-align:center;
+	width:140px;
+	margin-top:2em;
+	padding-left:1.2em;
+	padding-right:1.2em;
+}
+
+span.ir{
+	display:none;
+}
+
+/* ############################### CONTENT AREA */
+#content #content_area{
+	margin:0px;
+	padding:0px;
+	text-align:left;
+	width:600px;
+}
+#content #content_area table{
+	text-align:left;
+}
+
+/* ############################### FOOTER ############################### */
+#footer{
+	margin:0px auto;
+	padding:0;
+	text-align:center;
+	width:782px;
+	height:119px;
+	position:relative;
+	font-size:.8em;
+	color:#000;
+	margin-bottom:.2em;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	background:url(../images/Template/footer_background.gif) no-repeat left top;
+}
+
+/* ############################### FOOTER LEFT */
+#footer ul#top{
+	list-style:none;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-top:20px;
+	padding-left:6px;
+}
+
+#footer ul#top li{
+	text-align:left;
+	font-size:11px;
+	font-weight:bold;
+	color:#fff;
+	list-style:none;
+	padding-bottom:5px;
+}
+
+#footer ul#top li a{
+	color:#fff;
+	font-weight:bold;
+	padding-left:13px;
+	padding-right:13px;
+}
+
+/* ############################### FOOTER RIGHT */
+#footer #bottom{
+	margin:0px;
+	padding:0px;
+	text-align:right;
+	display:inline;
+	position:absolute;
+	top:42px;
+	right:28px;
+}
+#bottom ul{
+	margin:0px;
+	padding:0px;
+	text-align:right;
+	display:inline;
+}
+#bottom ul li{
+	text-decoration:none;
+	font-size:10px;
+	font-weight:normal;
+	list-style:none;
+}
+#bottom ul li a{
+	text-decoration:none;
+	color:#fff;
+	list-style:none;
+}
+#bottom ul li a:hover{
+	text-decoration:underline;
+	list-style:none;
+}
+#bottom p{
+	margin:0;
+	padding:0;
+	color:#fff;
+	font-weight:normal;
+	text-align:right;
+	font-size:10px;
+}
+#bottom p a{
+	margin:0;
+	padding:0;
+	color:#fff;
+	font-weight:normal;
+	text-align:right;
+	font-size:10px;
+	text-decoration:none;
+	list-style:none;
+}
+#bottom p a:hover{
+	margin:0;
+	padding:0;
+	color:#fff;
+	text-decoration:underline;
+}	
+
+/*soft add to cart - add to template.css*/
+.description{
+color:#000 !important;
+}
+
+.price{
+color:#000 !important;
+}
+
+.quantity{
+color:#000 !important;
+}
+
+.product_name{<
+color:#000 !important;
+}
+
+/* fixes for one-page-checkout at bottom of the page */
+
+/* corrects hard-coded black text Code, Name, Price, */ 
+/* Qty and Total as well as Need to make changes to  */
+/* this order beneath My Shopping Cart               */
+
+#span_Shopping_Cart_UnEditable td {color: #000000! important;}
+
+/* Changes hard-coded blue links that are hard to    */
+/* read on a black background:                       */
+/*    Edit items in cart                             */
+/*    Apply a coupon                                 */
+/*    Apply a Gift Certificate                       */
+/*    Sign Out                                       */
+
+#font_checkout_cart a {color: #000000! important;}
+
+/* Optional: add underline on mouseover for the above links */

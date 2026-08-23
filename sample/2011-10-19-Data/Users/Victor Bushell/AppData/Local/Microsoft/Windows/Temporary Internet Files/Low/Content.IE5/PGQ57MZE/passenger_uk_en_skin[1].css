@@ -1,0 +1,36 @@
+@charset "utf-8";
+
+ul#sfMainNav li { /* mainnav "off" state background */
+	background-image:	url(/cs/sf_resources/images/skins/passenger/uk/en/mainNavEnglish.png);
+}
+
+ul#sfMainNav li.mainNav1 {width:78px;  background-position:-15px  0px;}
+ul#sfMainNav li.mainNav2 {width:87px;  background-position:-93px  0px;}
+ul#sfMainNav li.mainNav3 {width:156px; background-position:-180px 0px;}
+ul#sfMainNav li.mainNav4 {width:106px; background-position:-336px 0px;}
+ul#sfMainNav li.mainNav5 {width:133px; background-position:-442px 0px;}
+ul#sfMainNav li.mainNav6 {width:115px; background-position:-575px 0px;}
+
+ul#sfMainNav li.mainNav1:hover {background-position:-15px  -47px;}
+ul#sfMainNav li.mainNav2:hover {background-position:-93px  -47px;}
+ul#sfMainNav li.mainNav3:hover {background-position:-180px -47px;}
+ul#sfMainNav li.mainNav4:hover {background-position:-336px -47px;}
+ul#sfMainNav li.mainNav5:hover {background-position:-442px -47px;}
+ul#sfMainNav li.mainNav6:hover {background-position:-575px -47px;}
+
+ul#sfMainNav li.mainNav1.current,
+ul#sfMainNav li.mainNav1.sf-breadcrumb {background-position:-15px  -94px}
+ul#sfMainNav li.mainNav2.current,
+ul#sfMainNav li.mainNav2.sf-breadcrumb {background-position:-93px  -94px}
+ul#sfMainNav li.mainNav3.current,
+ul#sfMainNav li.mainNav3.sf-breadcrumb {background-position:-180px -94px}
+ul#sfMainNav li.mainNav4.current,
+ul#sfMainNav li.mainNav4.sf-breadcrumb {background-position:-336px -94px}
+ul#sfMainNav li.mainNav5.current,
+ul#sfMainNav li.mainNav5.sf-breadcrumb {background-position:-442px -94px}
+ul#sfMainNav li.mainNav6.current,
+ul#sfMainNav li.mainNav6.sf-breadcrumb {background-position:-575px -94px}
+
+.btnBookNow a {
+	background:url(/cs/sf_resources/images/en/btnBookNow.gif) 0 0 no-repeat;
+}

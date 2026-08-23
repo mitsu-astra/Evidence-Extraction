@@ -1,0 +1,131 @@
+.clearfix:after
+{
+	content: ".";
+	display: block;
+	height: 0.1px;
+	clear: both;
+	font-size: 0;
+	visibility: hidden;
+}
+.clearfix
+{
+	display: inline-table;
+}
+html>body .clearfix
+{
+	display: block;
+}
+/* \*/
+* html .clearfix
+{
+	height: 1%;
+}
+.clearfix
+{
+	display: block;
+}
+/* */
+
+/* Tabsets */
+ul.tabset
+{
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+}
+	ul.tabset li
+	{
+		float:left;
+	}
+	ul.tabset li a
+	{
+		display:block;
+	}
+
+/***********
+ * Globals *
+ ***********/
+.g-icon
+{
+	padding-left: 20px;
+	background-repeat: no-repeat;
+	background-position: left center;
+	line-height: 16px;
+}
+.g-icon-pafoa
+{
+	background-image: url(../../../../../shared/pafoa_icon.gif);
+}
+.g-icon-delicious
+{
+	background-image: url(../../../../../../_soapbox/images/icons/sites/delicious.gif);
+}
+.g-icon-digg
+{
+	background-image: url(../../../../../../_soapbox/images/icons/sites/digg.gif);
+}
+
+.g-icon-accept
+{
+	background-image: url(../images/icons/silk/gif/white/accept.gif);
+}
+.g-icon-book-link
+{
+	background-image: url(../images/icons/silk/gif/white/book_link.gif);
+}
+.g-icon-building
+{
+	background-image: url(../images/icons/silk/gif/white/building.gif);
+}
+.g-icon-cancel
+{
+	background-image: url(../images/icons/silk/gif/white/cancel.gif);
+}
+.g-icon-cross
+{
+	background-image: url(../images/icons/silk/gif/white/cross.gif);
+}
+.g-icon-comments
+{
+	background-image: url(../images/icons/silk/gif/white/comments.gif);
+}
+.g-icon-delete
+{
+	background-image: url(../images/icons/silk/gif/white/delete.gif);
+}
+.g-icon-email-link
+{
+	background-image: url(../images/icons/silk/gif/white/email_link.gif);
+}
+.g-icon-help
+{
+	background-image: url(../images/icons/silk/gif/white/help.gif);
+}
+.g-icon-map
+{
+	background-image: url(../images/icons/silk/gif/white/map.gif);
+}
+.g-icon-pencil
+{
+	background-image: url(../images/icons/silk/gif/white/pencil.gif);
+}
+.g-icon-printer
+{
+	background-image: url(../images/icons/silk/gif/white/printer.gif);
+}
+.g-icon-tick
+{
+	background-image: url(../images/icons/silk/gif/white/tick.gif);
+}
+.g-icon-user
+{
+	background-image: url(../images/icons/silk/gif/white/user.gif);
+}
+.g-icon-user-comment
+{
+	background-image: url(../images/icons/silk/gif/white/user_comment.gif);
+}
+.g-icon-world
+{
+	background-image: url(../images/icons/silk/gif/white/world.gif);
+}

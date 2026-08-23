@@ -1,0 +1,118 @@
+/*1318226761,176833974*/
+
+#pagelet_search_ads{margin-top:44px}
+.pageletSearchResultsMore .uiListItem:first-child{border-width:1px 0 0 0}
+.bing_narrow_right .hasRightCol div#contentArea{width:532px}
+.bing_narrow_right #rightCol{width:205px}
+.tfbcaptcha_whats_this_popup{padding:5px}
+.tfbcaptcha_whats_this{margin-left:15px;display:inline}
+.tfbcaptcha_inline_throbber{height:11px;display:inline-block}
+.contact_importer_widget .ci_login,
+.contact_importer_widget .ci_password{width:226px}
+.contact_importer_widget .ci_login{/* @noflip */
+direction:ltr}
+.megaphone_content .contact_importer_widget table{width:auto}
+.ego_contact_importer .contact_importer_widget .ci_submit_container
+.ci_submit_button{float:none}
+.ego_contact_importer .contact_importer_widget .ci_submit_container
+.ci_ego_link_button input{font-weight:bold}
+.contact_importer_widget.ci_webmail .lhs_logo_class{float:left;margin:0 10px 0 0}
+.contact_importer_widget.ci_webmail .unsupported_email{width:275px}
+.contact_importer_widget.ci_webmail .unsupported .unsupported_email{display:block}
+.contact_importer_widget.ci_webmail .unsupported .disclaimer,.contact_importer_widget.ci_webmail .unsupported_email,.contact_importer_widget.ci_webmail .unsupported .ci_submit_container,.contact_importer_widget.ci_webmail .api .disclaimer,.contact_importer_widget.ci_webmail .yahoo_api .uiButton{display:none}
+.contact_importer_widget.ci_webmail .yahoo_submit{display:none}
+.contact_importer_widget.ci_webmail .yahoo_api .yahoo_submit{display:inline-block;border:1px solid #e8a918;padding:8px 4px 8px 5px;background:#f4dd51;background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yd/r/lNKB5gXYOpL.png)
+no-repeat 5px center,
+-moz-linear-gradient(#FDFBE5, #F4DD51);background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yd/r/lNKB5gXYOpL.png)
+no-repeat 5px center,
+-webkit-gradient(linear, 0 top, 0 bottom, from(#FDFBE5), to(#F4DD51));border-radius:6px}
+.contact_importer_widget.ci_webmail .yahoo_api .yahoo_submit input{border:0;background:none;margin:0;display:inline-block;font-size: 13px;cursor:pointer}
+.contact_importer_widget.ci_webmail .waiting .ci_login{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yb/r/GsNJNwuI-UM.gif) 210px center no-repeat;background-color:#fff}
+.ego_contact_importer .contact_importer_widget.ci_webmail .valid .ci_login,.ego_contact_importer .contact_importer_widget.ci_webmail .api .ci_login{padding-right:26px;width:203px;background:url(http://static.ak.fbcdn.net/rsrc.php/v1/y9/r/Ar6K0o_04bw.gif) 210px center no-repeat;background-color:#fff}
+.ego_contact_importer .contact_importer_widget.ci_webmail .unsupported .ci_login{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yA/r/NS2OPUfKoJa.gif) 210px center no-repeat;background-color:#fff}
+.uiInlineTokenizer{cursor:text;padding-left:2px;border:1px solid #bdc7d8}
+.uiInlineTokenizer .DOMControl_placeholder{margin-left:-2px}
+.uiInlineTokenizer .uiToken{top:2px}
+.uiInlineTokenizer .uiTypeahead{border:0;float:left}
+.uiInlineTokenizer .uiTypeahead .wrap{border:0}
+.uiInlineTokenizer .uiTypeaheadView{width:200px}
+.uiInlineTokenizer .textInput[disabled]{background:#fff}
+.stream-search-pages .Search_Name{font-weight:bold}
+.profile .stream-search-pages .highlight{background:none;border:none;margin:0;padding:0}
+.stream-search-pages .uiStreamMessage{font-size: 11px}
+.fbxPhoto .fbPhotoImageStage{width:100%;user-select:none}
+.fbxPhoto .fbPhotoImageStage .stageContainer,.fbxPhoto .fbPhotoImageStage .buttonsContainer{width:100%}
+.fbxPhoto .fbPhotoImageStage .fbPhotoPageError{text-align:left}
+.fbxPhoto .fbPhotoImageStage .fbPhotosPhotoButtons{bottom:30px}
+.fbxPhoto .fbPhotoImageStage .stageContainer{background-color:#f6f6f6;height:453px}
+.imageLoading .fbPhotoImageStage .stageContainer{background:#f6f6f6 url(http://static.ak.fbcdn.net/rsrc.php/v1/y9/r/jKEcVPZFk-2.gif) no-repeat center center}
+.fbxPhoto .fbPhotoImageStage .stageWrapper{display:inline-block;position:relative}
+.fbxPhoto .fbPhotoImage img{display:inline-block;height:auto;image-rendering:optimizeQuality;-ms-interpolation-mode:bicubic;vertical-align:middle;width:auto}
+.taggingMode .fbPhotoImage{cursor:crosshair}
+.fbxPhoto .fbPhotoImageStage .stageActions{cursor:pointer;height:0;left:0;position:absolute;top:0;width:0}
+.fbxPhoto .fbPhotoImageStage .stageButtons{position:relative;text-align:center;width:100%}
+.dataLoading .fbPhotoPageInfo .fbPhotoUfiCol *,.dataLoading .fbPhotoPageInfo .fbPhotoDataCol *{display:none}
+.fbPhotoTagger{border:1px solid #000;cursor:crosshair;display:none;left:0;position:absolute;text-align:left;top:0;z-index:103}
+.taggingMode .fbPhotoTagger{display:block}
+.fbPhotoTagger .faceBox{border:4px solid #ccc;border-color:rgba(255, 255, 255, .8);height:90px;position:relative;width:90px}
+.fbPhotoTagger .typeaheadWrapper{cursor:default;left:50%;position:absolute;top:100%}
+.fbPhotoTagger .typeaheadContainer{left:-50%;position:relative;top:4px}
+.fbPhotoTagger .arrow{background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/y4/r/yxQ5Yv5chnQ.png);background-repeat:no-repeat;background-position:0 -350px;height:4px}
+.fbPhotoTagger .typeaheadLabel{color:#fff}
+.fbPhotoTagger .typeaheadBackdrop,.fbPhotoTagger .uiTypeaheadView{background:#000;padding:4px}
+.fbPhotoTagger .uiTypeaheadView{left:-4px;padding-top:0}
+.fbPhotoTagger .photoTagTypeahead,.fbPhotoTagger .photoTagTypeahead .wrap,.fbPhotoTagger .uiTypeaheadView .compact{border-color:#333}
+.fbPhotoTagger .uiTypeaheadView .compact{border-bottom-width:1px;margin-top:4px}
+.fbPhotoTagger .uiTypeaheadView .compact .hintText{cursor:default;height:14px;min-height:0;padding-left:6px}
+.fbPhotoTagger .photoTagTokenizer{width:212px}
+.fbPhotoTagger .tokenarea{display:none}
+.fbxPhoto .fbPhotoTagger .arrow{background-image:none;height:7px;position:absolute;top:-5px;width:100%;z-index:1}
+.fbxPhoto .fbPhotoTagger .arrow .nub{background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/ys/r/Qh8uUy4sGDl.png);background-repeat:no-repeat;background-position:-65px -126px;left:50%;margin-left:-6px;position:absolute;height:7px;top:0;width:11px}
+.fbxPhoto .fbPhotoTagger .typeaheadLabel{display:none}
+.fbxPhoto .fbPhotoTagger .typeaheadBackdrop,.fbxPhoto .fbPhotoTagger .uiTypeaheadView{background:#fff;border:#333 solid 1px}
+.fbxPhoto .fbPhotoTagger .typeaheadBackdrop{margin-top:6px}
+.fbxPhoto .fbPhotoTagger .uiTypeaheadView{border-top:0;left:-5px;margin-top:2px}
+.fbxPhoto .fbPhotoTagger .photoTagTypeahead,.fbxPhoto .fbPhotoTagger .photoTagTypeahead .wrap{border-color:#ccc}
+.fbxPhoto .fbPhotoTagger .uiTypeaheadView .compact{border:0}
+.fbxPhoto .newTagBox{height:99px;left:0;position:absolute;top:0;width:99px}
+.fbxPhoto .newTagBox .tag{top:105%}
+.fbPrivacyAudienceIndicator .indicator{color:#333}
+.fbPrivacyAudienceIndicator .audienceIcon{margin-left:-18px}
+.uiButtonPair .pairItem{float:left;position:relative;z-index:1}
+.uiButtonPair .lastInPair{margin-left:-1px}
+.pairOverlay .pairDivider{background-color:#aaa;border-color:#fff;border-color:transparent;border-style:solid none;border-width:2px;bottom:1px;position:absolute;top:1px;width:1px;z-index:1}
+.pairOverlay .pairItem .uiButton{position:relative}
+.pairOverlay .firstInPair .uiButton{border-radius:2px 0 0 2px}
+.pairOverlay .lastInPair .uiButton{border-radius:0 2px 2px 0}
+.uiToken{background:#e2e6f0;border:1px solid #9daccc;border-radius:2px;color:#1c2a47;cursor:default;display:block;float:left;height:14px;margin:0 4px 4px 0;padding:0 3px;position:relative;white-space:nowrap}
+.uiToken .remove{margin:2px 0 -2px 1px;outline:none}
+.uiTokenSelected{background-color:#6d84b4;border-color:#3b5998;color:#fff}
+.uiTokenizer{background:#fff}
+.uiNormalTokenizer .uiTypeahead{width:100%}
+.uiNormalTokenizer .tokenarea{overflow:hidden;padding-top:6px}
+.UIIntentionalStreamSearch .highlight,
+.UIIntentionalStreamSearch .inserted{color:#000;font-weight:bold;margin:0 0 0 0}
+.UIResultSet_MoreLink{display:block;padding-top:4px}
+.UIResultSet{padding:0 6px}
+.UIResultSet_SuppressBasePadding{padding:0}
+.nearby_image_block{display:block;float:left;padding-top:3px}
+.nearby_pager{margin:0 -7px;padding:6px 7px 6px 1px}
+.nearby_results_text{padding-top:2px;color:#333}
+.nearby_pager .prev{margin-left:6px}
+.nearby_pager .next{float:right;margin-left:-1px;vertical-align:top}
+div.sidebarNearbyMap{height:244px;width:244px}
+div.mainNearbyMap{height:375px;margin:0 -7px;width:500px}
+.draggingMode{user-select:none}
+.photocrop .bg,.photocrop .guard,.photocrop .wrapper,.photocrop .wrapper *{position:absolute}
+.photocrop .bg{background:#000;opacity:.6}
+.photocrop .guard{height:100%;left:0;top:0;width:100%}
+.photocrop .highlight{left:0;top:0}
+.ie9 .photocrop .viewport{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/y4/r/-PAXP-deijE.gif) no-repeat}
+.photocrop .viewport{cursor:move}
+.photocrop .viewport div{background-color:#d8dfea;height:10px;opacity:.5;width:10px}
+.photocrop .viewport .nw{cursor:nw-resize;left:-5px;top:-5px}
+.photocrop .viewport .ne{cursor:ne-resize;right:-5px;top:-5px}
+.photocrop .viewport .se{cursor:se-resize;bottom:-5px;right:-5px}
+.photocrop .viewport .sw{cursor:sw-resize;bottom:-5px;left:-5px}
+
+#bootloader_dwDom { height: 42px; }

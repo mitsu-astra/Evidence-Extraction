@@ -1,0 +1,24 @@
+/*1316669169,176820663*/
+
+.subscribeButtonsContainer{display:inline-block;vertical-align:top}
+.subscribeButtonsContainer .uiButton{margin-left:0}
+div.subscribeButtonsContainer .subscribedButton,.subscribeButtonsContainer .subscribedButton .uiButtonText,.subscribeButtonsContainer .subscribedButton input{cursor:default}
+div.subscribeButtonsContainer .uiButtonHover,div.subscribeButtonsContainer .uiButtonHover:active,div.subscribeButtonsContainer .uiButtonHover:hover{background:#6d84b4;border-color:#3b5998;box-shadow:none}
+.subscribeButtonsContainer .uiButtonHover .uiButtonText{color:#fff}
+div.subscribeButtonsContainer .customimg{margin:2px 5px 0 0}
+.FlyoutSubscriptionMenu{min-width:180px}
+.SubscriptionMenu .itemLabel{overflow:hidden}
+.NonFriendSubscriptionMenu .hideFromNonFriend{display:none}
+div.SubscriptionMenu .SubscriptionMenuCategory .itemAnchor{font-weight:normal}
+.SelectorMenuOnFeed .uiMenuItem .itemAnchor{padding:1px 16px 1px 42px}
+.uiMenu .SelectorMenuOnFeed .checked .itemAnchor{background:url(http://static.ak.fbcdn.net/rsrc.php/v1/yu/r/6NHt8H5uyPf.png) 20px 5px no-repeat}
+.uiMenu .SelectorMenuOnFeed .checked a:active,.uiMenu .SelectorMenuOnFeed .checked a:focus{background-color:#6d84b4;background-position:20px -56px}
+.FriendButton{display:inline-block;vertical-align:top}
+.FriendButton .uiButton{margin-left:0}
+div.FriendButton .enableFriendListFlyout,.FriendButton .enableFriendListFlyout .uiButtonText,.FriendButton .enableFriendListFlyout input{cursor:default}
+div.FriendButton .uiButtonHover{background:#6d84b4;border-color:#3b5998;box-shadow:none}
+.FriendButton .uiButtonHover .uiButtonText{color:#fff}
+.requestResponseMenu .action .itemAnchor{padding-right:22px}
+div.FriendButton .customimg{margin:2px 5px 0 0}
+
+#bootloader_68QCG { height: 42px; }

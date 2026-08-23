@@ -1,0 +1,1 @@
+__gjsload_maps2__('cbu', 'GAddMessages({});\'use strict\';W("cbu",1,{nca:13,getLockingRadius:function(a,b){var c=a.ub(b),c=new lj([new G(c.x-28,c.y-23),new G(c.x+28,c.y+23)]),c=a.fa().Hb().qx(c,a.Y());return Math.max(50,Math.round(c.Np().Wc(c.nr())/2))}}); W("cbu");', '', []);

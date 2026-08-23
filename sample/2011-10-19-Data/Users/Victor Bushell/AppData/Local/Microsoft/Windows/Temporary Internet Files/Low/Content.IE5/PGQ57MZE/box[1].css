@@ -1,0 +1,24 @@
+
+
+BODY {
+scrollbar-base-color:#000000; scrollbar-face-color: #000000; scrollbar-track-color: #cccccc; scrollbar-arrow-color: #FFFFFF; scrollbar-highlight-color: #cccccc; scrollbar-3dlight-color: #FFFFFF; scrollbar-shadow-color: #cccccc; scrollbar-darkshadow-color: #000000
+}
+
+TH { FONT-FAMILY:  Verdana, Arial, sans-serif; FONT-SIZE: 9pt; color: #FFFFFF;} 
+TD { FONT-FAMILY:  Verdana, Arial, sans-serif; FONT-SIZE: 9pt; color: #FFFFFF; }
+
+a { font-family: Verdana, Arial, sans-serif; FONT-SIZE: 9pt; color:#FFFFFF; text-decoration: none;  font-weight: bold}
+/*	Links when hovered over (MSIE only)					*/
+a:hover {  color: red; font-weight: bold }
+a.menu { font-family: Arial, sans-serif;  font-size: 9pt; color:#FFFFFF; text-decoration: none;}
+a.copyright { FONT-FAMILY:  Arial, sans-serif;  font-size: 7pt; color: #999999; text-decoration: none;}
+a.bodylink {  font-size: 9pt; color: #990000;}
+
+.body {         Verdana, Arial, sans-serif; FONT-SIZE: 8pt;;  line-height: 11pt}
+.big {          font-size: 14pt; font-weight: bold}
+.title {	FONT-FAMILY: Arial, Helvetica, sans-serif; FONT-SIZE: 12pt; font-weight: bold; color: #666666}
+
+.sideall { BORDER-TOP: #4c4c4c 1px solid; BORDER-RIGHT: #4c4c4c 1px solid; BORDER-LEFT: #4c4c4c 1px solid; BORDER-BOTTOM: #4c4c4c 1px solid;}
+
+.links {  font-family: Arial,Tahoma,sans-serif;  font-size: 9pt; color:#ffffff; font-weight: bold }
+.links:hover { font-family: Arial,Tahoma,sans-serif;  font-size: 9pt; color:#ffbf00; font-weight: bold ; text-decoration: underline;}

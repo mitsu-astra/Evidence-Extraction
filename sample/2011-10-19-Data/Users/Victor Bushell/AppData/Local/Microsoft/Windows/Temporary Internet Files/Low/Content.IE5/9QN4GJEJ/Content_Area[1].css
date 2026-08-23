@@ -1,0 +1,37 @@
+BODY { FONT: 11px Verdana; COLOR:#333;  }
+TABLE, TD { FONT: 11px Verdana; color:#333; }
+TEXTAREA, INPUT { FONT: 12px Verdana; COLOR:#333; }
+FORM { MARGIN: 0px }
+.bgcolor1 {	 FONT: bold 11px Verdana;  }
+.bgcolor3 {	 FONT: bold 11px Verdana;  }
+.bglinecolor {  }
+.productnamecolorLARGE, A.productnamecolorLARGE { FONT: bold 14px Verdana;  TEXT-DECORATION: none; }
+A.productnamecolorLARGE:hover { FONT: bold 14px Verdana;  TEXT-DECORATION: none; }
+.productnamecolor, A.productnamecolor {	FONT: bold 11px Verdana;  TEXT-DECORATION: none; }
+A.productnamecolor:hover {  TEXT-DECORATION: none; }
+.productnamecolorSMALL { FONT: bold 10px Verdana;  }
+A.productnamecolorSMALL { FONT: bold 10px Verdana;  TEXT-DECORATION: none; }
+A.productnamecolorSMALL:hover {	 TEXT-DECORATION: none; }
+.pricecolor { FONT: bold 11px Verdana;  }
+A.pricecolor, A.pricecolor:hover { FONT: bold 11px Verdana;  TEXT-DECORATION: none; }
+.pricecolorSMALL { FONT: bold 10px Verdana;  }
+A.pricecolorSMALL, A.pricecolorSMALL:hover { FONT: bold 10px Verdana;  TEXT-DECORATION: none; }
+A.RegularLink { FONT: 11px Verdana;  TEXT-DECORATION: none; }
+A.RegularLink:hover {  TEXT-DECORATION: underline; }
+.smalltext { FONT: 10px Verdana;  }
+A.smalltext, A.smalltext:hover { FONT: 10px Verdana;  TEXT-DECORATION: none; }
+.nav1, A.nav1 { FONT: bold 11px Arial;  TEXT-DECORATION: none; }
+A.nav1:hover {  TEXT-DECORATION: none; }
+.nav1_selected, A.nav1_selected { FONT: bold 11px Arial;  TEXT-DECORATION: none; }
+A.nav1_selected:hover {  TEXT-DECORATION: none; }
+.nav2, A.nav2 { FONT: bold 11px Verdana;  TEXT-DECORATION: none; }
+A.nav2:hover {  TEXT-DECORATION: none; }
+.nav2_selected, A.nav2_selected { FONT: bold 11px Verdana;  TEXT-DECORATION: none; }
+A.nav2_selected:hover {  TEXT-DECORATION: none; }
+.nav3, A.nav3 { FONT: bold 11px Verdana;  TEXT-DECORATION: none; }
+A.nav3:hover {  TEXT-DECORATION: none; }
+.nav3_selected, A.nav3_selected { FONT: bold 11px Verdana;  TEXT-DECORATION: none; }
+A.nav3_selected:hover {  TEXT-DECORATION: none; }
+.carttext { FONT: 10px Verdana;  TEXT-DECORATION: none; }
+A.carttext { FONT: 10px Verdana;  TEXT-DECORATION: none; }
+A.carttext:hover { FONT: 10px Verdana;  TEXT-DECORATION: underline; }

@@ -1,0 +1,4 @@
+#calendar p {margin-right:0;}
+#calendar p span {float:left;}
+#calendar p.Last {margin-right:2px}
+#calendar #calTable {border-collapse:collapse;}

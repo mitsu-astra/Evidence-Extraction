@@ -1,0 +1,36 @@
+
+try 
+{ 
+tref=1; 
+win_name='null'; 
+report_error=0; 
+docref='';
+try 
+{ 
+if (window.top.location=='') aa=1; 
+docref=document.referrer;
+} 
+catch(er) 
+{ 
+report_error=1; 
+docref='none';
+} 
+if (report_error==1) tref=0; 
+try 
+{ 
+if(window.name=='') win_name='null'; 
+else win_name=window.name; 
+} 
+catch(er) 
+{ 
+report_error=2; 
+} 
+var jsrand = Math.round(1000000*Math.random()); 
+temp_frame='ifr' + 'ame' + ' name="BidVertiser_Frame"' + ' src="http://bdv.bidvertiser.com/bidvertiser.dbm?pid=417324&bid=1036023&RD=59&DIF=1' + '&bd_ref_v=' +  escape('http://www.googlechromedownload.com/internet-explorer-8-inprivate-browsing-incognito-mode/') + '&tref=' + tref + '&win_name=' + win_name + '&docref=' + docref + '&jsrand=' + jsrand + '&js1loc=' + escape(window.location.href) + '"'  + ' width=234 ' + ' height=60 ' + ' marginwidth="0" ' + ' marginheight="0" ' + ' vspace="0" ' + ' hspace="0" ' + ' frameborder=0 ' + ' allowtransparency="true" ' + ' scrolling="no" style="filter:alpha(opacity=100);opacity=100;-moz-opacity:1;" '; 
+temp_script='scr' + 'ipt' + ' src="http://bdv.bidvertiser.com/bidvertiser.dbm?pid=417324&bid=1036023&RD=59&DIF=2' + '&bd_ref_v=' +  escape('http://www.googlechromedownload.com/internet-explorer-8-inprivate-browsing-incognito-mode/') + '&tref=' + tref + '&win_name=' + win_name + '&docref=' + docref + '&jsrand=' + jsrand + '&js1loc=' + escape(window.location.href) + '"'; 
+document.write('<' + temp_frame + '>');document.write('</ifr' + 'ame>'); 
+document.write('<' + temp_script + '>');document.write('</scr' + 'ipt>'); 
+} catch(er) 
+{ 
+bdv_err=1;
+}

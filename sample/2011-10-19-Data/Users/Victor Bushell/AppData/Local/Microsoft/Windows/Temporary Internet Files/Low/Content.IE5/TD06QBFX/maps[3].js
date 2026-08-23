@@ -1,0 +1,1 @@
+{tooltipHtml:" (782\x26#160;km / 7 hours 26 mins)",polylines:[{id:"route0",points:"ivzeImn~{@`}jOllhr@",levels:"BB",numLevels:4,zoomFactor:16}]}

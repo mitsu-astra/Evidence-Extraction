@@ -1,0 +1,43 @@
+#contact #menu {
+	display: none;
+	}
+
+#home h3.contact, 
+#contact h3.contact {
+	position: relative;
+	z-index: 500;
+	margin-top: 30px;
+	margin-left: 20px;
+	font-size: 1.3em;
+	}
+#home h3.contact a, 
+#contact h3.contact a {
+	color: #57849b;
+	text-decoration: underline;
+	}
+#home h3.contact a:hover, 
+#contact h3.contact a:hover {
+	text-decoration: none;
+	}	
+#home .map, 
+#contact .map {
+	position: relative;
+	z-index: 500;
+	margin-left: 20px;
+	width: 306px;
+	height: 315px;
+	background: transparent url("/images/contact_map.jpg") top left no-repeat;
+	}
+
+#flash_download_container {
+	text-align: center;
+	}
+
+#flash_download {
+	padding: 70px 65px;
+	background: transparent url(../images/flash_logo.gif) no-repeat 0 50%;
+	margin: 0 auto;
+	width: 300px;
+	text-align: left;
+	font-size: 1.2em;
+	}

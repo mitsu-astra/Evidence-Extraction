@@ -1,0 +1,9 @@
+body {padding:0;font-size:11px;margin:0;width:100%;font-family: Arial, Helvetica, sans-serif; word-wrap: break-word}
+#Header p, #MainNavTabs, .Flyout, .Hidden, #BlueBar,h1, #ConfirmationBookingPrice img, table img, td.First,th.First, td.Grey, h2, .ButtonRow, .ColRightSmall, .Copyright {display:none;}
+#Header img, p {margin:0 0 10px 0;padding:0}
+p.TotalText, p.BookingPrice, p.Text, p.BookingNumber {width:auto;float:left;font-weight:bold}
+p.Text {clear:left;}
+p.TotalText, p.Text {margin-right:8px;}
+p.BookingInfo {clear:left;float:none;font-size:10px;margin-top:0}
+table th.Heading {text-align:left;padding:8px 0;}
+table tr td {padding:3px 20px 3px 3px;border:1px solid #333}

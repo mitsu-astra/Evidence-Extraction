@@ -1,0 +1,103 @@
+/*1318226235,176832696*/
+
+div.activation_actions_box{background:#fff9d7 none repeat scroll 0 0;margin-bottom:20px;padding:4px 0 12px 0}
+div.activation_actions_box a:hover{background-color:#3b5998;color:#fff}
+.activation_actions_box .profile_needy_message{display:block;font-weight:bold;padding:3px 8px 6px 8px;text-decoration:none}
+.activation_actions_box a.activation_action{border-bottom:1px solid #e6deb0;display:block;padding:3px 28px 3px 8px;text-decoration:none}
+.activation_actions_box a.completed{background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/y9/r/Ar6K0o_04bw.gif);background-repeat:no-repeat;background-position:180px center}
+#profile_activation_score{display:block;padding:7px 8px 2px 8px;text-decoration:none}
+.needy_progress_bar{margin-top:5px}
+.needy_progress_bar .progress_bar_left, .needy_progress_bar .progress_bar, .needy_progress_bar .progress_bar_right{float:left;margin:0;padding:0;display:block;overflow:hidden}
+.needy_progress_bar .progress_bar_left{width:3px;height:8px;background:#f0f0f0 url(http://static.ak.fbcdn.net/rsrc.php/v1/yU/r/bX7fuJsR7qK.gif) no-repeat top left}
+.needy_progress_bar .progress_bar_left.complete{background:#f0f0f0 url(http://static.ak.fbcdn.net/rsrc.php/v1/y-/r/i3MWJV-V_Z4.gif) no-repeat top left}
+.needy_progress_bar .progress_bar_right{width:4px;height:8px;background:#f0f0f0 url(http://static.ak.fbcdn.net/rsrc.php/v1/ys/r/7LhjbZQH3Sx.gif) no-repeat top left}
+.needy_progress_bar .progress_bar_right.complete{background:#f0f0f0 url(http://static.ak.fbcdn.net/rsrc.php/v1/y4/r/peuIxelDcq9.gif) no-repeat top left}
+.needy_progress_bar .progress_bar{height:8px;background:#f1f2f8 url(http://static.ak.fbcdn.net/rsrc.php/v1/yC/r/oGGz_CGun3e.gif) repeat-x top left}
+#needy_progress_bar_progress{margin:0;padding:0;height:8px;display:block;overflow:hidden;background:#3b5998}
+.needy_activation_box{float:none;padding:2px}
+.needy_activation_box .needy{font-weight:bold;padding:2px;border-bottom:1px solid #e5e5e5}
+.needy_activation_box .needy .needy_image{font-weight:lighter;float:left;margin-right:8px;padding:2px}
+.needy_activation_box .needy .needy_info{font-weight:lighter;float:none}
+.needy_activation_box .needy .needy_name{font-weight:lighter;float:none;padding:2px}
+.needy_activation_box .needy .needy_score{font-weight:lighter;float:none;padding:2px}
+.friend_suggester_dialog #fb_multi_friend_selector_wrapper,
+.friend_suggester_dialog .pop_content .dialog_body{padding:0}
+.friend_suggester_dialog #fb_multi_friend_selector h2{background:none;border:none}
+.friend_suggester_dialog #fb_multi_friend_selector .multi_friend_status,
+.friend_suggester_dialog #fb_multi_friend_selector h3{border:none;padding:4px 10px}
+.friend_suggester_dialog #fb_multi_friend_selector .buttons,
+.friend_suggester_dialog #fb_multi_friend_selector #view_unselected{display:none}
+.friend_suggester_dialog #fb_multi_friend_selector #friends{border:none;padding:0}
+.friend_suggester_dialog #fb_multi_friend_selector{width:auto}
+.friend_suggester_dialog #fb_multi_friend_selector #friends .recommended_text{background-color:#edeff4}
+.friend_suggester_dialog #fb_multi_friend_selector #friends
+.recommended_friends{background-color:#edeff4;border-bottom:1px solid #dadada}
+.groupProfileHeaderContent{position:relative}
+.groupProfileHeaderBody{margin-bottom:8px}
+.groupProfileHeaderCleanBody{margin-bottom:8px;margin-top:4px;margin-right:-5px}
+.groupProfileHeaderContentTabs{margin-bottom:21px}
+.groupProfileHeaderWash{background:#f0f2f7;border-bottom:1px solid #e2e6f0;height:40px;margin:-15px -20px;position:absolute;width:799px;border-bottom:1px solid #e2e6f0}
+.groupProfileHeaderButtons{margin-top:-9px;top:-1px}
+.groupSearchTabForm .uiSearchInput input{width:120px}
+.groupSearchTabForm .uiSearchInput input:focus{width:200px}
+.groupSearchCleanForm{margin-top:-1px;padding-right:1px}
+.groupSearchCleanForm .uiSearchInput input{width:186px}
+.groupHeaderIcon{margin:4px 6px 0 0}
+.groupHeaderSubtitle{margin-top:8px}
+.groupRequestButton{margin-top:3px}
+.groupReadIcon{margin-bottom:-10px}
+.groupCountIcon{bottom:-2px;margin-right:4px}
+.groupTabsProfileName{margin-top:-4px}
+.groupTabsProfileImage{margin-right:13px}
+.groupTabs{border-bottom:1px solid #b3c0d4;padding-left:83px;margin-left:-20px;width:716px;border-bottom-color:#ccc}
+.groupTabLink{background-color:#e8ecf2;border-right:1px solid #d5dce8;border-top:1px solid #d5dce8;color:#6d83b3;display:inline-block;font-size: 11px;padding:4px 16px 5px;text-decoration:none}
+.groupTabLink:hover{background-color:#f1f4f7;text-decoration:none}
+.groupTabFirst{border-left:1px solid #d5dce8}
+.groupTabBeforeSelected{border-right-color:#b3c0d4;border-right-color:#ccc}
+.groupTabSelected,.groupTabSelected:hover{background-color:#fff;border-right:1px solid #b3c0d4;border-top:1px solid #b3c0d4;border-color:#b3c0d4;color:#000;padding-top:5px;margin-bottom:-1px;border-color:#ccc;font-weight:bold}
+.groupNotificationsSelector .img{margin-top:2px;margin-left:2px}
+.groupActionTabsClosed,.groupActionCleanClosed{margin-top:9px}
+.groupActionClean{margin-top:2px}
+.groupsProfilePrivacyHeader{display:inline}
+.groupsProfilePrivacyHeaderWrap{line-height:13px;margin-top:2px}
+.groupsTabCounter{color:#6d83b3;font-size: 10px;font-weight:normal}
+.groupTabSelected .groupsTabCounter{color:#808080}
+.groupHeaderTopTab{margin-bottom:10px}
+.groupHeaderNameTab{line-height:25px}
+.groupsCleanProfilePic{height:64px;width:64px}
+.groupsProfilePrivacyHeaderClean{line-height:14px;margin-bottom:2px;margin-top:5px}
+.groupsCleanLinkBar{line-height:16px;vertical-align:middle}
+.groupsCleanLinks{margin-top:4px}
+.groupsSubHeaderTabs{padding:6px 0 2px}
+.groupsMemberSideBox{margin-bottom:15px}
+.groupComposerCleanWrap{border-top:1px solid #e5e5e5;margin-left:-18px;padding-top:9px;padding-left:18px}
+.groupsCleanLink .img{margin-bottom:-1px;margin-right:4px}
+.groupsCleanLink{margin-right:8px}
+#mainContainer .groupCleanLayout div#rightCol{padding-top:0}
+#mainContainer div#contentCol.groupCleanLayout{padding-top:15px}
+.groupsCleanProfilePic{margin-right:14px}
+.groupCleanHeaderMainContent{padding-top:2px}
+.fbGroupsStream .uiStreamHeaderText{margin-left:50px}
+.fbGroupsBoulderStream{margin-top:-5px}
+.groupAddMemberTypeaheadBox .plusIcon{position:absolute;z-index:2;top:7px;left:8px}
+.groupAddMemberTypeaheadBox{padding-right:4px;padding-top:0;position:relative}
+.groupAddMemberTypeaheadBox .innerWrap{margin-left:15px}
+.dynamicIconSelectorHideIcons .uiMenuItem .itemWithIcon .itemLabel{display:block}
+.dynamicIconSelectorHideIcons .uiMenuItem .itemIcon{display:none}
+.uiScaledImageContainer{position:relative;overflow:hidden}
+.uiScaledImageCentered{background-color:#f2f2f2;text-align:center}
+.uiScaledImageContainer img{height:100%;min-height:100%;position:relative}
+.uiScaledImageContainer .scaledImageFitWidth{height:auto;width:100%}
+.uiScaledImageContainer .verticallyAligned{min-height:0;vertical-align:middle}
+.egoMediaThumbVideo{background-image:url(http://static.ak.fbcdn.net/rsrc.php/v1/y6/r/O4g7YkkTgBI.png);background-repeat:no-repeat;background-position:0 0;height:26px;position:relative;top:43px;width:31px}
+.egoTimelineIntro .egoMediaThumbVideo{top:44px}
+.ego_video_thumb .img{vertical-align:bottom;width:80px}
+.egoVideoFriend .ego_title{max-width:110px}
+li.notification .uiCloseButton{visibility:hidden}
+li.notification:hover .uiCloseButton,
+.notification .openToggler .uiCloseButton{visibility:visible}
+.notificationHidden .UIImageBlock{display:none}
+.uiProfilePortrait{display:inline-block;overflow:hidden;padding:0 6px 6px 0;vertical-align:top;width:57px}
+.uiProfilePortrait img{display:block;margin-bottom:3px}
+
+#bootloader_Hxkmj { height: 42px; }

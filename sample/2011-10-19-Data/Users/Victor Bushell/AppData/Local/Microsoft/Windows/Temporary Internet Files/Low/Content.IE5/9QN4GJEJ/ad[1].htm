@@ -1,0 +1,58 @@
+<html>
+    <head>
+        <title></title>
+        <style>
+            body { padding: 0; margin: 0; border: 0; }
+            #AdUnit { text-align: center; }
+            iframe { border: 0; }
+        </style>
+        <script>
+            function getQueryParameter(name, url){
+                if(!url)url = window.location.href;
+                var regexS = "[\\?&]"+name+"=([^&#]*)";
+                var regex = new RegExp( regexS );
+                var results = regex.exec( url );
+                if( results == null ){
+                    return "";
+                }else{
+                    return decodeURIComponent(results[1]);
+                }
+            }
+            //console.log(window.location.href);
+            var doneLoading = function() {
+                setTimeout(function() {
+                    var elem = document.getElementById("AdUnit");
+                    var h = elem.offsetHeight;
+                    var w = getQueryParameter("w");
+                    var id = getQueryParameter("divId");
+                    //console.log(id);
+
+                    window.parent.dartAdComplete(id, w, h);
+                }, 10);
+            }
+        </script>
+    </head>
+    <body onload="doneLoading();">
+        <div id="AdUnit">
+            <center>
+                <script>document.write('<scr' + 'ipt type="text/javascript" src="'  + unescape(getQueryParameter("ad")) +  '"></sc' + 'ript>');</script>
+            </center>
+        </div>
+        <script>
+            var max = 50;
+            var check = 0;
+            var w = getQueryParameter("w");
+            var resize = function() {
+                var elem = document.getElementById("AdUnit");
+                var h = elem.clientHeight;
+                //console.log(w, h);
+                //window.parent.resizeAd(h);
+                check++;
+                if (h != 0 || check == max)
+                    clearInterval(interval);
+            };
+            //var interval = setInterval(resize, 100);
+            //resize();
+        </script>
+    </body>
+</html>

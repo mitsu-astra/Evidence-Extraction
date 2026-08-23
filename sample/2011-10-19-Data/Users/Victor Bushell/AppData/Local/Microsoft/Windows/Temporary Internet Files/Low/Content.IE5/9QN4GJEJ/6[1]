@@ -1,0 +1,229 @@
+_dmwm.appCallback( {
+ "info": {
+  "timeElapsed": "8",
+  "timeStamp": "10/18/2011 8:12:37 AM",
+  "interfaceVersion": "6.22",
+  "parkingVersion": "3.7.154.12",
+  "webserverNumber": "1301",
+  "interfaceMode": "RelatedContent",
+  "url": "http://www.ehow.com/how_4451527_completely-wipe-computer-clean.html",
+  "overrideUrl": "",
+  "category": "Computers",
+  "subCategory": "Computer Troubleshooting",
+  "subSubCategory": "PC Troubleshooting",
+  "requestID": "4c002367-c75e-4e0c-ab7f-3331203c27cd",
+  "pageLocations": "PLATFORM_CENTER|15,PLATFORM_TL|14",
+  "actions": {
+   "RcCount_CacheGet": "1ms",
+   "RcCount_CacheSet": "1ms",
+   "RelatedContent_CacheGet": "0ms",
+   "DecompressRelatedContent": "0ms",
+   "ParseRelatedContent": "1ms",
+   "PickSetWinners": "0ms",
+   "Backfill_CacheGet": "0ms",
+   "Backfill_CacheGet": "0ms",
+   "BuildOutputSets": "0ms"
+  }
+ },
+ "required": {
+  "popErrors": "0"
+ },
+ "contentSets": [
+  {
+   "location": "PLATFORM_CENTER",
+   "widgetID": "15",
+   "setID": "519596983",
+   "sourceID": "49",
+   "isEmptySet": "false",
+   "weightConfigID": "54",
+   "weightConfigName": "eHow Computers",
+   "minimumLinks": "5",
+   "maximumLinks": "5",
+   "displayStatus": "0",
+   "backfillFlags": "",
+   "backfillBinary": "0000000",
+   "widgetConfig": [
+    {
+     "groupName": "groupOne",
+     "properties": [
+      {
+       "openLinksInNewWindow": "false",
+       "showArticleIntro": "false",
+       "allowSocialPlugins": "false",
+       "linkScrollingEnabled": "false",
+       "numberOfArticles": "5",
+       "articleRotationInterval": "0",
+       "showImage": "false",
+       "allowVideo": "true",
+       "imageLocation": "",
+       "imageHeight": "",
+       "imageWidth": "",
+       "whatsThisLink": "",
+       "sponsoredListingsAnnotation": ""
+      }
+     ]
+    }
+   ],
+   "content": [
+    {
+     "title": "How to Wipe Clean the Hard Drive on a Computer",
+     "url": "http://www.ehow.com/how_5767345_wipe-clean-hard-drive-computer.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers5.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    },
+    {
+     "title": "How to Wipe a Computer Clean and Reload Windows XP",
+     "url": "http://www.ehow.com/how_6385138_wipe-clean-reload-windows-xp.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers4.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    },
+    {
+     "title": "How to Wipe a Computer Clean & Start Over",
+     "url": "http://www.ehow.com/how_6713187_wipe-computer-clean-start-over.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers1.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    },
+    {
+     "title": "How to Completely Clean Out & Restore a Computer",
+     "url": "http://www.ehow.com/how_5315125_completely-clean-out-restore-computer.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers2.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    },
+    {
+     "title": "How to Wipe a Computer Totally Clean",
+     "url": "http://www.ehow.com/how_5793049_wipe-computer-totally-clean.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers3.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    }
+   ]
+  },
+  {
+   "location": "PLATFORM_TL",
+   "widgetID": "14",
+   "setID": "519598234",
+   "sourceID": "49",
+   "isEmptySet": "false",
+   "weightConfigID": "54",
+   "weightConfigName": "eHow Computers",
+   "minimumLinks": "5",
+   "maximumLinks": "5",
+   "displayStatus": "8",
+   "backfillFlags": "ApiDedupe",
+   "backfillBinary": "0001000",
+   "widgetConfig": [
+    {
+     "groupName": "groupOne",
+     "properties": [
+      {
+       "openLinksInNewWindow": "false",
+       "showArticleIntro": "false",
+       "allowSocialPlugins": "false",
+       "linkScrollingEnabled": "false",
+       "numberOfArticles": "5",
+       "articleRotationInterval": "0",
+       "showImage": "false",
+       "allowVideo": "true",
+       "imageLocation": "",
+       "imageHeight": "",
+       "imageWidth": "",
+       "whatsThisLink": "",
+       "sponsoredListingsAnnotation": ""
+      }
+     ]
+    }
+   ],
+   "content": [
+    {
+     "title": "How to Wipe a Computer Hard Drive Totally and Utterly",
+     "url": "http://www.ehow.com/how_4713532_wipe-hard-drive-totally-utterly.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers5.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    },
+    {
+     "title": "How to Wipe out a Hard Drive & Start Over",
+     "url": "http://www.ehow.com/how_5219002_wipe-hard-drive-start-over.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers4.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    },
+    {
+     "title": "How to Wipe a Computer Clean and Restart It",
+     "url": "http://www.ehow.com/how_7175154_wipe-computer-clean-restart.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers1.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    },
+    {
+     "title": "How to Wipe My Hard Drive Clean & Start Fresh for Free",
+     "url": "http://www.ehow.com/how_6645548_wipe-drive-clean-start-fresh.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers2.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    },
+    {
+     "title": "How to Wipe a Hard Drive Clean & Reformat",
+     "url": "http://www.ehow.com/how_5077193_wipe-hard-drive-clean-reformat.html",
+     "imageUrl": "http://img.ehowcdn.com/article-preview/ehow/images/ehow/cat/computers/computers3.jpg",
+     "abstract": "",
+     "author": "",
+     "authorImageUrl": "",
+     "publishDate": "0",
+     "mediaUrl": "",
+     "attribution": "eHow",
+     "isSponsored": "False"
+    }
+   ]
+  }
+ ]
+} );

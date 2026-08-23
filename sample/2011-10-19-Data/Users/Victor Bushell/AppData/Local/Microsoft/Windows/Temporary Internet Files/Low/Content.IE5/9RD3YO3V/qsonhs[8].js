@@ -1,0 +1,1 @@
+if(typeof sa_inst.apiCB == 'function') sa_inst.apiCB({"AS":{"Query":"firearm r","FullResults":1,"Results":[{"Type":"AS","Suggests":[{"Txt":"firearm r<strong>egulations</strong>","Type":"AS","Sk":""},{"Txt":"firearm r<strong>enewal</strong>","Type":"AS","Sk":"AS1"}]}]}} /* pageview_candidate */);

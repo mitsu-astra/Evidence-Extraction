@@ -1,0 +1,67 @@
+BODY, TD{
+font-family: Arial;
+font-size: 12px;color: #333333;}
+
+.tech01{
+font-family: Arial;
+font-size: 11px;color: #333333;font-weight: bold;}
+
+.tech02{
+font-family: Arial;
+font-size: 11px;color: #333333;}
+
+.tech03{
+font-family: Arial;
+font-size: 11px;color: #808080;}
+
+.tech04{
+font-family: Arial;
+font-size: 8px;color: #333333;}
+
+.tech05{
+font-family: Arial;
+font-size: 10px;color: #333333;}
+
+.tech05:hover{
+font-family: Arial;
+font-size: 10px;color: #BF3040;}
+
+.copyr{
+font-family: Arial;
+font-size: 7px;color: #808080;font-weight: bold;}
+
+.headline{
+font-family: Arial;
+font-size: 25px;color: #333333;font-weight: bold;}
+
+.subheadline{
+font-family: Arial;
+font-size: 15px;color: #333333;font-weight: bold;}
+
+.headline2{
+font-family: Arial;
+font-size: 17px;color: #808080;font-weight: bold;}
+
+.headline3{
+font-family: Arial;
+font-size: 15px;color: #808080;font-weight: bold;}
+
+.markedlink{
+font-family: Arial;
+font-size: 12px;color: #BF3040;text-decoration: none;font-weight: bold;}
+
+A{font-family: Arial;font-size: 12px;color: #808080;text-decoration: none;font-weight: bold;}
+A:hover {font-family: Arial;font-size: 12px;color: #BF3040;text-decoration: none;font-weight: bold;}
+.sublink{font-family: Arial;font-size: 12px;color: #808080;text-decoration: none;font-weight: bold;}.sublink:hover {font-family: Arial;font-size: 12px;color: #BF3040;text-decoration: none;font-weight: bold;}
+.darker{font-family: Arial;font-size: 12px;color: #515151;text-decoration: none;font-weight: bold;}.darker:hover {font-family: Arial;font-size: 12px;color: #BF3040;text-decoration: none;font-weight: bold;}.caliber { font-family: Arial; font-size: 13px;color: #333333;font-weight: bold; }
+
+BODY
+{
+  scrollbar-3d-light-color :  #E8E8E8;
+  scrollbar-arrow-color :     #CDCDCD;
+  scrollbar-base-color :      #FFFFFF;
+  scrollbar-dark-shadow-color :#000000;
+  scrollbar-face-color :      #FFFFFF;
+  scrollbar-highlight-color : #CDCDCD;
+  scrollbar-shadow-color :    #A8A8A8;
+}

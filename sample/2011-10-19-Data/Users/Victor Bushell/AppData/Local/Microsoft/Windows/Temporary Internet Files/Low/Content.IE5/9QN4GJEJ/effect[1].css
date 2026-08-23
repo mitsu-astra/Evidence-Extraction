@@ -1,0 +1,18 @@
+#newsWrapper {
+	display:none;
+}
+
+/* on fixe la taille du div pour un affichage plus fluide des offres */
+#latestOffers {
+	height:124px
+}
+
+#latestOffers ul li {
+	display:none;
+}
+
+
+#homepushArticle {
+	display:none;
+	float:right;
+}

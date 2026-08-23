@@ -73,6 +73,9 @@ forensic_extensions*.txt
 # ── Sample / demo output files ───────────────────────────────
 sample_forensic_report.json
 sample_forensic_summary.txt
+extensions.txt
+summary.txt
+timeline.txt
 
 # ── Environment variables ────────────────────────────────────
 .env
@@ -82,3 +85,5 @@ sample_forensic_summary.txt
 # ── Lock files ───────────────────────────────────────────────
 # Keep package-lock.json so the frontend is reproducible
 # package-lock.json
+.agents
+.chroma

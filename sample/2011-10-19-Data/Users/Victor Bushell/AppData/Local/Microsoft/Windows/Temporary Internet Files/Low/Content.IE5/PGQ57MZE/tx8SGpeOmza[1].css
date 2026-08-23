@@ -1,0 +1,25 @@
+/*1318243807,169776065*/
+
+.FlyoutFriendListMenuNUX{background-color:#f6f6f6;border:1px solid #b3b3b3;box-shadow:0 2px 5px rgba(0, 0, 0, .3);min-height:100%;position:absolute;right:-100%;top:-1px;width:100%;z-index:-1}
+.FlyoutFriendListMenuNUX .content{padding-left:15px}
+.uiDataTable{width:100%;border-bottom:solid 1px #a6a6a6;box-shadow:0 1px 0 rgba(0, 0, 0, .05);color:#000}
+.uiDataTable th{background:#eee url(http://static.ak.fbcdn.net/rsrc.php/v1/yY/r/zR5rPVu7Dbe.png) repeat 0 0;border:solid 1px #999;border-bottom-color:#888;border-right:none;line-height:normal !important;vertical-align:middle;white-space:nowrap}
+.uiDataTable .lastColumn{border-right:solid 1px #999}
+.uiDataTable .right{text-align:right}
+.uiDataTable .columnLabel{padding:3px 6px 4px;font-weight:bold;color:#333;display:inline-block}
+.uiDataTable .sortable{width:100%;cursor:pointer;text-decoration:none;display:block}
+.uiDataTable .sortable .columnLabel{margin-right:13px}
+.uiDataTable .right .sortable .columnLabel{margin-right:0;margin-left:13px}
+.uiDataTable .sortedAsc .sortable .columnLabel,.uiDataTable .sortedDesc .sortable .columnLabel{margin:0}
+.uiDataTable .sortable:active{background:#ddd;border-bottom:solid 1px #999;margin-bottom:-1px}
+.uiDataTable .sortable .asc,.uiDataTable .sortable .desc{display:none}
+.uiDataTable .sortedAsc .sortable .asc,.uiDataTable .sortedDesc .sortable .desc{display:inline-block;margin:0 6px 1px -2px}
+.uiDataTable td{padding:6px 7px;border-left:solid 1px #fbfbfb}
+.uiDataTable .odd td{background-color:#f2f2f2}
+.uiDataTable .clickableRow:hover td{background-color:#d8dfea;cursor:pointer}
+.uiDataTable .selectedRow td,.uiDataTable .selectedRow:hover td{background-color:#657ba7;border-left:solid 1px #657ba7}
+.uiDataTable .hidden{display:none}
+.uiDataTable .firstRow{border-left:solid 1px #bbbbbb !important}
+.uiDataTable .lastRow{border-right:solid 1px #bbb}
+
+#bootloader_D2fCF { height: 42px; }

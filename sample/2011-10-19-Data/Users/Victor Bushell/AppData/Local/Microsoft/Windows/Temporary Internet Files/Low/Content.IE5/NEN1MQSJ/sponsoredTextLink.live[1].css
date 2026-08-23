@@ -1,0 +1,38 @@
+.headerTextAd{
+   float:right;
+   margin:18px 18px 10px 10px;
+   .s11();
+   .textShadow();
+   font-size:0.7857em;
+}
+
+.headerTextAd img {
+   display:none;
+}
+
+.headerTextAd a,
+.headerTextAd a:link,
+.headerTextAd a:visited {
+   color:#ddd;
+   vertical-align:top;
+   -webkit-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4);
+   -moz-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4);
+   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+
+.headerTextAd a:hover,
+.headerTextAd a:active {
+   color:#fff;
+   vertical-align:top;
+   text-decoration:none;
+}
+
+.headerTextAd .searchbar-text:before { 
+	content:"Ad: "; 
+	color:#551604;
+	font-weight:700;
+	-webkit-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+	-moz-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+}

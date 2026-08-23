@@ -1,0 +1,353 @@
+table h3 {font-family:Arial, Helvetica, sans-serif;float:none;}
+table p {font-size:1em;}
+ul.BreadcrumbBooking {height:28px;float:left;clear:left;width:924px;background-image:url(../../images/breadcrumb_grey.png);background-repeat:no-repeat;padding:5px 11px 0 11px;list-style:none;}
+ul.BreadcrumbBooking li {float:left;margin-right:16px;margin-top:2px;color:#4a749d;}
+ul.BreadcrumbBooking li.CrumbTrail {padding:5px 0 0 5px;background: url(../../images/tab_blue_main.png) left bottom no-repeat;font-weight:bold;color:#fff;margin-top:-5px;}
+ul.BreadcrumbBooking li img {position:relative;margin-right:8px;vertical-align:middle}
+ul.BreadcrumbBooking li a {text-decoration:none;color:#333;}
+ul.BreadcrumbBooking li.CrumbTrail em {display:block;margin-right:-6px;margin-top:-5px;padding:10px 10px 12px 5px;font-weight:bold;font-style:normal;background: url(../../images/tab_blue_main.png) no-repeat right bottom ;}
+ul.BreadcrumbBooking li.First {margin-left:-11px;}
+div.ColLeftLarge {clear:left;float:left;width:598px;margin:10px 0 0 0;padding:0;z-index:2;}
+div.ColLeftLarge h2 {margin-top:15px;}
+#createWebAccountForm div.ColLeftLarge {width:650px;}
+div.ColRightSmall {width:314px;float:left;margin-left:-3px;margin-top:10px;z-index:1}
+div.JoinedColumnWrapper {width:100%;clear:both;float:left;}
+div.BookingRightColumnJoined {margin-top:0;}
+p img {vertical-align:middle;}
+p.Key {padding:0 0 8px 0;clear:left;color:#4a749d;font-size:1.1em;}
+p.Key img.Small {margin:0 1px 0 2px}
+p.Key span {margin-left:0;}
+p.Key span.Grey {margin-left:-2px;color:#4a749d;position:relative;top:2px;font-size:1em;}
+p.Key a{text-decoration:underline;font-size:0.916em;}
+p.Grey {margin:0;color:#4a749d;}
+p.Mandatory {font-weight:bold;margin:-10px 0 15px 0;padding:0;}
+p.Mandatory span {font-weight:bold;color:#FF6600;margin:0;padding:0 3px 0 0;position:relative;top:10px;}
+p.Header {width:623px;background:url("../../images/bg_table_header.gif") left top no-repeat;height:51px;padding:0 0 0 5px;color:#fff;font-family:Verdana, Arial, Helvetica, sans-serif;}
+p.Header span {position:absolute;font-weight:bold;font-size:0.916em;}
+span.Mandatory{position:absolute;font-size:1.7em;margin:-1px 4px 0 4px;color:#ff6600;}
+table span.Mandatory {font-family:Arial, Helvetica, sans-serif;margin:-1px 4px 0 0;}
+span.LeftMargin {margin-left:20px;}
+span.SmallLeftMargin {margin-left:4px;}
+p.Indent, p.SmallIndent, p.LittleIndent {position:relative;margin-left:160px;color:#4a749d;top:-10px;margin-bottom:-10px;}
+p.SmallIndent {margin-left:170px;}
+p.LittleIndent {margin-left:130px;}
+p.IndentMandatory {margin-top:-11px;}
+p.Indent input {position:relative;top:2px;}
+p.Indent label span.Mandatory {position:relative;top:10px;margin-left:-17px}
+p.Indent label span {margin-left:22px;}
+p.Header span{position:relative;top:-12px;left:-5px;}
+p.Header span.Mandatory{padding:0 3px 0 0;top:2px;left:0;font-family:Arial, Helvetica, sans-serif;font-size:2.666em;color:#ff6600;font-weight:normal;}
+p.Refund {margin:15px 0 0 0;}
+p.Refund span.Amount {color:#13238c;letter-spacing:-2px;}
+p.Refund span.Currency {padding:0 2px 0 10px;color:#666;}
+div.Summary {min-height:90px;height:auto !important;height:90px;clear:both;float:left;width:920px;background:url("../../images/summaryBoxNew.gif")  left top no-repeat;position:relative;padding:8px 0 0 0;}
+div.MC {min-height:80px;height:auto !important;height:80px;margin-bottom:0;position:relative}
+div.SummaryNoBottomMargin {margin-bottom:0;}
+div.Summary div.SummaryBottom, div.SummaryBottom {margin:-2px 0 15px 0;background:url("../../images/summaryBoxNew.gif") no-repeat left bottom;clear:both;width:900px;padding:0 10px 15px;zposition:absolute;zbottom:0}
+#MainContent div.Summary div.SummaryConfirmBottom {padding-bottom:15px;}
+div.Summary div.SummaryBottom {clear:left;bottom:-25px;position:absolute;}
+div.Summary div.SummaryBottomBar {background-image:url("../../images/summaryBoxNew.gif");}
+div.Summary p.Intro {margin:7px 0 2px 150px;width:610px;padding-bottom:10px;color:#4a749d;}
+div.Summary p.NoBorder {border:0;padding-bottom:0;}
+div.Summary div#Price {margin-right:11px;margin-top:0px;margin-bottom:10px;float:right;clear:right;text-align:right;color:#aec2e8;width:270px;font-weight:bold;}
+zdiv.Summary div#Price img {border:solid red 1px}
+div.Summary div#Price table {float:right;margin:0 0 8px;width:270px;}
+div.ColLeftLarge div.Confirmation table{width:350px;float:right;margin:0 0 8px;}
+div.ColLeftLarge div.Confirmation table{clear:both;}
+div.ColLeftLarge div.Confirmation table tr td {text-align:right; font-family:Arial,Helvetica,sans-serif;}
+div.ColLeftLarge div.Confirmation table tr td img{margin:-2px 0 0 5px;}
+div.Summary div#Price table tr td{border:none;margin:0;padding:0;}
+div.Summary div#Price table tr td:first-child, div.ColLeftLarge div.Confirmation table tr td.first-child{text-align:left;zwidth:50%;font-size:1.2em;font-family:Arial, Helvetica, sans-serif;}
+div.Summary div#Price table tr td span.DepositPrice, div.ColLeftLarge div.Confirmation table tr td span.DepositPrice{font-size:36px;font-weight:400;letter-spacing:-1px;}
+div.Summary div#Price table tr td span.Currency, div.ColLeftLarge div.Confirmation table tr td span.Currency{font-size:1.6em;top:-5px;}
+div.Summary div#Price table tr.pale td, tr.pale td {color:#AEC2E8;border:none;}
+div.Summary div#Price table tr.last, div.ColLeftLarge div.Confirmation table tr.last{border-top:1px solid #C7D7E2;}
+div.Summary div#Price span.BookingPrice, div.Summary div#Price span.BookingPriceGrey {font-weight:normal;font-size:5.5em;color:#4a749d;position:relative;top:-1px;margin-right:-2px;letter-spacing: -1.2px;}
+div.Summary div#Price span.Currency {font-size:2.666em;font-weight:normal;position:relative;top:-8px;color:#aec2e8;padding-right:5px;}
+div.ColLeftLarge div.Confirmation table tr td span.Currency {font-weight:normal;position:relative;color:#aec2e8;padding-right:5px;}
+div.Summary div#Price span.Unavailable { color:#ccc; text-decoration: line-through;}
+div.Summary div#Price span.BookingPriceGrey {color:#ccc;}
+div.Summary div#Price span.Surcharge {color:#999;position:relative;top:-5px;}
+div.Summary div#Price label {display:block;zmargin-left:100px;text-align:left;width:180px;font-size:1.6em;padding-left:65px;}
+zdiv.Summary div#Price label input {position:relative;top:2px;}
+div.Summary div#Price p#creditcard, p#deposit {margin:0 0 15px 0; color:#4A749D; font-weight:normal;width:193px;float:right;padding:0;}
+div.Summary div#Price p#deposit{width:220px;margin:5px 0 0;}
+div.Summary div#Price p#deposit span{font-size:25px;}
+div.Summary p#Options {background:url("../../images/icon_tick.gif") no-repeat 0 2px ;margin-left:162px;padding-left:18px;width:340px;}
+div.Summary p#Confirm {margin:-7px 0 0 150px;width:400px;color:#76787b;}
+div.Summary p.ImageOnly {width:auto;position:absolute;bottom:30px;right:20px;}
+div.Summary p.ImageOnly img.CreditCards {margin-left:60px;}
+div.Summary table {width:434px;margin:30px 0 6px 180px;clear:left;}
+div.Summary table th {color:#4a749d;border-bottom:1px solid #c7d7e2;text-align:left;width:90px;padding:4px 18px 4px 0;font-size:1.2em;font-family:Arial, Helvetica, sans-serif}
+div.Summary table tr td {height:10px;font-size:1.2em;font-family:Arial, Helvetica, sans-serif;width:250px;}
+div.Summary table.Bookings th {width:175px;}
+div.Summary table.Bookings tr.NoBorder th {border:0;vertical-align:bottom;padding-bottom:0;}
+div.Summary table th img {float:right;}
+div.Summary table.Bookings th img {margin-right:50px;}
+div.Summary table td {border-bottom:1px solid #c7d7e2;color:#4a749d;padding:3px 0;}
+div.Summary table td.Price {color:#4a749d;font-weight:bold;text-align:right; width:auto;}
+div.Summary table td.NoPadding {padding-top:0;}
+div.Summary table.Bookings tr td.BlackBold {color:#333;margin-bottom:0;padding-bottom:0;}
+.Summary #ButtonRow {width:170px;position:relative;ztop:-20px;left:10px}
+.Summary .SummaryBottomBar #ButtonRow {width:900px;left:0;padding:0 10px;clear:both;margin-top:20px}
+div.BottomMargin {margin-bottom:20px;}
+div.InfoNoBottomMargin {margin-bottom:0;}
+div.ConfirmationMessage {background-image:url("../../images/icon_tickLarge.gif");}
+form.Link {display:inline;width:auto;float:left;}
+form.Link button span {font-size:0.816em;}
+span.FormSeparator {display:inline;width:auto;float:left;margin:2px 2px 0 2px;}
+div.FormHorizontal p {clear:left;width:400px;padding:5px 0;float:left;width:600px;}
+div.FormHorizontal p label {float:left; display:inline;width:130px;color:#4a749d;}
+div.FormHorizontal p input {width:137px;}
+div.FormHorizontal p.WithInfo {margin-left:159px;}
+div.FormHorizontal p.WithInfo label {position:relative;top:3px;width:auto;float:left;}
+div.FormHorizontal p label.Hidden, div.FormVertical p label.Hidden {display:none;}
+div.FormIndent {margin:0 0 15px 10px;clear:left;float:left;}
+input.Smallest {width:20px;}
+div p select.Small, div p input.Small, input.Small {width:40px}
+table input.Small {width:41px;}
+table select.Small {width:77px;}
+div p select.Medium, div p input.Medium {width:60px}
+div p select.Wide, div p input.Wide {width:225px;}
+div#AlternativeSailings {float:right;margin:-26px 0 0 0;}
+div#AlternativeSailings label {display:none;}
+div#AlternativeSailings input {padding:0px 5px 1px 5px;position:relative;top:-1px;color:#000;width:auto;overflow:visible;}
+div#AlternativeSailings select {font-size:1em;}
+div.Buttons {clear:left}
+div.RHS, div.RHSFloatingSmall {float:right;clear:right;background:url("../../images/info_box.gif") left bottom no-repeat;margin-bottom:15px;padding-bottom:15px;width:295px;margin-right:-10px}
+div.RHS h2, div.RHSFloatingSmall h2 {font-size:1.2em;font-weight:bold;width:274px;background:url("../../images/info_box.gif") left top no-repeat;padding:18px 10px 0.5em 11px;color:#000;margin:0;font-family:Georgia, "Times New Roman", Times, serif}
+div.RHS h3,  div.RHSFloatingSmall h3{text-align:left;clear:left;margin:10px 8px 0 10px;font-weight:bold;color:#333;}
+div.RHS p, div.RHSFloatingSmall p {text-align:left;clear:left;margin:7px 11px 1px 11px;color:#000;font-size:1.1em;}
+div.RHS p.Center, div.RHSFloatingSmall p.Center {text-align:center;}
+div.RHS p img, div.RHSFloatingSmall p img {position:relative; top:-3px;margin-right:5px;}
+div.RHS ul, div.RHSFloatingSmall ul {list-style-type:disc;margin:12px 0 0 24px;padding-right:10px;}
+div.RHS ul li, div.RHSFloatingSmall ul li {padding-bottom:10px;color:#000;font-size:1.1em;}
+div.RHS img, div.RHSFloatingSmall img {float:left;padding:3px 4px 7px 4px;}
+div.RHS img.Center, div.RHSFloatingSmall img.Center {margin-top:5px;margin-left:auto;margin-right:auto;display:block;float:none;}
+div.RHSFloatingSmall {margin-top:40px}
+div.RHSContextual {width:314px;padding-bottom:15px;background:url(../../images/info_box_associated_v1.gif) left bottom no-repeat;}
+div.RHSContextual h2 {width:254px;background:url(../../images/info_box_associated_v1.gif) left top no-repeat;padding: 20px 10px 5px 50px;height:22px;margin-top:-3px}
+div.RHSContextual p {padding-left:42px;padding-right:15px;}
+div.RHSContextual p img {padding:8px 15px 15px 0;}
+p#MinicruiseWidget {width:574px;background:url(../../images/mc_topback.gif) left top no-repeat;height:30px;padding:13px 0 0 20px;margin:0 0 0 -5px;}
+#LeftColumn {margin-right:10px;width:225px;}
+#LeftColumn ul.VerticalMenu a {display:block;color:#13238c;text-decoration:none; padding:0.50em 10px;}
+#RightColumn {float:left;margin:0;padding:0;width:690px;}
+#RightColumn #MinicruiseView {margin:3px 0 27px 3px ;}
+#RightColumn #MinicruiseView img {vertical-align:middle;}
+#RightColumn .MinicruiseSnippet {float:left;clear:left;width:556px;margin-bottom:10px;margin-top:10px;background: #fff url("../../images/mc_bg_hairlinedot.gif") top left repeat-y;padding:0 0 0 0}
+#RightColumn  hr { clear:left;color:#e0e0e0; background-color: #e0e0e0; border: 0; height:1px;top:-8px;}
+#RightColumn .MinicruiseSnippet a img, #RightColumn .MinicruiseSnippet img {float:left;margin-top:0;}
+#RightColumn .MinicruiseSnippet .LeftColumn {width:313px;margin:-6px 0 0 10px ;float:left;padding:0 5px 0 0;}
+#RightColumn .MinicruiseSnippet .LeftColumn h2 {margin:6px 0 0 0;padding:0;}
+#RightColumn .MinicruiseSnippet .LeftColumn h2 a {text-decoration:none;color:#4b4c4d;}
+#RightColumn .MinicruiseSnippet .LeftColumn h2 a:hover {text-decoration:underline;color:#13238c;}
+#RightColumn .MinicruiseSnippet .LeftColumn h2 span {display:none;}
+#RightColumn .MinicruiseSnippet .LeftColumn p {clear:left;padding:2px 8px 0 0;}
+#RightColumn .MinicruiseSnippet .RightColumn {float:left;width:100px;padding:0 0 0 0;margin:-3px 0 0 11px;}
+#RightColumn .MinicruiseSnippet .RightColumn p {margin:-8px 0 0 0; padding:0;}
+#RightColumn .MinicruiseSnippet .RightColumn p.Bold {margin:0; padding:0;}
+#RightColumn .MinicruiseSnippet .RightColumn  p span.Currency {font-size:2.42em;color:#76787b;padding:0;margin:0 0 0 10px; top:-7px;width:10px;}
+#RightColumn .MinicruiseSnippet .RightColumn  p span.Price {font-size:4em;color:#bb1d23;padding:0;clear:both;top:0;}
+#RightColumn .MinicruiseSnippet .Links {clear:left; float:left;width:556px;margin-top:5px;}
+#RightColumn .MinicruiseSnippet .Links p {float:left; }
+#RightColumn .MinicruiseSnippet .Links p.Left {width:115px;margin:15px 0 0 0;}
+#RightColumn .MinicruiseSnippet .Links p.Left img {vertical-align:middle;}
+#RightColumn .MinicruiseSnippet .Links p.Middle {width:312px;margin:15px 0 0 10px ;}
+#RightColumn .MinicruiseSnippet .Links p.Right {width:100px;padding:0 0 0 15px;margin:5px 0 0 0 ;}
+#RightColumn .MinicruiseSnippet .Links p.Right input {margin: -3px 0 0 5px;padding:0 22px;width:auto;overflow:visible;}
+table {border-collapse:collapse;width:100%;margin-bottom:10px;}
+table.Separate {border-collapse:separate;}
+table img {vertical-align:middle;}
+table tr td label {display:none;}
+table tr th {text-align:left;padding:4px 0 2px 5px}
+table tr.Header th{background:#E5E2D8 url("../../images/bg_table_header.gif") center top no-repeat;height:29px;padding:1px 5px 0 5px;}
+table tr.Header th img {margin:0 0 0 9px;}
+table tr.Header th.First{background-position:left top;}
+table tr.Header th.NoPadding {padding-left:5px;}
+table tr td.Indent {padding-left:10px;}
+table tr td h3 {margin:0 0 4px 0;color:#4a749d;}
+table tr td p {padding:0 5px 10px 0;color:#4a749d;}
+table tr.Header th.Last{background-position:right top;}
+table tr td {padding:2px 0 2px 5px; height:26px;}
+table tr td.GreyShade input {width:auto; margin-left:15px;}
+table tr.Separator {height:2px;}
+table tr.Separator td{display:none;}
+table tr.Selected td {background:#f9da87 url("../../images/bg_selected_sailing.gif") center top no-repeat;; padding:0 0 0 5px;height:30px;}
+table tr.Low, table tr.Mid, table tr.High {height:33px;}
+table tr.Low td {background:url("../../images/bg_row_sailing_lower.png") center top no-repeat; padding:0 0 0 5px;}
+table tr.Mid td {background:url("../../images/bg_row_sailing_mid.png") center top no-repeat; padding:0 0 0 5px;}
+table tr.High td {background:url("../../images/bg_row_sailing_upper.png") center top no-repeat; padding:0 0 0 5px;}
+table tr td.First  {background-position:left top;}
+table tr td.Last  {background-position:right top;}
+table tr td.NoImage {background:none;}
+table tr.Low td.Last, table tr.Mid td.Last, table tr.High td.Last {padding:0 20px 0 0 ;}
+table tr td.Price {color:#4A749D;font-weight:bold;width:150px;}
+table tr td.Price span.Price {position:relative;top:6px}
+table tr td.Price span.Black {top:0;}
+table tr td.Price span.Black {font-weight:normal;color:#4a749d}
+table tr td.RightAlign {text-align:right;}
+table tr td.GreyShade select {width:82px;}
+table tr td.Selected select {font-weight:bold;}
+table tr th.MC, table tr td.MC {width:165px}
+table tr td.SelectedImage {width:14px;}
+table tr td.SelectedImage img {margin-top:4px;}
+table tr td.Center, table tr th.Center {width:110px;}
+table tr th.Center {text-align:center}
+table tr td.Center input, table tr td.Center select {display:block; margin:0 auto;}
+table#PriceGuide {width:200px;margin:10px 0 0 45px;border-collapse:separate;}
+table#PriceGuide tr td {padding:2px 3px;border-bottom:0;color:#4a749d;}
+table#PriceGuide td#Low {background:url(../../images/box_colour_lower.gif) center center no-repeat;}
+table#PriceGuide td#Mid {background:url(../../images/box_colour_mid.gif) center center no-repeat;}
+table#PriceGuide td#High {background:url(../../images/box_colour_upper.gif) center center no-repeat;;}
+table.Separate tr td img {margin-left:2px;}
+div.Confirmation {clear:left;float:left;position:relative;padding:10px 20px 0 10px;width:578px;background:url(../../images/summaryBoxConf.gif) no-repeat left top; }
+div.ConfirmationBottom {clear:left;float:left;width:578px; margin-left:-10px;padding:5px 20px 5px 10px;background: url(../../images/summaryBoxConf.gif) no-repeat left bottom;}
+div.Confirmation p {float:right;clear:right;padding:0;margin:0;}
+div.Confirmation p.Blue {text-align:right; color:#4a749d;font-family:Georgia, "Times New Roman", Times, serif;font-size:1.8em;}
+div.Confirmation p.Email {width:300px;text-align:right;color:#4a749d;}
+div.Confirmation p.TotalText {margin:20px 0 0 0;color:#aec2e8;font-weight:bold;}
+div.Confirmation p.BookingFee {margin-top:0;}
+div.Confirmation p.BookingPrice {color:#2a4e93;margin-right:-4px;float:right;}
+div.Confirmation p.BookingPrice span.Currency {position:relative;top:-0.33em;color:#aec2e8;font-size:1.83em;}
+div.Confirmation p.BookingPrice span.Price {color:#4a749d;font-size:4.333em;top:0;}
+div.Confirmation img {margin:-20px 0 0 0; }
+div.JourneyDetails, div.BookJourney {float:left;clear:left;margin-top:25px;width:600px;}
+div.JourneyDetails div.BookingRef {background-image:url(../../images/booking_reference_area.png);width:273px;height:32px;padding:17px 0 0 5px;margin:20px 0 0 15px;float:left;}
+div.JourneyDetails div.BookingRef p.Text {float:left;color:#c92121;font-weight:bold;padding:0;margin:0;font-size:1.3em;}
+div.JourneyDetails div.BookingRef p.BookingNumber {color:#000;font-weight:normal;padding-left:3px;float:left;font-size:1.8em;margin-top:-3px;}
+div.JourneyDetails p.BookingInfo {float:left;color:#aec2e8;width:200px;margin:22px 0 0 15px;font-size:1em;}
+div.JourneyDetails p.ButtonRow {padding-left:10px;padding-right:3px;}
+div.JourneyDetails p.ButtonRow input, div.JourneyDetails p.ButtonRow span.BlueEndRight {position:relative;top:-4px;left:-3px;}
+div.JourneyDetails p.ButtonRow span.Mandatory {margin:-3px 0 0 0;}
+div.JourneyDetails p.ButtonRow span.Bold {margin-left:15px;}
+div.JourneyDetails table {margin-left:17px;width:385px;clear:left;}
+div.JourneyDetails table th {padding:17px 0 2px 0;color:#4a749d;font-size:1.2em;font-family:Arial, Helvetica, sans-serif}
+div.JourneyDetails table tr th.Heading, zdiv.BookJourney h3 span {border-bottom:1px solid #e0e0e0;}
+div.JourneyDetails table tr th.Heading span {font-weight:normal;}
+div.JourneyDetails table tr th.Heading span.bookingNumber {font-weight:bold;}
+div.JourneyDetails table tr th.Heading span.Grey {color:#4b4c4d}
+div.JourneyDetails table tr th.First, div.JourneyDetails table tr td.First {width:10px;border-bottom:1px solid #e0e0e0;}
+div.JourneyDetails table tr td.First  {border:0;}
+div.JourneyDetails table tr th.First img {padding-right:10px;}
+div.JourneyDetails table tr th.Grey {color:#4b4c4d}
+div.JourneyDetails table tr td {border:0;padding:3px 0;vertical-align:top;height:10px;font-size:1.2em;font-family:Arial, Helvetica, sans-serif}
+div.JourneyDetails table tr td.Grey {padding-top:2px;}
+div.JourneyDetails table tr.First td {padding-top:3px;}
+div.JourneyDetails table tr td.FixedWidth {width:97px;}
+div.JourneyDetails table tr.Total td {padding:23px 0 10px 0;vertical-align:middle;}
+div.JourneyDetails table tr td table {margin:0;width:100%;}
+div.JourneyDetails table tr td table th {border-top:0}
+div.JourneyDetails table tr td table td, div.JourneyDetails table tr td table th {padding:3px 0 3px 8px;border-bottom:1px solid #ccc;}
+div.JourneyDetails table tr td table td.First, div.JourneyDetails table tr td table th.First {width:auto;}
+div.JourneyDetails table.BottomMargin {margin-bottom:36px;}
+div.JourneyDetails table tr td span.Mandatory {margin-top:-4px;}
+div.JourneyDetails table tr.First td table td {border-bottom:1px solid #e3e0d6;padding:5px 0 5px 8px;}
+div.BookJourney {margin-top:10px;width:600px;}
+div.BookJourney h3 {border-bottom:1px solid #e0e0e0;padding-bottom:4px;}
+div.BookJourney h3.Indent {padding-left:32px;}
+div.BookJourney h3 img {float:left;margin:0 10px 0 0;}
+div.BookJourney h3 span {display:block;float:left;width:475px;padding-bottom:2px}
+div.BookJourney p {clear:left;margin-left:32px;padding:8px 0 10px 0;color:#000;}
+div.BookJourney div.Warning p {color:#fff;margin-left:0;padding-top:0;width:500px;}
+div.BookJourney p img {margin:-1px 1px 0 0;}
+div.BookJourney p img.Error {margin:5px 0 0 -20px;float:left;}
+div.BookJourney p select {width:211px;font-size:1em;}
+div.BookJourney p input {width:205px;}
+div.BookJourney fieldset {border:0;padding:0;margin-left:32px;clear:left;}
+div.BookJourney fieldset p {float:left;width:auto;clear:none;margin:0 2px 0 0;padding:0 0 10px 0;}
+div.BookJourney fieldset p select {width:auto;margin:4px 5px 0 0;}
+div.BookJourney fieldset p label {display:block;color:#000;}
+div.BookJourney fieldset.Passengers p label {margin:0 25px 0 0}
+div.BookJourney fieldset a#calendarOut, div.BookJourney fieldset a#calendarRet {float:left;margin:24px 0 0 0;padding:0;}
+div.BookJourney fieldset a img {border:0;margin-right:4px;position:relative;top:-5px}
+div p.WarningText {padding-left:20px;color:#ff0000;font-weight:bold;padding:0;}
+div.FormVertical p label {display:block;}
+div.FormVertical fieldset {clear:left;}
+div.FormVertical fieldset p {float:left;}
+div.FormVertical fieldset.Passengers p {width:71px;}
+div.FormVertical fieldset p select {width:auto;}
+div.FormVertical fieldset p img {border:0;}
+div.OneSailing {display:none;height:40px;clear:left;background-image:url(../../images/bg_attention_stripe.gif);width:483px;margin-left:30px;}
+div.OneSailing p {color:#000;padding-top:12px;}
+div#BookingContent{margin-top:-5px;padding-top:2px;}
+#PassengerInfo div.FormHorizontal p {padding-bottom:10px;}
+#PassengerInfo h3 {font-family:Verdana, Arial, Helvetica, sans-serif;color:#4a749d;margin:25px 0 15px 0;clear:left;float:left;}
+p.Checkbox label {position:relative; top:2px;}
+#PassengerInfo p.Large {padding:0;margin:0 0 0 -10px}
+#PassengerInfo label.Large {width:240px;}
+span.Label, span.Label span {padding-left:10px;position:relative;ztop:2px;}
+span.Label span {padding-left:38px}
+#PassengerInfo label.Wide {width:560px;clear:left;float:left;}
+#PassengerInfo label.Wide span.Mandatory {margin-left:-3px;}
+#Payment label {width:170px;padding-top:2px;}
+.SingleColumn {clear:both;width:100%;}
+form#Payment div.SingleColumn {clear:left;float:left;margin:0;padding:0;position:relative;top:0;width:598px;}
+span.Dimensions {color:#4a749d;padding-left:5px;position:relative;top:3px;}
+#PassengerInfo .Buttons {padding-top:15px;}
+#AddressAddressSearch #Buttons {clear:both;}
+#VehicleInfo h1 {margin-bottom:15px;}
+#VehicleInfo .ColLeftLarge h2 {padding-top:0}
+span.Error {float:left;margin:3px 5px 0 -17px;}
+form#UHLogin div.Login span.Error {float:left;margin:3px 5px 0 -13px;}
+.TC span.Error {margin-left:0;}
+.TC input {margin-left:10px;}
+table span.Error {margin:4px 5px 0 0;}
+#VehicleInfo p.WarningText, #PassengerInfo div.FormHorizontal p.WarningText, #Payment p.WarningText {margin-left:130px;padding-bottom:0;color:#ff0000;width:300px;}
+#PassengerInfo div.FormHorizontal p.WarningText {margin-left:150px;}
+#PassengerInfo div.FormHorizontal p label {width:150px;}
+#AgentITXPassengerInfo div.FormHorizontal p.WarningText {margin-left:130px;}
+#PassengerInfo div.FormHorizontal p input, #createWebAccountForm p input, #AgentITXPassengerInfo div.FormHorizontal p input {width:145px;}
+#PassengerInfo div.FormHorizontal p.WithInfo, #AgentITXPassengerInfo div.FormHorizontal p.WithInfo {margin-left:150px;width:250px;}
+#PassengerInfo div.FormHorizontal p.WithInfo input, #AgentITXPassengerInfo div.FormHorizontal p.WithInfo input {width:auto;float:left;margin-right:10px;}
+#PassengerInfo div.FormHorizontal p.Indent,#AgentITXPassengerInfo div.FormHorizontal p.Indent {margin-left:150px; width:448px;}
+#PassengerInfo div div p.TCInfo {clear:left;font-size:1.1em;margin:0 0 0 38px;padding-top:10px;}
+#Payment p.WarningText {margin-left:170px;}
+td.Small {width:110px;}
+#PassengerInfo p.WideWarning {margin-left:58px;clear:left;}
+#towingParaId label {padding-bottom:4px;display:block;}
+#OutboundJourney .SummaryBottom {height:30px;padding-left:20px;margin-bottom:10px;}
+#OutboundJourney p.Header {margin-bottom:20px;}
+#OutboundJourney fieldset {clear:left;border:0;padding-left:0;}
+#OutboundJourney fieldset p {float:left;width:100px;clear:none;}
+#OutboundJourney fieldset p.Pax {width:125px;font-size:1.1em;margin-left:-2px;margin-right:5px;}
+#OutboundJourney .Buttons {padding-top:15px;}
+#OutboundJourney .Warning {margin:15px 0 -10px 0;}
+#OutboundJourney .WarningText {margin-left:130px;}
+#book table tr td.First {width:180px;}
+#optionsForm table tr th.Checkbox {text-align:center;}
+#optionsForm select, #PassengerInfo input, #PassengerInfo select, #Payment select, #Payment input, div p select, div p input,#changeAccountDetails select {font-size:1em;}
+p.Checkbox {clear:left;}
+table tr.Header {width:608px;}
+.BookingRightColumnJoined .RHS {margin-right:0;}
+.BookJourney .Buttons {margin-left:23px;}
+#AddressAddressSearch select, #AddressSearch select {height:150px;margin-left:128px;width:auto;font-size:1em;}
+select#adults, select#children, select#infants {width:50px}
+#optionsForm table tr td.First {width:170px;}
+#ViewBookings div.Buttons {margin-left:127px}
+#ViewBookingDetailsPassengerAndVehicleDetailsDiv table tr.Header th {color:#fff;}
+#f_upgrade_now {padding-left:10px;}
+div.Information {width:525px;padding:0 0 10px 40px; margin:10px 0; border:1px solid #4a749d; border-width:1px 0;background:url("../../images/infolarge.gif") left 5px no-repeat;}
+div.Information h3 {color:#4a749d;}
+div.Information p {clear:left}
+div.Warning {clear:left;	padding:6px 0 5px 40px;width:607px;height:42px;border-width:1px 0;background:url("../../images/bg_alert_stripe.gif") left top no-repeat;border:0}
+div.Warning p {padding:0;margin:8px 10px 5px 0;color:#fff;font-family:Verdana, Arial, Helvetica, sans-serif;font-weight:bold;}
+div.Velocity {padding-top:0}
+div.Velocity p {margin-top:0;width:580px}
+#PassengerInfo table tr td, #AgentITXPassengerInfo table tr td {padding-right:5px;width:auto;}
+#RightColumn div.Information #BookMinicruiseNoMinicruisesInformationMessage {margin:7px 0 0 0; width:640px;}
+#BookNowAgents {bottom:-40px;position:absolute;right:58px;text-align:right;width:250px;}
+#Payment .ColRightLarge .RHS {margin-right:-4px;}
+#NoJS {width:96%;height:auto;clear:left;float:left;padding-top:5px;padding-bottom:10px;}
+#paymentRefresh {clear:left;margin-top:15px;margin-left:-5px;}
+#paymentForm, #paymentContent, #paymentButtons {display:none;}
+
+
+@media screen and (-webkit-min-device-pixel-ratio:0)
+{
+ form.Link button  {  padding:0;margin:0 }
+ form.Link span.Blue {position:relative;top:-2px;}
+ form.Link button span.Blue {top:0}
+ div p select.Small, div p input.Small, input.Small {width:45px}
+
+}

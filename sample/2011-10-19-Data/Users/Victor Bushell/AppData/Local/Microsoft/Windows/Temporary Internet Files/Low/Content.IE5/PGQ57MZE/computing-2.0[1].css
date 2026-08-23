@@ -1,0 +1,1095 @@
+/* =RESET (http://developer.yahoo.net/yui/license.txt) version: 2.2.1 */
+body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,p,blockquote,th,td{margin:0;padding:0;}table{border-collapse:collapse;border-spacing:0;}fieldset,img{border:0;}address,caption,cite,code,dfn,em,strong,th,var{font-style:normal;font-weight:normal;}ol,ul {list-style:none;}caption,th {text-align:left;}h1,h2,h3,h4,h5,h6{font-size:100%;font-weight:normal;}q:before,q:after{content:'';}abbr,acronym {border:0;}
+/* END RESET */
+
+body {
+	background-color: #F4F4F4;
+	text-align: left;
+	font-size: 1em;
+	background-attachment: fixed;
+	font-family: Verdana, Tahoma, "Nimbus Sans L", sans-serif;
+	color: #000;
+}
+
+	/* =CLEARFIX */
+.clearfix:after {
+    content: ".";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+    overflow:hidden;
+}
+
+	.clearfix {display: inline-block;}
+
+	/* Hides from IE-mac \*/
+		* html .clearfix {height: 1%;}
+		.clearfix {display: block;}
+	/* End hide from IE-mac */
+/* END CLEARFIX */
+		
+#nav {
+	padding: 0;
+	margin-left: 10px;
+	font-size: 12px;
+	list-style: none;
+	line-height: 1;
+        display: inline;
+	float: left;
+	height: 30px;
+}	
+#nav ul { /* all lists */
+	padding: 0;
+	margin: 0;
+	font-size: 12px;
+	list-style: none;
+	line-height: 1;
+	float: left;
+}
+
+.li_top_level {
+ 		float: left;
+}
+
+.a_top_level {
+		color: #000;
+		height: 15px;
+                margin-top: 1px;
+		padding: 10px 0px 3px;
+        text-align: center;
+		color: #014073;
+		font-weight: bold;
+		text-transform: uppercase;
+		font-size: .8em;
+        text-decoration: none;
+		border-left: 1px solid #DFDFDF;
+		border-right: 1px solid #DFDFDF;
+}
+
+.a_drop_level {
+     padding: 5px;
+	 font-size: .9em;
+	 color: #000;
+     text-decoration: none;
+}
+
+.a_drop_level:hover {
+   text-decoration: underline;
+}
+
+
+.autocomplete_pg {
+    font-family: Tahoma;
+    font-size: 8pt;
+    background-color: white;
+    border: 1px solid black;
+    cursor: default;
+    overflow: auto;
+    overflow-x: hidden;
+}
+
+.autocomplete_item_pg {
+    padding: 3px;
+    color: black;
+    width: 100%;
+}
+
+.autocomplete_item_over_pg {
+    padding: 3px;
+    color: white;
+    background-color: #0A246A;
+}
+
+.pagination_nav a {
+  text-decoration: none; color: #000; padding: 1px 5px 1px 5px; margin-right: 6px; border: 1px solid #D7D7D7; background-color: #EEF1F8;
+}
+
+.pagination_nav a:hover {
+  text-decoration: none; color: #000; padding: 1px 5px 1px 5px; margin-right: 6px; border-bottom: 1px solid #D7D7D7; border-right: 1px solid #D7D7D7; border-left: 1px solid #D7D7D7; border-top: 3px solid #000; background-color: #fff;
+}
+
+
+#breadcrumbs {
+  margin-left: auto; margin-right: auto; width: 996px; padding: 3px 0px 8px 0px; font-size: 9px;
+}
+
+#breadcrumbs a {
+  color: #004488;
+  text-decoration: none;
+}
+
+#breadcrumbs a:visited {
+  color: #630460;
+  text-decoration: none;
+}
+
+#orange_bar {
+height: 2px; width: 70%; margin-left: auto; margin-right: auto; background-color: #F09500;
+}
+
+#dictionary_title {
+ padding-top: 10px; font-size: 20px; color: #FD9C00; width: 626px; height: 42px; background: url(http://static.computing.net/img/orange_wave.gif) top right no-repeat;
+}
+
+#votes {
+width: 104px; 
+height: 107px; 
+background: url(http://static.computing.net/img/vote_bg.gif) top left no-repeat;
+}
+
+#votes #votesup {
+float: left; width: 71px; height: 30px; color: #fff; margin-top: 17px; margin-left: 33px; font-size: 24px; text-align: center;
+display: inline;
+}
+
+#votes #votesdown {
+float: left; width: 71px; height: 30px; color: #fff; margin-top: 11px; margin-left: 33px; font-size: 18px; text-align: center;
+display: inline;
+}
+
+#nav a {
+	display: block;
+	margin-right: 0px;
+	width: 160px;
+}
+
+#nav li { /* all list items */
+	float: left;
+	margin-right: 0px;
+	position: relative;
+	width: 100px; /* width needed or else Opera goes nuts */	 
+}
+
+#nav li ul { /* second-level lists */
+	position: absolute;
+	border-left: 1px solid black;
+	border-right: 1px solid black;
+	border-bottom: 1px solid black;
+	line-height: 1.2em;
+	background: white;
+	width: 160px;
+    top: 100%;
+    left: auto;
+    z-index: 10000;
+	left: -999em; /* using left instead of display to hide menus because display: none isn't read by screen readers */
+}
+
+#nav li ul ul { /* third-and-above-level lists */
+    z-index: 10000;
+	margin: -1em 0 0 160px;
+}
+
+#nav li:hover ul ul, #nav li.sfhover ul ul {
+	left: -999em;
+}
+
+#nav li:hover ul, #nav li li:hover ul, #nav li.sfhover ul, #nav li li.sfhover ul { /* lists nested under hovered list items */
+	left: auto;
+	clear: both;
+}
+
+.helpful_post_outer { display: none; z-index: 10001; position: absolute; margin-left: 10px; margin-top: 0px; border-bottom: 1px solid #FFDC63; background: url(http://static.computing.net/img/helpful_top_arrow.png) no-repeat scroll left top transparent; padding-top: 9px; width: 470px;}
+.helpful_post_inner { background-color: #FFF7C2; padding: 2px 2px 5px 10px; border-left: 1px solid #FFDC63; border-right: 1px solid #FFDC63; text-align: left; }
+.helpful_post_inner_close { padding: 0; margin: 0; float: right; }
+.helpful_post_inner_a { padding-top: 10px; font-size: 1.5em; font-weight: bold; color: #206FB0; }
+.helpful_post_inner_b { padding-top: 2px; font-size: 1.0em; font-weight: bold; }
+.helpful_post_inner_c { color: #808080; font-style: italic; clear: both; }
+.link_post_outer { display: none; z-index: 10001; position: absolute; margin-left: -50px; margin-top: 18px; border-bottom: 1px solid #FFDC63; background: url(http://static.computing.net/img/helpful_top_arrow.png) no-repeat scroll left top transparent; padding-top: 9px; width: 250px;}
+
+
+.great_answer {
+float: right; height: 25px; width: 53px; background: url(http://static.computing.net/img/great_answer.gif) top left no-repeat; font-size: 12px; padding-top: 6px; text-align: center; font-weight: bold; padding-left: 7px; display: inline;
+}
+
+.question_helper_outer {
+  min-height: 80px; border-right: 1px solid #FFDC63; background: url(http://static.computing.net/img/question_helper_arrow.png) top left no-repeat; width: 310px; line-height: 1.3em; padding-left: 9px;
+}
+
+.question_helper_inner {
+  border-top: 1px solid #FFDC63; border-bottom: 1px solid #FFDC63; padding: 10px; background-color: #FFF7C2;
+}
+
+.toms_links {
+font-size: 11px;
+padding-top: 4px;
+text-align: right;
+height: 20px;
+}
+
+.home_icon_link {
+font-size: 11px;
+padding-top: 0px;
+height: 20px;
+float:left;
+}
+
+.home_icon_link a {
+  color: #AEAEAE;
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 0px 0px;
+  padding: 5px 5px 5px 13px;
+  height: 20px;
+  display: block;
+}
+
+.home_icon_link a:hover{
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 0px -23px #216EAF;
+  padding: 5px 5px 5px 13px;
+  color: #FFF;
+  height: 20px;
+  display: block;
+}
+
+.article_icon_link {
+font-size: 11px;
+padding-top: 4px;
+margin-left: 5px;
+height: 20px;
+float:left;
+}
+
+.article_icon_link a {
+  color: #AEAEAE;
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -45px;
+  padding: 5px 7px 5px 20px;
+  text-decoration: none;
+}
+
+.article_icon_link a:hover{
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -68px #216EAF;
+  padding: 5px 7px 5px 20px;
+  color: #FFF;
+  text-decoration: none;
+}
+
+.no_icon_link {
+font-size: 11px;
+padding-top: 4px;
+height: 20px;
+float:left;
+}
+
+.no_icon_link a {
+  color: #AEAEAE;
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 0px -321px;
+  padding: 5px 7px 5px 7px;
+  text-decoration: none;
+}
+
+.no_icon_link a:hover{
+  background-color: #216EAF;
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 0px -344px;
+  padding: 5px 7px 5px 7px;
+  color: #FFF;
+  text-decoration: none;
+}
+
+.downloads_icon_link {
+font-size: 11px;
+padding-top: 4px;
+height: 20px;
+float:left;
+}
+
+.downloads_icon_link a {
+  color: #AEAEAE;
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -91px;
+  padding: 5px 7px 5px 16px;
+  text-decoration: none;
+}
+
+.downloads_icon_link a:hover{
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -114px #216EAF;
+  padding: 5px 7px 5px 16px;
+  color: #FFF;
+  text-decoration: none;
+}
+
+.shopping_icon_link {
+font-size: 11px;
+padding-top: 4px;
+height: 20px;
+float:left;
+}
+
+.shopping_icon_link a {
+  color: #AEAEAE;
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -137px;
+  padding: 5px 7px 5px 19px;
+  text-decoration: none;
+}
+
+.shopping_icon_link a:hover{
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -160px #216EAF;
+  padding: 5px 7px 5px 19px;
+  color: #FFF;
+  text-decoration: none;
+}
+
+.forums_icon_link {
+font-size: 11px;
+padding-top: 4px;
+height: 20px;
+float:left;
+}
+
+.forums_icon_link a {
+  color: #AEAEAE;
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -229px;
+  padding: 5px 7px 5px 19px;
+  text-decoration: none;
+}
+
+.forums_icon_link a:hover{
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -252px #216EAF;
+  padding: 5px 7px 5px 19px;
+  color: #FFF;
+  text-decoration: none;
+}
+
+.support_icon_link {
+font-size: 11px;
+padding-top: 4px;
+height: 20px;
+float:left;
+}
+
+.support_icon_link a {
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -206px #216EAF;
+  padding: 5px 7px 5px 19px;
+  color: #FFF;
+  text-decoration: none;
+}
+
+.support_icon_link a:hover{
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 2px -206px #216EAF;
+  padding: 5px 7px 5px 19px;
+  color: #FFF;
+  text-decoration: none;
+}
+
+
+#header_upper {
+  width: 100%;
+  background-color: #000;
+  padding: 0px 0px 0px 0px;
+  height: 22px;
+  border-bottom: 1px solid #3191D2;
+}
+
+#header_upper #inside {
+width: 996px; margin-left: auto; margin-right: auto; height: 22px; overflow: hidden;
+}
+
+.toms_links a {
+  color: #AEAEAE;
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat right -275px;
+  padding: 5px 18px 5px 5px;
+  text-decoration: none;
+}
+
+.toms_links a:hover{
+  background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat right -298px #216EAF;
+  padding: 5px 18px 5px 5px;
+  color: #FFF;
+  text-decoration: none; 
+}
+#header_outside {
+  background: url(http://static.computing.net/img/bg_alt_lines.gif) bottom left repeat-x #206FB0; width: 100%;
+}		
+		#header_compnet {
+		    width: 996px;
+			height: 87px;
+			margin: auto;
+			background-color: #206FB0;
+			clear: both;
+		}
+		
+		#header_compnet div.h1 a {
+background:transparent url(http://static.computing.net/img/logo_blue_background.png) no-repeat scroll left top;
+display:block;
+float:left;
+height:87px;
+margin-left:0px;
+overflow:hidden;
+text-indent:-999px;
+width:356px;
+}
+		#header_compnet #search_bar {
+		    width: 640px;
+			height: 87px;
+			float: right;	  
+		}
+		
+		#header_compnet #search_bar #search {
+		   border: 1px solid #0A64A9;
+		   background-color: #3F83BB;
+		   height: 50px;
+		   width: 633px;
+		   margin: 16px 0px 0px 5px;
+		   float: left;
+		   display: inline;
+		}
+		
+		#header_compnet #search_bar #search #login {
+           float: right;
+		   margin: 19px 10px 0px 0px;
+		   color: #fff;
+		   text-align: center;
+		   display: inline;
+		   font-size: .7em;
+		}
+
+		#header_compnet #search_bar #search #login_in {
+           float: right;
+		   margin: 8px 12px 0px 0px;
+		   color: #fff;
+		   text-align: right;
+		   display: inline;
+		   font-size: .7em;
+		}
+
+		#header_compnet #search_bar #search #login_out {
+           float: right;
+		   margin: 19px 12px 0px 0px;
+		   color: #fff;
+		   text-align: center;
+		   display: inline;
+		   font-size: .7em;
+		}
+		
+		#top_banner {
+		    width: 996px;
+			margin: auto;
+            padding: 5px;
+            background-color: #F4F4F4;			
+		}
+
+		#navbar {
+		    width: 996px;
+			height: 30px;
+			margin: auto;
+			background:url(http://static.computing.net/img/table_bg_fade.gif) repeat-x 0 1px;
+		}
+
+.process_list {
+ padding: 10px; margin-left: auto; margin-right: auto; width: 90%; background-color: #E6EAED;
+}
+		
+		#navbar  #loginouta{
+		    float: left;
+			margin-top: 3px;
+			height: 22px;
+			margin-left: 40px;
+			display: inline;
+		}
+      #navbar #loginoutb {
+	    float: left;
+		margin-top: 5px;
+	    margin-left: 15px;
+	    margin-right: 15px;
+		color: #2884D1;
+		font-size: .9em;
+		display: inline;
+     }
+	 
+      #navbar #loginoutc {
+	    float: left;
+			margin-top: 3px;
+			height: 22px;
+			display: inline;
+     }
+
+.search_des {
+                 clear: both;
+			padding-top: 3px;
+		    margin-left: 160px;
+			font-size: 10px;
+			color: #fff;
+		}
+		
+.search_des a {
+			color: #fff;
+		}
+
+.search_des a:visited {
+			color: #fff;
+		}
+
+.search_box {
+            background:url(http://static.computing.net/img/top_img_sprites.png) no-repeat 0px -383px #FFF;
+            float: left;
+            margin-left: 10px;
+			margin-top: 10px;
+		    width: 231px;
+                    padding-left: 25px;
+			height: 30px;
+			font-size: 26px;
+			border: 1px solid #C0CBD1;
+		}
+.search_section {
+            float: left;
+			margin-left: 3px;
+			margin-top: 10px;
+		    width: 130px;
+			height: 32px;
+			font-size: 20px;
+			border: 1px solid #C0CBD1;        
+}
+
+.search_submit {
+            float: left;
+			margin-left: 3px;
+			margin-top: 9px;
+		    width: 80px;
+			height: 36px;
+			background-position: 0 -1506px; 
+			background-image: url(http://static.computing.net/img/top_img_sprites.png);
+}	
+		
+		#computing_main {
+		    width: 996px;
+			margin-right: auto;
+			margin-left: auto;
+			background: url(http://static.computing.net/img/main_div_bg.gif) top left repeat-y;
+			text-align: left; 
+			font-size: .8em; 
+		}
+
+.hr_alt_lines {
+ border: 0px; background: url(http://static.computing.net/img/bg_hr_sprite.gif) no-repeat -1000px 0px;
+}
+.subcat_container_top {
+ width: 591px; margin: auto; padding: 3px; border-top: 1px solid #E2E2E2; border-left: 1px solid #E2E2E2; border-right: 1px solid #E2E2E2; background: url(http://static.computing.net/img/table_bg_fade.gif) top left repeat-x; font-weight: bold;
+}
+
+.subcat_container_middle {
+   width: 591px; margin: auto; padding: 3px 3px 10px 3px; border-left: 1px solid #E2E2E2; border-right: 1px solid #E2E2E2; background: url(http://static.computing.net/img/bg_alt_grey_lines.gif) bottom left repeat-x;
+}
+
+.subcat_container_bottom {
+  clear: both; padding: 5px; width: 581px; border-top: 1px solid #E2E2E2; text-align: right;
+}
+
+.ask_main_container {
+  margin: auto; padding: 15px 5px 5px 22px; border-left: 1px solid #E2E2E2; border-right: 1px solid #E2E2E2; background: url(http://static.computing.net/img/bg_hr_sprite.gif) no-repeat -2000px 0px #F5F5F5; width: 570px;
+}
+
+.ask_main_container .title_a {
+  color: #206FB0; font-size: 1.2em; font-weight: bold;
+}
+
+.ask_main_container .title_b {
+  font-size: 1.5em; font-weight: bold; padding-top: 5px;
+}
+.ask_main_container .ex {
+  clear: both; color: #808080; font-style: italic;
+}
+.ask_main_container_bottom {
+  margin: auto; border-left: 1px solid #E2E2E2; border-right: 1px solid #E2E2E2; width: 597px; height: 7px; background: url(http://static.computing.net/img/bg_alt_grey_lines.gif) bottom left repeat-x #F5F5F5;
+}
+
+.ask_side_container {
+  height: 160px; background: url(http://static.computing.net/img/top_img_sprites.png) no-repeat right -1650px #fff;
+}
+.ask_side_container .title_a {
+  padding: 5px; color: #2170B2; font-size: 1.7em;
+}
+.ask_side_container .title_b {
+ padding: 5px; font-weight: bold; font-size: 1.2em;
+}
+.explore_similar_top {
+  border-bottom: 1px dotted #D7D7D7; border-top: 1px solid #D7D7D7; padding: 5px 0px 5px 0px;
+}
+.explore_similar_top a {
+  padding-left: 5px; text-decoration: underline; cursor: pointer;
+}
+.explore_similar {
+  border-bottom: 1px dotted #D7D7D7; padding: 5px 0px 5px 0px;
+}
+.explore_similar a {
+  padding-left: 5px; text-decoration: underline; cursor: pointer;
+}
+.thread_header {
+  text-transform: capitalize; font-size: 1.7em; padding-bottom: 5px; float: left;
+}
+.thread_product {
+  font-size: 1em; line-height: .9em; background: url(http://static.computing.net/img/table_bg_fade.gif) top repeat-x; margin-right: 5px; margin-top: 2px; float: left; padding: 2px; border: 1px solid #CCCCCC;
+}
+.thread_related {
+  font-size: 1em; line-height: .9em; margin-right: 3px; margin-top: 2px; float: left; padding: 2px 0px 2px 0px; border: 1px solid #FFFFFF;
+}
+.thread_tag {
+  font-size: 1em; line-height: .9em; background-color: #E7F0F9; float: left; margin-right: 5px; padding: 2px; border: 1px solid #E7F0F9; margin-top: 2px;
+}
+.thread_track {
+  float: left; padding: 0px 0px 0px 5px
+}
+
+.thread_top_post {
+  width: 95%; margin: auto; background: url(http://static.computing.net/img/top_thread_arrow.gif) top left no-repeat; border-left: 1px solid #000; padding: 5px 5px 5px 20px; max-height: 600px; overflow: auto;
+}
+
+.inforum_tag {
+  background-color: #E7F0F9; border: 1px solid #E7F0F9; float: left; margin-right: 5px; padding: 0px 2px 2px 2px; line-height: .9em; max-width: 125px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; -o-text-overflow: ellipsis;
+}
+
+.inforum_tag_header {
+  float: left; margin-right: 5px; line-height: .9em; padding-top: 1px;
+}
+
+.thread_numeration {
+ padding-left: 25px; text-align: left;
+}
+
+.bestanswer_check {
+ font-size: 11px; float: left; margin-left: 10px; padding: 2px 0px 0px 35px; background: url(http://static.computing.net/img/bestanswer_check.png) top left no-repeat; font-weight: bold;
+}
+
+table.forum_main { clear: both; border-spacing: 0px; border: 0px; width: 100%; text-align: left; }	
+		table.forum_main td { padding: 5px;}
+table.forum_main tr { text-align: center;}
+td.forum_main_list { border-bottom: 1px dotted #D7D7D7; }
+td.forum_main_list_title { text-align:left; border-bottom: 1px dotted #D7D7D7;}
+td.forum_main_list_grey { background-color: #F0F1F3; border-bottom: 1px dotted #D7D7D7;}
+#computing_main  #left li { list-style: circle outside; margin-left: 30px; }
+#computing_main #left form { margin-top: 20px; margin-bottom: 20px; }
+#computing_main #left p { margin-top: 15px; }
+#computing_main #left strong { font-weight: bold; }
+#computing_main #left em { font-style: italic; }
+.also_viewed  { list-style: circle outside; margin-left: 30px; }
+#computing_main h1 { font-size: 1.5em; margin-top: 5px; margin-bottom: 5px;}
+#computing_main  h2 { font-size: 1.5em; margin-top: 5px; margin-bottom: 5px;}
+#computing_main  h3 { font-size: 1.5em; margin-top: 5px; margin-bottom: 5px;}
+#computing_main #left blockquote {margin-top: 0px; margin-left: 10px; margin-right:10px; margin-bottom: 0px; }
+#computing_main #left pre {font-size: 12px;}
+
+.hr_middle {
+  border: 0 none; width: 85%; background-color: #E2E2E2; color: #E2E2E2; height: 1px;
+}
+
+.group_related {  
+  display : none;
+}
+
+.topforum {
+ font-size: x-small; color: #fff;  border: 1px solid #4da3dd; line-height: 1.2em; padding: 5px; background-color: #4da3dd; margin-left: auto; margin-right:auto; width: 95%;
+}
+
+#computing_main a {
+   color: #004488;
+   text-decoration: none;
+}
+
+#computing_main a:visited {
+   color: #630460;
+   text-decoration: none;
+}
+
+.bottomforum {
+width: 95%; margin-left: auto; margin-right: auto; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 5px; max-height: 600px; overflow: auto;
+}
+
+.bottomforum_reply {
+  padding: 2px 5px 2px 5px; width: 95%; margin-left: auto; margin-right: auto; border-bottom: 1px solid #E2E2E2; text-align: right;
+}
+
+
+.surround_box {
+    border-bottom: 1px solid #000;
+	padding: 8px 5px 5px 5px;
+	margin: 5px;
+	background: url(http://static.computing.net/img/bg_hr_sprite.gif) no-repeat -1000px 0px #fff;
+}
+
+.surround_box_side {
+	padding: 8px 5px 5px 5px;
+	margin: 0;
+	width: 326px;
+	background: url(http://static.computing.net/img/bg_hr_sprite.gif) no-repeat -1000px 0px #fff;
+}
+
+.surround_strong {
+  	color:#000;
+	font-size:1.2em;
+	font-weight: bold;
+}
+
+.banner_fade {
+    background: url(http://static.computing.net/img/ad_fade.gif) top left repeat-x;
+	padding-top: 15px;
+}
+
+.v_area_a { min-width: 35px; background-color: #484848; padding: 11px 5px 11px 5px; text-align: center; color: #FFF; font-size: 22px; }
+
+.v_area_b { min-width: 35px; background-color: #EF0000; padding: 1px 3px 3px 3px; text-align: center; color: #FFF; font-size: 9px; font-weight: bold; line-height: 9px; }
+		
+		#computing_main #left {
+		    width: 633px;
+			float: left;
+			background: url(http://static.computing.net/img/bg_hr_sprite.gif) top left no-repeat #fff;
+			padding-left: 10px;
+			padding-right: 5px;
+			padding-bottom: 5px;
+			padding-top: 16px;
+			line-height: 1.5em;
+/*			overflow-x: auto;
+			overflow-y: hidden; */
+		}
+
+		#computing_main #left #RT-list li {
+		  float: left; width: 284px; list-style: none; margin: 0px 4px 10px 0px;
+		}
+		
+		#computing_main #right {
+		    width: 336px;
+			background: #F4F4F4;
+			margin-left: 0px;
+			padding-bottom: 0px;
+			float: right;
+			border-left: 1px solid #E2E2E2;
+			border-right: 1px solid #E2E2E2;
+			border-bottom: 1px solid #E2E2E2;
+		}
+		
+		#footer {
+		    clear: both;
+		    width: 100%;
+			margin-right: auto;
+			margin-left: auto;
+			background: url(http://static.computing.net/img/bg_alt_lines.gif) top left repeat-x #206FB0;
+			font-size: .7em;
+			line-height: 1.5em;
+			color: #fff;
+		}
+		
+		#footer_inner {
+		  padding: 20px 10px 10px 10px;
+		  margin: auto;
+		  width: 974px;
+		}
+		#footer a { color: #fff; text-decoration: underline; }
+		#footer a:visited { color: #fff; text-decoration: underline; }
+		#footer .strong { color: #cbd0d5; }
+		#footer #logoFooter { float: right; padding: 5px; }
+#footer fieldset {
+	border:0px;
+}
+
+/* form from http://www.assemblesoft.com/examples/form/ */
+
+fieldset div {
+	margin:0.3em 0;
+	clear:both;
+}
+
+label {
+	float:left;
+	width:10em;
+	text-align:right;
+	margin-right:1em;
+}
+
+legend {
+	color:#000;
+	font-size:1.2em;
+	width: 100%;
+	font-weight: bold;
+	padding-top: 8px;
+	background: url(http://static.computing.net/img/bg_hr_sprite.gif) no-repeat -1000px 0px;
+}
+
+fieldset {
+	border-bottom:1px solid #000;
+	padding:0px 0px 5px 0px;
+	text-align: left;
+}
+
+#form_div fieldset div {
+	margin:0.3em 0;
+	clear:both;
+}
+#form_div form {
+	margin:1em;
+	width:27em;
+}
+#form_div label {
+	float:left;
+	width:10em;
+	text-align:right;
+	margin-right:1em;
+}
+
+#form_div textarea {
+	padding:0.15em;
+	border:1px solid #ddd;
+	background:#fafafa;
+	font:1em arial, sans-serif;
+	-moz-border-radius:0.4em;
+	-khtml-border-radius:0.4em;
+}
+
+#form_div select {
+	padding:0.15em;
+	border:1px solid #ddd;
+	background:#fafafa;
+	font:1em arial, sans-serif;
+	-moz-border-radius:0.4em;
+	-khtml-border-radius:0.4em;
+}
+
+#form_div input {
+	padding:0.15em;
+	width:10em;
+	border:1px solid #ddd;
+	background:#fafafa;
+	font:1em arial, sans-serif;
+	-moz-border-radius:0.4em;
+	-khtml-border-radius:0.4em;
+}
+
+/* 
+================================================
+autosuggest, inquisitor style
+================================================
+*/
+
+
+div.autosuggest
+{
+	position: absolute;
+	background-image: url(http://static.computing.net/img/as_pointer.gif);
+	background-position: top;
+	background-repeat: no-repeat;
+	padding: 10px 0 0 0;
+}
+
+div.autosuggest div.as_header,
+div.autosuggest div.as_footer
+{
+	position: relative;
+	height: 6px;
+	padding: 0 6px;
+	background-image: url(http://static.computing.net/img/ul_corner_tr.gif);
+	background-position: top right;
+	background-repeat: no-repeat;
+	overflow: hidden;
+}
+div.autosuggest div.as_footer
+{
+	background-image: url(http://static.computing.net/img/ul_corner_br.gif);
+}
+
+div.autosuggest div.as_header div.as_corner,
+div.autosuggest div.as_footer div.as_corner
+{
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 6px;
+	width: 6px;
+	background-image: url(http://static.computing.net/img/ul_corner_tl.gif);
+	background-position: top left;
+	background-repeat: no-repeat;
+}
+div.autosuggest div.as_footer div.as_corner
+{
+	background-image: url(http://static.computing.net/img/ul_corner_bl.gif);
+}
+div.autosuggest div.as_header div.as_bar,
+div.autosuggest div.as_footer div.as_bar
+{
+	height: 6px;
+	overflow: hidden;
+	background-color: #333;
+}
+
+
+div.autosuggest ul
+{
+	list-style: none;
+	margin: 0 0 -4px 0;
+	padding: 0;
+	overflow: hidden;
+	background-color: #333;
+}
+
+div.autosuggest ul li
+{
+	color: #ccc;
+	padding: 0;
+	margin: 0 4px 4px;
+	text-align: left;
+}
+
+div.autosuggest ul li a
+{
+	color: #ccc;
+    font-size: 12px;
+	display: block;
+	text-decoration: none;
+	background-color: transparent;
+	text-shadow: #000 0px 0px 5px;
+	position: relative;
+	padding: 0;
+	width: 100%;
+}
+div.autosuggest ul li a:hover
+{
+	background-color: #444;
+}
+div.autosuggest ul li.as_highlight a:hover
+{
+	background-color: #1B5CCD;
+}
+
+div.autosuggest ul li a span
+{
+	display: block;
+	padding: 3px 6px;
+	font-weight: bold;
+}
+
+div.autosuggest ul li a span small
+{
+	font-weight: normal;
+    font-size: 12px;
+	color: #999;
+}
+
+div.autosuggest ul li.as_highlight a span small
+{
+	color: #ccc;
+}
+
+div.autosuggest ul li.as_highlight a
+{
+	color: #fff;
+	background-color: #1B5CCD;
+	background-image: url(http://static.computing.net/img/hl_corner_br.gif);
+	background-position: bottom right;
+	background-repeat: no-repeat;
+}
+
+div.autosuggest ul li.as_highlight a span
+{
+	background-image: url(http://static.computing.net/img/hl_corner_bl.gif);
+	background-position: bottom left;
+	background-repeat: no-repeat;
+}
+
+div.autosuggest ul li a .tl,
+div.autosuggest ul li a .tr
+{
+	background-image: transparent;
+	background-repeat: no-repeat;
+	width: 6px;
+	height: 6px;
+	position: absolute;
+	top: 0;
+	padding: 0;
+	margin: 0;
+}
+div.autosuggest ul li a .tr
+{
+	right: 0;
+}
+
+div.autosuggest ul li.as_highlight a .tl
+{
+	left: 0;
+	background-image: url(http://static.computing.net/img/hl_corner_tl.gif);
+	background-position: bottom left;
+}
+
+div.autosuggest ul li.as_highlight a .tr
+{
+	right: 0;
+	background-image: url(http://static.computing.net/img/hl_corner_tr.gif);
+	background-position: bottom right;
+}
+
+
+
+div.autosuggest ul li.as_warning
+{
+	font-weight: bold;
+	text-align: center;
+}
+
+div.autosuggest ul em
+{
+	font-style: normal;
+	font-size: 12px;
+	color: #6EADE7;
+}
+
+#tt {position:absolute; display:block; background:url(http://static.computing.net/img/tt_left.gif) top left no-repeat}
+#tttop {display:block; height:5px; margin-left:5px; background:url(http://static.computing.net/img/tt_top.gif) top right no-repeat; overflow:hidden}
+#ttcont {font-size: 12px; display:block; padding:2px 12px 3px 7px; margin-left:5px; background:#444; color:#6EADE7}
+#ttbot {display:block; height:5px; margin-left:5px; background:url(http://static.computing.net/img/tt_bottom.gif) top right no-repeat; overflow:hidden}
+
+.icons { float: left; margin-right: 5px; background-image: url(http://static.computing.net/img/top_img_sprites.png); display: inline; }
+
+.beos_icon { background-position: -197px -582px; width: 16px; height: 16px; } 
+.console_icon { background-position: -197px -608px; width: 16px; height: 16px; } 
+.cpu_icon {  background-position: -197px -634px; width: 16px; height: 16px; } 
+.database_icon {  background-position: -197px -660px; width: 16px; height: 16px; } 
+.digitalhome_icon {  background-position: -197px -686px; width: 16px; height: 16px; } 
+.dos_icon {  background-position: -197px -712px; width: 16px; height: 16px; } 
+.drivers_icon {  background-position: -197px -738px; width: 16px; height: 16px; } 
+.gaming_icon {  background-position: -197px -764px; width: 16px; height: 16px; } 
+.hardware_icon {  background-position: -197px -790px; width: 16px; height: 16px; } 
+.linux_icon {  background-position: -197px -816px; width: 16px; height: 16px; } 
+.lounge_icon {  background-position: -197px -842px; width: 16px; height: 16px; } 
+.mac_icon {  background-position: -197px -868px; width: 16px; height: 16px; } 
+.netware_icon {  background-position: -197px -894px; width: 16px; height: 16px; } 
+.networking_icon {  background-position: -197px -920px; width: 16px; height: 16px; } 
+.office_icon {  background-position: -197px -946px; width: 16px; height: 16px; } 
+.openvms_icon {  background-position: -197px -972px; width: 16px; height: 16px; } 
+.os2_icon {  background-position: -197px -998px; width: 16px; height: 16px; } 
+.pda_icon {  background-position: -197px -1024px; width: 16px; height: 16px; } 
+.phone_icon {  background-position: -197px -1050px; width: 16px; height: 16px; } 
+.photo_icon {  background-position: -197px -1076px; width: 16px; height: 16px; } 
+.programming_icon {  background-position: -197px -1102px; width: 16px; height: 16px; } 
+.security_icon {  background-position: -197px -1128px; width: 16px; height: 16px; } 
+.solaris_icon {  background-position: -197px -1154px; width: 16px; height: 16px; } 
+.unix_icon {  background-position: -197px -1180px; width: 16px; height: 16px; } 
+.webdevel_icon {  background-position: -197px -1206px; width: 16px; height: 16px; } 
+.win_icon { background-position: -197px -1232px; width: 16px; height: 16px; } 
+.android_icon { background-position: -197px -1252px; width: 16px; height: 16px; }
+.fb_icon { background-position: -197px -1272px; width: 15px; height: 15px; }
+
+.in_sprites { background-image: url(http://static.computing.net/img/top_img_sprites.png); }
+.post_reply { background-position: 0 -503px; width: 130px; height: 32px; }
+.start_discussion { background-position: 0 -539px; width: 160px; height: 32px; }
+.alert_ico { background-position: 0 -575px; width: 20px; height: 20px; }
+.link_ico { background-position: 0 -624px; width: 20px; height: 20px; }
+.up_ico { background-position: 0 -700px; width: 20px; height: 20px; }
+.down_ico { background-position: 0 -675px; width: 20px; height: 20px; }
+.edit_ico { background-position: 0 -599px; width: 20px; height: 20px; }
+.print_ico { background-position: 0 -649px; width: 20px; height: 20px; }
+.more { background-position: 0 -729px; width: 18px; height: 20px; }
+.more_arrow { background-position: 0 -757px; width: 18px; height: 17px; }
+.yes { background-position: 0 -926px; width: 56px; height: 28px; }
+.no { background-position: 0 -963px; width: 56px; height: 28px; }
+.bronze { background-position: 0 -1002px; width: 20px; height: 20px; }
+.silver { background-position: 0 -1056px; width: 20px; height: 20px; }
+.gold { background-position: 0 -1030px; width: 20px; height: 20px; }
+.star { background-position: 0 -1080px; width: 20px; height: 20px; }
+.bold { background-position: 0 -785px; width: 20px; height: 20px; }
+.italics { background-position: 0 -871px; width: 20px; height: 20px; }
+.strikethrough { background-position: 0 -900px; width: 20px; height: 20px; }
+.hyperlink { background-position: 0 -843px; width: 20px; height: 20px; }
+.code { background-position: 0 -813px; width: 16px; height: 16px; }
+.track_star { background-position: 0 -1106px; width: 20px; height: 20px; }
+.a_s_question { background-position: 0 -1136px; width: 44px; height: 49px; }
+.ask_now { background-position: 0 -1208px; width: 86px; height: 32px; }
+.down_arrow { background-position: 0 -1191px; width: 11px; height: 7px; }
+.submit_poll { background-position: 0 -1471px; width: 75px; height: 23px; }
+.af_tease { background-position: 0 -1558px; width: 200px; height: 28px; }
+.af_go { background-position: 0 -1595px; width: 46px; height: 33px; }
+.link_ico_s { background-position: 0 -1345px; width: 16px; height: 16px; }
+.print_ico_s { background-position: 0 -1372px; width: 16px; height: 16px; }
+.vote_down { background-position: 0 -1243px; width: 28px; height: 31px; padding-top: 9px; float: left;}
+.vote_up { background-position: 0 -1289px; width: 28px; height: 31px; padding-top: 9px; float: left;}

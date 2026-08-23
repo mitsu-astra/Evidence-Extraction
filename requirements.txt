@@ -66,3 +66,4 @@ onnxruntime>=1.24.2
 # These need to be installed for proper disk image analysis
 pytsk3>=20250801
 libewf-python>=20240506
+python-registry==1.3.1

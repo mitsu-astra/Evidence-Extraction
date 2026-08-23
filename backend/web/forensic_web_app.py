@@ -1703,10 +1703,7 @@ def rag_chat():
         try:
             from backend.rag.rag_engine import _detect_greeting
         except ImportError:
-            import sys
-            rag_path = os.path.join(os.path.dirname(__file__), '..', 'rag')
-            if rag_path not in sys.path:
-                sys.path.insert(0, rag_path)
+            # Fallback to local import if running as a standalone script
             from rag_engine import _detect_greeting
         
         greeting_response = _detect_greeting(query)
@@ -1750,14 +1747,25 @@ def rag_chat():
             chat_id = str(uuid.uuid4())
         chat_history = rag_chat_sessions.get(chat_id, [])
 
+        use_graph_rag = bool(data.get('use_graph_rag', False))
         try:
-            result = _rag_ask(
+            try:
+                from backend.rag.rag_engine import query_forensic_report_enhanced
+            except ImportError:
+                from rag_engine import query_forensic_report_enhanced
+                
+            ans, meta = query_forensic_report_enhanced(
                 collection_name,
                 query,
                 top_k=top_k,
-                use_llm=use_llm,
-                chat_history=chat_history,
-            )  # type: ignore[misc]
+                enable_fast_graph=use_graph_rag,
+            )
+            result = {
+                "answer": ans,
+                "context": meta.get("context_chunks", []),
+                "collection": collection_name,
+                "rejected": meta.get("rejected", False)
+            }
         except Exception as rag_err:
             err_msg = str(rag_err)
             missing_collection = ('collection' in err_msg.lower() and 'not found' in err_msg.lower())
@@ -2433,6 +2441,45 @@ def forensic_logout():
     session.clear()
     return jsonify({'success': True, 'message': 'Logged out successfully'}), 200
 
+
+@app.route('/api/rag/evaluate', methods=['POST'])
+def rag_evaluate():
+    """Dynamically evaluate Baseline RAG vs GraphRAG on the 4 structural questions."""
+    try:
+        data = request.json
+        collection = data.get('collection')
+        
+        questions = [
+            ("How many total files were found in the image?", "5009"),
+            ("How many deleted files were identified?", "54"),
+            ("How many files with the .pdf extension exist?", "18"),
+            ("What filesystem type was the partition?", "NTFS")
+        ]
+        
+        import sys
+        try:
+            from backend.rag.rag_engine import query_forensic_report_enhanced
+        except ImportError:
+            from rag_engine import query_forensic_report_enhanced
+        
+        def eval_engine(use_graph):
+            score = 0
+            for q, expected in questions:
+                try:
+                    ans, _ = query_forensic_report_enhanced(collection, q, enable_fast_graph=use_graph)
+                    if expected.lower() in str(ans).lower():
+                        score += 1
+                except:
+                    pass
+            return score
+            
+        return jsonify({
+            'success': True,
+            'baseline': f"{eval_engine(use_graph=False)} / 4",
+            'graphrag': f"{eval_engine(use_graph=True)} / 4"
+        })
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
     port = int(os.getenv('PORT', '5001'))

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Evaluation | Baseline vs GraphRAG</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        h1, h2 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* UPLOAD SECTION */
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+        .upload-area:hover {
+            border-color: var(--primary);
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        .file-input {
+            display: none;
+        }
+
+        /* BUTTONS */
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+        button:disabled {
+            background-color: var(--border);
+            cursor: not-allowed;
+            color: var(--text-muted);
+        }
+
+        /* METRICS */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .metric-box {
+            background: rgba(0,0,0,0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        .metric-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .baseline-val { color: var(--danger); }
+        .graphrag-val { color: var(--success); }
+
+        /* CHAT SECTION */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            line-height: 1.4;
+        }
+        .message.user {
+            background-color: var(--primary);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .message.assistant {
+            background-color: var(--border);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .chat-input-area {
+            display: flex;
+            padding: 1rem;
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border);
+            gap: 0.5rem;
+        }
+        input[type="text"] {
+            flex-grow: 1;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* TOGGLE */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #334155;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--success);
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .status-text {
+            margin-top: 1rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .loader {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Forensic Evidence RAG Evaluation</h1>
+        <p style="color: var(--text-muted)">Compare Baseline Keyword RAG vs Fast GraphRAG on E01 artifacts.</p>
+    </header>
+
+    <!-- STEP 1: UPLOAD -->
+    <section class="card" id="upload-section">
+        <h2>1. Process E01 Image</h2>
+        <div class="upload-area" onclick="document.getElementById('file-input').click()">
+            <p>Click or drag an <b>.E01</b> or <b>.dd</b> file here to begin extraction.</p>
+            <input type="file" id="file-input" class="file-input" accept=".e01,.dd,.raw,.img,.iso,.bin,.dmg">
+        </div>
+        <div id="status-display" class="status-text" style="display: none;">
+            <span class="loader"></span> <span id="status-message">Uploading file...</span>
+        </div>
+    </section>
+
+    <!-- STEP 2: METRICS -->
+    <section class="card" id="metrics-section" style="opacity: 0.4; pointer-events: none;">
+        <h2>2. Benchmark Metrics (Dynamic Live Evaluation)</h2>
+        <div class="metrics-grid">
+            <div class="metric-box">
+                <div class="metric-label">Baseline RAG (Keyword Search)</div>
+                <div class="metric-value baseline-val" id="score-baseline">- / -</div>
+                <div class="metric-label">Accuracy on Structural Queries</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-label">GraphRAG (Structured Knowledge)</div>
+                <div class="metric-value graphrag-val" id="score-graphrag">- / -</div>
+                <div class="metric-label">Accuracy on Structural Queries</div>
+            </div>
+        </div>
+        <div id="eval-status" class="status-text" style="display: none; text-align: center; margin-top: 1rem;">
+            <span class="loader"></span> Running 8 evaluation queries live...
+        </div>
+    </section>
+
+    <!-- STEP 3: CHAT -->
+    <section class="card" id="chat-section" style="opacity: 0.4; pointer-events: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>3. Interactive Evaluation</h2>
+            <div class="toggle-container">
+                <span id="mode-label-1" style="font-weight: 500">Baseline RAG</span>
+                <label class="switch">
+                    <input type="checkbox" id="rag-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span id="mode-label-2" style="color: var(--text-muted)">GraphRAG</span>
+            </div>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message assistant">Hello! I have loaded the forensic report. You can toggle between Baseline RAG and GraphRAG to compare my answers. Try asking: "How many total files were found?"</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask a question about the evidence..." onkeypress="handleEnter(event)">
+                <button id="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:5001/api';
+    let currentCollection = null;
+    let currentChatId = null;
+
+    // Handle Toggle Visuals
+    document.getElementById('rag-toggle').addEventListener('change', function(e) {
+        if (e.target.checked) {
+            document.getElementById('mode-label-2').style.color = 'var(--text-main)';
+            document.getElementById('mode-label-2').style.fontWeight = '500';
+            document.getElementById('mode-label-1').style.color = 'var(--text-muted)';
+            document.getElementById('mode-label-1').style.fontWeight = 'normal';
+        } else {
+            document.getElementById('mode-label-1').style.color = 'var(--text-main)';
+            document.getElementById('mode-label-1').style.fontWeight = '500';
+            document.getElementById('mode-label-2').style.color = 'var(--text-muted)';
+            document.getElementById('mode-label-2').style.fontWeight = 'normal';
+        }
+    });
+
+    // Handle Upload
+    document.getElementById('file-input').addEventListener('change', async function(e) {
+        if (!this.files.length) return;
+        const file = this.files[0];
+        
+        const statusDiv = document.getElementById('status-display');
+        const statusMsg = document.getElementById('status-message');
+        statusDiv.style.display = 'block';
+        
+        try {
+            // 1. Upload File
+            statusMsg.textContent = 'Uploading image...';
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            const uploadRes = await fetch(`${API_BASE}/upload`, {
+                method: 'POST',
+                body: formData
+            });
+            const uploadData = await uploadRes.json();
+            if (!uploadData.success) throw new Error(uploadData.error);
+            
+            // 2. Start Analysis
+            statusMsg.textContent = 'Processing evidence (this takes a while)...';
+            const analyzeRes = await fetch(`${API_BASE}/analyze`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ image_path: uploadData.filepath, case_id: 'EVAL-01' })
+            });
+            const analyzeData = await analyzeRes.json();
+            if (!analyzeData.success) throw new Error(analyzeData.error);
+            
+            // 3. Poll Status
+            const analysisId = analyzeData.analysis_id;
+            pollAnalysis(analysisId);
+            
+        } catch (err) {
+            statusMsg.textContent = `Error: ${err.message}`;
+            statusDiv.querySelector('.loader').style.display = 'none';
+        }
+    });
+
+    async function pollAnalysis(analysisId) {
+        const statusMsg = document.getElementById('status-message');
+        
+        const interval = setInterval(async () => {
+            try {
+                const res = await fetch(`${API_BASE}/analysis/${analysisId}/status`);
+                const data = await res.json();
+                
+                if (data.status === 'completed') {
+                    clearInterval(interval);
+                    statusMsg.textContent = 'Extraction complete! Loading data into RAG...';
+                    
+                    // 4. Load into RAG
+                    loadRagData();
+                } else if (data.status === 'error') {
+                    clearInterval(interval);
+                    throw new Error(data.message || "Pipeline failed");
+                } else {
+                    statusMsg.textContent = `Processing evidence... ${data.progress}%`;
+                }
+            } catch (err) {
+                clearInterval(interval);
+                statusMsg.textContent = `Error: ${err.message}`;
+                document.querySelector('.loader').style.display = 'none';
+            }
+        }, 3000);
+    }
+
+    async function loadRagData() {
+        const statusMsg = document.getElementById('status-message');
+        try {
+            const res = await fetch(`${API_BASE}/rag/load-report`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({})
+            });
+            const data = await res.json();
+            if (data.error) throw new Error(data.error);
+            
+            currentCollection = data.collection;
+            
+            // Success! Unlock UI
+            statusMsg.textContent = 'Ready for Chat Evaluation!';
+            document.querySelector('.loader').style.display = 'none';
+            statusMsg.style.color = 'var(--success)';
+            
+            document.getElementById('metrics-section').style.opacity = '1';
+            document.getElementById('chat-section').style.opacity = '1';
+            document.getElementById('chat-section').style.pointerEvents = 'auto';
+            
+            // 5. Run dynamic evaluation
+            runDynamicEvaluation();
+            
+        } catch (err) {
+            statusMsg.textContent = `Error loading RAG: ${err.message}`;
+            document.querySelector('.loader').style.display = 'none';
+        }
+    }
+
+    async function runDynamicEvaluation() {
+        const evalStatus = document.getElementById('eval-status');
+        evalStatus.style.display = 'block';
+        
+        try {
+            const res = await fetch(`${API_BASE}/rag/evaluate`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ collection: currentCollection })
+            });
+            const data = await res.json();
+            
+            if (data.success) {
+                document.getElementById('score-baseline').textContent = data.baseline;
+                document.getElementById('score-graphrag').textContent = data.graphrag;
+                evalStatus.style.display = 'none';
+            } else {
+                throw new Error(data.error);
+            }
+        } catch (err) {
+            evalStatus.innerHTML = `<span style="color: var(--danger)">Evaluation failed: ${err.message}</span>`;
+        }
+    }
+
+    // Chat functionality
+    function handleEnter(e) {
+        if (e.key === 'Enter') sendMessage();
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        if (!text) return;
+        
+        input.value = '';
+        appendMessage('user', text);
+        
+        const useGraphRag = document.getElementById('rag-toggle').checked;
+        const messagesDiv = document.getElementById('chat-messages');
+        
+        // Add loading message
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'message assistant';
+        loadingDiv.innerHTML = '<span class="loader" style="border-top-color: var(--primary)"></span> Thinking...';
+        messagesDiv.appendChild(loadingDiv);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        
+        try {
+            const res = await fetch(`${API_BASE}/rag/chat`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    query: text,
+                    collection: currentCollection,
+                    use_graph_rag: useGraphRag,
+                    chat_id: currentChatId
+                })
+            });
+            const data = await res.json();
+            
+            messagesDiv.removeChild(loadingDiv);
+            
+            if (data.error) throw new Error(data.error);
+            
+            currentChatId = data.chat_id;
+            
+            let prefix = useGraphRag ? "✅ <b>[GraphRAG]</b> " : "❌ <b>[Baseline RAG]</b> ";
+            appendMessage('assistant', prefix + data.answer);
+            
+        } catch (err) {
+            messagesDiv.removeChild(loadingDiv);
+            appendMessage('assistant', `Error: ${err.message}`);
+        }
+    }
+
+    function appendMessage(role, text) {
+        const div = document.createElement('div');
+        div.className = `message ${role}`;
+        div.innerHTML = text; // Allow HTML for prefix styling
+        const messagesDiv = document.getElementById('chat-messages');
+        messagesDiv.appendChild(div);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+</script>
+
+</body>
+</html>

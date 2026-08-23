@@ -1,0 +1,215 @@
+/* General form styles
+----------------------------------------*/
+fieldset {
+    border: none;
+    padding: 0;
+    }
+.pagebody fieldset {
+	font-size: 87%;
+	}
+fieldset ul {
+    list-style: none;
+    padding: 0 0 10px 0;
+    margin: 0 !important;
+    }
+fieldset ul li {
+    padding-bottom: 1.0em;
+	margin-bottom: 1em;
+	clear: both;
+    }
+fieldset input, 
+fieldset select,
+fieldset textarea {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 1.1em !important;
+	font-weight: normal;
+	border: 1px solid #515904;
+	padding: 3px;
+	margin: 2px 0 0 0;
+	color: #333333;
+	background-color: #E8EAED;
+	float: left;
+	}
+fieldset textarea {
+    overflow: auto;
+    }
+fieldset select {
+	padding: 1px;
+	padding: 2px 1px 2px 0;
+	}
+fieldset select option {
+    padding: 0 1em 0 2px;
+    }
+fieldset label {
+    margin-right: 5px;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+	font-size: 110% !important;
+	line-height: 1.3;
+	float: left;
+	width: 30%;
+    }
+fieldset label.note {
+    font-weight: normal;
+    color: #999;
+    margin: 0 1em 0 0;
+    }
+.required {
+    color: #DF226A !important;
+    }
+fieldset label.checkbox_note {
+    font-weight: normal;
+    display: inline;
+    float: none;
+    }
+fieldset label.tiny, fieldset input.tiny,
+fieldset select.tiny, fieldset textarea.tiny { width: 10% }
+fieldset label.small, fieldset input.small,
+fieldset select.small, fieldset textarea.small { width: 20%; }
+fieldset label.third, fieldset input.third,
+fieldset select.third, fieldset textarea.third { width: 31%; }
+fieldset label.half, fieldset input.half,
+fieldset select.half, fieldset textarea.half { width: 48%; }
+fieldset label.full, fieldset input.full,
+fieldset select.full, fieldset textarea.full { width: 98%; }
+
+fieldset label.tiny,
+fieldset label.small,
+fieldset label.third,
+fieldset label.half,
+fieldset label.full {
+    float: left;
+    }
+
+fieldset p {
+    margin-bottom: 0.5em !important;
+    }
+
+
+/* Searh form */
+form#search_form {
+	padding-bottom: 1px;
+	}
+form#search_form label {
+	color: #1f7d93;
+	font-weight: bold;
+	font-size: 1.1em;
+	display: none;
+	}
+form#search_form input {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+	width: 13em;
+	background-color: #fff;
+	border: 1px solid #515904;
+	padding: 3px;
+	font-size: 1.1em;
+	}
+form#search_form #search_submit {
+	width: auto;
+	background: #383e00;
+	color: #fff;
+	border: 1px solid #515c00;
+	font-weight: bold;
+	padding: 2px;
+	margin-left: -3px;
+	}
+
+/* Submit button fieldset
+---------------------------------------- */
+fieldset.buttons {
+	border: 0px none #CCCCCC;
+	background-color: transparent;
+	margin: 0;
+	padding: 5px 0;
+	}
+fieldset.buttons input {
+	cursor: pointer;
+	width: auto;
+	padding: 2px 10px;
+	background-color: #DFDFDF;
+	border-top: 1px solid #CCCCCC;
+	border-left: 1px solid #CCCCCC;
+	border-right: 1px solid #A5A5A5;
+	border-bottom: 1px solid #A5A5A5;
+	margin-right: 15px;
+	}
+fieldset.buttons input:hover {
+	background-color: #F6F6F6;
+	border-top: 1px solid #DFDFDF;
+	border-left: 1px solid #DFDFDF;
+	border-right: 1px solid #CCCCCC;
+	border-bottom: 1px solid #CCCCCC;
+	}
+
+
+/* Buttons */
+fieldset.buttons input.button1 {
+	font-weight: bold;
+	}
+fieldset.buttons input.button2 {
+	font-weight: normal;
+	}
+
+
+/* Error/notice fields
+-------------------------------- */
+#notice {
+	background-color: #bae68f;
+	padding: 7px 14px;
+	margin: 10px 0;
+	}
+#notice p {
+	font-weight: bold;
+	margin: 5px 0;
+	font-size: 100%;
+	}
+.error {
+	font-weight: bold;
+	color: #DF226A;
+	}
+div.error-msg {
+	background: url("/images/alert.gif") no-repeat 0 50%;
+	padding: 5px 10px 10px 10px;
+	color: #DF226A;
+	font-weight: bold;
+	padding-left: 20px;
+	}
+
+
+/* Default rails error styles */
+.fieldWithErrors {
+	display: inline;
+	}
+.fieldWithErrors input,
+.fieldWithErrors textarea {
+	border: 1px solid #DF226A;
+	background-image: url("/images/alert.gif");
+	background-repeat: no-repeat;
+	background-position: 100% 3px;
+	}
+#errorExplanation {
+	padding: 4px 8px 8px 8px;
+	margin: 8px 0;
+	background-color: #821837;
+	color: #FFFFFF;
+	}
+#errorExplanation h2 {
+	text-align: left;
+	font-weight: bold;
+	padding: 5px 5px 5px 15px;
+	font-size: 1.1em;
+	color: #fa9b06;
+	margin: -7px -7px 0 -7px;
+	}
+#errorExplanation p {
+	margin: 5px 0;
+	font-size: 100%;
+	font-weight: bold;
+    color: #fa9b06;
+	}
+#errorExplanation ul li {
+	font-size: 100%;
+	list-style: square;
+	margin-left: 1.5em;
+	}
