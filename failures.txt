@@ -1,0 +1,79 @@
+Q: What is the block size of the filesystem?
+Expected Context: The answer should state the block size is 4096.
+Answer: The block size is 4096 bytes.
+---
+Q: Identify any files modified on the day of the incident.
+Expected Context: The answer should state that no incident date is specified.
+Answer: There is no date of incident specified.
+---
+Q: Are there any scripts (.ps1, .bat) that look malicious?
+Expected Context: The answer should state that no malicious scripts (.ps1, .bat) were found.
+Answer: No malicious scripts were found.
+---
+Q: How many files are owned by Jimmy Wilson?
+Expected Context: The answer should provide the count of files owned by Jimmy Wilson.
+Answer: - 4,213 files are owned by Jimmy Wilson.
+---
+Q: Does Jimmy Wilson own any suspicious files?
+Expected Context: The answer should mention taking-charge or truecrypt.
+Answer: The report does not contain this information.
+---
+Q: What is the total size of all encrypted files?
+Expected Context: The answer should state the total size.
+Answer: The report does not contain this information.
+---
+Q: What is the path of the system hosts file?
+Expected Context: The answer should state the hosts file path.
+Answer: The report does not contain this information.
+---
+Q: What is the modification date of ntuser.dat.LOG1?
+Expected Context: The answer should mention 2015-05-26.
+Answer: 2015‑05‑26 18:16:16
+---
+Q: Who owns Notepad.lnk?
+Expected Context: The answer should state Jimmy Wilson.
+Answer: The report does not contain this information.
+---
+Q: What is the hash for Microsoft Crypto folder?
+Expected Context: The answer should state 2d3c09e907dca0b7.
+Answer: - SHA‑256 (partial) for **/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto**: **2d3c09e907dca0b7**
+---
+Q: How many files end with .zip?
+Expected Context: The answer should list the zip files.
+Answer: - 3 files end with `.zip`
+---
+Q: Are there any .doc files?
+Expected Context: The answer should mention To Whom it may concern.doc.
+Answer: - **Yes** – one `.doc` file is present:
+  - **File name:** `To Whom it may concern.doc`
+  - **Path:** `/USERS/Jimmy Wilson/Documents/To Whom it may concern.doc`
+  - **Created:** 2015‑05‑26 18:16:12
+  - **SHA‑256 (partial):** `a5cf66ce4fee10b3`
+---
+Q: Are there any files created in 2009?
+Expected Context: The answer should mention DigitalLocker.
+Answer: - **Heritage**  
+  - Path: `/Windows/Media/Heritage`  
+  - Created: 2009‑07‑14 11:02:38  
+  - SHA‑256 (partial): 26110b4c2417a523
+---
+Q: Are there any files created in 2011?
+Expected Context: The answer should mention BitLockerDiscoveryVolumeContents.
+Answer: - **/Windows/inf/MSDTC/0409** – Created: 2011‑04‑12 13:47:52  
+- **/Windows/inf/BITS/0409** – Created: 2011‑04‑12 13:47:52  
+- **/Windows/inf/.NETFramework/0409** – Created: 2011‑04‑12 13:47:52  
+- **/Windows/System32/0409** – Created: 2011‑04‑12 13:47:52  
+- **/Windows/inf/PERFLIB/0409** – Created: 2011‑04‑12 13:47:52
+---
+Q: How many encrypted items in total?
+Expected Context: The answer should state 9.
+Answer: - 9 encrypted items in total.
+---
+Q: How many file extensions were recorded?
+Expected Context: The answer should state the number of unique extensions.
+Answer: - 180 file extensions were recorded in the forensic report.
+---
+Q: What is the creation date of TrueCrypt folder?
+Expected Context: The answer should state 2014-02-11.
+Answer: - Creation date of the TrueCrypt folder: **2014‑02‑11 19:51:53** (Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt)
+---

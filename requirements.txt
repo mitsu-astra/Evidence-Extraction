@@ -27,6 +27,7 @@ pillow>=12.1.1
 # ── RAG / AI Engine ──────────────────────────────────────────
 # Vector store
 chromadb>=1.5.2
+rank_bm25>=0.2.2
 
 # Local embedding model (downloads ~90 MB model on first run)
 sentence-transformers>=5.2.0

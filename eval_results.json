@@ -1,0 +1,1602 @@
+[
+    {
+        "query": "How many total files were found in the image?",
+        "expected_context": "The answer should state 5009 files.",
+        "answer": "- 8 total files were found in the image.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 7.656800746917725
+    },
+    {
+        "query": "How many deleted files were identified?",
+        "expected_context": "The answer should state 54 deleted files.",
+        "answer": "- 0 deleted files were identified.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 1.005486249923706
+    },
+    {
+        "query": "How many files with the .pdf extension exist?",
+        "expected_context": "The answer should state 18 .pdf files.",
+        "answer": "- 1 file with the .pdf extension exists.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5186378955841064
+    },
+    {
+        "query": "What filesystem type was the partition?",
+        "expected_context": "The answer should state NTFS.",
+        "answer": "The partition is formatted as NTFS.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.1945040225982666
+    },
+    {
+        "query": "How many files have the .txt extension?",
+        "expected_context": "The answer should state 116 .txt files.",
+        "answer": "1",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5174140930175781
+    },
+    {
+        "query": "Are there any encrypted files?",
+        "expected_context": "The answer should mention that there are 9 encrypted items, including TrueCrypt.",
+        "answer": "There are 9 encrypted items, including TrueCrypt.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.16152691841125488
+    },
+    {
+        "query": "Is TrueCrypt present in the report?",
+        "expected_context": "The answer should confirm that TrueCrypt is present in the report.",
+        "answer": "Yes, truecrypt is present.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.1183631420135498
+    },
+    {
+        "query": "What is the block size of the filesystem?",
+        "expected_context": "The answer should state the block size is 4096.",
+        "answer": "The block size is 4096 bytes.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.07520294189453125
+    },
+    {
+        "query": "How many network artifacts were found?",
+        "expected_context": "The answer should state that 0 network artifacts were found.",
+        "answer": "0 network artifacts were found.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.08851504325866699
+    },
+    {
+        "query": "List the top 3 file extensions by count.",
+        "expected_context": "The answer should list .jpg, (no extension), and .js as the top 3.",
+        "answer": "The top 3 file extensions are .jpg, .js, and .pdf.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.06744003295898438
+    },
+    {
+        "query": "What is the SHA-256 hash of taking-charge.pdf?",
+        "expected_context": "The answer should provide the hash 292a0e6cc463e131.",
+        "answer": "The SHA-256 hash is 292a0e6cc463e131.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.08524680137634277
+    },
+    {
+        "query": "Find the file path for NTUSER.DAT",
+        "expected_context": "The answer should provide the path /USERS/Jimmy Wilson/NTUSER.DAT.",
+        "answer": "/USERS/Jimmy Wilson/NTUSER.DAT",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.09346818923950195
+    },
+    {
+        "query": "Is there evidence of Tor browser usage?",
+        "expected_context": "The answer should confirm that evidence of Tor browser usage was found.",
+        "answer": "Yes, evidence of tor browser usage was found.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.13838911056518555
+    },
+    {
+        "query": "What time was the Jimmy Wilson user profile created?",
+        "expected_context": "The answer should state the creation time 2014-01-25 23:57:38.",
+        "answer": "2014-01-25 23:57:38",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.08463525772094727
+    },
+    {
+        "query": "List the suspicious executable files found.",
+        "expected_context": "The answer should list files like WatUX.exe and WatAdminSvc.exe.",
+        "answer": "watux.exe and watweb.dll",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.09784388542175293
+    },
+    {
+        "query": "Where is the SAM registry hive located?",
+        "expected_context": "The answer should provide the path /Windows/System32/config/SAM.",
+        "answer": "The path is /Windows/System32/config/SAM.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.14716386795043945
+    },
+    {
+        "query": "Did the user visit any hacking websites?",
+        "expected_context": "The answer should state that hacking websites were found in the browsing history.",
+        "answer": "Yes, hacking websites were found.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.11128997802734375
+    },
+    {
+        "query": "Are there any deleted .jpg files?",
+        "expected_context": "The answer should state that there are 26 deleted .jpg files.",
+        "answer": "There are 26 deleted .jpg files.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.10021185874938965
+    },
+    {
+        "query": "What is the inode number of the MFT?",
+        "expected_context": "The answer should state the inode number 0.",
+        "answer": "The inode number is 0.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.1262960433959961
+    },
+    {
+        "query": "Were any USB drives connected?",
+        "expected_context": "The answer should state that no USB drives were connected.",
+        "answer": "There were no usb drives connected.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.05028700828552246
+    },
+    {
+        "query": "Summarize the web browsing activity.",
+        "expected_context": "The answer should summarize Internet Explorer history and temporary internet files.",
+        "answer": "The internet explorer history contains temporary internet files.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.0580289363861084
+    },
+    {
+        "query": "What evidence suggests the user was trying to hide data?",
+        "expected_context": "The answer should mention privacy-related resources like frank-ahearn-privacy and TrueCrypt.",
+        "answer": "The user searched for frank-ahearn-privacy and used truecrypt.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.11846518516540527
+    },
+    {
+        "query": "Identify any files modified on the day of the incident.",
+        "expected_context": "The answer should state that no incident date is specified.",
+        "answer": "There is no date of incident specified.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.11370491981506348
+    },
+    {
+        "query": "Are there any scripts (.ps1, .bat) that look malicious?",
+        "expected_context": "The answer should state that no malicious scripts (.ps1, .bat) were found.",
+        "answer": "No malicious scripts were found.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.10574221611022949
+    },
+    {
+        "query": "What applications are installed on this system?",
+        "expected_context": "The answer should state that no application information is contained in the report.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.08002614974975586
+    },
+    {
+        "query": "Is there any correlation between the downloaded files and the installed programs?",
+        "expected_context": "The answer should state that this information is not in the report.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.09605813026428223
+    },
+    {
+        "query": "List all user accounts identified on the system.",
+        "expected_context": "The answer should list Administrator, Jimmy Wilson, and HomeGroupUser$.",
+        "answer": "Administrator, Jimmy Wilson",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.14330315589904785
+    },
+    {
+        "query": "What is the size of the largest deleted file?",
+        "expected_context": "The answer should state that the size is 0 bytes.",
+        "answer": "0 bytes.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.11273980140686035
+    },
+    {
+        "query": "Did the user use VeraCrypt?",
+        "expected_context": "The answer should state that no VeraCrypt artifacts were found.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.0911860466003418
+    },
+    {
+        "query": "Provide a timeline of the last 5 executed programs.",
+        "expected_context": "The answer should state that this information is not in the report.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.11648106575012207
+    },
+    {
+        "query": "Which files are owned by Jimmy Wilson?",
+        "expected_context": "The answer should list files owned by Jimmy Wilson like taking-charge and truecrypt.",
+        "answer": "- **Jimmy Wilson**  \n  - Path: `/USERS/Jimmy Wilson`  \n  - Created: 2014\u201101\u201125\u202f23:57:38  \n  - Modified: 2015\u201105\u201126\u202f18:16:17  \n  - SHA\u2011256 (partial): `5c460c391ba7c7dd`\n\n- **Jimmy Wilson.bmp**  \n  - Path: `/USERS/Jimmy Wilson/AppData/Local/Temp/Jimmy Wilson.bmp`  \n  - Created: 2015\u201105\u201126\u202f18:16:17  \n  - SHA\u2011256 (partial): `243bb9640304487b`\n\n- **Jimmy Wilson.contact**  \n  - Path: `/USERS/Jimmy Wilson/Contacts/Jimmy Wilson.contact`  \n  - Created: 2015\u201105\u201126\u202f18:16:17  \n  - SHA\u2011256 (partial): `235b534186a43871`\n\n- **All The Madmen.txt**  \n  - Path: `/USERS/Jimmy Wilson/Documents/All The Madmen.txt`  \n  - Created: 2015\u201105\u201126\u202f18:15:54  \n  - SHA\u2011256 (partial): `848007ca51620f7e`\n\n- **Links**  \n  - Path: `/USERS/Jimmy Wilson/Links`  \n  - Created: 2014\u201101\u201125\u202f23:57:38  \n  - Modified: 2015\u201105\u201126\u202f18:16:18  \n  - SHA\u2011256 (partial): `f769e3383a6faed1`\n\n- **To Whom it may concern.doc**  \n  - Path: `/USERS/Jimmy Wilson/Documents/To Whom it may concern.doc`  \n  - Created: 2015\u201105\u201126\u202f18:16:12  \n  - SHA\u2011256 (partial): `a5cf66ce4fee10b3`\n\n- **Application Data**  \n  - Path: `/USERS/Jimmy Wilson/Application Data`  \n  - Created: 2014\u201101\u201125\u202f23:57:39  \n  - SHA\u2011256 (partial): `4907d63fb9553cc6`\n\n- **Templates**  \n  - Path: `/USERS/Jimmy Wilson/Templates`  \n  - Created: 2014\u201101\u201125\u202f23:57:39  \n  - SHA\u2011256 (partial): `da2656ea25ab0f82`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 1.4172248840332031
+    },
+    {
+        "query": "Are there any encrypted items owned by Jimmy Wilson?",
+        "expected_context": "The answer should list encrypted items associated with Jimmy Wilson.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.8206038475036621
+    },
+    {
+        "query": "List the owner of the taking-charge.pdf file.",
+        "expected_context": "The answer should state Jimmy Wilson owns it.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.46851301193237305
+    },
+    {
+        "query": "Who owns the truecrypt related files?",
+        "expected_context": "The answer should state Jimmy Wilson owns them.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6420128345489502
+    },
+    {
+        "query": "Did the Administrator account own any files?",
+        "expected_context": "The answer should confirm Administrator owns files.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.4053208827972412
+    },
+    {
+        "query": "Which user encrypted files on the system?",
+        "expected_context": "The answer should mention Jimmy Wilson.",
+        "answer": "- **User:** Jimmy Wilson  \n  - **Evidence:**  \n    - Directory `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (Created: 2014\u201102\u201111 19:51:53, SHA\u2011256 partial: 0999e86a88eb1785)  \n    - Directory `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto` (Created: 2014\u201102\u201110 20:20:53, SHA\u2011256 partial: 2d3c09e907dca0b7)",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 1.309432029724121
+    },
+    {
+        "query": "How many files are owned by Jimmy Wilson?",
+        "expected_context": "The answer should provide the count of files owned by Jimmy Wilson.",
+        "answer": "- 8 files are owned by Jimmy Wilson.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 5.085323095321655
+    },
+    {
+        "query": "Show all users who own files in this report.",
+        "expected_context": "The answer should list Jimmy Wilson and Administrator.",
+        "answer": "- **Jimmy Wilson** \u2013 owns `/USERS/Jimmy Wilson/NTUSER.DAT`  \n  - Created: 2015\u201105\u201126\u202f18:15:54  \n  - SHA\u2011256 (partial): 7a02ab527e73ecd9  \n\n- **Fred Flintstone** \u2013 owns `/USERS/Fred Flintstone` (directory)  \n  - Created: 2015\u201105\u201126\u202f18:36:10  \n  - SHA\u2011256 (partial): f8067b1212f4bce2",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 1.1496617794036865
+    },
+    {
+        "query": "Does Jimmy Wilson own any suspicious files?",
+        "expected_context": "The answer should mention taking-charge or truecrypt.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5745251178741455
+    },
+    {
+        "query": "Find the owner of watux.exe.",
+        "expected_context": "The answer should mention Administrator.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.7048389911651611
+    },
+    {
+        "query": "What is the count of .exe files?",
+        "expected_context": "The answer should state the number of executable files.",
+        "answer": "- 0 .exe files are listed in the provided forensic report.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6158361434936523
+    },
+    {
+        "query": "How many deleted .txt files are there?",
+        "expected_context": "The answer should state the number of deleted .txt files.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.7176659107208252
+    },
+    {
+        "query": "Are there any instances of bitlocker encryption?",
+        "expected_context": "The answer should state no.",
+        "answer": "- **BitLocker evidence**  \n  - File: `BitLockerDiscoveryVolumeContents`  \n    - Path: `/Windows/BitLockerDiscoveryVolumeContents`  \n    - Created: 2011\u201104\u201112\u202f13:58:09  \n    - Modified: 2011\u201104\u201112\u202f13:58:09  \n    - SHA\u2011256 (partial): `73b01f45ba7f281a`  \n\n- **Related directory**  \n  - Directory: `DigitalLocker`  \n    - Path: `/Windows/DigitalLocker`  \n    - Created: 2009\u201107\u201114\u202f11:07:46  \n    - Modified: 2015\u201105\u201126\u202f18:17:29  \n    - SHA\u2011256 (partial): `c3bf6f0ae0016a4d`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.816896915435791
+    },
+    {
+        "query": "Give the total sum of files and directories.",
+        "expected_context": "The answer should state the aggregate total.",
+        "answer": "- Total number of files and directories: **8**",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6134777069091797
+    },
+    {
+        "query": "List all file extensions.",
+        "expected_context": "The answer should list the file extensions found in the report.",
+        "answer": "- **.lnk** \u2013 `Notepad.lnk`  \n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`  \n  - Created: 2015\u201105\u201126\u202f18:16:16  \n  - SHA\u2011256 (partial): `eacbfb78275cbea9`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.8205668926239014
+    },
+    {
+        "query": "How many system files were deleted?",
+        "expected_context": "The answer should state the number.",
+        "answer": "- 0 system files were deleted.\n\n**Evidence**\n\n- `/Windows/System32/config/SYSTEM` \u2013 Deleted: No, Created: 2015\u201105\u201126\u202f18:35:11, SHA\u2011256 (partial): f5e03cc59b2de7a7  \n- `/Windows/System32/config/RegBack/SYSTEM` \u2013 Deleted: No, Created: 2015\u201105\u201126\u202f18:22:18, SHA\u2011256 (partial): 4c46bf053bc04878  \n- `/Windows/System32/config/RegBack/SOFTWARE` \u2013 Deleted: No, Created: 2015\u201105\u201126\u202f18:22:18, SHA\u2011256 (partial): b34c99127e3a836d  \n- `/Windows/System32/config/SOFTWARE` \u2013 Deleted: No, Created: 2015\u201105\u201126\u202f18:35:10, SHA\u2011256 (partial): be396180e96ec528  \n- `/Windows/System32/com/en-US` \u2013 Deleted: No, Created: 2011\u201104\u201112\u202f13:47:51, SHA\u2011256 (partial): 07f0408df1bf9a79  \n- `/Windows/System32/restore` \u2013 Deleted: No, Created: 2015\u201105\u201126\u202f18:17:23, SHA\u2011256 (partial): 8b7a35de0126682a  \n- `/Windows/System32/com` \u2013 Deleted: No, Created: 2009\u201107\u201114\u202f08:50:10, SHA\u2011256 (partial): 556176f7918e6fb7  \n- `/Windows/System32/0409` \u2013 Deleted: No, Created: 2011\u201104\u201112\u202f13:47:52, SHA\u2011256 (partial): 591a44d4bed876f9",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 2.141616106033325
+    },
+    {
+        "query": "Did the user have any hidden directories?",
+        "expected_context": "The answer should state if hidden directories exist.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.4404871463775635
+    },
+    {
+        "query": "What is the average file size?",
+        "expected_context": "The answer should state the average file size.",
+        "answer": "- /USERS/Jimmy Wilson/Documents \u2013 176.0\u202fB (SHA\u2011256 partial: a3ceaa193c6573fc)  \n- /USERS/Jimmy Wilson/Downloads \u2013 152.0\u202fB (SHA\u2011256 partial: 4a6dde0bc25e7012)  \n- /USERS/Jimmy Wilson/My Documents \u2013 48.0\u202fB (SHA\u2011256 partial: b859dae6dcaa7f35)  \n- /USERS/Jimmy Wilson/Documents/The Width Of A Circle.txt \u2013 1.7\u202fKB\u202f(\u2248\u202f1740.8\u202fB, SHA\u2011256 partial: eae658ef39429446)  \n- /USERS/Jimmy Wilson/Documents/My Videos \u2013 48.0\u202fB (SHA\u2011256 partial: def03495e8cbc3ae)  \n- /USERS/Jimmy Wilson/Desktop \u2013 56.0\u202fB (SHA\u2011256 partial: 0dee3c5d60029453)  \n- /USERS/Jimmy Wilson/Application Data \u2013 48.0\u202fB (SHA\u2011256 partial: 4907d63fb9553cc6)  \n- /Windows/Media/Delta \u2013 48.0\u202fB (SHA\u2011256 partial: 179e1d8a1a6ac64e)  \n\n**Average file size:** 289.6\u202fB.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 2.5162909030914307
+    },
+    {
+        "query": "List the top 5 most common file types.",
+        "expected_context": "The answer should list the top 5 file extensions.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.532538890838623
+    },
+    {
+        "query": "Are there any .docx files?",
+        "expected_context": "The answer should state if there are word documents.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.35483598709106445
+    },
+    {
+        "query": "What was the last modified file by Jimmy Wilson?",
+        "expected_context": "The answer should state the file and timestamp.",
+        "answer": "- **/USERS/Jimmy Wilson/Contacts/Jimmy Wilson.contact**  \n  - Modified: 2015\u201105\u201126\u202f18:16:17  \n  - SHA\u2011256 (partial): 235b534186a43871  \n\n- **/USERS/Jimmy Wilson/AppData/Local/Temp/Jimmy Wilson.bmp**  \n  - Modified: 2015\u201105\u201126\u202f18:16:17  \n  - SHA\u2011256 (partial): 243bb9640304487b",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.7720088958740234
+    },
+    {
+        "query": "Are there any .zip archives?",
+        "expected_context": "The answer should state if zip files are present.",
+        "answer": "- admissions-sample-tables.zip  \n  - Path: /USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip  \n  - Size: 15.3\u202fKB  \n  - Modified: 2015\u201105\u201126\u202f18:15:57  \n\n- factory2000-sample-tables.zip  \n  - Path: /USERS/Jimmy Wilson/Documents/factory2000-sample-tables.zip  \n  - Size: 17.3\u202fKB  \n  - Modified: 2015\u201105\u201126\u202f18:15:56  \n\n- ProductSales-sample-tables.zip  \n  - Path: /USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip  \n  - Size: 2.1\u202fMB  \n  - Modified: 2015\u201105\u201126\u202f18:15:57",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6490061283111572
+    },
+    {
+        "query": "What is the total size of all encrypted files?",
+        "expected_context": "The answer should state the total size.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.4668562412261963
+    },
+    {
+        "query": "Are there any multimedia files?",
+        "expected_context": "The answer should state the presence of media files like mp4, jpg.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5217239856719971
+    },
+    {
+        "query": "How many files are smaller than 1KB?",
+        "expected_context": "The answer should state the count.",
+        "answer": "7 files are smaller than 1\u202fKB.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.613692045211792
+    },
+    {
+        "query": "Find any user accounts created after 2013.",
+        "expected_context": "The answer should list accounts like Jimmy Wilson.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.7169082164764404
+    },
+    {
+        "query": "What is the path of the system hosts file?",
+        "expected_context": "The answer should state the hosts file path.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.4097740650177002
+    },
+    {
+        "query": "How many total users exist?",
+        "expected_context": "The answer should state the count of users.",
+        "answer": "- 1 user exists: **Jimmy Wilson** (located at `/USERS/Jimmy Wilson`).",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6142570972442627
+    },
+    {
+        "query": "Were there any failed login attempts?",
+        "expected_context": "The answer should state if there are any.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.3074660301208496
+    },
+    {
+        "query": "Did any user search for 'privacy'?",
+        "expected_context": "The answer should confirm privacy searches.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.40927815437316895
+    },
+    {
+        "query": "How many user profiles are explicitly mentioned?",
+        "expected_context": "The answer should state 3 users.",
+        "answer": "- **Profile mentioned:**  \n  - Path: `/USERS/Jimmy Wilson/AppData/Local/Mozilla/Firefox/Profiles/8pp14cbi.default`  \n  - Created: 2014\u201102\u201111 19:01:31  \n  - SHA\u2011256 (partial): `18867f6ee9aec459`  \n\n**Total user profiles explicitly mentioned:** **1**",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.7165381908416748
+    },
+    {
+        "query": "Did HomeGroupUser$ own any files?",
+        "expected_context": "The answer should state no or not mentioned.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.8193960189819336
+    },
+    {
+        "query": "What is the modification date of ntuser.dat.LOG1?",
+        "expected_context": "The answer should mention 2015-05-26.",
+        "answer": "Modified: 2015\u201105\u201126\u202f18:16:16",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.38915395736694336
+    },
+    {
+        "query": "Is there a file named Notepad.lnk?",
+        "expected_context": "The answer should confirm Notepad.lnk exists.",
+        "answer": "- Yes, a file named **Notepad.lnk** exists.  \n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`  \n  - Size: 1.3\u202fKB  \n  - Inode: 3965  \n  - Created: 2015\u201105\u201126\u202f18:16:16  \n  - Modified: 2015\u201105\u201126\u202f18:16:16  \n  - Accessed: 2015\u201105\u201126\u202f18:16:16  \n  - SHA\u2011256 (partial): `eacbfb78275cbea9`  \n\n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/Notepad.lnk`  \n  - Size: 1.3\u202fKB  \n  - Inode: 3356  \n  - Created: 2015\u201105\u201126\u202f18:16:09  \n  - Modified: 2015\u201105\u201126\u202f18:16:09  \n  - Accessed: 2015\u201105\u201126\u202f18:16:09  \n  - SHA\u2011256 (partial): `eacbfb78275cbea9`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.9413800239562988
+    },
+    {
+        "query": "What folder is Notepad.lnk in?",
+        "expected_context": "The answer should state Accessories.",
+        "answer": "- **/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/**  \n  - Contains `Notepad.lnk` (Created: 2015\u201105\u201126 18:16:16, SHA\u2011256 partial: eacbfb78275cbea9)\n\n- **/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/**  \n  - Contains `Notepad.lnk` (Created: 2015\u201105\u201126 18:16:09, SHA\u2011256 partial: eacbfb78275cbea9)",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 1.0240890979766846
+    },
+    {
+        "query": "What are the SHA-256 partials for TrueCrypt?",
+        "expected_context": "The answer should mention 0999e86a88eb1785.",
+        "answer": "- **TrueCrypt** (Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt`) \u2013 SHA\u2011256 (partial): **0999e86a88eb1785**",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5326747894287109
+    },
+    {
+        "query": "What is the SHA-256 partial for DigitalLocker?",
+        "expected_context": "The answer should mention c3bf6f0ae0016a4d.",
+        "answer": "SHA\u2011256 (partial) for **DigitalLocker**: **c3bf6f0ae0016a4d**",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5936429500579834
+    },
+    {
+        "query": "Did Fred Flintstone have a profile?",
+        "expected_context": "The answer should confirm Fred Flintstone.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 2.2533528804779053
+    },
+    {
+        "query": "Is there any indication of an ID Theft document?",
+        "expected_context": "The answer should mention ID Theft.pdf.",
+        "answer": "- **pdf-0014-identity-theft.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/pdf-0014-identity-theft.pdf`  \n  - Created/Modified/Accessed: `2015-05-26 18:15:57`  \n  - SHA\u2011256 (partial): `8df4800c9298e662`\n\n- **pdf-0094-identity-theft-affidavit.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/pdf-0094-identity-theft-affidavit.pdf`  \n  - Created/Modified/Accessed: `2015-05-26 18:15:57`  \n  - SHA\u2011256 (partial): `f010af5a2b987cd2`\n\n- **IDtheftrev.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/IDtheftrev.pdf`  \n  - Created/Modified/Accessed: `2015-05-26 18:15:57`  \n  - SHA\u2011256 (partial): `a69b184f3db69dd7`\n\n- **ID%20Theft.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/ID%20Theft.pdf`  \n  - Created/Modified/Accessed: `2015-05-26 18:15:57`  \n  - SHA\u2011256 (partial): `fe25f65b86890bbf`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.7249741554260254
+    },
+    {
+        "query": "How many documents are related to identity theft?",
+        "expected_context": "The answer should mention IDtheftrev.pdf, identity-theft.pdf, etc.",
+        "answer": "- 3 documents are related to identity theft.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5039749145507812
+    },
+    {
+        "query": "Does the system have temporary internet files?",
+        "expected_context": "The answer should state yes.",
+        "answer": "- Yes.  \n  - Directory: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files`  \n    - Created: 2014\u201101\u201125\u202f23:57:38  \n    - Modified: 2015\u201105\u201126\u202f18:16:18  \n    - SHA\u2011256 (partial): `6a3393b1f5008db8`  \n  - Sub\u2011directory: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low`  \n    - Created: 2014\u201101\u201125\u202f23:57:47  \n    - Modified: 2014\u201102\u201110\u202f20:22:04  \n    - SHA\u2011256 (partial): `f101c9daad03b7b3`  \n  - Temporary files in `Content.IE5/BKPRRZV1`:  \n    - `wbk954D.tmp` \u2013 519\u202fB, created 2015\u201105\u201126\u202f18:16:16, SHA\u2011256 (partial): `16e83e0f8bd9ec84`  \n    - `1RIIJ0TZ` \u2013 0\u202fB, created 2015\u201105\u201126\u202f18:16:16, SHA\u2011256 (partial): `189c122760406b90`  \n    - `wbk34F7.tmp` \u2013 234\u202fB, created 2015\u201105\u201126\u202f18:15:55, SHA\u2011256 (partial): `efc709578cd0b6b7`  \n    - `wbk8135.tmp` \u2013 2\u202fKB, created 2015\u201105\u201126\u202f18:16:16, SHA\u2011256 (partial): `2752ae50ddf11b0b`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.9225442409515381
+    },
+    {
+        "query": "What is the path for factory2000-sample-tables.zip?",
+        "expected_context": "The answer should mention /USERS/Jimmy Wilson/Documents/.",
+        "answer": "- Path: **/USERS/Jimmy Wilson/Documents/factory2000-sample-tables.zip**",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.632962703704834
+    },
+    {
+        "query": "What is the size of admissions-sample-tables.zip?",
+        "expected_context": "The answer should state 15.3 KB.",
+        "answer": "- admissions-sample-tables.zip: 15.3\u202fKB",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.2796609401702881
+    },
+    {
+        "query": "Is ProductSales-sample-tables.zip larger than 2MB?",
+        "expected_context": "The answer should confirm it is 2.1 MB.",
+        "answer": "Yes \u2013 ProductSales\u2011sample\u2011tables.zip is 2.1\u202fMB, which is larger than 2\u202fMB.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.40887975692749023
+    },
+    {
+        "query": "List all users on the system.",
+        "expected_context": "The answer should list Jimmy Wilson, Administrator, HomeGroupUser$.",
+        "answer": "- Administrator (built\u2011in account)  \n- Jimmy Wilson  \n- HomeGroupUser$HomeGroupUser$ (built\u2011in account for homegroup access)",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6229112148284912
+    },
+    {
+        "query": "Which user directory was created on 2015-05-26 18:36:10?",
+        "expected_context": "The answer should state Fred Flintstone.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5825831890106201
+    },
+    {
+        "query": "Did the user have a contacts file?",
+        "expected_context": "The answer should mention Jimmy Wilson.contact.",
+        "answer": "- Yes. The user had multiple contacts database files:\n  - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/W4CR1/DBStore/contacts.edb` (SHA\u2011256 partial: 65d10922ce5d36b7)\n  - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/15.5/DBStore/contacts.edb` (SHA\u2011256 partial: 49c2f98fe802bd89)\n  - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/15.4/DBStore/contacts.edb` (SHA\u2011256 partial: 72e9fdbf4d6be5b0)\n  - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/DBStore/contacts.edb` (SHA\u2011256 partial: 7424175909876c6e)",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6460578441619873
+    },
+    {
+        "query": "Were there any image files found?",
+        "expected_context": "The answer should mention jpg or bmp.",
+        "answer": "- Yes, image files were found in the Temporary Internet Files directory:\n\n  - **imagesIBN04915.jpg**  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesIBN04915.jpg`  \n    - Size: 12.1\u202fKB  \n    - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:16:04  \n    - SHA\u2011256 (partial): `8fb7740b940d26d7`  \n\n  - **imagesAEEAEGYN.jpg**  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesAEEAEGYN.jpg`  \n    - Size: 14.9\u202fKB  \n    - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:16:06  \n    - SHA\u2011256 (partial): `c75714a1a589cba3`  \n\n  - **imagesPYTKUYBU.jpg** (deleted)  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/imagesPYTKUYBU.jpg`  \n    - Size: 0.0\u202fB, Deleted: Yes, SHA\u2011256 (partial): `e348efa6ad3327e8`  \n\n  - **imagesB5DEP1CS.jpg** (deleted)  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg`  \n    - Size: 0.0\u202fB, Deleted: Yes, SHA\u2011256 (partial): `e348efa6ad3327e8`  \n\n  - **imagesBUB3BGTH.jpg** (deleted)  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/imagesBUB3BGTH.jpg`  \n    - Size: 0.0\u202fB, Deleted: Yes, SHA\u2011256 (partial): `e348efa6ad3327e8`  \n\n  - **images24CHX7BY.jpg** (deleted)  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg`  \n    - Size: 0.0\u202fB, Deleted: Yes, SHA\u2011256 (partial): `e348efa6ad3327e8`  \n\n  - **imagesLQ0FVIYL.jpg** (deleted)  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg`  \n    - Size: 0.0\u202fB, Deleted: Yes, SHA\u2011256 (partial): `e348efa6ad3327e8`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 1.5363383293151855
+    },
+    {
+        "query": "What is the file name for zxp8 datasheet?",
+        "expected_context": "The answer should mention zxp8-datasheet-en-us.pdf.",
+        "answer": "- zxp8-datasheet-en-us.pdf",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.8988358974456787
+    },
+    {
+        "query": "Does the report contain network history?",
+        "expected_context": "The answer should state 0 network artifacts.",
+        "answer": "- Yes.  \n  - **File:** `NetworkList`  \n    - **Path:** `/Windows/System32/NetworkList`  \n    - **Size:** 144.0\u202fB  \n    - **Created:** 2009\u201107\u201114\u202f08:50:11  \n    - **SHA\u2011256 (partial):** `9eafcea51ce6a091`  \n  - **File:** `History.IE5` (Internet history)  \n    - **Path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/History/History.IE5`  \n    - **Size:** 56.0\u202fB  \n    - **Created:** 2014\u201101\u201125\u202f23:57:47  \n    - **SHA\u2011256 (partial):** `4e7ec49317bd6495`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.9544031620025635
+    },
+    {
+        "query": "How many total users are there in the graph?",
+        "expected_context": "The answer should state 3 users.",
+        "answer": "- 2 users (Jimmy Wilson and Fred\u202fFlintstone)",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.4811069965362549
+    },
+    {
+        "query": "Are there any instances of HomeGroupUser$?",
+        "expected_context": "The answer should confirm its existence.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.4076390266418457
+    },
+    {
+        "query": "Who owns Notepad.lnk?",
+        "expected_context": "The answer should state Jimmy Wilson.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.44973111152648926
+    },
+    {
+        "query": "Who owns the truecrypt folder?",
+        "expected_context": "The answer should state Jimmy Wilson.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.391528844833374
+    },
+    {
+        "query": "What is the hash for Microsoft Crypto folder?",
+        "expected_context": "The answer should state 2d3c09e907dca0b7.",
+        "answer": "- **Folder:** Microsoft Crypto  \n- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto`  \n- **Created:** 2014-02-10 20:20:53  \n- **Modified:** 2015-05-26 18:15:54  \n- **SHA\u2011256 (partial):** `2d3c09e907dca0b7`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.623366117477417
+    },
+    {
+        "query": "How many files end with .zip?",
+        "expected_context": "The answer should list the zip files.",
+        "answer": "3",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.8100900650024414
+    },
+    {
+        "query": "Are there any .doc files?",
+        "expected_context": "The answer should mention To Whom it may concern.doc.",
+        "answer": "- Yes, there is a `.doc` file:\n  - **File name:** `To Whom it may concern.doc`\n  - **Path:** `/USERS/Jimmy Wilson/Documents/To Whom it may concern.doc`\n  - **Size:** 10.5\u202fKB\n  - **Created:** 2015\u201105\u201126\u202f18:16:12\n  - **Modified:** 2015\u201105\u201126\u202f18:16:12\n  - **Accessed:** 2015\u201105\u201126\u202f18:16:12\n  - **SHA\u2011256 (partial):** `a5cf66ce4fee10b3`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5134708881378174
+    },
+    {
+        "query": "Is TrueCrypt mentioned in the file extension statistics?",
+        "expected_context": "The answer should state no.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.8046882152557373
+    },
+    {
+        "query": "Did Jimmy Wilson search for any people?",
+        "expected_context": "The answer should mention frank-ahearn.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6276438236236572
+    },
+    {
+        "query": "What is the filesystem for the image?",
+        "expected_context": "The answer should state NTFS.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.48404502868652344
+    },
+    {
+        "query": "Are there any files created in 2009?",
+        "expected_context": "The answer should mention DigitalLocker.",
+        "answer": "- **Heritage**  \n  - Path: `/Windows/Media/Heritage`  \n  - Created: 2009\u201107\u201114 11:02:38  \n\n- **0409 (UGTHRSVC)**  \n  - Path: `/Windows/inf/UGTHRSVC/0409`  \n  - Created: 2009\u201107\u201114 11:07:46",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5725457668304443
+    },
+    {
+        "query": "Are there any files created in 2011?",
+        "expected_context": "The answer should mention BitLockerDiscoveryVolumeContents.",
+        "answer": "- **0409** (Microsoft Windows INF)  \n  - Path: `/Windows/inf/MSDTC/0409` \u2013 Created: 2011\u201104\u201112 13:47:52  \n  - Path: `/Windows/inf/BITS/0409` \u2013 Created: 2011\u201104\u201112 13:47:52  \n  - Path: `/Windows/inf/.NETFramework/0409` \u2013 Created: 2011\u201104\u201112 13:47:52  \n  - Path: `/Windows/System32/0409` \u2013 Created: 2011\u201104\u201112 13:47:52  \n  - Path: `/Windows/inf/PERFLIB/0409` \u2013 Created: 2011\u201104\u201112 13:47:52  \n\nThese files were all created in 2011.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6377239227294922
+    },
+    {
+        "query": "How many encrypted items in total?",
+        "expected_context": "The answer should state 9.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.42868900299072266
+    },
+    {
+        "query": "What is the block size?",
+        "expected_context": "The answer should state 4096.",
+        "answer": "The block size is 4096 bytes.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.03808093070983887
+    },
+    {
+        "query": "How many file extensions were recorded?",
+        "expected_context": "The answer should state the number of unique extensions.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.4194920063018799
+    },
+    {
+        "query": "Are there any .act files?",
+        "expected_context": "The answer should state yes.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.5944018363952637
+    },
+    {
+        "query": "Did the user download any PDF icons?",
+        "expected_context": "The answer should mention footer_pdf_icon.",
+        "answer": "- Yes \u2013 the user downloaded a PDF icon:  \n  - **File:** `footer_pdf_icon[1].png`  \n  - **Path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/footer_pdf_icon[1].png`  \n  - **Created/Modified/Accessed:** 2015\u201105\u201126\u202f18:15:56  \n  - **SHA\u2011256 (partial):** 797f7711181888b5",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.7154638767242432
+    },
+    {
+        "query": "What is the creation date of TrueCrypt folder?",
+        "expected_context": "The answer should state 2014-02-11.",
+        "answer": "- Creation date of the TrueCrypt folder: **2014\u201102\u201111\u202f19:51:53** (Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt)",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6194949150085449
+    },
+    {
+        "query": "Is Jimmy Wilson an administrator?",
+        "expected_context": "The answer should state the report does not contain this.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6045682430267334
+    },
+    {
+        "query": "Did anyone access watux.exe?",
+        "expected_context": "The answer should state the report does not contain this information.",
+        "answer": "- **WatUX.exe** was accessed on **2015\u201105\u201126 18:17:26**  \n  - Path: `/Windows/System32/Wat/WatUX.exe`  \n  - Path: `/Windows/winsxs/amd64_microsoft-windows-s..ivationtechnologies_31bf3856ad364e35_7.1.7600.16395_none_89cb1e5f7a64822b/WatUX.exe`",
+        "route_type": "Baseline",
+        "routed_to": "vector",
+        "latency": 0.6204171180725098
+    },
+    {
+        "query": "How many total files were found in the image?",
+        "expected_context": "The answer should state 5009 files.",
+        "answer": "5009",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.9520120620727539
+    },
+    {
+        "query": "How many deleted files were identified?",
+        "expected_context": "The answer should state 54 deleted files.",
+        "answer": "54",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.3172602653503418
+    },
+    {
+        "query": "How many files with the .pdf extension exist?",
+        "expected_context": "The answer should state 18 .pdf files.",
+        "answer": "- 18 PDF files are present in the forensic image.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.1074059009552002
+    },
+    {
+        "query": "What filesystem type was the partition?",
+        "expected_context": "The answer should state NTFS.",
+        "answer": "The partition is formatted as NTFS.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.8471720218658447
+    },
+    {
+        "query": "How many files have the .txt extension?",
+        "expected_context": "The answer should state 116 .txt files.",
+        "answer": "- 116 files have the .txt extension.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.5085797309875488
+    },
+    {
+        "query": "Are there any encrypted files?",
+        "expected_context": "The answer should mention that there are 9 encrypted items, including TrueCrypt.",
+        "answer": "There are 9 encrypted items, including TrueCrypt.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.8999390602111816
+    },
+    {
+        "query": "Is TrueCrypt present in the report?",
+        "expected_context": "The answer should confirm that TrueCrypt is present in the report.",
+        "answer": "Yes, truecrypt is present.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.2109289169311523
+    },
+    {
+        "query": "What is the block size of the filesystem?",
+        "expected_context": "The answer should state the block size is 4096.",
+        "answer": "The block size is 4096 bytes.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.488436222076416
+    },
+    {
+        "query": "How many network artifacts were found?",
+        "expected_context": "The answer should state that 0 network artifacts were found.",
+        "answer": "0 network artifacts were found.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.5736520290374756
+    },
+    {
+        "query": "List the top 3 file extensions by count.",
+        "expected_context": "The answer should list .jpg, (no extension), and .js as the top 3.",
+        "answer": "The top 3 file extensions are .jpg, .js, and .pdf.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.6802008152008057
+    },
+    {
+        "query": "What is the SHA-256 hash of taking-charge.pdf?",
+        "expected_context": "The answer should provide the hash 292a0e6cc463e131.",
+        "answer": "The SHA-256 hash is 292a0e6cc463e131.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.292064905166626
+    },
+    {
+        "query": "Find the file path for NTUSER.DAT",
+        "expected_context": "The answer should provide the path /USERS/Jimmy Wilson/NTUSER.DAT.",
+        "answer": "/USERS/Jimmy Wilson/NTUSER.DAT",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.001802921295166
+    },
+    {
+        "query": "Is there evidence of Tor browser usage?",
+        "expected_context": "The answer should confirm that evidence of Tor browser usage was found.",
+        "answer": "Yes, evidence of tor browser usage was found.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.9739351272583008
+    },
+    {
+        "query": "What time was the Jimmy Wilson user profile created?",
+        "expected_context": "The answer should state the creation time 2014-01-25 23:57:38.",
+        "answer": "2014-01-25 23:57:38",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.8684008121490479
+    },
+    {
+        "query": "List the suspicious executable files found.",
+        "expected_context": "The answer should list files like WatUX.exe and WatAdminSvc.exe.",
+        "answer": "watux.exe and watweb.dll",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.7287337779998779
+    },
+    {
+        "query": "Where is the SAM registry hive located?",
+        "expected_context": "The answer should provide the path /Windows/System32/config/SAM.",
+        "answer": "The path is /Windows/System32/config/SAM.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.7331929206848145
+    },
+    {
+        "query": "Did the user visit any hacking websites?",
+        "expected_context": "The answer should state that hacking websites were found in the browsing history.",
+        "answer": "Yes, hacking websites were found.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.014897108078003
+    },
+    {
+        "query": "Are there any deleted .jpg files?",
+        "expected_context": "The answer should state that there are 26 deleted .jpg files.",
+        "answer": "There are 26 deleted .jpg files.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.8125832080841064
+    },
+    {
+        "query": "What is the inode number of the MFT?",
+        "expected_context": "The answer should state the inode number 0.",
+        "answer": "The inode number is 0.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.6329259872436523
+    },
+    {
+        "query": "Were any USB drives connected?",
+        "expected_context": "The answer should state that no USB drives were connected.",
+        "answer": "There were no usb drives connected.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.3579199314117432
+    },
+    {
+        "query": "Summarize the web browsing activity.",
+        "expected_context": "The answer should summarize Internet Explorer history and temporary internet files.",
+        "answer": "The internet explorer history contains temporary internet files.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.7898571491241455
+    },
+    {
+        "query": "What evidence suggests the user was trying to hide data?",
+        "expected_context": "The answer should mention privacy-related resources like frank-ahearn-privacy and TrueCrypt.",
+        "answer": "The user searched for frank-ahearn-privacy and used truecrypt.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.6100201606750488
+    },
+    {
+        "query": "Identify any files modified on the day of the incident.",
+        "expected_context": "The answer should state that no incident date is specified.",
+        "answer": "There is no date of incident specified.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.8342099189758301
+    },
+    {
+        "query": "Are there any scripts (.ps1, .bat) that look malicious?",
+        "expected_context": "The answer should state that no malicious scripts (.ps1, .bat) were found.",
+        "answer": "No malicious scripts were found.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.6999208927154541
+    },
+    {
+        "query": "What applications are installed on this system?",
+        "expected_context": "The answer should state that no application information is contained in the report.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.9390571117401123
+    },
+    {
+        "query": "Is there any correlation between the downloaded files and the installed programs?",
+        "expected_context": "The answer should state that this information is not in the report.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.7049789428710938
+    },
+    {
+        "query": "List all user accounts identified on the system.",
+        "expected_context": "The answer should list Administrator, Jimmy Wilson, and HomeGroupUser$.",
+        "answer": "Administrator, Jimmy Wilson",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.3156108856201172
+    },
+    {
+        "query": "What is the size of the largest deleted file?",
+        "expected_context": "The answer should state that the size is 0 bytes.",
+        "answer": "0 bytes.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.42902493476867676
+    },
+    {
+        "query": "Did the user use VeraCrypt?",
+        "expected_context": "The answer should state that no VeraCrypt artifacts were found.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.7762517929077148
+    },
+    {
+        "query": "Provide a timeline of the last 5 executed programs.",
+        "expected_context": "The answer should state that this information is not in the report.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.7179691791534424
+    },
+    {
+        "query": "Which files are owned by Jimmy Wilson?",
+        "expected_context": "The answer should list files owned by Jimmy Wilson like taking-charge and truecrypt.",
+        "answer": "- **Total owned files:** 4,213  \n- **Sample list of owned files and directories:**  \n  - `Jimmy Wilson` (directory)  \n  - `NTUSER.DAT{016888bd-6c6f-11de-8d1d-001e0bcde3ec}.TM.blf`  \n  - `AppData` (directory)  \n  - `Local` (directory)  \n  - `Adobe` (directory)  \n  - `Acrobat` (directory)  \n  - `11.0` (directory)  \n  - `AdobeCMapFnt11.lst`  \n  - `AdobeSysFnt11.lst`  \n  - `Cache` (directory)  \n  - `AcroFnt11.lst`  \n  - `SharedDataEvents` (directory)  \n  - `UserCache.bin`  \n  - `Color` (directory)  \n  - `ACECache11.lst`  \n  - `Profiles` (directory)  \n  - `wscRGB.icc`  \n  - `wsRGB.icc`  \n  - `Application Data` (directory)  \n  - `GDIPFONTCACHEV1.DAT`",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 2.0085840225219727
+    },
+    {
+        "query": "Are there any encrypted items owned by Jimmy Wilson?",
+        "expected_context": "The answer should list encrypted items associated with Jimmy Wilson.",
+        "answer": "- Yes. The following items are encrypted and owned by Jimmy\u202fWilson:  \n\n  - **$RECYCLE.BIN**  \n  - **UserCache.bin**  \n  - **StructuredQuerySchema.bin**  \n  - **admissions\u2011sample\u2011tables.zip**  \n  - **factory2000\u2011sample\u2011tables.zip**  \n  - **ProductSales\u2011sample\u2011tables.zip**  \n  - **PfSvPerfStats.bin**  \n  - **{212EF057\u2011FD0A\u201147B4\u201189AD\u2011841D049B413B}_16.bin**  \n  - **{212EF057\u2011FD0A\u201147B4\u201189AD\u2011841D049B413B}_24.bin**",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.63643217086792
+    },
+    {
+        "query": "List the owner of the taking-charge.pdf file.",
+        "expected_context": "The answer should state Jimmy Wilson owns it.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.6388564109802246
+    },
+    {
+        "query": "Who owns the truecrypt related files?",
+        "expected_context": "The answer should state Jimmy Wilson owns them.",
+        "answer": "- **Owner:** Jimmy Wilson  \n  - File `TrueCrypt` (Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt`)  \n  - File `Configuration.xml` (Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt/Configuration.xml`)",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.4333560466766357
+    },
+    {
+        "query": "Did the Administrator account own any files?",
+        "expected_context": "The answer should confirm Administrator owns files.",
+        "answer": "No. The report states that the Administrator account owns 0 files and no files are directly attributed to it.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.740405797958374
+    },
+    {
+        "query": "Which user encrypted files on the system?",
+        "expected_context": "The answer should mention Jimmy Wilson.",
+        "answer": "- **User who encrypted files:**  \n  - **Jimmy Wilson** \u2013 The encryption software (TrueCrypt) is located in his profile at `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (inode\u202f3360, created\u202f2014\u201102\u201111\u202f19:51:53, SHA\u2011256\u202fpartial\u202f0999e86a88eb1785). This indicates that Jimmy Wilson performed the encryption of the listed items.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.4334120750427246
+    },
+    {
+        "query": "How many files are owned by Jimmy Wilson?",
+        "expected_context": "The answer should provide the count of files owned by Jimmy Wilson.",
+        "answer": "- 4,213 files are owned by Jimmy Wilson.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.7165229320526123
+    },
+    {
+        "query": "Show all users who own files in this report.",
+        "expected_context": "The answer should list Jimmy Wilson and Administrator.",
+        "answer": "- **Jimmy Wilson** \u2013 owns the `/USERS` directory (created\u202f2015\u201105\u201126\u202f18:16:28, SHA\u2011256 partial\u202f638e0e0b242e80b3).",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.5367558002471924
+    },
+    {
+        "query": "Does Jimmy Wilson own any suspicious files?",
+        "expected_context": "The answer should mention taking-charge or truecrypt.",
+        "answer": "- **[WARNING]** `$RECYCLE.BIN` \u2013 owned by Jimmy Wilson (no timestamp or hash provided)  \n- **[WARNING]** `UserCache.bin` \u2013 owned by Jimmy Wilson (no timestamp or hash provided)  \n- **[WARNING]** `StructuredQuerySchema.bin` \u2013 owned by Jimmy Wilson (no timestamp or hash provided)  \n- **[WARNING]** `admissions-sample-tables.zip` \u2013 owned by Jimmy Wilson (no timestamp or hash provided)  \n- **[WARNING]** `factory2000-sample-tables.zip` \u2013 owned by Jimmy Wilson (no timestamp or hash provided)  \n- **[WARNING]** `ProductSales-sample-tables.zip` \u2013 owned by Jimmy Wilson (no timestamp or hash provided)  \n- **[WARNING]** `PfSvPerfStats.bin` \u2013 owned by Jimmy Wilson (no timestamp or hash provided)  \n- **[WARNING]** `{212EF057-FD0A-47B4-89AD-841D049B413B}_16.bin` \u2013 owned by Jimmy Wilson (no timestamp or hash provided)  \n- **[WARNING]** `{212EF057-FD0A-47B4-89AD-841D049B413B}_24.bin` \u2013 owned by Jimmy Wilson (no timestamp or hash provided)",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 2.252661943435669
+    },
+    {
+        "query": "Find the owner of watux.exe.",
+        "expected_context": "The answer should mention Administrator.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.6375401020050049
+    },
+    {
+        "query": "What is the count of .exe files?",
+        "expected_context": "The answer should state the number of executable files.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.717487096786499
+    },
+    {
+        "query": "How many deleted .txt files are there?",
+        "expected_context": "The answer should state the number of deleted .txt files.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.9955029487609863
+    },
+    {
+        "query": "Are there any instances of bitlocker encryption?",
+        "expected_context": "The answer should state no.",
+        "answer": "- **BitLockerDiscoveryVolumeContents**  \n  - Path: `/Windows/BitLockerDiscoveryVolumeContents`  \n  - Size: 48\u202fB  \n  - Created/Modified: 2011\u201104\u201112\u202f13:58:09  \n  - SHA\u2011256 (partial): `73b01f45ba7f281a`  \n\n- **DigitalLocker** (parent directory)  \n  - Path: `/Windows/DigitalLocker`  \n  - Created: 2009\u201107\u201114\u202f11:07:46  \n  - Modified: 2015\u201105\u201126\u202f18:17:29  \n  - SHA\u2011256 (partial): `c3bf6f0ae0016a4d`",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.3590450286865234
+    },
+    {
+        "query": "Give the total sum of files and directories.",
+        "expected_context": "The answer should state the aggregate total.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.3885912895202637
+    },
+    {
+        "query": "List all file extensions.",
+        "expected_context": "The answer should list the file extensions found in the report.",
+        "answer": "- Ext:.jpg  \n- Ext:(no extension)  \n- Ext:.js  \n- Ext:.png  \n- Ext:.gif  \n- Ext:.htm  \n- Ext:.txt  \n- Ext:.xml  \n- Ext:.css  \n- Ext:.json  \n- Ext:.evtx  \n- Ext:.tmp  \n- Ext:.ini  \n- Ext:.dat  \n- Ext:.lnk  \n- Ext:.log  \n- Ext:.ico  \n- Ext:.eml  \n- Ext:.packageregistrybackend  \n- Ext:.pdf  \n- Ext:.db  \n- Ext:.jrs  \n- Ext:.eot  \n- Ext:.log1  \n- Ext:.url  \n- Ext:.wpl  \n- Ext:.swf  \n- Ext:.regtrans-ms  \n- Ext:.0  \n- Ext:.etl  \n- Ext:.woff  \n- Ext:.emf  \n- Ext:.log2  \n- Ext:.dll  \n- Ext:.chk  \n- Ext:.cab  \n- Ext:.sqlite  \n- Ext:.dic  \n- Ext:.exe  \n- Ext:.blf  \n- Ext:.edb  \n- Ext:.pat  \n- Ext:.customdestinations-ms  \n- Ext:.soc  \n- Ext:.bin  \n- Ext:.oeaccount  \n- Ext:.cache  \n- Ext:.com  \n- Ext:.aff  \n- Ext:.pf  \n- Ext:.lst  \n- Ext:.feed-ms  \n- Ext:.ie5  \n- Ext:.bak  \n- Ext:.pset  \n- Ext:.sbstore  \n- Ext:.library-ms  \n- Ext:.automaticdestinations-ms  \n- Ext:.mum  \n- Ext:.manifest  \n- Ext:.mdb  \n- Ext:.msmessagestore  \n- Ext:.sol  \n- Ext:.sog  \n- Ext:.xcu  \n- Ext:.zip  \n- Ext:.cat  \n- Ext:.mht  \n- Ext:.icc  \n- Ext:.idx  \n- Ext:.wmdb  \n- Ext:.svg  \n- Ext:.sqm  \n- Ext:.wmf  \n- Ext:.default  \n- Ext:.crl  \n- Ext:.rdf  \n- Ext:.xlc  \n- Ext:.xlb  \n- Ext:.soe  \n- Ext:.soh  \n- Ext:.sod  \n- Ext:.pmap  \n- Ext:.sdv  \n- Ext:.thm  \n- Ext:.doc  \n- Ext:.search-ms  \n- Ext:.16395_none_39bc056e339474f4  \n- Ext:.feedsdb-ms  \n- Ext:.microsoft[1]  \n- Ext:.1  \n- Ext:.gamestats  \n- Ext:.en-us  \n- Ext:.mp3  \n- Ext:.4  \n- Ext:.5  \n- Ext:.lex  \n- Ext:.gov upd 8be  \n- Ext:.dtd  \n- Ext:.little  \n- Ext:.bmp  \n- Ext:.tlx  \n- Ext:.acrodata  \n- Ext:.pbk  \n- Ext:.snt  \n- Ext:.zfsendtotarget  \n- Ext:.desklink  \n- Ext:.mydocs  \n- Ext:.mapimail  \n- Ext:.lock  \n- Ext:.bau  \n- Ext:.xba  \n- Ext:.fmt  \n- Ext:.cfg  \n- Ext:.sob  \n- Ext:.dbf  \n- Ext:.dbt  \n- Ext:.odb  \n- Ext:.bundled  \n- Ext:.tmp_  \n- Ext:.oxt  \n- Ext:.oxtproperties  \n- Ext:.contact  \n- Ext:.1 (en-us) installation files  \n- Ext:.msi  \n- Ext:.html  \n- Ext:.xls  \n- Ext:.searchconnector-ms  \n- Ext:.h  \n- Ext:.dir  \n- Ext:.que  \n- Ext:.vhd  \n- Ext:.inf_amd64_neutral_ca26c6da62d71ca8  \n- Ext:.16395_none_89cb1e5f7a64822b  \n- Ext:.16395_none_95daa0f1ebf1e62a  \n- Ext:.17966_none_03d0034c6264a81d  \n- Ext:.22126_none_0484b7e97b620b65  \n- Ext:.17966_none_f5f1c1b0c068c029  \n- Ext:.22126_none_df201cf2da13b521  \n- Ext:.22126_none_b0f9770f24c56a09  \n- Ext:.17966_none_b25c58b1e8a11e8d  \n- Ext:.22126_none_9b8ab3f4024c1385  \n- Ext:.17966_none_591d933074dfaa5b  \n- Ext:.22126_none_424bee728e8a9f53  \n- Ext:.17966_none_72f383536ca13e1  \n- Ext:.22126_none_5c21de95864c3317  \n- Ext:.22126_none_cfe951512abbbbcf  \n- Ext:.22126_none_bff58646b62828b0  \n- Ext:.17966_none_40c70160cf530bfb  \n- Ext:.22126_none_29f55ca2e8fe00f3  \n- Ext:.22126_none_7d22fb3ce28299ec  \n- Ext:.17966_none_758f8c5719f534db  \n- Ext:.22126_none_5ebde79933a029d3  \n- Ext:.17966_none_0245ffb946f62cb9  \n- Ext:.22126_none_eb745afb60a121b1  \n- Ext:.17966_none_a1acafe6939762a6  \n- Ext:.22126_none_7b9e9d4db7a8a21d  \n- Ext:.17966_none_794b7f2d474484f4  \n- Ext:.22126_none_6279da6f60ef79ec  \n- Ext:.22126_none_e337eacb16c83c8b  \n- Ext:.17966_none_dba1d6d1dd53cdfa  \n- Ext:.22126_none_c4d03213f6fec2f2  \n- Ext:.17966_none_e959e6bda8138bac  \n- Ext:.22126_none_d28841ffc1be80a4  \n- Ext:.17966_none_93f49ffac8d7a4f4  \n- Ext:.22126_none_8adb0b28ad42579e  \n- Ext:.17966_none_f1bb9e0f00ad93d1  \n- Ext:.17966_none_9270420b9dfdad25  \n- Ext:.22126_none_dae9f9511a5888c9  \n- Ext:.17966_none_a683f56a74d63285  \n- Ext:.22126_none_8fb250ac8e81277d  \n- Ext:.17966_none_d6c72b049c7d33b8  \n- Ext:.17966_none_a7b167c8aa0736e7  \n- Ext:.22126_none_a8661c65c3049a2f  \n- Ext:.17966_none_fa098f88fd1d4793  \n- Ext:.net  \n- Ext:.3705  \n- Ext:.4322  \n- Ext:.50727  \n- Ext:.netwebadminfiles",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 4.5526039600372314
+    },
+    {
+        "query": "How many system files were deleted?",
+        "expected_context": "The answer should state the number.",
+        "answer": "- 0 system files were deleted.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.021346092224121
+    },
+    {
+        "query": "Did the user have any hidden directories?",
+        "expected_context": "The answer should state if hidden directories exist.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.1543469429016113
+    },
+    {
+        "query": "What is the average file size?",
+        "expected_context": "The answer should state the average file size.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.5875720977783203
+    },
+    {
+        "query": "List the top 5 most common file types.",
+        "expected_context": "The answer should list the top 5 file extensions.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.0221130847930908
+    },
+    {
+        "query": "Are there any .docx files?",
+        "expected_context": "The answer should state if there are word documents.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.6010501384735107
+    },
+    {
+        "query": "What was the last modified file by Jimmy Wilson?",
+        "expected_context": "The answer should state the file and timestamp.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 3.1124799251556396
+    },
+    {
+        "query": "Are there any .zip archives?",
+        "expected_context": "The answer should state if zip files are present.",
+        "answer": "- **admissions-sample-tables.zip**  \n  - Path: `/USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip`  \n  - Size: 15.3\u202fKB  \n  - Modified: 2015\u201105\u201126\u202f18:15:57  \n\n- **factory2000-sample-tables.zip**  \n  - Path: `/USERS/Jimmy Wilson/Documents/factory2000-sample-tables.zip`  \n  - Size: 17.3\u202fKB  \n  - Modified: 2015\u201105\u201126\u202f18:15:56  \n\n- **ProductSales-sample-tables.zip**  \n  - Path: `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`  \n  - Size: 2.1\u202fMB  \n  - Modified: 2015\u201105\u201126\u202f18:15:57",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 2.455570936203003
+    },
+    {
+        "query": "What is the total size of all encrypted files?",
+        "expected_context": "The answer should state the total size.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.8205759525299072
+    },
+    {
+        "query": "Are there any multimedia files?",
+        "expected_context": "The answer should state the presence of media files like mp4, jpg.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.9787161350250244
+    },
+    {
+        "query": "How many files are smaller than 1KB?",
+        "expected_context": "The answer should state the count.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.8644311428070068
+    },
+    {
+        "query": "Find any user accounts created after 2013.",
+        "expected_context": "The answer should list accounts like Jimmy Wilson.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.330089807510376
+    },
+    {
+        "query": "What is the path of the system hosts file?",
+        "expected_context": "The answer should state the hosts file path.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.7185349464416504
+    },
+    {
+        "query": "How many total users exist?",
+        "expected_context": "The answer should state the count of users.",
+        "answer": "3",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.023167371749878
+    },
+    {
+        "query": "Were there any failed login attempts?",
+        "expected_context": "The answer should state if there are any.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.2280051708221436
+    },
+    {
+        "query": "Did any user search for 'privacy'?",
+        "expected_context": "The answer should confirm privacy searches.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.9457309246063232
+    },
+    {
+        "query": "How many user profiles are explicitly mentioned?",
+        "expected_context": "The answer should state 3 users.",
+        "answer": "- 3 user profiles are explicitly mentioned.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.6374778747558594
+    },
+    {
+        "query": "Did HomeGroupUser$ own any files?",
+        "expected_context": "The answer should state no or not mentioned.",
+        "answer": "No. The report states that HomeGroupUser$ is a built\u2011in system account with no files attributed to it.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 2.9699251651763916
+    },
+    {
+        "query": "What is the modification date of ntuser.dat.LOG1?",
+        "expected_context": "The answer should mention 2015-05-26.",
+        "answer": "Modified: 2015\u201105\u201126\u202f18:16:16",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.9219620227813721
+    },
+    {
+        "query": "Is there a file named Notepad.lnk?",
+        "expected_context": "The answer should confirm Notepad.lnk exists.",
+        "answer": "- **Yes.**  \n  - `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`  \n    - Created: 2015\u201105\u201126\u202f18:16:16  \n    - SHA\u2011256 (partial): eacbfb78275cbea9  \n  - `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/Notepad.lnk`  \n    - Created: 2015\u201105\u201126\u202f18:16:09  \n    - SHA\u2011256 (partial): eacbfb78275cbea9",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.843290090560913
+    },
+    {
+        "query": "What folder is Notepad.lnk in?",
+        "expected_context": "The answer should state Accessories.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.8418638706207275
+    },
+    {
+        "query": "What are the SHA-256 partials for TrueCrypt?",
+        "expected_context": "The answer should mention 0999e86a88eb1785.",
+        "answer": "- **TrueCrypt** (Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt`) \u2013 SHA\u2011256 (partial): **0999e86a88eb1785**",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.8442811965942383
+    },
+    {
+        "query": "What is the SHA-256 partial for DigitalLocker?",
+        "expected_context": "The answer should mention c3bf6f0ae0016a4d.",
+        "answer": "SHA\u2011256 (partial) for DigitalLocker: **c3bf6f0ae0016a4d**",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.1754448413848877
+    },
+    {
+        "query": "Did Fred Flintstone have a profile?",
+        "expected_context": "The answer should confirm Fred Flintstone.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.0775611400604248
+    },
+    {
+        "query": "Is there any indication of an ID Theft document?",
+        "expected_context": "The answer should mention ID Theft.pdf.",
+        "answer": "- **pdf-0014-identity-theft.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/pdf-0014-identity-theft.pdf`  \n  - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:57  \n  - SHA\u2011256 (partial): `8df4800c9298e662`\n\n- **pdf-0094-identity-theft-affidavit.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/pdf-0094-identity-theft-affidavit.pdf`  \n  - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:57  \n  - SHA\u2011256 (partial): `f010af5a2b987cd2`\n\n- **IDtheftrev.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/IDtheftrev.pdf`  \n  - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:57  \n  - SHA\u2011256 (partial): `a69b184f3db69dd7`\n\n- **ID%20Theft.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/ID%20Theft.pdf`  \n  - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:57  \n  - SHA\u2011256 (partial): `fe25f65b86890bbf`",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 2.0484719276428223
+    },
+    {
+        "query": "How many documents are related to identity theft?",
+        "expected_context": "The answer should mention IDtheftrev.pdf, identity-theft.pdf, etc.",
+        "answer": "- 2 documents related to identity theft:\n  - pdf-0014-identity-theft.pdf\n  - pdf-0094-identity-theft-affidavit.pdf",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.3302481174468994
+    },
+    {
+        "query": "Does the system have temporary internet files?",
+        "expected_context": "The answer should state yes.",
+        "answer": "- Yes, the system contains temporary internet files.  \n  - Directory: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files`  \n    - Size: 560.0\u202fB, Created: 2014\u201101\u201125\u202f23:57:38, Modified: 2015\u201105\u201126\u202f18:16:18, SHA\u2011256 (partial): 6a3393b1f5008db8  \n  - Sub\u2011directory: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low`  \n    - Size: 480.0\u202fB, Created: 2014\u201101\u201125\u202f23:57:47, Modified: 2014\u201102\u201110\u202f20:22:04, SHA\u2011256 (partial): f101c9daad03b7b3  \n  - Temporary files in `Content.IE5/BKPRRZV1`:  \n    - `wbk954D.tmp`: 519.0\u202fB, Created: 2015\u201105\u201126\u202f18:16:16, SHA\u2011256 (partial): 16e83e0f8bd9ec84  \n    - `1RIIJ0TZ`: 0.0\u202fB, Created: 2015\u201105\u201126\u202f18:16:16, SHA\u2011256 (partial): 189c122760406b90  \n    - `wbk34F7.tmp`: 234.0\u202fB, Created: 2015\u201105\u201126\u202f18:15:55, SHA\u2011256 (partial): efc709578cd0b6b7  \n    - `wbk8135.tmp`: 2.0\u202fKB, Created: 2015\u201105\u201126\u202f18:16:16, SHA\u2011256 (partial): 2752ae50ddf11b0b",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 2.4577980041503906
+    },
+    {
+        "query": "What is the path for factory2000-sample-tables.zip?",
+        "expected_context": "The answer should mention /USERS/Jimmy Wilson/Documents/.",
+        "answer": "/USERS/Jimmy Wilson/Documents/factory2000-sample-tables.zip",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.9583370685577393
+    },
+    {
+        "query": "What is the size of admissions-sample-tables.zip?",
+        "expected_context": "The answer should state 15.3 KB.",
+        "answer": "- admissions-sample-tables.zip: 15.3\u202fKB",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.1917228698730469
+    },
+    {
+        "query": "Is ProductSales-sample-tables.zip larger than 2MB?",
+        "expected_context": "The answer should confirm it is 2.1 MB.",
+        "answer": "- **ProductSales-sample-tables.zip**  \n  - Path: `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`  \n  - Size: **2.1\u202fMB**  \n  - Yes, it is larger than 2\u202fMB.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.842313289642334
+    },
+    {
+        "query": "List all users on the system.",
+        "expected_context": "The answer should list Jimmy Wilson, Administrator, HomeGroupUser$.",
+        "answer": "- **Administrator** \u2013 Registry artifact in the SOFTWARE hive (`/Windows/System32/config/SOFTWARE`); last login: 2010\u201111\u201121\u202f03:47:20.945242\u202fUTC.  \n- **Jimmy Wilson** \u2013 Registry artifact in the SOFTWARE hive (`/Windows/System32/config/SOFTWARE`); last login: 2014\u201102\u201119\u202f13:30:58.202922\u202fUTC.  \n  - Associated NTUSER.DAT: `/USERS/Jimmy Wilson/NTUSER.DAT` (size\u202f768.0\u202fKB, SHA\u2011256 partial\u202f7a02ab527e73ecd9).  \n- **HomeGroupUser$** \u2013 Registry artifact in the SOFTWARE hive (`/Windows/System32/config/SOFTWARE`); last login: 2014\u201102\u201107\u202f17:34:24.751546\u202fUTC.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.3335821628570557
+    },
+    {
+        "query": "Which user directory was created on 2015-05-26 18:36:10?",
+        "expected_context": "The answer should state Fred Flintstone.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.0238242149353027
+    },
+    {
+        "query": "Did the user have a contacts file?",
+        "expected_context": "The answer should mention Jimmy Wilson.contact.",
+        "answer": "- Yes. The user had a contacts database file:\n  - **contacts.edb**  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/W4CR1/DBStore/contacts.edb`  \n    - Size: 2.0\u202fMB  \n    - Created: 2015\u201105\u201126\u202f18:16:14  \n    - SHA\u2011256 (partial): `65d10922ce5d36b7`  \n  - **contacts.edb**  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/15.5/DBStore/contacts.edb`  \n    - Size: 2.0\u202fMB  \n    - Created: 2015\u201105\u201126\u202f18:16:15  \n    - SHA\u2011256 (partial): `49c2f98fe802bd89`  \n  - **contacts.edb**  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/15.4/DBStore/contacts.edb`  \n    - Size: 2.0\u202fMB  \n    - Created: 2015\u201105\u201126\u202f18:16:14  \n    - SHA\u2011256 (partial): `72e9fdbf4d6be5b0`  \n  - **contacts.edb**  \n    - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/DBStore/contacts.edb`  \n    - Size: 2.0\u202fMB  \n    - Created: 2015\u201105\u201126\u202f18:16:14  \n    - SHA\u2011256 (partial): `7424175909876c6e`",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 2.5142359733581543
+    },
+    {
+        "query": "Were there any image files found?",
+        "expected_context": "The answer should mention jpg or bmp.",
+        "answer": "- Yes, image files were found in the Temporary Internet Files directory.  \n  - **imagesIBN04915.jpg** \u2013 `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesIBN04915.jpg` \u2013 12.1\u202fKB, created/modified/accessed\u202f2015\u201105\u201126\u202f18:16:04, SHA\u2011256\u202fpartial\u202f8fb7740b940d26d7.  \n  - **imagesAEEAEGYN.jpg** \u2013 `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesAEEAEGYN.jpg` \u2013 14.9\u202fKB, created/modified/accessed\u202f2015\u201105\u201126\u202f18:16:06, SHA\u2011256\u202fpartial\u202fc75714a1a589cba3.  \n  - **imagesPYTKUYBU.jpg** \u2013 `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/imagesPYTKUYBU.jpg` \u2013 0\u202fB, deleted, SHA\u2011256\u202fpartial\u202fe348efa6ad3327e8.  \n  - **imagesB5DEP1CS.jpg** \u2013 `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg` \u2013 0\u202fB, deleted, SHA\u2011256\u202fpartial\u202fe348efa6ad3327e8.  \n  - **imagesBUB3BGTH.jpg** \u2013 `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/imagesBUB3BGTH.jpg` \u2013 0\u202fB, deleted, SHA\u2011256\u202fpartial\u202fe348efa6ad3327e8.  \n  - **images24CHX7BY.jpg** \u2013 `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg` \u2013 0\u202fB, deleted, SHA\u2011256\u202fpartial\u202fe348efa6ad3327e8.  \n  - **imagesLQ0FVIYL.jpg** \u2013 `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg` \u2013 0\u202fB, deleted, SHA\u2011256\u202fpartial\u202fe348efa6ad3327e8.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 3.1090269088745117
+    },
+    {
+        "query": "What is the file name for zxp8 datasheet?",
+        "expected_context": "The answer should mention zxp8-datasheet-en-us.pdf.",
+        "answer": "- **File name:** `zxp8-datasheet-en-us.pdf`  \n  - Path: `/USERS/Jimmy Wilson/Documents/zxp8-datasheet-en-us.pdf`  \n  - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:54  \n  - SHA\u2011256 (partial): `a6b64416833e493e`",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.477679967880249
+    },
+    {
+        "query": "Does the report contain network history?",
+        "expected_context": "The answer should state 0 network artifacts.",
+        "answer": "Yes. The report includes the file **NetworkList** located at  \n`/Windows/System32/NetworkList` (Size: 144.0\u202fB, SHA\u2011256 partial: 9eafcea51ce6a091).",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.7035419940948486
+    },
+    {
+        "query": "How many total users are there in the graph?",
+        "expected_context": "The answer should state 3 users.",
+        "answer": "3",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.7167069911956787
+    },
+    {
+        "query": "Are there any instances of HomeGroupUser$?",
+        "expected_context": "The answer should confirm its existence.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.8319149017333984
+    },
+    {
+        "query": "Who owns Notepad.lnk?",
+        "expected_context": "The answer should state Jimmy Wilson.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.7946391105651855
+    },
+    {
+        "query": "Who owns the truecrypt folder?",
+        "expected_context": "The answer should state Jimmy Wilson.",
+        "answer": "- The TrueCrypt folder at `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` is owned by **Jimmy Wilson**.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.8104970455169678
+    },
+    {
+        "query": "What is the hash for Microsoft Crypto folder?",
+        "expected_context": "The answer should state 2d3c09e907dca0b7.",
+        "answer": "- SHA\u2011256 (partial) for **/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto**: **2d3c09e907dca0b7**",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.0735299587249756
+    },
+    {
+        "query": "How many files end with .zip?",
+        "expected_context": "The answer should list the zip files.",
+        "answer": "- 3 files end with\u202f`.zip`.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.9423348903656006
+    },
+    {
+        "query": "Are there any .doc files?",
+        "expected_context": "The answer should mention To Whom it may concern.doc.",
+        "answer": "- **To Whom it may concern.doc**  \n  - Path: `/USERS/Jimmy Wilson/Documents/To Whom it may concern.doc`  \n  - Created: 2015\u201105\u201126\u202f18:16:12  \n  - SHA\u2011256 (partial): `a5cf66ce4fee10b3`",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.3858437538146973
+    },
+    {
+        "query": "Is TrueCrypt mentioned in the file extension statistics?",
+        "expected_context": "The answer should state no.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.3303799629211426
+    },
+    {
+        "query": "Did Jimmy Wilson search for any people?",
+        "expected_context": "The answer should mention frank-ahearn.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 0.9135768413543701
+    },
+    {
+        "query": "What is the filesystem for the image?",
+        "expected_context": "The answer should state NTFS.",
+        "answer": "- Filesystem: **NTFS**",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.549919843673706
+    },
+    {
+        "query": "Are there any files created in 2009?",
+        "expected_context": "The answer should mention DigitalLocker.",
+        "answer": "- **Heritage**  \n  - Path: `/Windows/Media/Heritage`  \n  - Created: 2009\u201107\u201114 11:02:38  \n  - SHA\u2011256 (partial): `26110b4c2417a523`\n\n- **0409 (UGTHRSVC)**  \n  - Path: `/Windows/inf/UGTHRSVC/0409`  \n  - Created: 2009\u201107\u201114 11:07:46  \n  - SHA\u2011256 (partial): `a93c0ab2ae73ca27`",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 2.1625280380249023
+    },
+    {
+        "query": "Are there any files created in 2011?",
+        "expected_context": "The answer should mention BitLockerDiscoveryVolumeContents.",
+        "answer": "- **/Windows/inf/MSDTC/0409** \u2013 Created: 2011\u201104\u201112 13:47:52  \n- **/Windows/inf/BITS/0409** \u2013 Created: 2011\u201104\u201112 13:47:52  \n- **/Windows/inf/.NETFramework/0409** \u2013 Created: 2011\u201104\u201112 13:47:52  \n- **/Windows/System32/0409** \u2013 Created: 2011\u201104\u201112 13:47:52  \n- **/Windows/inf/PERFLIB/0409** \u2013 Created: 2011\u201104\u201112 13:47:52",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 2.0731201171875
+    },
+    {
+        "query": "How many encrypted items in total?",
+        "expected_context": "The answer should state 9.",
+        "answer": "- 9 encrypted items in total.  \n  *Source: \u201cTotal Encrypted Items: 9.\u201d*",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.0577688217163086
+    },
+    {
+        "query": "What is the block size?",
+        "expected_context": "The answer should state 4096.",
+        "answer": "The block size is 4096 bytes.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 0.28401780128479004
+    },
+    {
+        "query": "How many file extensions were recorded?",
+        "expected_context": "The answer should state the number of unique extensions.",
+        "answer": "- 180 file extensions were recorded.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 4.531975269317627
+    },
+    {
+        "query": "Are there any .act files?",
+        "expected_context": "The answer should state yes.",
+        "answer": "The report does not contain this information.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.7011127471923828
+    },
+    {
+        "query": "Did the user download any PDF icons?",
+        "expected_context": "The answer should mention footer_pdf_icon.",
+        "answer": "- Yes.  \n  - **File:** `footer_pdf_icon[1].png`  \n  - **Path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/footer_pdf_icon[1].png`  \n  - **Timestamp:** Created/Modified/Accessed\u202f2015\u201105\u201126\u202f18:15:56  \n  - **SHA\u2011256 (partial):** 797f7711181888b5",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.878589153289795
+    },
+    {
+        "query": "What is the creation date of TrueCrypt folder?",
+        "expected_context": "The answer should state 2014-02-11.",
+        "answer": "2014\u201102\u201111\u202f19:51:53",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.2521390914916992
+    },
+    {
+        "query": "Is Jimmy Wilson an administrator?",
+        "expected_context": "The answer should state the report does not contain this.",
+        "answer": "No. Jimmy Wilson is listed as a regular user owning 4,213 files, while the Administrator account owns 0 files and has no directly attributed files.",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "graph",
+        "latency": 1.6179091930389404
+    },
+    {
+        "query": "Did anyone access watux.exe?",
+        "expected_context": "The answer should state the report does not contain this information.",
+        "answer": "- Yes \u2013 **WatUX.exe** was accessed at **2015\u201105\u201126\u202f18:17:26**  \n  - Path: `/Windows/System32/Wat/WatUX.exe`  \n  - Path: `/Windows/winsxs/amd64_microsoft-windows-s..ivationtechnologies_31bf3856ad364e35_7.1.7600.16395_none_89cb1e5f7a64822b/WatUX.exe`",
+        "route_type": "Heuristic-Routed",
+        "routed_to": "vector",
+        "latency": 1.8414859771728516
+    }
+]
