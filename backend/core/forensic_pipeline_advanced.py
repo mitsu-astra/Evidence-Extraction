@@ -1121,15 +1121,15 @@ def main():
     
     # CONFIGURATION
     
-    IMAGE_PATH = "sample/2011-10-19-Data/2011-10-19-Sample.E01"
+    IMAGE_PATH = "sample/Jean/nps-2008-jean.E01"
     _USE_DEMO_MODE = False  # Set to False to parse the real E01 image
 
     import os
     os.makedirs("analysis_output", exist_ok=True)
-    JSON_OUTPUT = "analysis_output/victor_bushell_report.json"
-    SUMMARY_OUTPUT = "analysis_output/victor_bushell_summary.txt"
-    TIMELINE_OUTPUT = "analysis_output/victor_bushell_timeline.txt"
-    EXTENSION_OUTPUT = "analysis_output/victor_bushell_extensions.txt"
+    JSON_OUTPUT = "analysis_output/nps_jean_report.json"
+    SUMMARY_OUTPUT = "analysis_output/nps_jean_summary.txt"
+    TIMELINE_OUTPUT = "analysis_output/nps_jean_timeline.txt"
+    EXTENSION_OUTPUT = "analysis_output/nps_jean_extensions.txt"
 
    
     # STARTUP CHECK

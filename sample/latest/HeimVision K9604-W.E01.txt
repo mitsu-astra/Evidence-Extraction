@@ -1,0 +1,53 @@
+﻿Created By AccessData® FTK® Imager 4.3.1.1 
+
+Case Information: 
+Acquired using: ADI4.3.1.1
+Case Number: HeimVision K9604-W
+Evidence Number:  
+Unique Description: 
+Examiner: Marshall University Digital Forensics Laboratory
+Notes: HeimVision Model K9604-W 4-channel DVR
+
+--------------------------------------------------------------
+
+Information for D:\HeimVision K9604-W:
+
+Physical Evidentiary Item (Source) Information:
+[Device Info]
+ Source Type: Physical
+[Verification Hashes]
+ MD5 verification hash: 4895ea6d10b08c29fb1bb03591adc7b2
+ SHA1 verification hash: 06f48890961187979ed4142ceab8a7144bd4dfea
+[Drive Geometry]
+ Bytes per Sector: 512
+ Sector Count: 293,046,768
+[Image]
+ Image Type: E01
+ Case number: HeimVision Final Run
+ Evidence number: 1
+ Examiner: Marshall University 
+ Notes:  
+ Acquired on OS: Win 201x
+ Acquired using: ADI4.3.1.1
+ Acquire date: 8/5/2021 6:38:45 PM
+ System date: 8/5/2021 6:38:45 PM
+ Unique description: Final Run
+ Source data size: 143089 MB
+ Sector count:    293046768
+[Computed Hashes]
+ MD5 checksum:    4895ea6d10b08c29fb1bb03591adc7b2
+ SHA1 checksum:   06f48890961187979ed4142ceab8a7144bd4dfea
+
+Image Information:
+ Acquisition started:   Fri Jan 14 11:10:12 2022
+ Acquisition finished:  Fri Jan 14 11:22:01 2022
+ Segment list:
+  D:\HeimVision K9604-W.E01
+  D:\HeimVision K9604-W.E02
+  D:\HeimVision K9604-W.E03
+
+Image Verification Results:
+ Verification started:  Fri Jan 14 11:22:01 2022
+ Verification finished: Fri Jan 14 11:32:12 2022
+ MD5 checksum:    4895ea6d10b08c29fb1bb03591adc7b2 : verified
+ SHA1 checksum:   06f48890961187979ed4142ceab8a7144bd4dfea : verified

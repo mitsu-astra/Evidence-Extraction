@@ -1,0 +1,330 @@
+{
+  "datasets": {
+    "2020JimmyWilson.E01": {
+      "tier_1": {
+        "Config A (Dense Only)": {
+          "mean_score": 0.7,
+          "ci_lower": 0.481,
+          "ci_upper": 0.8545,
+          "vs_A_pvalue": 1.0
+        },
+        "Config B (Dense+BM25)": {
+          "mean_score": 0.8,
+          "ci_lower": 0.584,
+          "ci_upper": 0.9193,
+          "vs_A_pvalue": 0.625
+        },
+        "Config C (Dense+Graph)": {
+          "mean_score": 0.7,
+          "ci_lower": 0.481,
+          "ci_upper": 0.8545,
+          "vs_A_pvalue": 1.0
+        },
+        "Config D (Tri-Modal)": {
+          "mean_score": 0.8,
+          "ci_lower": 0.584,
+          "ci_upper": 0.9193,
+          "vs_A_pvalue": 0.625
+        },
+        "factorial_contrasts": {
+          "sparse_main_effect": 0.1,
+          "graph_main_effect": 0.0,
+          "interaction": 0.0
+        }
+      },
+      "tier_2": {
+        "Config A (Dense Only)": {
+          "mean_score": 0.4182,
+          "ci_lower": 0.2974,
+          "ci_upper": 0.5497,
+          "vs_A_pvalue": 1.0
+        },
+        "Config B (Dense+BM25)": {
+          "mean_score": 0.4364,
+          "ci_lower": 0.3137,
+          "ci_upper": 0.5673,
+          "vs_A_pvalue": 1.0
+        },
+        "Config C (Dense+Graph)": {
+          "mean_score": 0.4182,
+          "ci_lower": 0.2974,
+          "ci_upper": 0.5497,
+          "vs_A_pvalue": 1.0
+        },
+        "Config D (Tri-Modal)": {
+          "mean_score": 0.4364,
+          "ci_lower": 0.3137,
+          "ci_upper": 0.5673,
+          "vs_A_pvalue": 1.0
+        },
+        "factorial_contrasts": {
+          "sparse_main_effect": 0.0182,
+          "graph_main_effect": 0.0,
+          "interaction": 0.0
+        }
+      },
+      "tier_3": {
+        "Config A (Dense Only)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.1332,
+          "vs_A_pvalue": 1.0
+        },
+        "Config B (Dense+BM25)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.1332,
+          "vs_A_pvalue": 1.0
+        },
+        "Config C (Dense+Graph)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.1332,
+          "vs_A_pvalue": 1.0
+        },
+        "Config D (Tri-Modal)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.1332,
+          "vs_A_pvalue": 1.0
+        },
+        "factorial_contrasts": {
+          "sparse_main_effect": 0.0,
+          "graph_main_effect": 0.0,
+          "interaction": 0.0
+        }
+      }
+    },
+    "nps-2008-jean.E01": {
+      "tier_1": {
+        "Config A (Dense Only)": {
+          "mean_score": 0.45,
+          "ci_lower": 0.2582,
+          "ci_upper": 0.6579,
+          "vs_A_pvalue": 1.0
+        },
+        "Config B (Dense+BM25)": {
+          "mean_score": 0.6,
+          "ci_lower": 0.3866,
+          "ci_upper": 0.7812,
+          "vs_A_pvalue": 0.25
+        },
+        "Config C (Dense+Graph)": {
+          "mean_score": 0.45,
+          "ci_lower": 0.2582,
+          "ci_upper": 0.6579,
+          "vs_A_pvalue": 1.0
+        },
+        "Config D (Tri-Modal)": {
+          "mean_score": 0.6,
+          "ci_lower": 0.3866,
+          "ci_upper": 0.7812,
+          "vs_A_pvalue": 0.25
+        },
+        "factorial_contrasts": {
+          "sparse_main_effect": 0.15,
+          "graph_main_effect": 0.0,
+          "interaction": 0.0
+        }
+      },
+      "tier_2": {
+        "Config A (Dense Only)": {
+          "mean_score": 0.5273,
+          "ci_lower": 0.3979,
+          "ci_upper": 0.6531,
+          "vs_A_pvalue": 1.0
+        },
+        "Config B (Dense+BM25)": {
+          "mean_score": 0.5818,
+          "ci_lower": 0.4503,
+          "ci_upper": 0.7026,
+          "vs_A_pvalue": 0.25
+        },
+        "Config C (Dense+Graph)": {
+          "mean_score": 0.5273,
+          "ci_lower": 0.3979,
+          "ci_upper": 0.6531,
+          "vs_A_pvalue": 1.0
+        },
+        "Config D (Tri-Modal)": {
+          "mean_score": 0.5636,
+          "ci_lower": 0.4327,
+          "ci_upper": 0.6863,
+          "vs_A_pvalue": 0.5
+        },
+        "factorial_contrasts": {
+          "sparse_main_effect": 0.0455,
+          "graph_main_effect": -0.0091,
+          "interaction": -0.0182
+        }
+      },
+      "tier_3": {
+        "Config A (Dense Only)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.1332,
+          "vs_A_pvalue": 1.0
+        },
+        "Config B (Dense+BM25)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.1332,
+          "vs_A_pvalue": 1.0
+        },
+        "Config C (Dense+Graph)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.1332,
+          "vs_A_pvalue": 1.0
+        },
+        "Config D (Tri-Modal)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.1332,
+          "vs_A_pvalue": 1.0
+        },
+        "factorial_contrasts": {
+          "sparse_main_effect": 0.0,
+          "graph_main_effect": 0.0,
+          "interaction": 0.0
+        }
+      }
+    },
+    "ALL": {
+      "tier_1": {
+        "Config A (Dense Only)": {
+          "mean_score": 0.575,
+          "ci_lower": 0.422,
+          "ci_upper": 0.7149,
+          "vs_A_pvalue": 1.0
+        },
+        "Config B (Dense+BM25)": {
+          "mean_score": 0.7,
+          "ci_lower": 0.5457,
+          "ci_upper": 0.8193,
+          "vs_A_pvalue": 0.125
+        },
+        "Config C (Dense+Graph)": {
+          "mean_score": 0.575,
+          "ci_lower": 0.422,
+          "ci_upper": 0.7149,
+          "vs_A_pvalue": 1.0
+        },
+        "Config D (Tri-Modal)": {
+          "mean_score": 0.7,
+          "ci_lower": 0.5457,
+          "ci_upper": 0.8193,
+          "vs_A_pvalue": 0.125
+        },
+        "factorial_contrasts": {
+          "sparse_main_effect": 0.125,
+          "graph_main_effect": 0.0,
+          "interaction": 0.0
+        }
+      },
+      "tier_2": {
+        "Config A (Dense Only)": {
+          "mean_score": 0.4727,
+          "ci_lower": 0.3819,
+          "ci_upper": 0.5654,
+          "vs_A_pvalue": 1.0
+        },
+        "Config B (Dense+BM25)": {
+          "mean_score": 0.5091,
+          "ci_lower": 0.417,
+          "ci_upper": 0.6006,
+          "vs_A_pvalue": 0.21875
+        },
+        "Config C (Dense+Graph)": {
+          "mean_score": 0.4727,
+          "ci_lower": 0.3819,
+          "ci_upper": 0.5654,
+          "vs_A_pvalue": 1.0
+        },
+        "Config D (Tri-Modal)": {
+          "mean_score": 0.5,
+          "ci_lower": 0.4082,
+          "ci_upper": 0.5918,
+          "vs_A_pvalue": 0.375
+        },
+        "factorial_contrasts": {
+          "sparse_main_effect": 0.0318,
+          "graph_main_effect": -0.0045,
+          "interaction": -0.0091
+        }
+      },
+      "tier_3": {
+        "Config A (Dense Only)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0713,
+          "vs_A_pvalue": 1.0
+        },
+        "Config B (Dense+BM25)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0713,
+          "vs_A_pvalue": 1.0
+        },
+        "Config C (Dense+Graph)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0713,
+          "vs_A_pvalue": 1.0
+        },
+        "Config D (Tri-Modal)": {
+          "mean_score": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0713,
+          "vs_A_pvalue": 1.0
+        },
+        "factorial_contrasts": {
+          "sparse_main_effect": 0.0,
+          "graph_main_effect": 0.0,
+          "interaction": 0.0
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "2020JimmyWilson.E01_Config A (Dense Only)": 0.46,
+    "2020JimmyWilson.E01_Config B (Dense+BM25)": 0.47,
+    "2020JimmyWilson.E01_Config C (Dense+Graph)": 0.46,
+    "2020JimmyWilson.E01_Config D (Tri-Modal)": 0.47,
+    "nps-2008-jean.E01_Config A (Dense Only)": 0.42,
+    "nps-2008-jean.E01_Config B (Dense+BM25)": 0.51,
+    "nps-2008-jean.E01_Config C (Dense+Graph)": 0.42,
+    "nps-2008-jean.E01_Config D (Tri-Modal)": 0.51,
+    "ALL_Config A (Dense Only)": 0.44,
+    "ALL_Config B (Dense+BM25)": 0.49,
+    "ALL_Config C (Dense+Graph)": 0.44,
+    "ALL_Config D (Tri-Modal)": 0.49
+  },
+  "latency": {
+    "Config A (Dense Only)": {
+      "mean_latency_s": 0.889,
+      "std_dev_s": 0.425
+    },
+    "Config B (Dense+BM25)": {
+      "mean_latency_s": 0.976,
+      "std_dev_s": 0.406
+    },
+    "Config C (Dense+Graph)": {
+      "mean_latency_s": 1.292,
+      "std_dev_s": 0.55
+    },
+    "Config D (Tri-Modal)": {
+      "mean_latency_s": 2.022,
+      "std_dev_s": 0.873
+    }
+  },
+  "contingency": {
+    "tier_2_A_vs_D": {
+      "both_correct": 51,
+      "A_only": 1,
+      "D_only": 4,
+      "neither_correct": 54,
+      "total": 110
+    }
+  }
+}

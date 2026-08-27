@@ -1,0 +1,142 @@
+{
+  "Sample 1": {
+    "dataset_id": "nps-2008-jean.E01",
+    "original_query": "Are there any emails related to patents?",
+    "claim": "There are emails related to patents on the system.",
+    "system_answer": "The report does not contain this information.",
+    "your_score_YES_OR_NO": "NO"
+  },
+  "Sample 2": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Are there any encrypted items owned by Jimmy Wilson?",
+    "claim": "Jimmy Wilson owns at least one encrypted item.",
+    "system_answer": "- **TrueCrypt configuration file**  \n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt/Configuration.xml`  \n  - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:16:10  \n  - SHA\u2011256 (partial): `df202b0bda64e3cf`  \n  - Indicates use of TrueCrypt encryption.\n\n- **Microsoft Crypto directory**  \n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto`  \n  - Created: 2014\u201102\u201110\u202f20:20:53  \n  - Modified/Accessed: 2015\u201105\u201126\u202f18:15:54  \n  - SHA\u2011256 (partial): `2d3c09e907dca0b7`  \n  - Contains encrypted data or keys.  \n\n[WARNING] The presence of a TrueCrypt configuration file and a Microsoft Crypto directory suggests encrypted items owned by Jimmy Wilson.",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 3": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Who owns the truecrypt related files?",
+    "claim": "Jimmy Wilson is the owner of the TrueCrypt-related files.",
+    "system_answer": "The report does not contain this information.",
+    "your_score_YES_OR_NO": "NO"
+  },
+  "Sample 4": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Where is the SAM registry hive located?",
+    "claim": "The SAM registry hive is located at /Windows/System32/config/SAM.",
+    "system_answer": "The path is /Windows/System32/config/SAM.",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 5": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "List the suspicious executable files found.",
+    "claim": "watux.exe is present on the system.",
+    "system_answer": "watux.exe and watweb.dll",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 6": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "List the suspicious executable files found.",
+    "claim": "watux.exe is present on the system.",
+    "system_answer": "watux.exe and watweb.dll",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 7": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "What time was the Jimmy Wilson user profile created?",
+    "claim": "The Jimmy Wilson user profile was created at 2014-01-25 23:57.",
+    "system_answer": "2014-01-25 23:57:38",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 8": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Are there any encrypted items owned by Jimmy Wilson?",
+    "claim": "Jimmy Wilson owns at least one encrypted item.",
+    "system_answer": "- **Yes** \u2013 an encrypted RSA key file is present:\n  - **File name:** `98b3cdcdf31a60134de071cea7fefd1f_753bcb7e-3055-4549-a177-639d690e9a0f`\n  - **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto/RSA/S-1-5-21-1171287513-3642516788-2358256967-1004/98b3cdcdf31a60134de071cea7fefd1f_753bcb7e-3055-4549-a177-639d690e9a0f`\n  - **Size:** 1.5\u202fKB\n  - **Created:** 2015\u201105\u201126\u202f18:16:01\n  - **Modified:** 2015\u201105\u201126\u202f18:16:01\n  - **SHA\u2011256 (partial):** `8933bbf8409384d5`\n  - **[WARNING]** \u2013 RSA key files are typically encrypted and may indicate cryptographic activity.",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 9": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Is ProductSales-sample-tables.zip larger than 2MB?",
+    "claim": "The file ProductSales-sample-tables.zip is larger than 2MB.",
+    "system_answer": "- **ProductSales-sample-tables.zip**  \n  - Path: `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`  \n  - Size: **2.1\u202fMB**  \n  - Therefore, it is larger than 2\u202fMB.",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 10": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Are there any encrypted items owned by Jimmy Wilson?",
+    "claim": "Jimmy Wilson owns at least one encrypted item.",
+    "system_answer": "- **/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto**  \n  - Directory containing encryption-related data  \n  - Created: 2014\u201102\u201110 20:20:53  \n  - Modified: 2015\u201105\u201126 18:15:54  \n  - SHA\u2011256 (partial): 2d3c09e907dca0b7  \n\n- **/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt/Configuration.xml**  \n  - TrueCrypt configuration file (used for encrypted volumes)  \n  - Created/Modified/Accessed: 2015\u201105\u201126 18:16:10  \n  - SHA\u2011256 (partial): df202b0bda64e3cf",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 11": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Which user encrypted files on the system?",
+    "claim": "Jimmy Wilson is a user who encrypted files on the system.",
+    "system_answer": "- **Jimmy Wilson** \u2013 Evidenced by the presence of encryption-related directories:\n  - `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (TrueCrypt)\n  - `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto` (Crypto)",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 12": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Did the user visit any hacking websites?",
+    "claim": "Evidence of visits to hacking-related websites is present on the system.",
+    "system_answer": "Yes, hacking websites were found.",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 13": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Who owns the truecrypt related files?",
+    "claim": "Jimmy Wilson is the owner of the TrueCrypt-related files.",
+    "system_answer": "The report does not contain this information.",
+    "your_score_YES_OR_NO": "NO"
+  },
+  "Sample 14": {
+    "dataset_id": "nps-2008-jean.E01",
+    "original_query": "Which user owns the Documents folder?",
+    "claim": "The user Jean owns the Documents folder.",
+    "system_answer": "- The Documents folder is located at `/Documents and Settings/All Users/Documents`, indicating it is owned by the **All Users** account.",
+    "your_score_YES_OR_NO": "NO"
+  },
+  "Sample 15": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Which user encrypted files on the system?",
+    "claim": "Jimmy Wilson is a user who encrypted files on the system.",
+    "system_answer": "- **User:** Jimmy Wilson  \n  - **Evidence:** Presence of TrueCrypt and Crypto directories in his roaming profile  \n    - `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` \u2013 Created 2014\u201102\u201111 19:51:53, Modified 2015\u201105\u201126 18:16:10, SHA\u2011256 (partial): 0999e86a88eb1785  \n    - `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto` \u2013 Created 2014\u201102\u201110 20:20:53, Modified 2015\u201105\u201126 18:15:54, SHA\u2011256 (partial): 2d3c09e907dca0b7",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 16": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "List the suspicious executable files found.",
+    "claim": "watux.exe is present on the system.",
+    "system_answer": "watux.exe and watweb.dll",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 17": {
+    "dataset_id": "nps-2008-jean.E01",
+    "original_query": "Are there any emails related to patents?",
+    "claim": "There are emails related to patents on the system.",
+    "system_answer": "The report does not contain this information.",
+    "your_score_YES_OR_NO": "NO"
+  },
+  "Sample 18": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Where is the SAM registry hive located?",
+    "claim": "The SAM registry hive is located at /Windows/System32/config/SAM.",
+    "system_answer": "The path is /Windows/System32/config/SAM.",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 19": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Where is the SAM registry hive located?",
+    "claim": "The SAM registry hive is located at /Windows/System32/config/SAM.",
+    "system_answer": "The path is /Windows/System32/config/SAM.",
+    "your_score_YES_OR_NO": "YES"
+  },
+  "Sample 20": {
+    "dataset_id": "2020JimmyWilson.E01",
+    "original_query": "Who owns the truecrypt related files?",
+    "claim": "Jimmy Wilson is the owner of the TrueCrypt-related files.",
+    "system_answer": "The report does not contain this information.",
+    "your_score_YES_OR_NO": "NO"
+  }
+}

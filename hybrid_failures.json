@@ -1,0 +1,194 @@
+[
+  {
+    "query": "Are there any encrypted items owned by Jimmy Wilson?",
+    "expected_context": "- **[WARNING] $RECYCLE.BIN** \u2013 encrypted item linked to Jimmy Wilson   - **[WARNING] UserCache.bin** \u2013 encrypted item linked to Jimmy Wilson   - **[WA",
+    "answer": "- **[WARNING] $RECYCLE.BIN** \u2013 encrypted item linked to Jimmy Wilson  \n- **[WARNING] UserCache.bin** \u2013 encrypted item linked to Jimmy Wilson  \n- **[WARNING] StructuredQuerySchema.bin** \u2013 encrypted item linked to Jimmy Wilson  \n- **[WARNING] admissions\u2011sample\u2011tables.zip** \u2013 encrypted item linked to Jimmy Wilson  \n- **[WARNING] factory2000\u2011sample\u2011tables.zip** \u2013 encrypted item linked to Jimmy Wilson  \n- **[WARNING] ProductSales\u2011sample\u2011tables.zip** \u2013 encrypted item linked to Jimmy Wilson  \n- **[WARNING] PfSvPerfStats.bin** \u2013 encrypted item linked to Jimmy Wilson  \n- **[WARNING] {212EF057-FD0A-47B4-89AD-841D049B413B}_16.bin** \u2013 encrypted item linked to Jimmy Wilson  \n- **[WARNING] {212EF057-FD0A-47B4-89AD-841D049B413B}_24.bin** \u2013 encrypted item linked to Jimmy Wilson",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 2.153585195541382
+  },
+  {
+    "query": "Who owns the truecrypt related files?",
+    "expected_context": "- **Owner:** Jimmy Wilson     - **File:** `TrueCrypt`       - Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt`       - Inode: 3360       - Create",
+    "answer": "- **Owner:** Jimmy Wilson  \n  - **File:** `TrueCrypt`  \n    - Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt`  \n    - Inode: 3360  \n    - Created: 2014\u201102\u201111 19:51:53  \n    - Modified: 2015\u201105\u201126 18:16:10  \n    - SHA\u2011256 (partial): `0999e86a88eb1785`  \n  - **File:** `Configuration.xml`  \n    - Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt/Configuration.xml`  \n    - Inode: 3483  \n    - Created: 2015\u201105\u201126 18:16:10  \n    - SHA\u2011256 (partial): `df202b0bda64e3cf`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 1.5450890064239502
+  },
+  {
+    "query": "Which user encrypted files on the system?",
+    "expected_context": "- **Jimmy Wilson** \u2013 The encryption software (TrueCrypt) is located at     `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (inode\u202f3360). This path is ",
+    "answer": "- **Jimmy Wilson** \u2013 The encryption software (TrueCrypt) is located at  \n  `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (inode\u202f3360). This path is the only one associated with the encrypted items listed in the report.",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 1.2595288753509521
+  },
+  {
+    "query": "Are there any instances of bitlocker encryption?",
+    "expected_context": "- **Yes** \u2013 The forensic image contains a BitLocker\u2011related directory:   - **Path:** `/Windows/BitLockerDiscoveryVolumeContents`   - **Type:** Directo",
+    "answer": "- **Yes** \u2013 The forensic image contains a BitLocker\u2011related directory:\n  - **Path:** `/Windows/BitLockerDiscoveryVolumeContents`\n  - **Type:** Directory (not a file)\n  - **Timestamps:** Created\u202f2011\u201104\u201112\u202f13:58:09, Modified\u202f2011\u201104\u201112\u202f13:58:09, Accessed\u202f2011\u201104\u201112\u202f13:58:34  \n  - **SHA\u2011256 (partial):** `73b01f45ba7f281a`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 2.043057918548584
+  },
+  {
+    "query": "List all file extensions.",
+    "expected_context": "- Ext:.jpg   - Ext:(no extension)   - Ext:.js   - Ext:.png   - Ext:.gif   - Ext:.htm   - Ext:.txt   - Ext:.xml   - Ext:.css   - Ext:.json   - Ext:.evt",
+    "answer": "- Ext:.jpg  \n- Ext:(no extension)  \n- Ext:.js  \n- Ext:.png  \n- Ext:.gif  \n- Ext:.htm  \n- Ext:.txt  \n- Ext:.xml  \n- Ext:.css  \n- Ext:.json  \n- Ext:.evtx  \n- Ext:.tmp  \n- Ext:.ini  \n- Ext:.dat  \n- Ext:.lnk  \n- Ext:.log  \n- Ext:.ico  \n- Ext:.eml  \n- Ext:.packageregistrybackend  \n- Ext:.pdf  \n- Ext:.db  \n- Ext:.jrs  \n- Ext:.eot  \n- Ext:.log1  \n- Ext:.url  \n- Ext:.wpl  \n- Ext:.swf  \n- Ext:.regtrans-ms  \n- Ext:.0  \n- Ext:.etl  \n- Ext:.woff  \n- Ext:.emf  \n- Ext:.log2  \n- Ext:.dll  \n- Ext:.chk  \n- Ext:.cab  \n- Ext:.sqlite  \n- Ext:.dic  \n- Ext:.exe  \n- Ext:.blf  \n- Ext:.edb  \n- Ext:.pat  \n- Ext:.customdestinations-ms  \n- Ext:.soc  \n- Ext:.bin  \n- Ext:.oeaccount  \n- Ext:.cache  \n- Ext:.com  \n- Ext:.aff  \n- Ext:.pf  \n- Ext:.lst  \n- Ext:.feed-ms  \n- Ext:.ie5  \n- Ext:.bak  \n- Ext:.pset  \n- Ext:.sbstore  \n- Ext:.library-ms  \n- Ext:.automaticdestinations-ms  \n- Ext:.mum  \n- Ext:.manifest  \n- Ext:.mdb  \n- Ext:.msmessagestore  \n- Ext:.sol  \n- Ext:.sog  \n- Ext:.xcu  \n- Ext:.zip  \n- Ext:.cat  \n- Ext:.mht  \n- Ext:.icc  \n- Ext:.idx  \n- Ext:.wmdb  \n- Ext:.svg  \n- Ext:.sqm  \n- Ext:.wmf  \n- Ext:.default  \n- Ext:.crl  \n- Ext:.rdf  \n- Ext:.xlc  \n- Ext:.xlb  \n- Ext:.soe  \n- Ext:.soh  \n- Ext:.sod  \n- Ext:.pmap  \n- Ext:.sdv  \n- Ext:.thm  \n- Ext:.doc  \n- Ext:.search-ms  \n- Ext:.16395_none_39bc056e339474f4  \n- Ext:.feedsdb-ms  \n- Ext:.microsoft[1]  \n- Ext:.1  \n- Ext:.gamestats  \n- Ext:.en-us  \n- Ext:.mp3  \n- Ext:.4  \n- Ext:.5  \n- Ext:.lex  \n- Ext:.gov upd 8be  \n- Ext:.dtd  \n- Ext:.little  \n- Ext:.bmp  \n- Ext:.tlx  \n- Ext:.acrodata  \n- Ext:.pbk  \n- Ext:.snt  \n- Ext:.zfsendtotarget  \n- Ext:.desklink  \n- Ext:.mydocs  \n- Ext:.mapimail  \n- Ext:.lock  \n- Ext:.bau  \n- Ext:.xba  \n- Ext:.fmt  \n- Ext:.cfg  \n- Ext:.sob  \n- Ext:.dbf  \n- Ext:.dbt  \n- Ext:.odb  \n- Ext:.bundled  \n- Ext:.tmp_  \n- Ext:.oxt  \n- Ext:.oxtproperties  \n- Ext:.contact  \n- Ext:.1 (en-us) installation files  \n- Ext:.msi  \n- Ext:.html  \n- Ext:.xls  \n- Ext:.searchconnector-ms  \n- Ext:.h  \n- Ext:.dir  \n- Ext:.que  \n- Ext:.vhd  \n- Ext:.inf_amd64_neutral_ca26c6da62d71ca8  \n- Ext:.16395_none_89cb1e5f7a64822b  \n- Ext:.16395_none_95daa0f1ebf1e62a  \n- Ext:.17966_none_03d0034c6264a81d  \n- Ext:.22126_none_0484b7e97b620b65  \n- Ext:.17966_none_f5f1c1b0c068c029  \n- Ext:.22126_none_df201cf2da13b521  \n- Ext:.22126_none_b0f9770f24c56a09  \n- Ext:.17966_none_b25c58b1e8a11e8d  \n- Ext:.22126_none_9b8ab3f4024c1385  \n- Ext:.17966_none_591d933074dfaa5b  \n- Ext:.22126_none_424bee728e8a9f53  \n- Ext:.17966_none_72f383536ca13e1  \n- Ext:.22126_none_5c21de95864c3317  \n- Ext:.22126_none_cfe951512abbbbcf  \n- Ext:.22126_none_bff58646b62828b0  \n- Ext:.17966_none_40c70160cf530bfb  \n- Ext:.22126_none_29f55ca2e8fe00f3  \n- Ext:.22126_none_7d22fb3ce28299ec  \n- Ext:.17966_none_758f8c5719f534db  \n- Ext:.22126_none_5ebde79933a029d3  \n- Ext:.17966_none_0245ffb946f62cb9  \n- Ext:.22126_none_eb745afb60a121b1  \n- Ext:.17966_none_a1acafe6939762a6  \n- Ext:.22126_none_7b9e9d4db7a8a21d  \n- Ext:.17966_none_794b7f2d474484f4  \n- Ext:.22126_none_6279da6f60ef79ec  \n- Ext:.22126_none_e337eacb16c83c8b  \n- Ext:.17966_none_dba1d6d1dd53cdfa  \n- Ext:.22126_none_c4d03213f6fec2f2  \n- Ext:.17966_none_e959e6bda8138bac  \n- Ext:.22126_none_d28841ffc1be80a4  \n- Ext:.17966_none_93f49ffac8d7a4f4  \n- Ext:.22126_none_8adb0b28ad42579e  \n- Ext:.17966_none_f1bb9e0f00ad93d1  \n- Ext:.17966_none_9270420b9dfdad25  \n- Ext:.22126_none_dae9f9511a5888c9  \n- Ext:.17966_none_a683f56a74d63285  \n- Ext:.22126_none_8fb250ac8e81277d  \n- Ext:.17966_none_d6c72b049c7d33b8  \n- Ext:.17966_none_a7b167c8aa0736e7  \n- Ext:.22126_none_a8661c65c3049a2f  \n- Ext:.17966_none_fa098f88fd1d4793  \n- Ext:.net  \n- Ext:.3705  \n- Ext:.4322  \n- Ext:.50727  \n- Ext:.netwebadminfiles",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 5.537777900695801
+  },
+  {
+    "query": "How many system files were deleted?",
+    "expected_context": "- 0 system files were deleted.     - `/Windows/System32/config/SYSTEM`: Deleted\u202f=\u202fNo     - `/Windows/System32/config/RegBack/SOFTWARE`: Deleted\u202f=\u202fNo",
+    "answer": "- 0 system files were deleted.  \n  - `/Windows/System32/config/SYSTEM`: Deleted\u202f=\u202fNo  \n  - `/Windows/System32/config/RegBack/SOFTWARE`: Deleted\u202f=\u202fNo",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 1.7248570919036865
+  },
+  {
+    "query": "List the top 5 most common file types.",
+    "expected_context": "- .jpg \u2013 1,584 files   - (no extension) \u2013 1,223 files   - .js \u2013 358 files   - .png \u2013 330 files   - .gif \u2013 184 files",
+    "answer": "- .jpg \u2013 1,584 files  \n- (no extension) \u2013 1,223 files  \n- .js \u2013 358 files  \n- .png \u2013 330 files  \n- .gif \u2013 184 files",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 1.6532039642333984
+  },
+  {
+    "query": "Did any user search for 'privacy'?",
+    "expected_context": "The answer should confirm privacy searches.",
+    "answer": "The report does not contain this information.",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 1.7033319473266602
+  },
+  {
+    "query": "How many user profiles are explicitly mentioned?",
+    "expected_context": "- **2 user profiles** are explicitly mentioned:     - `/USERS/Jimmy Wilson/AppData/Local/Mozilla/Firefox/Profiles` (Created: 2014\u201102\u201111 19:01:22, SHA\u2011",
+    "answer": "- **2 user profiles** are explicitly mentioned:  \n  - `/USERS/Jimmy Wilson/AppData/Local/Mozilla/Firefox/Profiles` (Created: 2014\u201102\u201111 19:01:22, SHA\u2011256 partial: 2fd897a673ae3cc8)  \n  - `/USERS/Jimmy Wilson/AppData/Roaming/Mozilla/Firefox/Profiles` (Created: 2014\u201102\u201111 19:01:22, SHA\u2011256 partial: 9098053c0144f236)",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 1.8891315460205078
+  },
+  {
+    "query": "Is there a file named Notepad.lnk?",
+    "expected_context": "- Yes, two files named **Notepad.lnk** exist:   - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad",
+    "answer": "- Yes, two files named **Notepad.lnk** exist:\n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`\n    - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:16:16\n    - SHA\u2011256 (partial): `eacbfb78275cbea9`\n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/Notepad.lnk`\n    - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:16:09\n    - SHA\u2011256 (partial): `eacbfb78275cbea9`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 1.9586961269378662
+  },
+  {
+    "query": "What folder is Notepad.lnk in?",
+    "expected_context": "- **Primary location**     - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`     - Created: ",
+    "answer": "- **Primary location**  \n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`  \n  - Created: 2015\u201105\u201126\u202f18:16:16  \n  - SHA\u2011256 (partial): `eacbfb78275cbea9`\n\n- **Secondary location**  \n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/Notepad.lnk`  \n  - Created: 2015\u201105\u201126\u202f18:16:09  \n  - SHA\u2011256 (partial): `eacbfb78275cbea9`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 2.305783987045288
+  },
+  {
+    "query": "What are the SHA-256 partials for TrueCrypt?",
+    "expected_context": "- **TrueCrypt**     - Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt`     - SHA\u2011256 (partial): `0999e86a88eb1785`",
+    "answer": "- **TrueCrypt**  \n  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt`  \n  - SHA\u2011256 (partial): `0999e86a88eb1785`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 2.4339990615844727
+  },
+  {
+    "query": "Is there any indication of an ID Theft document?",
+    "expected_context": "- **pdf-0014-identity-theft.pdf**     - Path: `/USERS/Jimmy Wilson/Documents/pdf-0014-identity-theft.pdf`     - Created/Modified/Accessed: `2015-05-26",
+    "answer": "- **pdf-0014-identity-theft.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/pdf-0014-identity-theft.pdf`  \n  - Created/Modified/Accessed: `2015-05-26 18:15:57`  \n  - SHA\u2011256 (partial): `8df4800c9298e662`\n\n- **pdf-0094-identity-theft-affidavit.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/pdf-0094-identity-theft-affidavit.pdf`  \n  - Created/Modified/Accessed: `2015-05-26 18:15:57`  \n  - SHA\u2011256 (partial): `f010af5a2b987cd2`\n\n- **IDtheftrev.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/IDtheftrev.pdf`  \n  - Created/Modified/Accessed: `2015-05-26 18:15:57`  \n  - SHA\u2011256 (partial): `a69b184f3db69dd7`\n\n- **ID%20Theft.pdf**  \n  - Path: `/USERS/Jimmy Wilson/Documents/ID%20Theft.pdf`  \n  - Created/Modified/Accessed: `2015-05-26 18:15:57`  \n  - SHA\u2011256 (partial): `fe25f65b86890bbf`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 2.668828248977661
+  },
+  {
+    "query": "Does the system have temporary internet files?",
+    "expected_context": "- Yes, the system contains Temporary Internet Files.     - Directory: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files`  ",
+    "answer": "- Yes, the system contains Temporary Internet Files.  \n  - Directory: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files`  \n    - Size: 560\u202fB, Created: 2014\u201101\u201125\u202f23:57:38, Modified: 2015\u201105\u201126\u202f18:16:18, SHA\u2011256 (partial): 6a3393b1f5008db8  \n  - Sub\u2011directory: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low`  \n    - Size: 480\u202fB, Created: 2014\u201101\u201125\u202f23:57:47, Modified: 2014\u201102\u201110\u202f20:22:04, SHA\u2011256 (partial): f101c9daad03b7b3  \n  - Content.IE5 files:  \n    - `wbk954D.tmp` \u2013 519\u202fB, Created: 2015\u201105\u201126\u202f18:16:16, SHA\u2011256 (partial): 16e83e0f8bd9ec84  \n    - `1RIIJ0TZ` \u2013 0\u202fB, Created: 2015\u201105\u201126\u202f18:16:16, SHA\u2011256 (partial): 189c122760406b90  \n    - `wbk34F7.tmp` \u2013 234\u202fB, Created: 2015\u201105\u201126\u202f18:15:55, SHA\u2011256 (partial): efc709578cd0b6b7  \n    - `wbk8135.tmp` \u2013 2\u202fKB, Created: 2015\u201105\u201126\u202f18:16:16, SHA\u2011256 (partial): 2752ae50ddf11b0b",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 4.812562942504883
+  },
+  {
+    "query": "Did the user have a contacts file?",
+    "expected_context": "- Yes. The user has multiple contacts database files:   - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/W4CR1/DBStore/con",
+    "answer": "- Yes. The user has multiple contacts database files:\n  - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/W4CR1/DBStore/contacts.edb`  \n    - Size: 2.0\u202fMB  \n    - Created: 2015\u201105\u201126\u202f18:16:14  \n    - SHA\u2011256 (partial): 65d10922ce5d36b7  \n  - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/15.5/DBStore/contacts.edb`  \n    - Size: 2.0\u202fMB  \n    - Created: 2015\u201105\u201126\u202f18:16:15  \n    - SHA\u2011256 (partial): 49c2f98fe802bd89  \n  - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/15.4/DBStore/contacts.edb`  \n    - Size: 2.0\u202fMB  \n    - Created: 2015\u201105\u201126\u202f18:16:14  \n    - SHA\u2011256 (partial): 72e9fdbf4d6be5b0  \n  - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/DBStore/contacts.edb`  \n    - Size: 2.0\u202fMB  \n    - Created: 2015\u201105\u201126\u202f18:16:14  \n    - SHA\u2011256 (partial): 7424175909876c6e  \n  - `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Live/Contacts/Default/15.5/DBStore/contacts.pat`  \n    - Size: 16.0\u202fKB  \n    - Created: 2015\u201105\u201126\u202f18:15:54  \n    - SHA\u2011256 (partial): 394e7f9b6be06171",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 3.7903659343719482
+  },
+  {
+    "query": "Were there any image files found?",
+    "expected_context": "- **imagesIBN04915.jpg**     - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesIBN0",
+    "answer": "- **imagesIBN04915.jpg**  \n  - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesIBN04915.jpg`  \n  - Size: 12.1\u202fKB  \n  - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:16:04  \n  - SHA\u2011256 (partial): `8fb7740b940d26d7`\n\n- **imagesYS4SZ01H.jpg**  \n  - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesYS4SZ01H.jpg`  \n  - Size: 6.0\u202fKB  \n  - Created/Modified/Accessed: 2015\u201105\u201126\u202f18:16:04  \n  - SHA\u2011256 (partial): `b984aa1580bf238f`\n\n- **imagesPYTKUYBU.jpg** (deleted)  \n  - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/imagesPYTKUYBU.jpg`  \n  - Size: 0.0\u202fB  \n  - SHA\u2011256 (partial): `e348efa6ad3327e8`\n\n- **imagesB5DEP1CS.jpg** (deleted)  \n  - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg`  \n  - Size: 0.0\u202fB  \n  - SHA\u2011256 (partial): `e348efa6ad3327e8`\n\n- **imagesBUB3BGTH.jpg** (deleted)  \n  - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/imagesBUB3BGTH.jpg`  \n  - Size: 0.0\u202fB  \n  - SHA\u2011256 (partial): `e348efa6ad3327e8`\n\n- **images24CHX7BY.jpg** (deleted)  \n  - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg`  \n  - Size: 0.0\u202fB  \n  - SHA\u2011256 (partial): `e348efa6ad3327e8`\n\n- **imagesLQ0FVIYL.jpg** (deleted)  \n  - Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg`  \n  - Size: 0.0\u202fB  \n  - SHA\u2011256 (partial): `e348efa6ad3327e8`\n\nThus, multiple image files were identified, including both existing and deleted entries.",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 4.460103988647461
+  },
+  {
+    "query": "What is the hash for Microsoft Crypto folder?",
+    "expected_context": "- SHA\u2011256 (partial) for **/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto**: **2d3c09e907dca0b7**",
+    "answer": "- SHA\u2011256 (partial) for **/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto**: **2d3c09e907dca0b7**",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 2.531230926513672
+  },
+  {
+    "query": "Are there any .doc files?",
+    "expected_context": "- **Yes** \u2013 the report contains one `.doc` file:    - **File:** `To Whom it may concern.doc`   - **Path:** `/USERS/Jimmy Wilson/Documents/To Whom it m",
+    "answer": "- **Yes** \u2013 the report contains one `.doc` file:\n\n  - **File:** `To Whom it may concern.doc`\n  - **Path:** `/USERS/Jimmy Wilson/Documents/To Whom it may concern.doc`\n  - **Created/Modified/Accessed:** `2015-05-26 18:16:12`\n  - **SHA\u2011256 (partial):** `a5cf66ce4fee10b3`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 2.865246057510376
+  },
+  {
+    "query": "Are there any files created in 2009?",
+    "expected_context": "- **Heritage** \u2013 Path: `/Windows/Media/Heritage` \u2013 Created: 2009\u201107\u201114 11:02:38   - **0409** (UGTHRSVC) \u2013 Path: `/Windows/inf/UGTHRSVC/0409` \u2013 Created",
+    "answer": "- **Heritage** \u2013 Path: `/Windows/Media/Heritage` \u2013 Created: 2009\u201107\u201114 11:02:38  \n- **0409** (UGTHRSVC) \u2013 Path: `/Windows/inf/UGTHRSVC/0409` \u2013 Created: 2009\u201107\u201114 11:07:46",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 2.8398237228393555
+  },
+  {
+    "query": "Are there any files created in 2011?",
+    "expected_context": "- **0409**     - Path: `/Windows/inf/MSDTC/0409`     - Created: **2011-04-12 13:47:52**     - SHA\u2011256 (partial): `b377aac5384e0464`",
+    "answer": "- **0409**  \n  - Path: `/Windows/inf/MSDTC/0409`  \n  - Created: **2011-04-12 13:47:52**  \n  - SHA\u2011256 (partial): `b377aac5384e0464`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 2.5218160152435303
+  },
+  {
+    "query": "Did the user download any PDF icons?",
+    "expected_context": "- Yes.     - **File:** `footer_pdf_icon[1].png`     - **Path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Cont",
+    "answer": "- Yes.  \n  - **File:** `footer_pdf_icon[1].png`  \n  - **Path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/footer_pdf_icon[1].png`  \n  - **Created / Modified / Accessed:** `2015-05-26 18:15:56`  \n  - **SHA\u2011256 (partial):** `797f7711181888b5`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 2.240968942642212
+  },
+  {
+    "query": "What is the creation date of TrueCrypt folder?",
+    "expected_context": "- Creation date of the TrueCrypt folder: **2014\u201102\u201111\u202f19:51:53** (Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt)",
+    "answer": "- Creation date of the TrueCrypt folder: **2014\u201102\u201111\u202f19:51:53** (Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt)",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 3.1282730102539062
+  },
+  {
+    "query": "Is Jimmy Wilson an administrator?",
+    "expected_context": "- No, Jimmy Wilson is not an administrator.     - The report states \u201cAdministrator owns 0 files. No files directly attributed.\u201d (Source: GraphDB)",
+    "answer": "- No, Jimmy Wilson is not an administrator.  \n  - The report states \u201cAdministrator owns 0 files. No files directly attributed.\u201d (Source: GraphDB)",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "graph",
+    "latency": 2.381464958190918
+  },
+  {
+    "query": "Did anyone access watux.exe?",
+    "expected_context": "- **Accessed**: 2015\u201105\u201126\u202f18:17:26     - Path: `/Windows/System32/Wat/WatUX.exe`     - Path: `/Windows/winsxs/amd64_microsoft-windows-s..ivationtechn",
+    "answer": "- **Accessed**: 2015\u201105\u201126\u202f18:17:26  \n  - Path: `/Windows/System32/Wat/WatUX.exe`  \n  - Path: `/Windows/winsxs/amd64_microsoft-windows-s..ivationtechnologies_31bf3856ad364e35_7.1.7600.16395_none_89cb1e5f7a64822b/WatUX.exe`",
+    "route_type": "Heuristic-Routed",
+    "routed_to": "vector",
+    "latency": 4.5
+  }
+]

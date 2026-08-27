@@ -1,0 +1,3934 @@
+[
+  {
+    "id": "JW-T1-01",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many total files were found in the Jimmy Wilson forensic image?",
+    "expected": "5009",
+    "aliases": [
+      "5009",
+      "5,009"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 5009 for How many total files were found in the Jimmy Wilson forensic image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T1-02",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many deleted files were identified in the Jimmy Wilson image?",
+    "expected": "54",
+    "aliases": [
+      "54"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 54 for How many deleted files were identified in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T1-03",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "filesize",
+    "query": "What is the block size of the filesystem in the Jimmy Wilson image?",
+    "expected": "4096",
+    "aliases": [
+      "4096",
+      "4096 bytes",
+      "4 KB"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 4096 for What is the block size of the filesystem in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T1-04",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many suspicious files were flagged in the Jimmy Wilson image?",
+    "expected": "381",
+    "aliases": [
+      "381"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 381 for How many suspicious files were flagged in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T1-05",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many encrypted items were found in the Jimmy Wilson image?",
+    "expected": "9",
+    "aliases": [
+      "9"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 9 for How many encrypted items were found in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T1-06",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many network artifacts were detected in the Jimmy Wilson image?",
+    "expected": "0",
+    "aliases": [
+      "0",
+      "zero",
+      "none"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 0 for How many network artifacts were detected in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T1-07",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many partitions are present in the Jimmy Wilson image?",
+    "expected": "2",
+    "aliases": [
+      "2",
+      "two"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 2 for How many partitions are present in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T1-08",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "category",
+    "query": "What is the filesystem type of the Jimmy Wilson forensic image?",
+    "expected": "NTFS",
+    "aliases": [
+      "NTFS"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has NTFS for What is the filesystem type of the Jimmy Wilson forensic image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T1-09",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .txt extension in the Jimmy Wilson image?",
+    "expected": "116",
+    "aliases": [
+      "116"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 116 for How many files have the .txt extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-10",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .pdf extension in the Jimmy Wilson image?",
+    "expected": "18",
+    "aliases": [
+      "18"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 18 for How many files have the .pdf extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-11",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .jpg extension in the Jimmy Wilson image?",
+    "expected": "1584",
+    "aliases": [
+      "1584",
+      "1,584"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 1584 for How many files have the .jpg extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-12",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .ini extension in the Jimmy Wilson image?",
+    "expected": "49",
+    "aliases": [
+      "49"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 49 for How many files have the .ini extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-13",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .lnk extension in the Jimmy Wilson image?",
+    "expected": "40",
+    "aliases": [
+      "40"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 40 for How many files have the .lnk extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-14",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .dat extension in the Jimmy Wilson image?",
+    "expected": "43",
+    "aliases": [
+      "43"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 43 for How many files have the .dat extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-15",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .blf extension in the Jimmy Wilson image?",
+    "expected": "7",
+    "aliases": [
+      "7"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 7 for How many files have the .blf extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-16",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .bin extension in the Jimmy Wilson image?",
+    "expected": "6",
+    "aliases": [
+      "6"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 6 for How many files have the .bin extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-17",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have no extension in the Jimmy Wilson image?",
+    "expected": "1223",
+    "aliases": [
+      "1223",
+      "1,223"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 1223 for How many files have no extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-18",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .url extension in the Jimmy Wilson image?",
+    "expected": "12",
+    "aliases": [
+      "12"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 12 for How many files have the .url extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-19",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .mdb extension in the Jimmy Wilson image?",
+    "expected": "3",
+    "aliases": [
+      "3"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 3 for How many files have the .mdb extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "JW-T1-20",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .lst extension in the Jimmy Wilson image?",
+    "expected": "4",
+    "aliases": [
+      "4"
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson image has 4 for How many files have the .lst extension in the Jimmy Wilson image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1_05654642c00bc860"
+    ]
+  },
+  {
+    "id": "NPS-T1-01",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many total files were found in the NPS Jean forensic image?",
+    "expected": "34788",
+    "aliases": [
+      "34788",
+      "34,788"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 34788 for How many total files were found in the NPS Jean forensic image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_0_a3d694e5e2047b11"
+    ]
+  },
+  {
+    "id": "NPS-T1-02",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many deleted files were identified in the NPS Jean image?",
+    "expected": "2015",
+    "aliases": [
+      "2015",
+      "2,015"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 2015 for How many deleted files were identified in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_0_a3d694e5e2047b11"
+    ]
+  },
+  {
+    "id": "NPS-T1-03",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "filesize",
+    "query": "What is the block size of the filesystem in the NPS Jean image?",
+    "expected": "4096",
+    "aliases": [
+      "4096",
+      "4096 bytes",
+      "4 KB"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 4096 for What is the block size of the filesystem in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_0_a3d694e5e2047b11"
+    ]
+  },
+  {
+    "id": "NPS-T1-04",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many suspicious files were flagged in the NPS Jean image?",
+    "expected": "12857",
+    "aliases": [
+      "12857",
+      "12,857"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 12857 for How many suspicious files were flagged in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_0_a3d694e5e2047b11"
+    ]
+  },
+  {
+    "id": "NPS-T1-05",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many encrypted items were identified in the NPS Jean image?",
+    "expected": "876",
+    "aliases": [
+      "876"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 876 for How many encrypted items were identified in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_0_a3d694e5e2047b11"
+    ]
+  },
+  {
+    "id": "NPS-T1-06",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many network artifacts were found in the NPS Jean image?",
+    "expected": "1",
+    "aliases": [
+      "1",
+      "one"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 1 for How many network artifacts were found in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_0_a3d694e5e2047b11"
+    ]
+  },
+  {
+    "id": "NPS-T1-07",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many partitions were detected on the NPS Jean drive image?",
+    "expected": "1",
+    "aliases": [
+      "1",
+      "one"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 1 for How many partitions were detected on the NPS Jean drive image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_0_a3d694e5e2047b11"
+    ]
+  },
+  {
+    "id": "NPS-T1-08",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "category",
+    "query": "What is the filesystem type of the NPS Jean forensic image?",
+    "expected": "NTFS",
+    "aliases": [
+      "NTFS"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has NTFS for What is the filesystem type of the NPS Jean forensic image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_0_a3d694e5e2047b11"
+    ]
+  },
+  {
+    "id": "NPS-T1-09",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .sys extension in the NPS Jean image?",
+    "expected": "904",
+    "aliases": [
+      "904"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 904 for How many files have the .sys extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-10",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .ini extension in the NPS Jean image?",
+    "expected": "399",
+    "aliases": [
+      "399"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 399 for How many files have the .ini extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-11",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .txt extension in the NPS Jean image?",
+    "expected": "284",
+    "aliases": [
+      "284"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 284 for How many files have the .txt extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-12",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .lnk extension in the NPS Jean image?",
+    "expected": "256",
+    "aliases": [
+      "256"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 256 for How many files have the .lnk extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-13",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .dat extension in the NPS Jean image?",
+    "expected": "136",
+    "aliases": [
+      "136"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 136 for How many files have the .dat extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-14",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .swf extension in the NPS Jean image?",
+    "expected": "122",
+    "aliases": [
+      "122"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 122 for How many files have the .swf extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-15",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .bat extension in the NPS Jean image?",
+    "expected": "21",
+    "aliases": [
+      "21"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 21 for How many files have the .bat extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-16",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .com extension in the NPS Jean image?",
+    "expected": "31",
+    "aliases": [
+      "31"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 31 for How many files have the .com extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-17",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .bak extension in the NPS Jean image?",
+    "expected": "10",
+    "aliases": [
+      "10"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 10 for How many files have the .bak extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-18",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .sol extension in the NPS Jean image?",
+    "expected": "9",
+    "aliases": [
+      "9"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 9 for How many files have the .sol extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-19",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have the .htt extension in the NPS Jean image?",
+    "expected": "9",
+    "aliases": [
+      "9"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 9 for How many files have the .htt extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "NPS-T1-20",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_1",
+    "category": "summary_aggregate",
+    "answer_type": "numeric_count",
+    "query": "How many files have no extension in the NPS Jean image?",
+    "expected": "4019",
+    "aliases": [
+      "4019",
+      "4,019"
+    ],
+    "ground_truth_facts": [
+      "The NPS Jean image has 4019 for How many files have no extension in the NPS Jean image?"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1_3ce0fcc775937478"
+    ]
+  },
+  {
+    "id": "JW-T2-01",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for $MFT?",
+    "expected": "/$MFT",
+    "aliases": [
+      "/$MFT",
+      "\\$MFT",
+      "$MFT"
+    ],
+    "ground_truth_facts": [
+      "$MFT is located at /$MFT"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_19_c9441cb5cd20ad67",
+      "forensic_forensic_eval_jimmywilson_20_7380dfce38735b1a"
+    ]
+  },
+  {
+    "id": "JW-T2-02",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for GreenBubbles.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/GreenBubbles.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/GreenBubbles.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows Mail\\Stationery\\GreenBubbles.jpg",
+      "GreenBubbles.jpg"
+    ],
+    "ground_truth_facts": [
+      "GreenBubbles.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/GreenBubbles.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3266_bca6867fae050511",
+      "forensic_forensic_eval_jimmywilson_3281_d327523795974962",
+      "forensic_forensic_eval_jimmywilson_5018_5054ba9311e30296"
+    ]
+  },
+  {
+    "id": "JW-T2-03",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for OrangeCircles.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/OrangeCircles.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/OrangeCircles.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows Mail\\Stationery\\OrangeCircles.jpg",
+      "OrangeCircles.jpg"
+    ],
+    "ground_truth_facts": [
+      "OrangeCircles.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/OrangeCircles.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3267_b4632087e3b710c9",
+      "forensic_forensic_eval_jimmywilson_3292_48031dbb9964757d",
+      "forensic_forensic_eval_jimmywilson_5018_5054ba9311e30296"
+    ]
+  },
+  {
+    "id": "JW-T2-04",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for RH2Z0AVI?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/EEOW472X/RH2Z0AVI",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/EEOW472X/RH2Z0AVI",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Content.IE5\\EEOW472X\\RH2Z0AVI",
+      "RH2Z0AVI"
+    ],
+    "ground_truth_facts": [
+      "RH2Z0AVI is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/EEOW472X/RH2Z0AVI"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_299_3e1dd6ed4d639b80",
+      "forensic_forensic_eval_jimmywilson_318_f5aecb4316b46b1e",
+      "forensic_forensic_eval_jimmywilson_5012_9314d4ff397f3483"
+    ]
+  },
+  {
+    "id": "JW-T2-05",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for images24CHX7BY.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\0YNVG0PM\\images24CHX7BY.jpg",
+      "images24CHX7BY.jpg"
+    ],
+    "ground_truth_facts": [
+      "images24CHX7BY.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_414_013209b69c664923",
+      "forensic_forensic_eval_jimmywilson_1016_35a2bb1bc8ac85db",
+      "forensic_forensic_eval_jimmywilson_5012_9314d4ff397f3483"
+    ]
+  },
+  {
+    "id": "JW-T2-06",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for images90Z5G7VT.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images90Z5G7VT.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images90Z5G7VT.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\0YNVG0PM\\images90Z5G7VT.jpg",
+      "images90Z5G7VT.jpg"
+    ],
+    "ground_truth_facts": [
+      "images90Z5G7VT.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images90Z5G7VT.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_900_99a1d3df222b2a45",
+      "forensic_forensic_eval_jimmywilson_1000_8fa352333a79693e",
+      "forensic_forensic_eval_jimmywilson_5013_91426d971bb83c99"
+    ]
+  },
+  {
+    "id": "JW-T2-07",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesDV4ZLGGB.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesDV4ZLGGB.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesDV4ZLGGB.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\0YNVG0PM\\imagesDV4ZLGGB.jpg",
+      "imagesDV4ZLGGB.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesDV4ZLGGB.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesDV4ZLGGB.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_789_9bf253ae1dfc0719",
+      "forensic_forensic_eval_jimmywilson_1010_5fc6b739f5cfe007",
+      "forensic_forensic_eval_jimmywilson_5012_9314d4ff397f3483"
+    ]
+  },
+  {
+    "id": "JW-T2-08",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesMGN6NW3L.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesMGN6NW3L.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesMGN6NW3L.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\0YNVG0PM\\imagesMGN6NW3L.jpg",
+      "imagesMGN6NW3L.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesMGN6NW3L.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesMGN6NW3L.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_860_5b3466fcc10af72a",
+      "forensic_forensic_eval_jimmywilson_932_69c2ca172859bce0",
+      "forensic_forensic_eval_jimmywilson_5013_91426d971bb83c99"
+    ]
+  },
+  {
+    "id": "JW-T2-09",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesS93C0SKE.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesS93C0SKE.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesS93C0SKE.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\0YNVG0PM\\imagesS93C0SKE.jpg",
+      "imagesS93C0SKE.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesS93C0SKE.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesS93C0SKE.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_760_b6d3e021ac3565f2",
+      "forensic_forensic_eval_jimmywilson_978_a759c81b839fc882",
+      "forensic_forensic_eval_jimmywilson_5012_9314d4ff397f3483"
+    ]
+  },
+  {
+    "id": "JW-T2-10",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for likes-rest-legacy[1].js?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/likes-rest-legacy[1].js",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/likes-rest-legacy[1].js",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\0YNVG0PM\\likes-rest-legacy[1].js",
+      "likes-rest-legacy[1].js"
+    ],
+    "ground_truth_facts": [
+      "likes-rest-legacy[1].js is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/likes-rest-legacy[1].js"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_470_5c0cfe3840b342aa",
+      "forensic_forensic_eval_jimmywilson_639_9867e2f61aac14b5",
+      "forensic_forensic_eval_jimmywilson_5012_9314d4ff397f3483"
+    ]
+  },
+  {
+    "id": "JW-T2-11",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for images3JHTMQJG.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/images3JHTMQJG.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/images3JHTMQJG.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\CBU4KX3T\\images3JHTMQJG.jpg",
+      "images3JHTMQJG.jpg"
+    ],
+    "ground_truth_facts": [
+      "images3JHTMQJG.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/images3JHTMQJG.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1387_a5846e24b6d8cd67",
+      "forensic_forensic_eval_jimmywilson_1692_560b159e7f680e6e",
+      "forensic_forensic_eval_jimmywilson_5013_91426d971bb83c99"
+    ]
+  },
+  {
+    "id": "JW-T2-12",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesB5DEP1CS.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\CBU4KX3T\\imagesB5DEP1CS.jpg",
+      "imagesB5DEP1CS.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesB5DEP1CS.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1542_0f404617ec02b943",
+      "forensic_forensic_eval_jimmywilson_1608_f106d599708ab294",
+      "forensic_forensic_eval_jimmywilson_5014_6c57bc6e1a3ad7c2"
+    ]
+  },
+  {
+    "id": "JW-T2-13",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesJBMOO4X9.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesJBMOO4X9.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesJBMOO4X9.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\CBU4KX3T\\imagesJBMOO4X9.jpg",
+      "imagesJBMOO4X9.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesJBMOO4X9.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesJBMOO4X9.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1476_5ceea3ccef814ae1",
+      "forensic_forensic_eval_jimmywilson_1671_1c0b88f96c1c17fe",
+      "forensic_forensic_eval_jimmywilson_5013_91426d971bb83c99"
+    ]
+  },
+  {
+    "id": "JW-T2-14",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesLXICC8CR.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesLXICC8CR.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesLXICC8CR.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\CBU4KX3T\\imagesLXICC8CR.jpg",
+      "imagesLXICC8CR.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesLXICC8CR.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesLXICC8CR.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1565_11166c41879f0baf",
+      "forensic_forensic_eval_jimmywilson_1699_4382a98f175c3f53",
+      "forensic_forensic_eval_jimmywilson_5014_6c57bc6e1a3ad7c2"
+    ]
+  },
+  {
+    "id": "JW-T2-15",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesZKUJ3PLY.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesZKUJ3PLY.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesZKUJ3PLY.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\CBU4KX3T\\imagesZKUJ3PLY.jpg",
+      "imagesZKUJ3PLY.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesZKUJ3PLY.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesZKUJ3PLY.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1501_8581e3c52774e7da",
+      "forensic_forensic_eval_jimmywilson_1680_687496d6649e064a",
+      "forensic_forensic_eval_jimmywilson_5013_91426d971bb83c99"
+    ]
+  },
+  {
+    "id": "JW-T2-16",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for images5FJU1VFE.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images5FJU1VFE.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images5FJU1VFE.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\S9GG14FF\\images5FJU1VFE.jpg",
+      "images5FJU1VFE.jpg"
+    ],
+    "ground_truth_facts": [
+      "images5FJU1VFE.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images5FJU1VFE.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2261_faebabdaf9d1b80b",
+      "forensic_forensic_eval_jimmywilson_2381_0868dc1107bd96ff",
+      "forensic_forensic_eval_jimmywilson_5015_8750514807a1618a"
+    ]
+  },
+  {
+    "id": "JW-T2-17",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for images6P7EY075.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images6P7EY075.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images6P7EY075.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\S9GG14FF\\images6P7EY075.jpg",
+      "images6P7EY075.jpg"
+    ],
+    "ground_truth_facts": [
+      "images6P7EY075.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images6P7EY075.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1998_ef83878bfd414ad2",
+      "forensic_forensic_eval_jimmywilson_2270_6827c319b76ac1f8",
+      "forensic_forensic_eval_jimmywilson_5014_6c57bc6e1a3ad7c2"
+    ]
+  },
+  {
+    "id": "JW-T2-18",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for images9S97FKXP.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images9S97FKXP.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images9S97FKXP.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\S9GG14FF\\images9S97FKXP.jpg",
+      "images9S97FKXP.jpg"
+    ],
+    "ground_truth_facts": [
+      "images9S97FKXP.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images9S97FKXP.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2143_4a7d368f50e7c48a",
+      "forensic_forensic_eval_jimmywilson_2391_c80702951eb20bf6",
+      "forensic_forensic_eval_jimmywilson_5015_8750514807a1618a"
+    ]
+  },
+  {
+    "id": "JW-T2-19",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesLQ0FVIYL.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\S9GG14FF\\imagesLQ0FVIYL.jpg",
+      "imagesLQ0FVIYL.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesLQ0FVIYL.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2351_d20b3b76d41d06ed",
+      "forensic_forensic_eval_jimmywilson_2394_feda7b409ef294c6",
+      "forensic_forensic_eval_jimmywilson_5015_8750514807a1618a"
+    ]
+  },
+  {
+    "id": "JW-T2-20",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesMMPJZ7WE.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesMMPJZ7WE.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesMMPJZ7WE.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\S9GG14FF\\imagesMMPJZ7WE.jpg",
+      "imagesMMPJZ7WE.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesMMPJZ7WE.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesMMPJZ7WE.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2235_b4992e0a4889312d",
+      "forensic_forensic_eval_jimmywilson_2359_ef34a346adb5a857",
+      "forensic_forensic_eval_jimmywilson_5015_8750514807a1618a"
+    ]
+  },
+  {
+    "id": "JW-T2-21",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesT4WIFEKX.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesT4WIFEKX.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesT4WIFEKX.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\S9GG14FF\\imagesT4WIFEKX.jpg",
+      "imagesT4WIFEKX.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesT4WIFEKX.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesT4WIFEKX.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2289_ea9537de0e68cb7c",
+      "forensic_forensic_eval_jimmywilson_2388_33067f5cdfbc0f58",
+      "forensic_forensic_eval_jimmywilson_5015_8750514807a1618a"
+    ]
+  },
+  {
+    "id": "JW-T2-22",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for imagesTDN5YNA3.jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesTDN5YNA3.jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesTDN5YNA3.jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\S9GG14FF\\imagesTDN5YNA3.jpg",
+      "imagesTDN5YNA3.jpg"
+    ],
+    "ground_truth_facts": [
+      "imagesTDN5YNA3.jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesTDN5YNA3.jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2119_668ad7d07c4247dd",
+      "forensic_forensic_eval_jimmywilson_2292_ca7acb019248edd2",
+      "forensic_forensic_eval_jimmywilson_5014_6c57bc6e1a3ad7c2"
+    ]
+  },
+  {
+    "id": "JW-T2-23",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for new[1].js?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/new[1].js",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/new[1].js",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\S9GG14FF\\new[1].js",
+      "new[1].js"
+    ],
+    "ground_truth_facts": [
+      "new[1].js is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/new[1].js"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1935_e5a2860de499558b",
+      "forensic_forensic_eval_jimmywilson_2157_5c737bd84d44ec0e",
+      "forensic_forensic_eval_jimmywilson_5014_6c57bc6e1a3ad7c2"
+    ]
+  },
+  {
+    "id": "JW-T2-24",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\WMB1SJEE\\IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg",
+      "IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg"
+    ],
+    "ground_truth_facts": [
+      "IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2503_57098b45877cc795",
+      "forensic_forensic_eval_jimmywilson_2686_dc5c176074f3b134",
+      "forensic_forensic_eval_jimmywilson_5016_8068c7b83cb45b65"
+    ]
+  },
+  {
+    "id": "JW-T2-25",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for fancybox-x[1].png?",
+    "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/fancybox-x[1].png",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/fancybox-x[1].png",
+      "\\USERS\\Jimmy Wilson\\AppData\\Local\\Microsoft\\Windows\\Temporary Internet Files\\Low\\Content.IE5\\WMB1SJEE\\fancybox-x[1].png",
+      "fancybox-x[1].png"
+    ],
+    "ground_truth_facts": [
+      "fancybox-x[1].png is located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/fancybox-x[1].png"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2502_05d703f3120cb28a",
+      "forensic_forensic_eval_jimmywilson_2747_b8f63c10f557a166",
+      "forensic_forensic_eval_jimmywilson_5016_8068c7b83cb45b65"
+    ]
+  },
+  {
+    "id": "JW-T2-26",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of 8PKR7GTR.txt located at /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/8PKR7GTR.txt?",
+    "expected": "1000",
+    "aliases": [
+      "1000"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/8PKR7GTR.txt is 1000"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3815_b1d7f2fee24d811c"
+    ]
+  },
+  {
+    "id": "JW-T2-27",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of favicon[2].ico located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/APVJDFZY/favicon[2].ico?",
+    "expected": "1001",
+    "aliases": [
+      "1001"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/APVJDFZY/favicon[2].ico is 1001"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_211_54a04a99fc1fdaae"
+    ]
+  },
+  {
+    "id": "JW-T2-28",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of LF8B2VK2.txt located at /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/LF8B2VK2.txt?",
+    "expected": "1002",
+    "aliases": [
+      "1002"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/LF8B2VK2.txt is 1002"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3795_8261376ec22217c6"
+    ]
+  },
+  {
+    "id": "JW-T2-29",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of buttons.b53d53949b67e7ea0adacde4c2838c6a[1].css located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/buttons.b53d53949b67e7ea0adacde4c2838c6a[1].css?",
+    "expected": "1003",
+    "aliases": [
+      "1003"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/buttons.b53d53949b67e7ea0adacde4c2838c6a[1].css is 1003"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1163_9efb688936bcde72"
+    ]
+  },
+  {
+    "id": "JW-T2-30",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of check-big[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/check-big[1].png?",
+    "expected": "1004",
+    "aliases": [
+      "1004"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/check-big[1].png is 1004"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1211_f4888507b7928b85"
+    ]
+  },
+  {
+    "id": "JW-T2-31",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of facebook_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/facebook_counter[1].png?",
+    "expected": "1005",
+    "aliases": [
+      "1005"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/facebook_counter[1].png is 1005"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1965_1314a7424393723c"
+    ]
+  },
+  {
+    "id": "JW-T2-32",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of pinterest_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/pinterest_counter[1].png?",
+    "expected": "1006",
+    "aliases": [
+      "1006"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/pinterest_counter[1].png is 1006"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1882_71e37e02107fccdd"
+    ]
+  },
+  {
+    "id": "JW-T2-33",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of linkedin_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/linkedin_counter[1].png?",
+    "expected": "1007",
+    "aliases": [
+      "1007"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/linkedin_counter[1].png is 1007"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2478_6b3723fb414c09e2"
+    ]
+  },
+  {
+    "id": "JW-T2-34",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of email_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/email_counter[1].png?",
+    "expected": "1008",
+    "aliases": [
+      "1008"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/email_counter[1].png is 1008"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2741_cba15a792ed92454"
+    ]
+  },
+  {
+    "id": "JW-T2-35",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of sharethis_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/sharethis_counter[1].png?",
+    "expected": "1009",
+    "aliases": [
+      "1009"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/sharethis_counter[1].png is 1009"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2463_e2c48bf39638ee25"
+    ]
+  },
+  {
+    "id": "JW-T2-36",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of twitter_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/twitter_counter[1].png?",
+    "expected": "1010",
+    "aliases": [
+      "1010"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/twitter_counter[1].png is 1010"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2505_2d0ae6350a48316e"
+    ]
+  },
+  {
+    "id": "JW-T2-37",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of index.60f47fb0837636a7ce1ad2eeefe14324[1].htm located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/index.60f47fb0837636a7ce1ad2eeefe14324[1].htm?",
+    "expected": "1011",
+    "aliases": [
+      "1011"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/index.60f47fb0837636a7ce1ad2eeefe14324[1].htm is 1011"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_468_add6f17e0fbd51a7"
+    ]
+  },
+  {
+    "id": "JW-T2-38",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of stcommon.7571e3b49848361700523476c1412e56[1].js located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/stcommon.7571e3b49848361700523476c1412e56[1].js?",
+    "expected": "1012",
+    "aliases": [
+      "1012"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/stcommon.7571e3b49848361700523476c1412e56[1].js is 1012"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_591_76c2fab20482c9e2"
+    ]
+  },
+  {
+    "id": "JW-T2-39",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of st.ff9a530de9f2026fd5db08302a5b7881[1].js located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/st.ff9a530de9f2026fd5db08302a5b7881[1].js?",
+    "expected": "1013",
+    "aliases": [
+      "1013"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/st.ff9a530de9f2026fd5db08302a5b7881[1].js is 1013"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_718_43848e8fb85e5536"
+    ]
+  },
+  {
+    "id": "JW-T2-40",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of qsml[4].xml located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/qsml[4].xml?",
+    "expected": "1014",
+    "aliases": [
+      "1014"
+    ],
+    "ground_truth_facts": [
+      "The inode of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/qsml[4].xml is 1014"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1058_f273da32919d4aea"
+    ]
+  },
+  {
+    "id": "JW-T2-41",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of qsml[6].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/qsml[6].xml?",
+    "expected": "1186",
+    "aliases": [
+      "1186",
+      "1186 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/qsml[6].xml is 1186 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1897_1273c315fc69eeb4"
+    ]
+  },
+  {
+    "id": "JW-T2-42",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of qsml[5].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/qsml[5].xml?",
+    "expected": "1195",
+    "aliases": [
+      "1195",
+      "1195 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/qsml[5].xml is 1195 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_621_9edc0dbd8a6f4e61"
+    ]
+  },
+  {
+    "id": "JW-T2-43",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of qsml[5].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/qsml[5].xml?",
+    "expected": "1229",
+    "aliases": [
+      "1229",
+      "1229 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/qsml[5].xml is 1229 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1059_779ffa5c9910075f"
+    ]
+  },
+  {
+    "id": "JW-T2-44",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of qsml[7].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/qsml[7].xml?",
+    "expected": "1229",
+    "aliases": [
+      "1229",
+      "1229 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/qsml[7].xml is 1229 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1898_2833b7b833fe2ba2"
+    ]
+  },
+  {
+    "id": "JW-T2-45",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of qsml[5].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/qsml[5].xml?",
+    "expected": "1247",
+    "aliases": [
+      "1247",
+      "1247 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/qsml[5].xml is 1247 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2453_f632f510c2d2f8a4"
+    ]
+  },
+  {
+    "id": "JW-T2-46",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of srp-sprite-201311141711[1].png at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/srp-sprite-201311141711[1].png?",
+    "expected": "2444",
+    "aliases": [
+      "2444",
+      "2444 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/srp-sprite-201311141711[1].png is 2444 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_531_42ce84fdabf25d42"
+    ]
+  },
+  {
+    "id": "JW-T2-47",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of DB5RUC6K.htm at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/DB5RUC6K.htm?",
+    "expected": "413559",
+    "aliases": [
+      "413559",
+      "413559 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/DB5RUC6K.htm is 413559 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_514_edbe6348f8509310"
+    ]
+  },
+  {
+    "id": "JW-T2-48",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of den2[1].gif at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/den2[1].gif?",
+    "expected": "2132",
+    "aliases": [
+      "2132",
+      "2132 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/den2[1].gif is 2132 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_2555_db343b8ddac1c6c9"
+    ]
+  },
+  {
+    "id": "JW-T2-49",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of 8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC at /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData/8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC?",
+    "expected": "426",
+    "aliases": [
+      "426",
+      "426 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData/8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC is 426 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3641_dd674357819d9d0c"
+    ]
+  },
+  {
+    "id": "JW-T2-50",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of 8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC at /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC?",
+    "expected": "471",
+    "aliases": [
+      "471",
+      "471 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC is 471 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3615_d98b6c37005e5732"
+    ]
+  },
+  {
+    "id": "JW-T2-51",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA at /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData/AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA?",
+    "expected": "438",
+    "aliases": [
+      "438",
+      "438 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData/AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA is 438 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3646_b911609b17d06f90"
+    ]
+  },
+  {
+    "id": "JW-T2-52",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA at /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA?",
+    "expected": "471",
+    "aliases": [
+      "471",
+      "471 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA is 471 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3598_fc875d84bc442a24"
+    ]
+  },
+  {
+    "id": "JW-T2-53",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of transparent-1093278[1].png at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/transparent-1093278[1].png?",
+    "expected": "98",
+    "aliases": [
+      "98",
+      "98 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/transparent-1093278[1].png is 98 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1222_400aa2698e12bca0"
+    ]
+  },
+  {
+    "id": "JW-T2-54",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of combo[1].css at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/combo[1].css?",
+    "expected": "42488",
+    "aliases": [
+      "42488",
+      "42488 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/combo[1].css is 42488 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1862_0f270b1943b23f6f"
+    ]
+  },
+  {
+    "id": "JW-T2-55",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of pomona_120x48_1392008362[1].jpg at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/pomona_120x48_1392008362[1].jpg?",
+    "expected": "4953",
+    "aliases": [
+      "4953",
+      "4953 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/pomona_120x48_1392008362[1].jpg is 4953 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_1886_a4e91ba1050f1f42"
+    ]
+  },
+  {
+    "id": "NPS-T2-01",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for $MFT?",
+    "expected": "/$MFT",
+    "aliases": [
+      "/$MFT",
+      "\\$MFT",
+      "$MFT"
+    ],
+    "ground_truth_facts": [
+      "$MFT is located at /$MFT"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_11_e9061a58a77e60ba",
+      "forensic_forensic_nps_2008_jean_12_f4fc04d70145c74b"
+    ]
+  },
+  {
+    "id": "NPS-T2-02",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for xpti.dat?",
+    "expected": "/Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles/towjib3x.default/xpti.dat",
+    "aliases": [
+      "/Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles/towjib3x.default/xpti.dat",
+      "\\Documents and Settings\\Administrator\\Application Data\\Mozilla\\Firefox\\Profiles\\towjib3x.default\\xpti.dat",
+      "xpti.dat"
+    ],
+    "ground_truth_facts": [
+      "xpti.dat is located at /Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles/towjib3x.default/xpti.dat"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_127_6c56c4af7b1f2af9",
+      "forensic_forensic_nps_2008_jean_138_5b81ad8ddfcd07c6",
+      "forensic_forensic_nps_2008_jean_34792_7bec04d29a5b70df"
+    ]
+  },
+  {
+    "id": "NPS-T2-03",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for se_bg[1].gif?",
+    "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/se_bg[1].gif",
+    "aliases": [
+      "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/se_bg[1].gif",
+      "\\Documents and Settings\\Administrator\\Local Settings\\Temporary Internet Files\\Content.IE5\\492BGDIN\\se_bg[1].gif",
+      "se_bg[1].gif"
+    ],
+    "ground_truth_facts": [
+      "se_bg[1].gif is located at /Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/se_bg[1].gif"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_611_82c186cac541324c",
+      "forensic_forensic_nps_2008_jean_697_947dde91a84f347f",
+      "forensic_forensic_nps_2008_jean_34793_aeb4a13d03ed0350"
+    ]
+  },
+  {
+    "id": "NPS-T2-04",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for topMain[1].gif?",
+    "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/topMain[1].gif",
+    "aliases": [
+      "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/topMain[1].gif",
+      "\\Documents and Settings\\Administrator\\Local Settings\\Temporary Internet Files\\Content.IE5\\492BGDIN\\topMain[1].gif",
+      "topMain[1].gif"
+    ],
+    "ground_truth_facts": [
+      "topMain[1].gif is located at /Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/topMain[1].gif"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_628_0c87446d90667188",
+      "forensic_forensic_nps_2008_jean_629_a39bfdc96abda957",
+      "forensic_forensic_nps_2008_jean_34793_aeb4a13d03ed0350"
+    ]
+  },
+  {
+    "id": "NPS-T2-05",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for 6BB8CE532967FF58AA65D220AE3[1].jpg?",
+    "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/6BB8CE532967FF58AA65D220AE3[1].jpg",
+    "aliases": [
+      "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/6BB8CE532967FF58AA65D220AE3[1].jpg",
+      "\\Documents and Settings\\Administrator\\Local Settings\\Temporary Internet Files\\Content.IE5\\K9UN816V\\6BB8CE532967FF58AA65D220AE3[1].jpg",
+      "6BB8CE532967FF58AA65D220AE3[1].jpg"
+    ],
+    "ground_truth_facts": [
+      "6BB8CE532967FF58AA65D220AE3[1].jpg is located at /Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/6BB8CE532967FF58AA65D220AE3[1].jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_843_ea2b97026a9cd817",
+      "forensic_forensic_nps_2008_jean_922_845a8d506fa68f75",
+      "forensic_forensic_nps_2008_jean_34793_aeb4a13d03ed0350"
+    ]
+  },
+  {
+    "id": "NPS-T2-06",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for toc[1].htm?",
+    "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/toc[1].htm",
+    "aliases": [
+      "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/toc[1].htm",
+      "\\Documents and Settings\\Administrator\\Local Settings\\Temporary Internet Files\\Content.IE5\\K9UN816V\\toc[1].htm",
+      "toc[1].htm"
+    ],
+    "ground_truth_facts": [
+      "toc[1].htm is located at /Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/toc[1].htm"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_893_c601e8ae0f23c885",
+      "forensic_forensic_nps_2008_jean_34793_aeb4a13d03ed0350"
+    ]
+  },
+  {
+    "id": "NPS-T2-07",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for tzpop.freud[1].jpg?",
+    "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/tzpop.freud[1].jpg",
+    "aliases": [
+      "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/tzpop.freud[1].jpg",
+      "\\Documents and Settings\\Administrator\\Local Settings\\Temporary Internet Files\\Content.IE5\\K9UN816V\\tzpop.freud[1].jpg",
+      "tzpop.freud[1].jpg"
+    ],
+    "ground_truth_facts": [
+      "tzpop.freud[1].jpg is located at /Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/tzpop.freud[1].jpg"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_894_9a00e55b15169898",
+      "forensic_forensic_nps_2008_jean_915_05569e458080e18d",
+      "forensic_forensic_nps_2008_jean_34793_aeb4a13d03ed0350"
+    ]
+  },
+  {
+    "id": "NPS-T2-08",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for webcomtop[1].js?",
+    "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/webcomtop[1].js",
+    "aliases": [
+      "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/webcomtop[1].js",
+      "\\Documents and Settings\\Administrator\\Local Settings\\Temporary Internet Files\\Content.IE5\\K9UN816V\\webcomtop[1].js",
+      "webcomtop[1].js"
+    ],
+    "ground_truth_facts": [
+      "webcomtop[1].js is located at /Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/webcomtop[1].js"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_917_42d479f85b7131d7",
+      "forensic_forensic_nps_2008_jean_953_6ea470662785da67",
+      "forensic_forensic_nps_2008_jean_34794_3a4f00a997dc67c6"
+    ]
+  },
+  {
+    "id": "NPS-T2-09",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for TMP4352$.TMP?",
+    "expected": "/Documents and Settings/Administrator/My Documents/TMP4352$.TMP",
+    "aliases": [
+      "/Documents and Settings/Administrator/My Documents/TMP4352$.TMP",
+      "\\Documents and Settings\\Administrator\\My Documents\\TMP4352$.TMP",
+      "TMP4352$.TMP"
+    ],
+    "ground_truth_facts": [
+      "TMP4352$.TMP is located at /Documents and Settings/Administrator/My Documents/TMP4352$.TMP"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1097_861799cf694d4a3a",
+      "forensic_forensic_nps_2008_jean_34794_3a4f00a997dc67c6"
+    ]
+  },
+  {
+    "id": "NPS-T2-10",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for ~msexist.tmp?",
+    "expected": "/Documents and Settings/Administrator/Start Menu/Programs/~msexist.tmp",
+    "aliases": [
+      "/Documents and Settings/Administrator/Start Menu/Programs/~msexist.tmp",
+      "\\Documents and Settings\\Administrator\\Start Menu\\Programs\\~msexist.tmp",
+      "~msexist.tmp"
+    ],
+    "ground_truth_facts": [
+      "~msexist.tmp is located at /Documents and Settings/Administrator/Start Menu/Programs/~msexist.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1139_02802792b875a964",
+      "forensic_forensic_nps_2008_jean_34795_76304c1c44f0627e"
+    ]
+  },
+  {
+    "id": "NPS-T2-11",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for 0.1058.1?",
+    "expected": "/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/12/0.1058.1",
+    "aliases": [
+      "/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/12/0.1058.1",
+      "\\Documents and Settings\\All Users\\Application Data\\AOL OCP\\AIM\\Storage\\All Users\\SUDS_BBC2683C\\PERSISTENT\\12\\0.1058.1",
+      "0.1058.1"
+    ],
+    "ground_truth_facts": [
+      "0.1058.1 is located at /Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/12/0.1058.1"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1249_6ff22464c4c5c736",
+      "forensic_forensic_nps_2008_jean_1268_e0f0eeece8d4201a",
+      "forensic_forensic_nps_2008_jean_34795_76304c1c44f0627e"
+    ]
+  },
+  {
+    "id": "NPS-T2-12",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for 0.0.63?",
+    "expected": "/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/4/0.0.63",
+    "aliases": [
+      "/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/4/0.0.63",
+      "\\Documents and Settings\\All Users\\Application Data\\AOL OCP\\AIM\\Storage\\All Users\\SUDS_BBC2683C\\PERSISTENT\\4\\0.0.63",
+      "0.0.63"
+    ],
+    "ground_truth_facts": [
+      "0.0.63 is located at /Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/4/0.0.63"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1304_ec64a05f822575c7",
+      "forensic_forensic_nps_2008_jean_1324_b5455117d721f8cf",
+      "forensic_forensic_nps_2008_jean_34795_76304c1c44f0627e"
+    ]
+  },
+  {
+    "id": "NPS-T2-13",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for Plylst9.wpl?",
+    "expected": "/Documents and Settings/All Users/Documents/My Music/Sample Playlists/Plylst9.wpl",
+    "aliases": [
+      "/Documents and Settings/All Users/Documents/My Music/Sample Playlists/Plylst9.wpl",
+      "\\Documents and Settings\\All Users\\Documents\\My Music\\Sample Playlists\\Plylst9.wpl",
+      "Plylst9.wpl"
+    ],
+    "ground_truth_facts": [
+      "Plylst9.wpl is located at /Documents and Settings/All Users/Documents/My Music/Sample Playlists/Plylst9.wpl"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1458_acd98216f0d4f520",
+      "forensic_forensic_nps_2008_jean_34795_76304c1c44f0627e"
+    ]
+  },
+  {
+    "id": "NPS-T2-14",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC7BA.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC7BA.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC7BA.tmp",
+      "\\Documents and Settings\\Default User\\MPC7BA.tmp",
+      "MPC7BA.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC7BA.tmp is located at /Documents and Settings/Default User/MPC7BA.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1603_36f11e4b00dc5d54",
+      "forensic_forensic_nps_2008_jean_34795_76304c1c44f0627e"
+    ]
+  },
+  {
+    "id": "NPS-T2-15",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC7BB.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC7BB.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC7BB.tmp",
+      "\\Documents and Settings\\Default User\\MPC7BB.tmp",
+      "MPC7BB.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC7BB.tmp is located at /Documents and Settings/Default User/MPC7BB.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1604_19d60734727db5a4",
+      "forensic_forensic_nps_2008_jean_34796_cbd46fc9069b01b1"
+    ]
+  },
+  {
+    "id": "NPS-T2-16",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC7CE.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC7CE.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC7CE.tmp",
+      "\\Documents and Settings\\Default User\\MPC7CE.tmp",
+      "MPC7CE.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC7CE.tmp is located at /Documents and Settings/Default User/MPC7CE.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1659_900361d010d29ba0",
+      "forensic_forensic_nps_2008_jean_34797_bc70f551a2719d95"
+    ]
+  },
+  {
+    "id": "NPS-T2-17",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC7CF.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC7CF.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC7CF.tmp",
+      "\\Documents and Settings\\Default User\\MPC7CF.tmp",
+      "MPC7CF.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC7CF.tmp is located at /Documents and Settings/Default User/MPC7CF.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1660_41318e26bd84f897",
+      "forensic_forensic_nps_2008_jean_34797_bc70f551a2719d95"
+    ]
+  },
+  {
+    "id": "NPS-T2-18",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC7E2.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC7E2.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC7E2.tmp",
+      "\\Documents and Settings\\Default User\\MPC7E2.tmp",
+      "MPC7E2.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC7E2.tmp is located at /Documents and Settings/Default User/MPC7E2.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1668_ebcdf6643f71cae7",
+      "forensic_forensic_nps_2008_jean_34799_04eb97e8e8c46f55"
+    ]
+  },
+  {
+    "id": "NPS-T2-19",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC7E4.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC7E4.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC7E4.tmp",
+      "\\Documents and Settings\\Default User\\MPC7E4.tmp",
+      "MPC7E4.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC7E4.tmp is located at /Documents and Settings/Default User/MPC7E4.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1669_3911d3d7c801bd21",
+      "forensic_forensic_nps_2008_jean_34799_04eb97e8e8c46f55"
+    ]
+  },
+  {
+    "id": "NPS-T2-20",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC7F6.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC7F6.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC7F6.tmp",
+      "\\Documents and Settings\\Default User\\MPC7F6.tmp",
+      "MPC7F6.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC7F6.tmp is located at /Documents and Settings/Default User/MPC7F6.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1676_5e6f7e55ee39a67c",
+      "forensic_forensic_nps_2008_jean_34801_182d045cfd9097fc"
+    ]
+  },
+  {
+    "id": "NPS-T2-21",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC7F8.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC7F8.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC7F8.tmp",
+      "\\Documents and Settings\\Default User\\MPC7F8.tmp",
+      "MPC7F8.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC7F8.tmp is located at /Documents and Settings/Default User/MPC7F8.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1677_e1e430b46b73144c",
+      "forensic_forensic_nps_2008_jean_34801_182d045cfd9097fc"
+    ]
+  },
+  {
+    "id": "NPS-T2-22",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC80A.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC80A.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC80A.tmp",
+      "\\Documents and Settings\\Default User\\MPC80A.tmp",
+      "MPC80A.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC80A.tmp is located at /Documents and Settings/Default User/MPC80A.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1684_5b6ec491fe3420bb",
+      "forensic_forensic_nps_2008_jean_34802_07d963e9c293507d"
+    ]
+  },
+  {
+    "id": "NPS-T2-23",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC80C.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC80C.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC80C.tmp",
+      "\\Documents and Settings\\Default User\\MPC80C.tmp",
+      "MPC80C.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC80C.tmp is located at /Documents and Settings/Default User/MPC80C.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1685_dc5d80486e08c485",
+      "forensic_forensic_nps_2008_jean_34802_07d963e9c293507d"
+    ]
+  },
+  {
+    "id": "NPS-T2-24",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC81E.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC81E.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC81E.tmp",
+      "\\Documents and Settings\\Default User\\MPC81E.tmp",
+      "MPC81E.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC81E.tmp is located at /Documents and Settings/Default User/MPC81E.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1692_c13938370accee88",
+      "forensic_forensic_nps_2008_jean_34804_34734d002fda4aeb"
+    ]
+  },
+  {
+    "id": "NPS-T2-25",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_path",
+    "answer_type": "file_path",
+    "query": "What is the full file path for MPC820.tmp?",
+    "expected": "/Documents and Settings/Default User/MPC820.tmp",
+    "aliases": [
+      "/Documents and Settings/Default User/MPC820.tmp",
+      "\\Documents and Settings\\Default User\\MPC820.tmp",
+      "MPC820.tmp"
+    ],
+    "ground_truth_facts": [
+      "MPC820.tmp is located at /Documents and Settings/Default User/MPC820.tmp"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1693_6b141fd664295f9a",
+      "forensic_forensic_nps_2008_jean_34804_34734d002fda4aeb"
+    ]
+  },
+  {
+    "id": "NPS-T2-26",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of A0000434.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000434.dll?",
+    "expected": "10000",
+    "aliases": [
+      "10000"
+    ],
+    "ground_truth_facts": [
+      "The inode of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000434.dll is 10000"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_14358_48f977cf160c0354"
+    ]
+  },
+  {
+    "id": "NPS-T2-27",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of A0001073.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001073.dll?",
+    "expected": "10001",
+    "aliases": [
+      "10001"
+    ],
+    "ground_truth_facts": [
+      "The inode of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001073.dll is 10001"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_14980_dfdb630503892945"
+    ]
+  },
+  {
+    "id": "NPS-T2-28",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of A0001072.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001072.dll?",
+    "expected": "10002",
+    "aliases": [
+      "10002"
+    ],
+    "ground_truth_facts": [
+      "The inode of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001072.dll is 10002"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_15324_b9599ced515fd44a"
+    ]
+  },
+  {
+    "id": "NPS-T2-29",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of A0000433.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000433.dll?",
+    "expected": "10003",
+    "aliases": [
+      "10003"
+    ],
+    "ground_truth_facts": [
+      "The inode of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000433.dll is 10003"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_14357_08e169dee03d66d6"
+    ]
+  },
+  {
+    "id": "NPS-T2-30",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of sprb0424.dll.new located at /WINDOWS/system32/dllcache/sprb0424.dll.new?",
+    "expected": "10003",
+    "aliases": [
+      "10003"
+    ],
+    "ground_truth_facts": [
+      "The inode of /WINDOWS/system32/dllcache/sprb0424.dll.new is 10003"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_25463_bc47e9ea7503e860"
+    ]
+  },
+  {
+    "id": "NPS-T2-31",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of A0001071.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001071.dll?",
+    "expected": "10004",
+    "aliases": [
+      "10004"
+    ],
+    "ground_truth_facts": [
+      "The inode of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001071.dll is 10004"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_14979_1af1950dbf058621"
+    ]
+  },
+  {
+    "id": "NPS-T2-32",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of A0001070.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001070.dll?",
+    "expected": "10005",
+    "aliases": [
+      "10005"
+    ],
+    "ground_truth_facts": [
+      "The inode of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001070.dll is 10005"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_14978_6f4f9d58d0954c8c"
+    ]
+  },
+  {
+    "id": "NPS-T2-33",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of A0001069.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001069.dll?",
+    "expected": "10006",
+    "aliases": [
+      "10006"
+    ],
+    "ground_truth_facts": [
+      "The inode of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001069.dll is 10006"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_14977_95911b7d2cbb17ef"
+    ]
+  },
+  {
+    "id": "NPS-T2-34",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of A0000181.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000181.dll?",
+    "expected": "10007",
+    "aliases": [
+      "10007"
+    ],
+    "ground_truth_facts": [
+      "The inode of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000181.dll is 10007"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_14103_9d23b848f59e60c1"
+    ]
+  },
+  {
+    "id": "NPS-T2-35",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of xpsp2res.dll.new located at /WINDOWS/system32/dllcache/xpsp2res.dll.new?",
+    "expected": "10007",
+    "aliases": [
+      "10007"
+    ],
+    "ground_truth_facts": [
+      "The inode of /WINDOWS/system32/dllcache/xpsp2res.dll.new is 10007"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_25459_8d52ffb006c65f42"
+    ]
+  },
+  {
+    "id": "NPS-T2-36",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of zclientm.exe located at /WINDOWS/system32/dllcache/zclientm.exe?",
+    "expected": "10008",
+    "aliases": [
+      "10008"
+    ],
+    "ground_truth_facts": [
+      "The inode of /WINDOWS/system32/dllcache/zclientm.exe is 10008"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_25473_8970701bb1d73f87"
+    ]
+  },
+  {
+    "id": "NPS-T2-37",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of zcorem.dll located at /WINDOWS/system32/dllcache/zcorem.dll?",
+    "expected": "10009",
+    "aliases": [
+      "10009"
+    ],
+    "ground_truth_facts": [
+      "The inode of /WINDOWS/system32/dllcache/zcorem.dll is 10009"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_25474_a5ce6b5e0e00d658"
+    ]
+  },
+  {
+    "id": "NPS-T2-38",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of merlin.acs located at /WINDOWS/msagent/chars/merlin.acs?",
+    "expected": "1000",
+    "aliases": [
+      "1000"
+    ],
+    "ground_truth_facts": [
+      "The inode of /WINDOWS/msagent/chars/merlin.acs is 1000"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_31669_b4f20395b058297e"
+    ]
+  },
+  {
+    "id": "NPS-T2-39",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of zeeverm.dll located at /WINDOWS/system32/dllcache/zeeverm.dll?",
+    "expected": "10010",
+    "aliases": [
+      "10010"
+    ],
+    "ground_truth_facts": [
+      "The inode of /WINDOWS/system32/dllcache/zeeverm.dll is 10010"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_25475_31a809c2636cd86e"
+    ]
+  },
+  {
+    "id": "NPS-T2-40",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "inode_lookup",
+    "answer_type": "inode",
+    "query": "What is the inode number of A0000180.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000180.dll?",
+    "expected": "10011",
+    "aliases": [
+      "10011"
+    ],
+    "ground_truth_facts": [
+      "The inode of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000180.dll is 10011"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_14102_ae9426856fdc3808"
+    ]
+  },
+  {
+    "id": "NPS-T2-41",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of znetm.dll at /WINDOWS/system32/dllcache/znetm.dll?",
+    "expected": "29760",
+    "aliases": [
+      "29760",
+      "29760 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/dllcache/znetm.dll is 29760 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_25476_6cdc53ef3274aba6"
+    ]
+  },
+  {
+    "id": "NPS-T2-42",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of zoneclim.dll at /WINDOWS/system32/dllcache/zoneclim.dll?",
+    "expected": "113222",
+    "aliases": [
+      "113222",
+      "113222 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/dllcache/zoneclim.dll is 113222 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_25477_fea54c6f6928e240"
+    ]
+  },
+  {
+    "id": "NPS-T2-43",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of zonelibm.dll at /WINDOWS/system32/dllcache/zonelibm.dll?",
+    "expected": "13894",
+    "aliases": [
+      "13894",
+      "13894 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/dllcache/zonelibm.dll is 13894 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_25478_992d118b89d5e6db"
+    ]
+  },
+  {
+    "id": "NPS-T2-44",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of zoneoc.dll at /WINDOWS/system32/dllcache/zoneoc.dll?",
+    "expected": "8261",
+    "aliases": [
+      "8261",
+      "8261 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/dllcache/zoneoc.dll is 8261 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_25479_80cc43679e11eedc"
+    ]
+  },
+  {
+    "id": "NPS-T2-45",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of shellstyle.dll at /WINDOWS/Resources/Themes/Luna/Shell/Metallic/shellstyle.dll?",
+    "expected": "362496",
+    "aliases": [
+      "362496",
+      "362496 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/Resources/Themes/Luna/Shell/Metallic/shellstyle.dll is 362496 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_31780_357edec99ed110c0"
+    ]
+  },
+  {
+    "id": "NPS-T2-46",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of mf.inf at /WINDOWS/inf/mf.inf?",
+    "expected": "1316",
+    "aliases": [
+      "1316",
+      "1316 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/inf/mf.inf is 1316 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_30544_f15624f6087703bc"
+    ]
+  },
+  {
+    "id": "NPS-T2-47",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of mfc40.dll at /WINDOWS/system32/mfc40.dll?",
+    "expected": "924432",
+    "aliases": [
+      "924432",
+      "924432 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/mfc40.dll is 924432 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_23467_0cb1fad31fa1d259"
+    ]
+  },
+  {
+    "id": "NPS-T2-48",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of A0002258.dll at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0002258.dll?",
+    "expected": "924432",
+    "aliases": [
+      "924432",
+      "924432 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0002258.dll is 924432 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_16228_dbb4e0a2c162072d"
+    ]
+  },
+  {
+    "id": "NPS-T2-49",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of wordpfct.wpg at /WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpg?",
+    "expected": "57",
+    "aliases": [
+      "57",
+      "57 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpg is 57 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27431_97ee551d11725546"
+    ]
+  },
+  {
+    "id": "NPS-T2-50",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of wordpfct.wpd at /WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpd?",
+    "expected": "30",
+    "aliases": [
+      "30",
+      "30 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpd is 30 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27430_a8dd4f7fd6ab9527"
+    ]
+  },
+  {
+    "id": "NPS-T2-51",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of winword.doc at /WINDOWS/system32/config/systemprofile/Templates/winword.doc?",
+    "expected": "4608",
+    "aliases": [
+      "4608",
+      "4608 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/config/systemprofile/Templates/winword.doc is 4608 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27428_b8eeb8fe0a83ad9b"
+    ]
+  },
+  {
+    "id": "NPS-T2-52",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of sndrec.wav at /WINDOWS/system32/config/systemprofile/Templates/sndrec.wav?",
+    "expected": "58",
+    "aliases": [
+      "58",
+      "58 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/config/systemprofile/Templates/sndrec.wav is 58 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27427_9aa8eb511e37c9ed"
+    ]
+  },
+  {
+    "id": "NPS-T2-53",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of mfcuix.hlp at /WINDOWS/Help/mfcuix.hlp?",
+    "expected": "23439",
+    "aliases": [
+      "23439",
+      "23439 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/Help/mfcuix.hlp is 23439 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_29800_8c6921296872d8c2"
+    ]
+  },
+  {
+    "id": "NPS-T2-54",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of quattro.wb2 at /WINDOWS/system32/config/systemprofile/Templates/quattro.wb2?",
+    "expected": "4017",
+    "aliases": [
+      "4017",
+      "4017 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/config/systemprofile/Templates/quattro.wb2 is 4017 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27426_b175e968399a967a"
+    ]
+  },
+  {
+    "id": "NPS-T2-55",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_2",
+    "category": "file_size",
+    "answer_type": "filesize",
+    "query": "What is the file size in bytes of presenta.shw at /WINDOWS/system32/config/systemprofile/Templates/presenta.shw?",
+    "expected": "461",
+    "aliases": [
+      "461",
+      "461 bytes"
+    ],
+    "ground_truth_facts": [
+      "The size of /WINDOWS/system32/config/systemprofile/Templates/presenta.shw is 461 bytes"
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27425_69fd9360f793ac69"
+    ]
+  },
+  {
+    "id": "JW-T3-01",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Who is the owner of the TrueCrypt directory and related files?",
+    "expected": "Jimmy Wilson is the owner of the TrueCrypt directory.",
+    "aliases": [
+      "Jimmy Wilson",
+      "Jimmy Wilson is the owner of the TrueCrypt directory."
+    ],
+    "ground_truth_facts": [
+      "Jimmy Wilson is the owner of the TrueCrypt directory."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4169_1d50b2f108c31878",
+      "forensic_forensic_eval_jimmywilson_4170_fa33de140b865148"
+    ]
+  },
+  {
+    "id": "JW-T3-02",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "How many encrypted containers or items are associated with Jimmy Wilson?",
+    "expected": "9 encrypted items are associated with Jimmy Wilson.",
+    "aliases": [
+      "9",
+      "9 encrypted items are associated with Jimmy Wilson."
+    ],
+    "ground_truth_facts": [
+      "9 encrypted items are associated with Jimmy Wilson."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T3-03",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "When was the Jimmy Wilson user profile directory created?",
+    "expected": "The Jimmy Wilson user directory was created on 2015-05-26.",
+    "aliases": [
+      "2015-05-26",
+      "The Jimmy Wilson user directory was created on 2015-05-26."
+    ],
+    "ground_truth_facts": [
+      "The Jimmy Wilson user directory was created on 2015-05-26."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_68_5cd12c40c4afc02a",
+      "forensic_forensic_eval_jimmywilson_69_857c6783e68e062f",
+      "forensic_forensic_eval_jimmywilson_70_a8f3fc36685c2a55"
+    ]
+  },
+  {
+    "id": "JW-T3-04",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What suspicious executable file located in System32 was flagged by the analysis?",
+    "expected": "WatUX.exe located in /Windows/System32/Wat was flagged as suspicious.",
+    "aliases": [
+      "WatUX.exe",
+      "WatUX.exe located in /Windows/System32/Wat was flagged as suspicious."
+    ],
+    "ground_truth_facts": [
+      "WatUX.exe located in /Windows/System32/Wat was flagged as suspicious."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4774_b3487629cb3d84e8"
+    ]
+  },
+  {
+    "id": "JW-T3-05",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the SAM registry hive located in the filesystem?",
+    "expected": "The SAM hive is located at /Windows/System32/config/SAM.",
+    "aliases": [
+      "/Windows/System32/config/SAM",
+      "The SAM hive is located at /Windows/System32/config/SAM."
+    ],
+    "ground_truth_facts": [
+      "The SAM hive is located at /Windows/System32/config/SAM."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4639_02182f87130239a4",
+      "forensic_forensic_eval_jimmywilson_4640_5c37506d8c5d04c9",
+      "forensic_forensic_eval_jimmywilson_4641_e791c03585f743f9"
+    ]
+  },
+  {
+    "id": "JW-T3-06",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Is there evidence of Mozilla Firefox browser installation for user Jimmy Wilson?",
+    "expected": "Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData.",
+    "aliases": [
+      "Firefox",
+      "Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData."
+    ],
+    "ground_truth_facts": [
+      "Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3961_87a62f2961396931",
+      "forensic_forensic_eval_jimmywilson_3962_e26baab34842290b",
+      "forensic_forensic_eval_jimmywilson_3963_5fc9890c18ba7611"
+    ]
+  },
+  {
+    "id": "JW-T3-07",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What office suite installation files were present on Jimmy Wilson's Desktop?",
+    "expected": "OpenOffice 4.0.1 installation files were present on the desktop.",
+    "aliases": [
+      "OpenOffice",
+      "OpenOffice 4.0.1 installation files were present on the desktop."
+    ],
+    "ground_truth_facts": [
+      "OpenOffice 4.0.1 installation files were present on the desktop."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4190_4a9dda7a4ecefb41",
+      "forensic_forensic_eval_jimmywilson_4191_893c35acde2c63d7",
+      "forensic_forensic_eval_jimmywilson_4192_590131b2ea979ff5"
+    ]
+  },
+  {
+    "id": "JW-T3-08",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What application evidence suggests the user attempted data concealment or encryption?",
+    "expected": "Presence of TrueCrypt application directory and encrypted containers indicates data concealment.",
+    "aliases": [
+      "TrueCrypt",
+      "Presence of TrueCrypt application directory and encrypted containers indicates data concealment."
+    ],
+    "ground_truth_facts": [
+      "Presence of TrueCrypt application directory and encrypted containers indicates data concealment."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4169_1d50b2f108c31878",
+      "forensic_forensic_eval_jimmywilson_4170_fa33de140b865148"
+    ]
+  },
+  {
+    "id": "JW-T3-09",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What is the path of the taking-charge document found in Jimmy Wilson's profile?",
+    "expected": "taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf.",
+    "aliases": [
+      "/USERS/Jimmy Wilson/Documents/taking-charge.pdf",
+      "taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf."
+    ],
+    "ground_truth_facts": [
+      "taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T3-10",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Which user account created the sample tables in the Documents directory?",
+    "expected": "Jimmy Wilson created the sample tables under his Documents directory.",
+    "aliases": [
+      "Jimmy Wilson",
+      "Jimmy Wilson created the sample tables under his Documents directory."
+    ],
+    "ground_truth_facts": [
+      "Jimmy Wilson created the sample tables under his Documents directory."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4214_6f440f4aa6b332e2",
+      "forensic_forensic_eval_jimmywilson_5011_5435fdbcdce754d8"
+    ]
+  },
+  {
+    "id": "JW-T3-11",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What network configuration directory is stored under Jimmy Wilson's AppData Network folder?",
+    "expected": "Pbk directory is stored under Microsoft/Network/Connections/Pbk.",
+    "aliases": [
+      "Pbk",
+      "Pbk directory is stored under Microsoft/Network/Connections/Pbk."
+    ],
+    "ground_truth_facts": [
+      "Pbk directory is stored under Microsoft/Network/Connections/Pbk."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3774_35e1585cf2c8c14d",
+      "forensic_forensic_eval_jimmywilson_3775_adeaeb555ed65df2",
+      "forensic_forensic_eval_jimmywilson_3776_907499817c66c764"
+    ]
+  },
+  {
+    "id": "JW-T3-12",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What encoded shortcut file was recently accessed in Jimmy Wilson's Recent items?",
+    "expected": "New Price List Encoded.lnk is present in the Recent folder.",
+    "aliases": [
+      "New Price List Encoded.lnk",
+      "New Price List Encoded.lnk is present in the Recent folder."
+    ],
+    "ground_truth_facts": [
+      "New Price List Encoded.lnk is present in the Recent folder."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3913_e2f41bf6a54fbdbf"
+    ]
+  },
+  {
+    "id": "JW-T3-13",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where are the OpenOffice configuration templates stored in Jimmy Wilson's profile?",
+    "expected": "OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template.",
+    "aliases": [
+      "/USERS/Jimmy Wilson/AppData/Roaming/OpenOffice",
+      "OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template."
+    ],
+    "ground_truth_facts": [
+      "OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4005_25c78c5a47de7ac6",
+      "forensic_forensic_eval_jimmywilson_4006_7cb7a30b995bb4d3",
+      "forensic_forensic_eval_jimmywilson_4007_82323895b191722f"
+    ]
+  },
+  {
+    "id": "JW-T3-14",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What PDF document is located in Jimmy Wilson's Documents folder?",
+    "expected": "taking-charge.pdf is located in the Documents directory.",
+    "aliases": [
+      "taking-charge.pdf",
+      "taking-charge.pdf is located in the Documents directory."
+    ],
+    "ground_truth_facts": [
+      "taking-charge.pdf is located in the Documents directory."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4228_dd77e5f3a44dde20"
+    ]
+  },
+  {
+    "id": "JW-T3-15",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the SYSTEM registry transaction log file located?",
+    "expected": "SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1.",
+    "aliases": [
+      "/Windows/System32/config/SYSTEM.LOG1",
+      "SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1."
+    ],
+    "ground_truth_facts": [
+      "SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4618_2bb62739650295b7",
+      "forensic_forensic_eval_jimmywilson_4663_bd1358cb774b07aa",
+      "forensic_forensic_eval_jimmywilson_5021_a712f6a994f91d45"
+    ]
+  },
+  {
+    "id": "JW-T3-16",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the SECURITY registry transaction log file located?",
+    "expected": "SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1.",
+    "aliases": [
+      "/Windows/System32/config/SECURITY.LOG1",
+      "SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1."
+    ],
+    "ground_truth_facts": [
+      "SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4603_0bc5b9d7931c67ac",
+      "forensic_forensic_eval_jimmywilson_4661_641eb103143d6b0e",
+      "forensic_forensic_eval_jimmywilson_5021_a712f6a994f91d45"
+    ]
+  },
+  {
+    "id": "JW-T3-17",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Which user profile contains the file ProductSales-sample-tables.zip?",
+    "expected": "User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents.",
+    "aliases": [
+      "Jimmy Wilson",
+      "User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents."
+    ],
+    "ground_truth_facts": [
+      "User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4231_c112246d7e51c4a3",
+      "forensic_forensic_eval_jimmywilson_5011_5435fdbcdce754d8"
+    ]
+  },
+  {
+    "id": "JW-T3-18",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the Notepad executable shortcut located in the Start Menu for user Jimmy Wilson?",
+    "expected": "Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.",
+    "aliases": [
+      "Notepad.lnk",
+      "Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk."
+    ],
+    "ground_truth_facts": [
+      "Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_3762_e97d3c89ec4b3fc8",
+      "forensic_forensic_eval_jimmywilson_3938_a47c3a9e243b5a2f"
+    ]
+  },
+  {
+    "id": "JW-T3-19",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What image file of John T. Wolf was present on the desktop?",
+    "expected": "John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder.",
+    "aliases": [
+      "John T. Wolf.jpg",
+      "John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder."
+    ],
+    "ground_truth_facts": [
+      "John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4188_48372a73aea95076"
+    ]
+  },
+  {
+    "id": "JW-T3-20",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What archive file containing admissions sample tables was found in Documents?",
+    "expected": "admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents.",
+    "aliases": [
+      "admissions-sample-tables.zip",
+      "admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents."
+    ],
+    "ground_truth_facts": [
+      "admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4210_32c4dc88b8da91bc",
+      "forensic_forensic_eval_jimmywilson_5011_5435fdbcdce754d8"
+    ]
+  },
+  {
+    "id": "JW-T3-21",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the Pictures folder located for user Jimmy Wilson?",
+    "expected": "The Pictures folder is located at /USERS/Jimmy Wilson/Pictures.",
+    "aliases": [
+      "/USERS/Jimmy Wilson/Pictures",
+      "The Pictures folder is located at /USERS/Jimmy Wilson/Pictures."
+    ],
+    "ground_truth_facts": [
+      "The Pictures folder is located at /USERS/Jimmy Wilson/Pictures."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4261_4e100cb6eee00403",
+      "forensic_forensic_eval_jimmywilson_4262_5e96c04d57d58f07"
+    ]
+  },
+  {
+    "id": "JW-T3-22",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the Links directory located for user Jimmy Wilson?",
+    "expected": "The Links directory is located at /USERS/Jimmy Wilson/Links.",
+    "aliases": [
+      "/USERS/Jimmy Wilson/Links",
+      "The Links directory is located at /USERS/Jimmy Wilson/Links."
+    ],
+    "ground_truth_facts": [
+      "The Links directory is located at /USERS/Jimmy Wilson/Links."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4247_4aaa725d1348d1c3",
+      "forensic_forensic_eval_jimmywilson_4248_344f3cbed1d1cfed",
+      "forensic_forensic_eval_jimmywilson_4249_920c1c489201434b"
+    ]
+  },
+  {
+    "id": "JW-T3-23",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What is the root volume filesystem format identified in the image?",
+    "expected": "The root volume filesystem format is NTFS.",
+    "aliases": [
+      "NTFS",
+      "The root volume filesystem format is NTFS."
+    ],
+    "ground_truth_facts": [
+      "The root volume filesystem format is NTFS."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_0_059b6eac7501c7d6"
+    ]
+  },
+  {
+    "id": "JW-T3-24",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the SOFTWARE registry hive backup or log located?",
+    "expected": "SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1.",
+    "aliases": [
+      "/Windows/System32/config/SOFTWARE.LOG1",
+      "SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1."
+    ],
+    "ground_truth_facts": [
+      "SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4617_2f0f68e653094d43",
+      "forensic_forensic_eval_jimmywilson_4662_f4c9fbca62f7dbf5",
+      "forensic_forensic_eval_jimmywilson_5021_a712f6a994f91d45"
+    ]
+  },
+  {
+    "id": "JW-T3-25",
+    "dataset_id": "2020JimmyWilson.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What application license file was found on the desktop installation path?",
+    "expected": "LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop.",
+    "aliases": [
+      "LICENSE",
+      "LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop."
+    ],
+    "ground_truth_facts": [
+      "LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_eval_jimmywilson_4134_3414b81ee495d378",
+      "forensic_forensic_eval_jimmywilson_4156_39bf38fcf5c24c66",
+      "forensic_forensic_eval_jimmywilson_4191_893c35acde2c63d7"
+    ]
+  },
+  {
+    "id": "NPS-T3-01",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Which user owns the Documents and Settings/Jean user directory and NTUSER.DAT hive?",
+    "expected": "Jean is the user who owns the /Documents and Settings/Jean user directory.",
+    "aliases": [
+      "Jean",
+      "Jean is the user who owns the /Documents and Settings/Jean user directory."
+    ],
+    "ground_truth_facts": [
+      "Jean is the user who owns the /Documents and Settings/Jean user directory."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1866_b759891a542f1a25",
+      "forensic_forensic_nps_2008_jean_1867_9eab6fcaa7f441d7",
+      "forensic_forensic_nps_2008_jean_1868_0adaedbd781fe2c4"
+    ]
+  },
+  {
+    "id": "NPS-T3-02",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What user accounts have profile directories in Documents and Settings?",
+    "expected": "Administrator, Jean, and Devon have user directories in Documents and Settings.",
+    "aliases": [
+      "Administrator",
+      "Administrator, Jean, and Devon have user directories in Documents and Settings."
+    ],
+    "ground_truth_facts": [
+      "Administrator, Jean, and Devon have user directories in Documents and Settings."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_19_f03bcbeaa1fb89d1",
+      "forensic_forensic_nps_2008_jean_20_cf8ed2b50fd4b713",
+      "forensic_forensic_nps_2008_jean_21_b48327a6f7174ccc"
+    ]
+  },
+  {
+    "id": "NPS-T3-03",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What executable installation file was placed on Administrator's Desktop?",
+    "expected": "install_flash_player.exe was placed on Administrator's Desktop.",
+    "aliases": [
+      "install_flash_player.exe",
+      "install_flash_player.exe was placed on Administrator's Desktop."
+    ],
+    "ground_truth_facts": [
+      "install_flash_player.exe was placed on Administrator's Desktop."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_163_5716f31337d2481c"
+    ]
+  },
+  {
+    "id": "NPS-T3-04",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the SAM registry hive located in the Windows directory structure?",
+    "expected": "The SAM registry hive is located at /WINDOWS/system32/config/SAM.",
+    "aliases": [
+      "/WINDOWS/system32/config/SAM",
+      "The SAM registry hive is located at /WINDOWS/system32/config/SAM."
+    ],
+    "ground_truth_facts": [
+      "The SAM registry hive is located at /WINDOWS/system32/config/SAM."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27309_7e9c220fcda4629c",
+      "forensic_forensic_nps_2008_jean_27310_a2c1850db2ce8b49"
+    ]
+  },
+  {
+    "id": "NPS-T3-05",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Is there evidence of Mozilla Firefox browser installation for the Administrator account?",
+    "expected": "Yes, Firefox profile towjib3x.default is present under Administrator's Application Data.",
+    "aliases": [
+      "Firefox",
+      "Yes, Firefox profile towjib3x.default is present under Administrator's Application Data."
+    ],
+    "ground_truth_facts": [
+      "Yes, Firefox profile towjib3x.default is present under Administrator's Application Data."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_99_38dbca151e1ddb29",
+      "forensic_forensic_nps_2008_jean_100_939a96e0ab1438f4",
+      "forensic_forensic_nps_2008_jean_101_48d820623512b29c"
+    ]
+  },
+  {
+    "id": "NPS-T3-06",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What email-related template file is present under Microsoft Office?",
+    "expected": "EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033.",
+    "aliases": [
+      "EMAIL.DOT",
+      "EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033."
+    ],
+    "ground_truth_facts": [
+      "EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_9780_c75d958721adb4f3"
+    ]
+  },
+  {
+    "id": "NPS-T3-07",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What system utility in /WINDOWS is used to edit the Windows registry?",
+    "expected": "regedit.exe is located in /WINDOWS for registry editing.",
+    "aliases": [
+      "regedit.exe",
+      "regedit.exe is located in /WINDOWS for registry editing."
+    ],
+    "ground_truth_facts": [
+      "regedit.exe is located in /WINDOWS for registry editing."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_22615_c5f7c9b46f85989e"
+    ]
+  },
+  {
+    "id": "NPS-T3-08",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Is setuplog.txt larger than 500KB?",
+    "expected": "Yes, setuplog.txt is 693.5 KB.",
+    "aliases": [
+      "693.5",
+      "Yes, setuplog.txt is 693.5 KB."
+    ],
+    "ground_truth_facts": [
+      "Yes, setuplog.txt is 693.5 KB."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_22649_e12834920acade0e"
+    ]
+  },
+  {
+    "id": "NPS-T3-09",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Which user profile has a shortcut for Windows Media Player in their Start Menu?",
+    "expected": "Devon has a Windows Media Player shortcut in their Start Menu.",
+    "aliases": [
+      "Devon",
+      "Devon has a Windows Media Player shortcut in their Start Menu."
+    ],
+    "ground_truth_facts": [
+      "Devon has a Windows Media Player shortcut in their Start Menu."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1126_8643f6f69ef386c0",
+      "forensic_forensic_nps_2008_jean_1138_0fb2a0d404cd1e2f",
+      "forensic_forensic_nps_2008_jean_1635_e129d152a93128c7"
+    ]
+  },
+  {
+    "id": "NPS-T3-10",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What system driver file in system32/drivers is related to System Restore?",
+    "expected": "sr.sys is the system restore driver in system32/drivers.",
+    "aliases": [
+      "sr.sys",
+      "sr.sys is the system restore driver in system32/drivers."
+    ],
+    "ground_truth_facts": [
+      "sr.sys is the system restore driver in system32/drivers."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_18813_9c42ea4794fcbb68",
+      "forensic_forensic_nps_2008_jean_19889_6030b4044c0c43e4",
+      "forensic_forensic_nps_2008_jean_25083_5808ee601dbf4b7d"
+    ]
+  },
+  {
+    "id": "NPS-T3-11",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What suspicious DLL is located in the Windows system32 directory?",
+    "expected": "EXSEC32.DLL is flagged as suspicious in system32.",
+    "aliases": [
+      "EXSEC32.DLL",
+      "EXSEC32.DLL is flagged as suspicious in system32."
+    ],
+    "ground_truth_facts": [
+      "EXSEC32.DLL is flagged as suspicious in system32."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_9641_465f1c70a6224efa",
+      "forensic_forensic_nps_2008_jean_25852_d6a9c362ea4e1ef3"
+    ]
+  },
+  {
+    "id": "NPS-T3-12",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Did user Jean have custom Favorites or Desktop configured in their user profile?",
+    "expected": "Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean.",
+    "aliases": [
+      "Favorites",
+      "Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean."
+    ],
+    "ground_truth_facts": [
+      "Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_2165_9433fc0480178349",
+      "forensic_forensic_nps_2008_jean_2166_fddf03018e00e589",
+      "forensic_forensic_nps_2008_jean_2167_d644f373181b8e86"
+    ]
+  },
+  {
+    "id": "NPS-T3-13",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the Windows Command Prompt executable located in the system directory?",
+    "expected": "cmd.exe is located at /WINDOWS/system32/cmd.exe.",
+    "aliases": [
+      "/WINDOWS/system32/cmd.exe",
+      "cmd.exe is located at /WINDOWS/system32/cmd.exe."
+    ],
+    "ground_truth_facts": [
+      "cmd.exe is located at /WINDOWS/system32/cmd.exe."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_23618_3a045ff00c76ec39",
+      "forensic_forensic_nps_2008_jean_28286_f4495014829a08c3"
+    ]
+  },
+  {
+    "id": "NPS-T3-14",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the Windows Task Manager executable located in the system directory?",
+    "expected": "taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe.",
+    "aliases": [
+      "/WINDOWS/system32/taskmgr.exe",
+      "taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe."
+    ],
+    "ground_truth_facts": [
+      "taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_26858_1d7702b575c20cde"
+    ]
+  },
+  {
+    "id": "NPS-T3-15",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the Windows Calculator executable located in system32?",
+    "expected": "calc.exe is located at /WINDOWS/system32/calc.exe.",
+    "aliases": [
+      "/WINDOWS/system32/calc.exe",
+      "calc.exe is located at /WINDOWS/system32/calc.exe."
+    ],
+    "ground_truth_facts": [
+      "calc.exe is located at /WINDOWS/system32/calc.exe."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_23438_09b78ca3c622dabb"
+    ]
+  },
+  {
+    "id": "NPS-T3-16",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the Windows Notepad executable located in the Windows directory?",
+    "expected": "notepad.exe is located at /WINDOWS/notepad.exe.",
+    "aliases": [
+      "/WINDOWS/notepad.exe",
+      "notepad.exe is located at /WINDOWS/notepad.exe."
+    ],
+    "ground_truth_facts": [
+      "notepad.exe is located at /WINDOWS/notepad.exe."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_21305_a0f04b8a6be3c666"
+    ]
+  },
+  {
+    "id": "NPS-T3-17",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the SYSTEM registry hive located in the config directory?",
+    "expected": "The SYSTEM hive is located at /WINDOWS/system32/config/system.",
+    "aliases": [
+      "/WINDOWS/system32/config/system",
+      "The SYSTEM hive is located at /WINDOWS/system32/config/system."
+    ],
+    "ground_truth_facts": [
+      "The SYSTEM hive is located at /WINDOWS/system32/config/system."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27318_36c4880336973b60",
+      "forensic_forensic_nps_2008_jean_27319_949e5353543252fd",
+      "forensic_forensic_nps_2008_jean_27320_9527c763862bd771"
+    ]
+  },
+  {
+    "id": "NPS-T3-18",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the SOFTWARE registry hive located in the config directory?",
+    "expected": "The SOFTWARE hive is located at /WINDOWS/system32/config/software.",
+    "aliases": [
+      "/WINDOWS/system32/config/software",
+      "The SOFTWARE hive is located at /WINDOWS/system32/config/software."
+    ],
+    "ground_truth_facts": [
+      "The SOFTWARE hive is located at /WINDOWS/system32/config/software."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27314_ced1a53fa7e9a124",
+      "forensic_forensic_nps_2008_jean_27315_ff5bc8102a511bdc",
+      "forensic_forensic_nps_2008_jean_27316_da4990850d2d5fc0"
+    ]
+  },
+  {
+    "id": "NPS-T3-19",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the SECURITY registry hive located in the config directory?",
+    "expected": "The SECURITY hive is located at /WINDOWS/system32/config/SECURITY.",
+    "aliases": [
+      "/WINDOWS/system32/config/SECURITY",
+      "The SECURITY hive is located at /WINDOWS/system32/config/SECURITY."
+    ],
+    "ground_truth_facts": [
+      "The SECURITY hive is located at /WINDOWS/system32/config/SECURITY."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_27312_a396f405eaef4132",
+      "forensic_forensic_nps_2008_jean_27313_6227be3ec9baa359"
+    ]
+  },
+  {
+    "id": "NPS-T3-20",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What user directory belongs to user Devon in Documents and Settings?",
+    "expected": "The directory /Documents and Settings/Devon belongs to user Devon.",
+    "aliases": [
+      "/Documents and Settings/Devon",
+      "The directory /Documents and Settings/Devon belongs to user Devon."
+    ],
+    "ground_truth_facts": [
+      "The directory /Documents and Settings/Devon belongs to user Devon."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_1734_959f0934bb8437f7",
+      "forensic_forensic_nps_2008_jean_1735_b623ffdbdddb07a6",
+      "forensic_forensic_nps_2008_jean_1736_b2411aa9e5f87e2f"
+    ]
+  },
+  {
+    "id": "NPS-T3-21",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "What user directory belongs to user Administrator in Documents and Settings?",
+    "expected": "The directory /Documents and Settings/Administrator belongs to Administrator.",
+    "aliases": [
+      "/Documents and Settings/Administrator",
+      "The directory /Documents and Settings/Administrator belongs to Administrator."
+    ],
+    "ground_truth_facts": [
+      "The directory /Documents and Settings/Administrator belongs to Administrator."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_20_cf8ed2b50fd4b713",
+      "forensic_forensic_nps_2008_jean_21_b48327a6f7174ccc",
+      "forensic_forensic_nps_2008_jean_22_0258e48023ceb6ed"
+    ]
+  },
+  {
+    "id": "NPS-T3-22",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the boot configuration file boot.ini located on the filesystem?",
+    "expected": "boot.ini is located in the root directory /boot.ini.",
+    "aliases": [
+      "/boot.ini",
+      "boot.ini is located in the root directory /boot.ini."
+    ],
+    "ground_truth_facts": [
+      "boot.ini is located in the root directory /boot.ini."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_17_e4d0584eab9d4f28"
+    ]
+  },
+  {
+    "id": "NPS-T3-23",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the NTFS master file table $MFT located?",
+    "expected": "$MFT is located at the root of the volume /$MFT.",
+    "aliases": [
+      "/$MFT",
+      "$MFT is located at the root of the volume /$MFT."
+    ],
+    "ground_truth_facts": [
+      "$MFT is located at the root of the volume /$MFT."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_11_e9061a58a77e60ba",
+      "forensic_forensic_nps_2008_jean_12_f4fc04d70145c74b"
+    ]
+  },
+  {
+    "id": "NPS-T3-24",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the NTFS transaction log file $LogFile located?",
+    "expected": "$LogFile is located at /$LogFile.",
+    "aliases": [
+      "/$LogFile",
+      "$LogFile is located at /$LogFile."
+    ],
+    "ground_truth_facts": [
+      "$LogFile is located at /$LogFile."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_10_ecc59255dab3847e"
+    ]
+  },
+  {
+    "id": "NPS-T3-25",
+    "dataset_id": "nps-2008-jean.E01",
+    "tier": "tier_3",
+    "category": "relational_reasoning",
+    "answer_type": "relational_claim",
+    "query": "Where is the NTFS volume bitmap file $Bitmap located?",
+    "expected": "$Bitmap is located at /$Bitmap.",
+    "aliases": [
+      "/$Bitmap",
+      "$Bitmap is located at /$Bitmap."
+    ],
+    "ground_truth_facts": [
+      "$Bitmap is located at /$Bitmap."
+    ],
+    "relevant_chunk_ids": [
+      "forensic_forensic_nps_2008_jean_4_f0c07a6cac405c09"
+    ]
+  }
+]

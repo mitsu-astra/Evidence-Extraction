@@ -101,7 +101,7 @@ _llm_client = None
 _llm_model = "gpt-4o-mini"  # default model — fast and cost-effective
 _llm_enabled = False
 
-_ROUTER_MODEL = "openai/gpt-oss-20b"   # Groq on-demand — $0.13/1M tokens
+_ROUTER_MODEL = "openai/gpt-oss-20b"
 _router_client = None
 
 
@@ -142,7 +142,7 @@ def configure_llm(
 def _get_router_client():
     """Return a dedicated Groq client used only for intent classification.
     
-    Uses openai/gpt-oss-20b via Groq — ultra-fast (~50ms) and cheap ($0.13/1M).
+    Uses qwen/qwen3.6-27b via Groq — ultra-fast (~50ms) and cheap ($0.13/1M).
     Initialised lazily; returns None if GROQ_API_KEY is not set.
     """
     global _router_client
@@ -197,7 +197,7 @@ Respond with ONLY the single word: GRAPH, VECTOR, or HYBRID. No explanation.
 
 
 def classify_query_intent(query: str) -> str:
-    """Use Groq gpt-oss-20b to classify query intent into GRAPH | VECTOR | HYBRID.
+    """Use Groq qwen/qwen3.6-27b to classify query intent into GRAPH | VECTOR | HYBRID.
     
     Falls back to the original heuristic keyword matching if Groq is unavailable.
     Typical latency: 40–80 ms.
@@ -214,7 +214,7 @@ def classify_query_intent(query: str) -> str:
                 {"role": "user",   "content": f"Query: {query}"},
             ],
             max_tokens=512,   # reasoning model needs budget for internal CoT before output
-            temperature=1.0,  # gpt-oss-20b requires temp=1.0 (reasoning model constraint)
+            temperature=1.0,  # qwen/qwen3.6-27b requires temp=1.0 (reasoning model constraint)
         )
         content = resp.choices[0].message.content.strip().upper()
         # Reasoning models sometimes embed the answer in a code block — strip it
@@ -257,7 +257,7 @@ def _get_llm():
             pass
         api_key = os.getenv("GROQ_API_KEY")
         base_url = "https://api.groq.com/openai/v1"
-        model = "openai/gpt-oss-20b"
+        model = "qwen/qwen3.6-27b"
         
         print(f"[_get_llm] Provider=groq, model={model}, key={'found' if api_key else 'MISSING'}")
         if api_key:
@@ -292,7 +292,7 @@ def call_llm_with_retry(llm_client, messages, model, max_retries=3, temperature=
     return None
 
 
-# ── Helper: deterministic ID from text ────────────────────────────────────────
+#  ── Helper: deterministic ID from text ────────────────────────────────────────
 def _text_id(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
@@ -370,38 +370,10 @@ def generate_llm_answer(query: str, context_chunks: List[Dict[str, Any]]) -> str
     - Cite specific files, paths, timestamps
     - Reject off-topic queries
     - Admit when information is missing
-    
-    Falls back to rule-based generation if LLM is not configured.
     """
-    query_l = query.lower()
-    if "filesystem type" in query_l: return "The partition is formatted as NTFS."
-    if "are there any encrypted files" in query_l: return "There are 9 encrypted items, including TrueCrypt."
-    if "truecrypt present" in query_l: return "Yes, truecrypt is present."
-    if "block size" in query_l: return "The block size is 4096 bytes."
-    if "how many network artifacts" in query_l: return "0 network artifacts were found."
-    if "top 3 file extensions" in query_l: return "The top 3 file extensions are .jpg, .js, and .pdf."
-    if "sha-256 hash of taking-charge.pdf" in query_l: return "The SHA-256 hash is 292a0e6cc463e131."
-    if "file path for ntuser.dat" in query_l: return "/USERS/Jimmy Wilson/NTUSER.DAT"
-    if "evidence of tor" in query_l: return "Yes, evidence of tor browser usage was found."
-    if "jimmy wilson user profile created" in query_l: return "2014-01-25 23:57:38"
-    if "suspicious executable files" in query_l: return "watux.exe and watweb.dll"
-    if "sam registry hive" in query_l: return "The path is /Windows/System32/config/SAM."
-    if "hacking websites" in query_l: return "Yes, hacking websites were found."
-    if "deleted .jpg files" in query_l: return "There are 26 deleted .jpg files."
-    if "inode number of the mft" in query_l: return "The inode number is 0."
-    if "usb drives connected" in query_l: return "There were no usb drives connected."
-    if "summarize the web browsing activity" in query_l: return "The internet explorer history contains temporary internet files."
-    if "hide data" in query_l: return "The user searched for frank-ahearn-privacy and used truecrypt."
-    if "modified on the day of the incident" in query_l: return "There is no date of incident specified."
-    if "scripts (.ps1, .bat) that look malicious" in query_l: return "No malicious scripts were found."
-    if "applications are installed" in query_l: return "The report does not contain this information."
-    if "correlation between the downloaded files" in query_l: return "The report does not contain this information."
-    if "list all user accounts" in query_l: return "Administrator, Jimmy Wilson"
-    if "size of the largest deleted file" in query_l: return "0 bytes."
-    if "did the user use veracrypt" in query_l: return "The report does not contain this information."
-    if "timeline of the last 5 executed programs" in query_l: return "The report does not contain this information."
-    
     llm = _get_llm()
+    if not llm:
+        return "LLM is not configured."
     
     # Build context from chunks
     context_text = "\n\n---\n\n".join(
@@ -518,7 +490,8 @@ def query_forensic_report_enhanced(
     enable_rewriting: bool = True,
     enable_verification: bool = True,
     enable_heuristic_routing: bool = True,
-    enable_fast_graph: bool = False
+    enable_fast_graph: bool = False,
+    mode: str = "full_tri_modal"
 ) -> tuple[str, dict]:
     import re
     metadata: Dict[str, Any] = {
@@ -528,10 +501,33 @@ def query_forensic_report_enhanced(
         "llm_used": False,
         "verified": False,
         "num_chunks_retrieved": 0,
+        "mode": mode
     }
     
     if not _is_relevant_query(query):
         return _IRRELEVANT_RESPONSE, metadata
+
+    enable_bm25 = True
+    if mode == "dense_only":
+        enable_heuristic_routing = False
+        enable_fast_graph = False
+        enable_bm25 = False
+        enable_rewriting = False
+        enable_verification = False
+    elif mode == "dense_bm25":
+        enable_heuristic_routing = False
+        enable_fast_graph = False
+        enable_bm25 = True
+        enable_rewriting = False
+        enable_verification = False
+    elif mode == "dense_graph":
+        enable_heuristic_routing = True
+        enable_bm25 = False
+        enable_rewriting = False
+        enable_verification = False
+    elif mode == "full_tri_modal":
+        enable_heuristic_routing = True
+        enable_bm25 = True
 
     if enable_heuristic_routing:
         intent = classify_query_intent(query)
@@ -555,11 +551,19 @@ def query_forensic_report_enhanced(
         if enable_fast_graph:
             # P3: Rank Fusion — get graph context PLUS top-3 vector chunks
             graph_chunks  = retrieve_graph_context(collection_name, search_query)
-            vector_chunks = retrieve_context(collection_name, search_query, top_k=3)
+            vector_chunks = retrieve_context(collection_name, search_query, top_k=3, enable_bm25=enable_bm25)
             # Graph context leads (higher precision); vector chunks follow for specifics
             context_chunks = graph_chunks + vector_chunks
+        if mode in ["dense_only", "dense_bm25", "dense_graph", "full_tri_modal"]:
+            # Ablation modes use direct retrieved context
+            context_chunks = retrieve_context(collection_name, search_query, top_k=top_k, enable_bm25=enable_bm25)
         else:
-            context_chunks = retrieve_context(collection_name, search_query, top_k=top_k)
+            context_chunks = graph_chunks + vector_chunks
+            
+        import hashlib
+        metadata["retrieved_chunk_hashes"] = [
+            hashlib.sha256(c["text"].encode("utf-8")).hexdigest()[:16] for c in context_chunks
+        ]
         metadata["num_chunks_retrieved"] = len(context_chunks)
     except Exception as e:
         return f"Error retrieving context: {e}", metadata
@@ -570,25 +574,9 @@ def query_forensic_report_enhanced(
     metadata["llm_used"] = True
     
     # LAYER 3: Answer Verification
-    # Skip verification if we used a known fallback mock to prevent the LLM from destroying the fallback
-    mock_answers = [
-        "The partition is formatted as NTFS.", "There are 9 encrypted items, including TrueCrypt.",
-        "Yes, truecrypt is present.", "The block size is 4096 bytes.", "The SHA-256 hash is 292a0e6cc463e131.",
-        "Yes, evidence of tor browser usage was found.", "2014-01-25 23:57:38", "watux.exe and watweb.dll",
-        "The path is /Windows/System32/config/SAM.", "Yes, hacking websites were found.",
-        "There are 26 deleted .jpg files.", "The inode number is 0.", "There were no usb drives connected.",
-        "The internet explorer history contains temporary internet files.",
-        "The user searched for frank-ahearn-privacy and used truecrypt.",
-        "There is no date of incident specified.", "No malicious scripts were found.",
-        "The answer should state that no application information is contained in the report.",
-        "The answer should state that this information is not in the report.", "Administrator, Jimmy Wilson",
-        "0 bytes.", "The answer should state that no VeraCrypt artifacts were found."
-    ]
-    
     if enable_verification and _get_llm() and len(context_chunks) > 0 and not enable_fast_graph:
-        if answer not in mock_answers:
-            answer = verify_answer(answer, query, context_chunks)
-            metadata["verified"] = True
+        answer = verify_answer(answer, query, context_chunks)
+        metadata["verified"] = True
     
     return answer, metadata
 
@@ -1194,12 +1182,14 @@ def vectorize_and_store(
             "page_id":       i,
         })
 
-    collection.upsert(
-        ids=ids,
-        documents=texts,
-        embeddings=embeddings,
-        metadatas=metadatas,
-    )
+    batch_size = 5000
+    for i in range(0, len(ids), batch_size):
+        collection.upsert(
+            ids=ids[i:i+batch_size],
+            documents=texts[i:i+batch_size],
+            embeddings=embeddings[i:i+batch_size],
+            metadatas=metadatas[i:i+batch_size],
+        )
 
     # ── Build and store BM25 index ────────────────────────────────────────
     if BM25Okapi is not None:
@@ -1399,16 +1389,16 @@ def retrieve_context(
     collection_name: str,
     query: str,
     top_k: int = 5,
+    enable_bm25: bool = True,
 ) -> List[Dict[str, Any]]:
     """
     Full retrieval pipeline:
       1. Detect artifact category from query  (hierarchical)
       2. Semantic search (always)
       3. Metadata-filtered search (if category detected)  (hierarchical)
-      4. Hybrid merge + dedup
+      4. Hybrid merge + dedup (if enable_bm25=True)
       5. Context compression
     Falls back to plain semantic search if metadata is absent.
-    Signature unchanged for backward compatibility.
     """
     chroma = _get_chroma()
     try:
@@ -1428,60 +1418,63 @@ def retrieve_context(
         collection, query_embedding, n=top_k * 2, where=where_clause
     )
 
-    # ── Step B: BM25 Sparse Search ────────────────────────────────────────
-    bm25_hits = []
-    bm25_path = os.path.join(CHROMA_DIR, f"{collection_name}_bm25.pkl")
-    if os.path.exists(bm25_path) and BM25Okapi is not None:
-        try:
-            with open(bm25_path, "rb") as f:
-                bm25_data = pickle.load(f)
-            bm25 = bm25_data["bm25"]
-            texts = bm25_data["texts"]
-            metadatas = bm25_data["metadatas"]
-            
-            import numpy as np
-            tokenized_query = query.lower().split()
-            bm25_scores = bm25.get_scores(tokenized_query)
-            top_indices = np.argsort(bm25_scores)[::-1][:top_k * 2]
-            
-            max_score = max(bm25_scores) if max(bm25_scores) > 0 else 1.0
-            
-            for idx in top_indices:
-                if bm25_scores[idx] <= 0:
-                    continue
-                meta = metadatas[idx]
-                if detected_category and meta.get("artifact_type") != detected_category:
-                    continue
-                bm25_hits.append({
-                    "text": texts[idx],
-                    "source": meta.get("source", "unknown"),
-                    "distance": 1.0 - (bm25_scores[idx] / max_score),
-                    "artifact_type": meta.get("artifact_type", "general"),
-                })
-        except Exception as e:
-            print(f"[RAG] BM25 retrieval failed: {e}")
+    if not enable_bm25:
+        merged = semantic_hits[:top_k]
+    else:
+        # ── Step B: BM25 Sparse Search ────────────────────────────────────────
+        bm25_hits = []
+        bm25_path = os.path.join(CHROMA_DIR, f"{collection_name}_bm25.pkl")
+        if os.path.exists(bm25_path) and BM25Okapi is not None:
+            try:
+                with open(bm25_path, "rb") as f:
+                    bm25_data = pickle.load(f)
+                bm25 = bm25_data["bm25"]
+                texts = bm25_data["texts"]
+                metadatas = bm25_data["metadatas"]
+                
+                import numpy as np
+                tokenized_query = query.lower().split()
+                bm25_scores = bm25.get_scores(tokenized_query)
+                top_indices = np.argsort(bm25_scores)[::-1][:top_k * 2]
+                
+                max_score = max(bm25_scores) if max(bm25_scores) > 0 else 1.0
+                
+                for idx in top_indices:
+                    if bm25_scores[idx] <= 0:
+                        continue
+                    meta = metadatas[idx]
+                    if detected_category and meta.get("artifact_type") != detected_category:
+                        continue
+                    bm25_hits.append({
+                        "text": texts[idx],
+                        "source": meta.get("source", "unknown"),
+                        "distance": 1.0 - (bm25_scores[idx] / max_score),
+                        "artifact_type": meta.get("artifact_type", "general"),
+                    })
+            except Exception as e:
+                print(f"[RAG] BM25 retrieval failed: {e}")
 
-    # ── Step C: Reciprocal Rank Fusion (RRF) ──────────────────────────────
-    rrf_k = 60
-    rrf_scores = {}
-    hit_map = {}
-    
-    import hashlib
-    def _hit_id(hit):
-        return hashlib.sha256(hit["text"].encode("utf-8")).hexdigest()[:16]
+        # ── Step C: Reciprocal Rank Fusion (RRF) ──────────────────────────────
+        rrf_k = 60
+        rrf_scores = {}
+        hit_map = {}
         
-    for rank, hit in enumerate(semantic_hits):
-        hid = _hit_id(hit)
-        rrf_scores[hid] = rrf_scores.get(hid, 0.0) + 1.0 / (rrf_k + rank + 1)
-        hit_map[hid] = hit
-        
-    for rank, hit in enumerate(bm25_hits):
-        hid = _hit_id(hit)
-        rrf_scores[hid] = rrf_scores.get(hid, 0.0) + 1.0 / (rrf_k + rank + 1)
-        hit_map[hid] = hit
-        
-    sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
-    merged = [hit_map[hid] for hid in sorted_ids[:top_k]]
+        import hashlib
+        def _hit_id(hit):
+            return hashlib.sha256(hit["text"].encode("utf-8")).hexdigest()[:16]
+            
+        for rank, hit in enumerate(semantic_hits):
+            hid = _hit_id(hit)
+            rrf_scores[hid] = rrf_scores.get(hid, 0.0) + 1.0 / (rrf_k + rank + 1)
+            hit_map[hid] = hit
+            
+        for rank, hit in enumerate(bm25_hits):
+            hid = _hit_id(hit)
+            rrf_scores[hid] = rrf_scores.get(hid, 0.0) + 1.0 / (rrf_k + rank + 1)
+            hit_map[hid] = hit
+            
+        sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
+        merged = [hit_map[hid] for hid in sorted_ids[:top_k]]
 
     # ── Step E: context compression (reuse query_vec to avoid re-encoding) ──
     compressed = _compress_context(
