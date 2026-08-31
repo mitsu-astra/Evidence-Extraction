@@ -3,7 +3,6 @@ Centralized path configuration for the Evidence Extraction platform.
 Eliminates duplicate BASE_DIR patterns across modules.
 """
 
-import os
 from pathlib import Path
 
 # ── Project Structure ────────────────────────────────────────────────────────
@@ -69,20 +68,20 @@ def ensure_directories_exist() -> None:
 
 # Export commonly used values for convenience
 __all__ = [
-    'PROJECT_ROOT',
-    'BACKEND_ROOT',
-    'CORE_ROOT',
-    'RAG_ROOT',
-    'SERVICES_ROOT',
-    'WEB_ROOT',
-    'CHROMADB_DIR',
-    'UPLOAD_FOLDER',
-    'OUTPUT_FOLDER',
-    'CHROMADB_DIR_STR',
-    'UPLOAD_FOLDER_STR',
-    'OUTPUT_FOLDER_STR',
-    'get_project_root',
-    'get_upload_path',
-    'get_output_path',
-    'ensure_directories_exist',
+    "BACKEND_ROOT",
+    "CHROMADB_DIR",
+    "CHROMADB_DIR_STR",
+    "CORE_ROOT",
+    "OUTPUT_FOLDER",
+    "OUTPUT_FOLDER_STR",
+    "PROJECT_ROOT",
+    "RAG_ROOT",
+    "SERVICES_ROOT",
+    "UPLOAD_FOLDER",
+    "UPLOAD_FOLDER_STR",
+    "WEB_ROOT",
+    "ensure_directories_exist",
+    "get_output_path",
+    "get_project_root",
+    "get_upload_path",
 ]

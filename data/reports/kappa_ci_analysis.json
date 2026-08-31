@@ -1,0 +1,31 @@
+{
+  "contingency_table": [
+    [
+      28,
+      2
+    ],
+    [
+      1,
+      29
+    ]
+  ],
+  "kappa": 0.8999999999999999,
+  "po": 0.95,
+  "pe": 0.5,
+  "methods": {
+    "wald": {
+      "variance": -0.013499999999999996,
+      "ci_lower": NaN,
+      "ci_upper": NaN,
+      "method": "Fleiss variance + Wald normal approximation"
+    },
+    "bootstrap": {
+      "ci_lower": 0.7669631329794864,
+      "ci_upper": 1.0,
+      "method": "Bootstrap resampling (10,000 iterations)",
+      "boot_mean": 0.899760122472508,
+      "boot_std": 0.05630329653343503
+    }
+  },
+  "recommendation": "Use bootstrap CI: [0.780, 1.000]"
+}

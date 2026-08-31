@@ -9,18 +9,17 @@ Chunks forensic JSON reports, vectorizes with sentence-transformers,
 stores in ChromaDB, and answers user queries via context retrieval.
 """
 
-import json
-import os
-import re
-import uuid
 import hashlib
-import requests
+import json
 import logging
-import warnings
+import os
 import pickle
+import re
+import warnings
+from typing import Any
+
 import networkx as nx
-from typing import List, Dict, Any, Optional, Tuple
-from datetime import datetime
+import requests
 
 # ── Clean up console output ──────────────────────────────────────────────────
 # Suppress Hugging Face download warnings and Transformer loading reports
@@ -34,6 +33,7 @@ logging.getLogger("transformers.tokenization_utils_base").setLevel(logging.ERROR
 # Graceful imports with fallbacks
 try:
     import numpy as np
+
     HAS_NUMPY = True
 except ImportError:
     HAS_NUMPY = False
@@ -42,8 +42,9 @@ except ImportError:
 try:
     import chromadb
     from chromadb.config import Settings
-    from sentence_transformers import SentenceTransformer
     from rank_bm25 import BM25Okapi
+    from sentence_transformers import SentenceTransformer
+
     HAS_RAG_DEPS = True
 except ImportError:
     HAS_RAG_DEPS = False
@@ -55,6 +56,7 @@ except ImportError:
 # LLM client (OpenAI-compatible)
 try:
     from openai import OpenAI
+
     HAS_OPENAI = True
 except ImportError:
     HAS_OPENAI = False
@@ -62,8 +64,10 @@ except ImportError:
 
 # ── Paths (using centralized configuration) ──────────────────────────────────
 import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'core'))
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "core"))
 from paths import CHROMADB_DIR_STR
+
 CHROMA_DIR = CHROMADB_DIR_STR
 
 # ── Embedding model (runs locally — no API key needed) ────────────────────────
@@ -74,7 +78,9 @@ _embed_model: Any = None
 def _get_embed_model():
     """Lazy-load the embedding model so import time stays fast."""
     if not HAS_RAG_DEPS:
-        raise ImportError("RAG dependencies not installed. Run: pip install numpy sentence-transformers chromadb")
+        raise ImportError(
+            "RAG dependencies not installed. Run: pip install numpy sentence-transformers chromadb"
+        )
     global _embed_model
     if _embed_model is None:
         print(f"[RAG] Loading embedding model: {DEFAULT_EMBEDDING_MODEL} ...")
@@ -106,33 +112,33 @@ _router_client = None
 
 
 def configure_llm(
-    api_key: Optional[str] = None,
-    base_url: Optional[str] = None,
-    model: str = "gpt-4o-mini"
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str = "gpt-4o-mini",
 ) -> None:
     """
     Configure the LLM client for query rewriting, reasoning, and verification.
-    
+
     Args:
         api_key: OpenAI API key (or None to use environment variable OPENAI_API_KEY)
         base_url: Optional base URL for OpenAI-compatible APIs (e.g., local Llama)
         model: Model name (default: gpt-4o-mini)
-    
+
     Example:
         configure_llm(api_key="sk-...", model="gpt-4o-mini")
         configure_llm(base_url="http://localhost:11434/v1", model="llama3")  # Ollama
     """
     global _llm_client, _llm_model, _llm_enabled
-    
+
     if not HAS_OPENAI:
         raise ImportError("OpenAI not installed. Run: pip install openai")
-    
-    kwargs: Dict[str, Any] = {}
+
+    kwargs: dict[str, Any] = {}
     if api_key:
         kwargs["api_key"] = api_key
     if base_url:
         kwargs["base_url"] = base_url
-    
+
     _llm_client = OpenAI(**kwargs)  # type: ignore
     _llm_model = model
     _llm_enabled = True
@@ -141,16 +147,18 @@ def configure_llm(
 
 def _get_router_client():
     """Return a dedicated Groq client used only for intent classification.
-    
+
     Uses qwen/qwen3.6-27b via Groq — ultra-fast (~50ms) and cheap ($0.13/1M).
     Initialised lazily; returns None if GROQ_API_KEY is not set.
     """
     global _router_client
     if _router_client is None:
         try:
-            from dotenv import load_dotenv
             from pathlib import Path
-            env_path = Path(__file__).resolve().parent.parent.parent / '.env'
+
+            from dotenv import load_dotenv
+
+            env_path = Path(__file__).resolve().parent.parent.parent / ".env"
             if env_path.exists():
                 load_dotenv(dotenv_path=env_path)
         except ImportError:
@@ -166,31 +174,45 @@ def _get_router_client():
 _ROUTER_SYSTEM_PROMPT = """\
 You are a forensic RAG query router. Classify the query into EXACTLY ONE of:
 
-GRAPH  — Use when the query asks for:
-         - Aggregate counts/totals (how many files, how many users, how many deleted)
-         - File system metadata (filesystem type, block size, partition info)
-         - User accounts or ownership lists (all users, who owns files)
-         - Encryption statistics (total encrypted items)
-         - File extension statistics or top file types
-         - Network artifact counts
-         Examples: "How many files exist?", "List all user accounts",
-                   "What is the filesystem?", "How many encrypted items?"
+CLASSIFICATION RULES:
 
-VECTOR — Use when the query asks for:
-         - Specific file paths, names, or locations
-         - Specific SHA-256 hashes or timestamps for a named file
-         - Browser/internet history content
-         - Whether a specific named file or artifact exists ("is there a file named X?")
-         - Whether a specific feature exists ("does the system have temp files?", "are there image files?")
-         - Timeline of specific events
-         Examples: "What is the SHA-256 of ntuser.dat?", "What folder is Notepad.lnk in?",
-                   "Are there any image files?", "Does the system have temporary internet files?",
-                   "Did anyone access watux.exe?"
+1. Check for SPECIFIC ENTITIES (file names, user names, specific paths, IPs, URLs, software names):
+   - "watux.exe", "jimmy user", "firefox", "192.168.1.1", "Documents folder" = SPECIFIC
+   - "PDF files", "all users", "any files", "most files" = NOT SPECIFIC (general types)
 
-HYBRID — Use when the query requires BOTH structural metadata AND specific artifact content
-         for complex forensic reasoning or evidence correlation.
-         Examples: "What evidence suggests the user was hiding data?",
-                   "Reconstruct the timeline of suspicious activity"
+2. Check for RELATIONSHIPS/PATTERNS:
+   - "accessed by", "owned by", "modified by", "related to", "connected to" = RELATIONSHIP
+   - "list files by user", "show processes for file" = RELATIONSHIP
+   - "which X has Y", "what X does Z" = RELATIONSHIP
+
+3. Apply decision tree:
+   - Has SPECIFIC entity + asks for relationships → HYBRID
+   - Has SPECIFIC entity only (no relationships) → VECTOR
+   - No SPECIFIC entity, asks for aggregates/lists → GRAPH
+   - No SPECIFIC entity, general search → VECTOR
+
+INTENT DEFINITIONS:
+
+GRAPH — Aggregate/statistical queries asking about general types or totals
+        NO specific entities mentioned (only types like "PDF files", "all users")
+        Examples: "How many PDF files exist?", 
+                  "Which user owns the most files?" (which user = asking for aggregate),
+                  "List all user accounts",
+                  "What are the top 5 file extensions?"
+
+VECTOR — Queries about specific named entities without relationships
+         Has specific file/user/path/IP but doesn't ask for relationships
+         Examples: "What is the SHA-256 of ntuser.dat?" (specific file, no relationship),
+                   "Where is Notepad.lnk located?" (specific file, just location),
+                   "When was watux.exe last modified?" (specific file, just timestamp)
+
+HYBRID — Queries with SPECIFIC named entity AND asks for relationships/lists
+         Must have BOTH: (1) specific name AND (2) relationship query
+         Examples: "What processes accessed watux.exe?" (specific file + relationship),
+                   "List files owned by jimmy user" (specific user + relationship),
+                   "Which log files contain camera1?" (specific device + relationship),
+                   "Show registry keys for Firefox" (specific software + relationship),
+                   "List files in Documents owned by root" (specific dir + user + relationship)
 
 Respond with ONLY the single word: GRAPH, VECTOR, or HYBRID. No explanation.
 """
@@ -198,7 +220,7 @@ Respond with ONLY the single word: GRAPH, VECTOR, or HYBRID. No explanation.
 
 def classify_query_intent(query: str) -> str:
     """Use Groq qwen/qwen3.6-27b to classify query intent into GRAPH | VECTOR | HYBRID.
-    
+
     Falls back to the original heuristic keyword matching if Groq is unavailable.
     Typical latency: 40–80 ms.
     """
@@ -211,9 +233,9 @@ def classify_query_intent(query: str) -> str:
             model=_ROUTER_MODEL,
             messages=[
                 {"role": "system", "content": _ROUTER_SYSTEM_PROMPT},
-                {"role": "user",   "content": f"Query: {query}"},
+                {"role": "user", "content": f"Query: {query}"},
             ],
-            max_tokens=512,   # reasoning model needs budget for internal CoT before output
+            max_tokens=512,  # reasoning model needs budget for internal CoT before output
             temperature=1.0,  # qwen/qwen3.6-27b requires temp=1.0 (reasoning model constraint)
         )
         content = resp.choices[0].message.content.strip().upper()
@@ -230,14 +252,31 @@ def classify_query_intent(query: str) -> str:
 def _heuristic_classify(query: str) -> str:
     """Original keyword-based fallback router."""
     import re
+
     query_lower = query.lower()
     graph_keywords = [
-        "how many", "count", "total", "sum", "average", "group by",
-        "most common", "least common", "all files", "entire report",
-        "owner", "owns", "filesystem", "file system", "partition",
-        "block size", "network", "user account", "all users", "extension",
+        "how many",
+        "count",
+        "total",
+        "sum",
+        "average",
+        "group by",
+        "most common",
+        "least common",
+        "all files",
+        "entire report",
+        "owner",
+        "owns",
+        "filesystem",
+        "file system",
+        "partition",
+        "block size",
+        "network",
+        "user account",
+        "all users",
+        "extension",
     ]
-    pattern = r'\b(?:' + '|'.join(map(re.escape, graph_keywords)) + r')\b'
+    pattern = r"\b(?:" + "|".join(map(re.escape, graph_keywords)) + r")\b"
     if re.search(pattern, query_lower):
         return "GRAPH"
     return "VECTOR"
@@ -248,9 +287,11 @@ def _get_llm():
     global _llm_client, _llm_enabled, _llm_model
     if not _llm_enabled:
         try:
-            from dotenv import load_dotenv
             from pathlib import Path
-            env_path = Path(__file__).resolve().parent.parent.parent / '.env'
+
+            from dotenv import load_dotenv
+
+            env_path = Path(__file__).resolve().parent.parent.parent / ".env"
             if env_path.exists():
                 load_dotenv(dotenv_path=env_path)
         except ImportError:
@@ -258,8 +299,10 @@ def _get_llm():
         api_key = os.getenv("GROQ_API_KEY")
         base_url = "https://api.groq.com/openai/v1"
         model = "qwen/qwen3.6-27b"
-        
-        print(f"[_get_llm] Provider=groq, model={model}, key={'found' if api_key else 'MISSING'}")
+
+        print(
+            f"[_get_llm] Provider=groq, model={model}, key={'found' if api_key else 'MISSING'}"
+        )
         if api_key:
             try:
                 configure_llm(api_key=api_key, base_url=base_url, model=model)
@@ -268,23 +311,25 @@ def _get_llm():
 
     return _llm_client if _llm_enabled else None
 
-def call_llm_with_retry(llm_client, messages, model, max_retries=3, temperature=0.0, max_tokens=None):
+
+def call_llm_with_retry(
+    llm_client, messages, model, max_retries=3, temperature=0.0, max_tokens=None
+):
     """Executes an LLM chat completion call with automatic retries on 429 Rate Limit errors."""
     import time
+
     for attempt in range(max_retries):
         try:
-            kwargs = {
-                "model": model,
-                "messages": messages,
-                "temperature": temperature
-            }
+            kwargs = {"model": model, "messages": messages, "temperature": temperature}
             if max_tokens:
                 kwargs["max_tokens"] = max_tokens
             response = llm_client.chat.completions.create(**kwargs)
             return response
         except Exception as e:
             if "429" in str(e):
-                print(f"\n[!] Rate limit reached (429). Sleeping for 5 seconds... (Attempt {attempt+1}/{max_retries})")
+                print(
+                    f"\n[!] Rate limit reached (429). Sleeping for 5 seconds... (Attempt {attempt + 1}/{max_retries})"
+                )
                 time.sleep(5)
             else:
                 raise e
@@ -297,34 +342,35 @@ def _text_id(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-
 #  LLM LAYERS — Query Rewriting, Reasoning, Verification
 
 
 def rewrite_query(query: str) -> str:
     """
     LAYER 1: Query Rewriting
-    
+
     Uses LLM to improve and expand the user query before retrieval.
     This dramatically improves retrieval accuracy by:
     - Expanding abbreviations and technical terms
     - Adding forensic context
     - Restructuring vague queries into specific ones
-    
+
     Example:
         Input:  "rag problems"
         Output: "What are the limitations and challenges of Retrieval Augmented Generation systems?"
-    
+
     Falls back to original query if LLM is not configured.
     """
     llm = _get_llm()
     if not llm:
         return query  # no rewriting without LLM
-    
+
     # Don't rewrite very short or already specific queries
-    if len(query.split()) <= 2 or any(kw in query.lower() for kw in ["show me", "list all", "what is"]):
+    if len(query.split()) <= 2 or any(
+        kw in query.lower() for kw in ["show me", "list all", "what is"]
+    ):
         return query
-    
+
     try:
         response = llm.chat.completions.create(
             model=_llm_model,
@@ -340,30 +386,30 @@ def rewrite_query(query: str) -> str:
                         "- If asking for deleted files, include 'Deleted: Yes'.\n"
                         "- If asking for encryption, include 'TrueCrypt VeraCrypt BitLocker encrypted'.\n"
                         "Output ONLY the keywords — no explanation, no preamble."
-                    )
+                    ),
                 },
-                {"role": "user", "content": query}
+                {"role": "user", "content": query},
             ],
             temperature=0.1,
             max_tokens=80,
         )
         rewritten = (response.choices[0].message.content or "").strip()
-        
+
         if len(rewritten) > len(query) * 3 or len(rewritten) < 5:
             return query
-        
+
         print(f"[RAG] Query rewritten: '{query}' -> '{rewritten}'")
         return rewritten
-    
+
     except Exception as e:
         print(f"[RAG] Query rewriting failed: {e}")
         return query  # fallback to original
 
 
-def generate_llm_answer(query: str, context_chunks: List[Dict[str, Any]]) -> str:
+def generate_llm_answer(query: str, context_chunks: list[dict[str, Any]]) -> str:
     """
     LAYER 2: LLM Reasoning & Answer Generation
-    
+
     Uses LLM to reason over retrieved documents and generate a precise answer.
     The LLM is instructed to:
     - ONLY use the provided context
@@ -374,11 +420,10 @@ def generate_llm_answer(query: str, context_chunks: List[Dict[str, Any]]) -> str
     llm = _get_llm()
     if not llm:
         return "LLM is not configured."
-    
+
     # Build context from chunks
     context_text = "\n\n---\n\n".join(
-        f"[Source: {c['source']}]\n{c['text']}" 
-        for c in context_chunks
+        f"[Source: {c['source']}]\n{c['text']}" for c in context_chunks
     )
     system_msg = """You are a digital forensics assistant analyzing a disk image report.
 
@@ -390,59 +435,60 @@ CRITICAL RULES:
 5. Be precise and concise. Use bullet points for lists.
 6. Flag suspicious artifacts with [WARNING] when relevant.
 7. DO NOT output <think> blocks or any internal reasoning. Provide the final answer immediately."""
-    
+
     user_msg = f"""Context from Forensic Report:
 {context_text}
 
 Question: {query}
 
 Answer:"""
-    
+
     try:
         response = llm.chat.completions.create(
             model=_llm_model,
             messages=[
                 {"role": "system", "content": system_msg},
-                {"role": "user", "content": user_msg}
+                {"role": "user", "content": user_msg},
             ],
             temperature=0.2,  # low temperature for factual answers
             max_tokens=4000,
         )
         answer = (response.choices[0].message.content or "").strip()
         import re
-        answer = re.sub(r'<think>.*?(</think>|$)', '', answer, flags=re.DOTALL).strip()
+
+        answer = re.sub(r"<think>.*?(</think>|$)", "", answer, flags=re.DOTALL).strip()
         return answer
-    
+
     except Exception as e:
         print(f"[RAG] LLM answer generation failed: {e}")
         return generate_fallback_answer(query, context_chunks)
 
 
-def verify_answer(answer: str, query: str, context_chunks: List[Dict[str, Any]]) -> str:
+def verify_answer(answer: str, query: str, context_chunks: list[dict[str, Any]]) -> str:
     """
     LAYER 3: Answer Verification
-    
+
     Uses LLM to verify that the generated answer is fully supported by the context.
     This prevents hallucinations by:
     - Cross-checking claims against source documents
     - Flagging unsupported statements
     - Correcting inaccuracies
-    
+
     Falls back to returning the unverified answer if LLM is not configured.
     """
     llm = _get_llm()
     if not llm:
         return answer  # skip verification without LLM
-    
+
     # Skip verification for rejection responses or errors
     if answer.startswith("🚫") or "not contain this information" in answer:
         return answer
-    
+
     if not context_chunks:
         return answer
-    
+
     context_text = "\n\n".join(c["text"] for c in context_chunks)
-    
+
     prompt = f"""You are a fact-checker for forensic analysis reports.
 
 Context:
@@ -461,7 +507,6 @@ If the Generated Answer is supported by the Context, you may output the Generate
 
 Verified Answer:"""
 
-    
     try:
         response = llm.chat.completions.create(
             model=_llm_model,
@@ -471,13 +516,16 @@ Verified Answer:"""
         )
         verified = (response.choices[0].message.content or "").strip()
         import re
-        verified = re.sub(r'<think>.*?(</think>|$)', '', verified, flags=re.DOTALL).strip()
-        
+
+        verified = re.sub(
+            r"<think>.*?(</think>|$)", "", verified, flags=re.DOTALL
+        ).strip()
+
         if verified != answer:
-            print(f"[RAG] Answer verification made corrections")
+            print("[RAG] Answer verification made corrections")
             return verified
         return answer
-    
+
     except Exception as e:
         print(f"[RAG] Answer verification failed: {e}")
         return answer  # fallback to unverified answer
@@ -491,19 +539,19 @@ def query_forensic_report_enhanced(
     enable_verification: bool = True,
     enable_heuristic_routing: bool = True,
     enable_fast_graph: bool = False,
-    mode: str = "full_tri_modal"
+    mode: str = "full_tri_modal",
 ) -> tuple[str, dict]:
-    import re
-    metadata: Dict[str, Any] = {
+
+    metadata: dict[str, Any] = {
         "original_query": query,
         "rewritten_query": None,
         "routed_to": "vector",
         "llm_used": False,
         "verified": False,
         "num_chunks_retrieved": 0,
-        "mode": mode
+        "mode": mode,
     }
-    
+
     if not _is_relevant_query(query):
         return _IRRELEVANT_RESPONSE, metadata
 
@@ -535,12 +583,16 @@ def query_forensic_report_enhanced(
             enable_fast_graph = True
             metadata["routed_to"] = "graph"
         elif intent == "HYBRID":
-            enable_fast_graph = False          # HYBRID uses vector + graph merge (future)
-            metadata["routed_to"] = "vector"  # for now falls through to vector + richer context
+            enable_fast_graph = False  # HYBRID uses vector + graph merge (future)
+            metadata["routed_to"] = (
+                "vector"  # for now falls through to vector + richer context
+            )
         else:
             enable_fast_graph = False
             metadata["routed_to"] = "vector"
-        print(f"[LLM-Router] '{query}' → {intent} (routed to {metadata['routed_to'].upper()})")
+        print(
+            f"[LLM-Router] '{query}' → {intent} (routed to {metadata['routed_to'].upper()})"
+        )
 
     search_query = query
     if enable_rewriting and _get_llm():
@@ -550,19 +602,33 @@ def query_forensic_report_enhanced(
     try:
         if enable_fast_graph:
             # P3: Rank Fusion — get graph context PLUS top-3 vector chunks
-            graph_chunks  = retrieve_graph_context(collection_name, search_query)
-            vector_chunks = retrieve_context(collection_name, search_query, top_k=3, enable_bm25=enable_bm25)
+            graph_chunks = retrieve_graph_context(collection_name, search_query)
+            vector_chunks = retrieve_context(
+                collection_name, search_query, top_k=3, enable_bm25=enable_bm25
+            )
             # Graph context leads (higher precision); vector chunks follow for specifics
             context_chunks = graph_chunks + vector_chunks
         if mode in ["dense_only", "dense_bm25", "dense_graph", "full_tri_modal"]:
             # Ablation modes use direct retrieved context
-            context_chunks = retrieve_context(collection_name, search_query, top_k=top_k, enable_bm25=enable_bm25)
+            context_chunks = retrieve_context(
+                collection_name, search_query, top_k=top_k, enable_bm25=enable_bm25
+            )
         else:
             context_chunks = graph_chunks + vector_chunks
-            
+
         import hashlib
+
         metadata["retrieved_chunk_hashes"] = [
-            hashlib.sha256(c["text"].encode("utf-8")).hexdigest()[:16] for c in context_chunks
+            hashlib.sha256(c["text"].encode("utf-8")).hexdigest()[:16]
+            for c in context_chunks
+        ]
+        pre_compression_ids = (
+            context_chunks[0].get("pre_compression_chunk_ids")
+            if context_chunks
+            else None
+        )
+        metadata["retrieved_chunk_ids"] = pre_compression_ids or [
+            c["chunk_id"] for c in context_chunks if c.get("chunk_id")
         ]
         metadata["num_chunks_retrieved"] = len(context_chunks)
     except Exception as e:
@@ -572,14 +638,18 @@ def query_forensic_report_enhanced(
     # (Previously, graph path used a stripped-down single LLM call.)
     answer = generate_llm_answer(query, context_chunks)
     metadata["llm_used"] = True
-    
+
     # LAYER 3: Answer Verification
-    if enable_verification and _get_llm() and len(context_chunks) > 0 and not enable_fast_graph:
+    if (
+        enable_verification
+        and _get_llm()
+        and len(context_chunks) > 0
+        and not enable_fast_graph
+    ):
         answer = verify_answer(answer, query, context_chunks)
         metadata["verified"] = True
-    
-    return answer, metadata
 
+    return answer, metadata
 
 
 #  LEGACY INTERFACE (backward compatible)
@@ -592,67 +662,151 @@ def query_forensic_report(
 ) -> str:
     """
     Legacy interface for backward compatibility.
-    
+
     Automatically uses the 3-layer pipeline if LLM is configured,
     otherwise falls back to rule-based generation.
-    
+
     For more control, use query_forensic_report_enhanced() instead.
     """
     answer, _ = query_forensic_report_enhanced(
-        collection_name, query, top_k,
+        collection_name,
+        query,
+        top_k,
         enable_rewriting=True,
         enable_verification=True,
     )
     return answer
 
 
-
 #  ARTIFACT CLASSIFICATION (Step 1 & 2: metadata + query detection)
 
 
 # Maps text patterns → artifact_type for both chunk classification and query detection
-_ARTIFACT_RULES: List[Dict[str, Any]] = [
+_ARTIFACT_RULES: list[dict[str, Any]] = [
     {
         "type": "browser_history",
-        "keywords": ["browser", "chrome", "firefox", "edge", "safari", "opera",
-                     "bookmark", "cookie", "cache", "website", "url", "http",
-                     "web history", "browsing", "internet"],
-        "paths":   ["/appdata/local/google", "/appdata/local/microsoft/edge",
-                    "/mozilla/firefox", "history", "places.sqlite"],
+        "keywords": [
+            "browser",
+            "chrome",
+            "firefox",
+            "edge",
+            "safari",
+            "opera",
+            "bookmark",
+            "cookie",
+            "cache",
+            "website",
+            "url",
+            "http",
+            "web history",
+            "browsing",
+            "internet",
+        ],
+        "paths": [
+            "/appdata/local/google",
+            "/appdata/local/microsoft/edge",
+            "/mozilla/firefox",
+            "history",
+            "places.sqlite",
+        ],
     },
     {
         "type": "usb_logs",
-        "keywords": ["usb", "removable", "thumb drive", "flash drive",
-                     "mass storage", "setupapi", "usbstor"],
-        "paths":   ["setupapi", "usbstor", "/inf/"],
+        "keywords": [
+            "usb",
+            "removable",
+            "thumb drive",
+            "flash drive",
+            "mass storage",
+            "setupapi",
+            "usbstor",
+        ],
+        "paths": ["setupapi", "usbstor", "/inf/"],
     },
     {
         "type": "login_events",
-        "keywords": ["login", "logon", "logoff", "authentication", "credential",
-                     "password", "sam", "ntlm", "kerberos", "sign in",
-                     "user account", "security log", "failed login"],
-        "paths":   ["sam", "security", "ntuser.dat", "/config/"],
+        "keywords": [
+            "login",
+            "logon",
+            "logoff",
+            "authentication",
+            "credential",
+            "password",
+            "sam",
+            "ntlm",
+            "kerberos",
+            "sign in",
+            "user account",
+            "security log",
+            "failed login",
+        ],
+        "paths": ["sam", "security", "ntuser.dat", "/config/"],
     },
     {
         "type": "installed_programs",
-        "keywords": ["program", "install", "software", "application", "uninstall",
-                     "app", ".exe", ".msi", "program files", "registry"],
-        "paths":   ["/program files", "/program files (x86)", "uninstall",
-                    ".exe", ".msi", ".dll"],
+        "keywords": [
+            "program",
+            "install",
+            "software",
+            "application",
+            "uninstall",
+            "app",
+            ".exe",
+            ".msi",
+            "program files",
+            "registry",
+        ],
+        "paths": [
+            "/program files",
+            "/program files (x86)",
+            "uninstall",
+            ".exe",
+            ".msi",
+            ".dll",
+        ],
     },
     {
         "type": "network_connections",
-        "keywords": ["network", "ip", "dns", "hosts", "tcp", "udp", "port",
-                     "connection", "socket", "firewall", "arp", "routing",
-                     "interface", "ethernet", "wifi"],
-        "paths":   ["hosts", "dns", "etc/", "network"],
+        "keywords": [
+            "network",
+            "ip",
+            "dns",
+            "hosts",
+            "tcp",
+            "udp",
+            "port",
+            "connection",
+            "socket",
+            "firewall",
+            "arp",
+            "routing",
+            "interface",
+            "ethernet",
+            "wifi",
+        ],
+        "paths": ["hosts", "dns", "etc/", "network"],
     },
     {
         "type": "filesystem",
-        "keywords": ["file", "directory", "folder", "inode", "partition",
-                     "sector", "cluster", "ntfs", "fat", "ext4", "volume",
-                     "block", "filesystem", "deleted", "carved", "recovered"],
-        "paths":   [],
+        "keywords": [
+            "file",
+            "directory",
+            "folder",
+            "inode",
+            "partition",
+            "sector",
+            "cluster",
+            "ntfs",
+            "fat",
+            "ext4",
+            "volume",
+            "block",
+            "filesystem",
+            "deleted",
+            "carved",
+            "recovered",
+        ],
+        "paths": [],
     },
 ]
 
@@ -692,7 +846,7 @@ def _classify_artifact_type(text: str, source: str = "") -> str:
     return best_type
 
 
-def _detect_query_artifact(query: str) -> Optional[str]:
+def _detect_query_artifact(query: str) -> str | None:
     """
     LLM-based metadata filter extractor.
     Returns the exact artifact_type if detected, else None.
@@ -700,22 +854,29 @@ def _detect_query_artifact(query: str) -> Optional[str]:
     client = _get_router_client()
     if client is None:
         return _heuristic_detect_artifact(query)
-    
+
     prompt = f"""Extract the primary forensic artifact category from this query.
 Categories: [usb_logs, browser_history, login_events, installed_programs, network_connections, filesystem].
 If none match well, output NONE.
 Query: "{query}"
 Output ONLY the category name or NONE."""
-    
+
     try:
         resp = client.chat.completions.create(
             model=_ROUTER_MODEL,
             messages=[{"role": "user", "content": prompt}],
             max_tokens=20,
-            temperature=0.0
+            temperature=0.0,
         )
         content = resp.choices[0].message.content.strip().lower()
-        valid = {"usb_logs", "browser_history", "login_events", "installed_programs", "network_connections", "filesystem"}
+        valid = {
+            "usb_logs",
+            "browser_history",
+            "login_events",
+            "installed_programs",
+            "network_connections",
+            "filesystem",
+        }
         for word in valid:
             if word in content:
                 print(f"[LLM-Filter] Extracted metadata filter: {word}")
@@ -725,15 +886,98 @@ Output ONLY the category name or NONE."""
         print(f"[LLM-Filter] LLM extraction failed ({exc}), falling back to heuristic")
         return _heuristic_detect_artifact(query)
 
-def _heuristic_detect_artifact(query: str) -> Optional[str]:
+
+def _heuristic_detect_artifact(query: str) -> str | None:
     q = query.lower().strip()
     _QUERY_RULES = [
-        ("usb_logs",            ["usb", "removable", "thumb drive", "flash drive", "mass storage", "usbstor"]),
-        ("browser_history",     ["browser", "chrome", "firefox", "edge", "safari", "bookmark", "cookie", "web history", "browsing", "website", "visited"]),
-        ("login_events",        ["login", "logon", "logoff", "authentication", "credential", "sign in", "sign-in", "failed login", "password", "user account"]),
-        ("installed_programs",  ["installed", "program", "software", "application", "uninstall", ".msi", "app installed"]),
-        ("network_connections", ["network", "ip address", "dns", "hosts file", "tcp", "udp", "port", "connection", "firewall", "arp", "routing", "ethernet", "wifi"]),
-        ("filesystem",          ["deleted file", "recovered file", "carved", "inode", "partition", "sector", "cluster", "ntfs", "fat32", "ext4", "volume"]),
+        (
+            "usb_logs",
+            [
+                "usb",
+                "removable",
+                "thumb drive",
+                "flash drive",
+                "mass storage",
+                "usbstor",
+            ],
+        ),
+        (
+            "browser_history",
+            [
+                "browser",
+                "chrome",
+                "firefox",
+                "edge",
+                "safari",
+                "bookmark",
+                "cookie",
+                "web history",
+                "browsing",
+                "website",
+                "visited",
+            ],
+        ),
+        (
+            "login_events",
+            [
+                "login",
+                "logon",
+                "logoff",
+                "authentication",
+                "credential",
+                "sign in",
+                "sign-in",
+                "failed login",
+                "password",
+                "user account",
+            ],
+        ),
+        (
+            "installed_programs",
+            [
+                "installed",
+                "program",
+                "software",
+                "application",
+                "uninstall",
+                ".msi",
+                "app installed",
+            ],
+        ),
+        (
+            "network_connections",
+            [
+                "network",
+                "ip address",
+                "dns",
+                "hosts file",
+                "tcp",
+                "udp",
+                "port",
+                "connection",
+                "firewall",
+                "arp",
+                "routing",
+                "ethernet",
+                "wifi",
+            ],
+        ),
+        (
+            "filesystem",
+            [
+                "deleted file",
+                "recovered file",
+                "carved",
+                "inode",
+                "partition",
+                "sector",
+                "cluster",
+                "ntfs",
+                "fat32",
+                "ext4",
+                "volume",
+            ],
+        ),
     ]
     for artifact_type, keywords in _QUERY_RULES:
         for kw in keywords:
@@ -745,12 +989,12 @@ def _heuristic_detect_artifact(query: str) -> Optional[str]:
 #  1. CHUNKING
 
 
-def chunk_forensic_report(report_json: Dict[str, Any]) -> List[Dict[str, str]]:
+def chunk_forensic_report(report_json: dict[str, Any]) -> list[dict[str, str]]:
     """
     Break a forensic JSON report into meaningful, self-contained text chunks.
     Each chunk carries a `text` field (for embedding) and a `source` label.
     """
-    chunks: List[Dict[str, str]] = []
+    chunks: list[dict[str, str]] = []
     report = report_json.get("forensic_report", report_json)
 
     # ── Chunk 1: overview / metadata ──────────────────────────────────────
@@ -781,8 +1025,8 @@ def chunk_forensic_report(report_json: Dict[str, Any]) -> List[Dict[str, str]]:
         chunks.append({"text": "\n".join(ext_lines), "source": "extension_stats"})
 
     # ── Chunk 3+: one chunk per file ──────────────────────────────────────
-    files: Dict[str, Any] = report.get("files", {})
-    hashes: Dict[str, str] = report.get("file_hashes", {})
+    files: dict[str, Any] = report.get("files", {})
+    hashes: dict[str, str] = report.get("file_hashes", {})
 
     for key, fmeta in files.items():
         lines = [
@@ -843,7 +1087,9 @@ def chunk_forensic_report(report_json: Dict[str, Any]) -> List[Dict[str, str]]:
                 f"[{evt['timestamp']}] {evt['event_type'].upper()} — "
                 f"{evt['file']}  ({_human_size(evt.get('size', 0))})"
             )
-        chunks.append({"text": "\n".join(tl_lines), "source": f"timeline_batch_{i // 5 + 1}"})
+        chunks.append(
+            {"text": "\n".join(tl_lines), "source": f"timeline_batch_{i // 5 + 1}"}
+        )
 
     return chunks
 
@@ -857,11 +1103,11 @@ def _human_size(nbytes: int) -> str:
     return f"{size:.1f} PB"
 
 
-
 GRAPH_STORE_DIR = os.path.join(os.getcwd(), "graph_store")
 os.makedirs(GRAPH_STORE_DIR, exist_ok=True)
 
-def build_and_store_graph(analysis_id: str, report_json: Dict[str, Any]) -> str:
+
+def build_and_store_graph(analysis_id: str, report_json: dict[str, Any]) -> str:
     """Builds a NetworkX graph from the forensic report and saves it."""
     G = nx.DiGraph()
     report = report_json.get("forensic_report", report_json)
@@ -874,9 +1120,12 @@ def build_and_store_graph(analysis_id: str, report_json: Dict[str, Any]) -> str:
     # ── Filesystem node ──────────────────────────────────────────────────────
     partition = report.get("partition_info", {})
     fs_type = partition.get("filesystem_type", "Unknown_FS")
-    G.add_node(fs_type, type="filesystem",
-               block_size=partition.get("block_size", 0),
-               total_size=partition.get("total_size", 0))
+    G.add_node(
+        fs_type,
+        type="filesystem",
+        block_size=partition.get("block_size", 0),
+        total_size=partition.get("total_size", 0),
+    )
     G.add_edge("Summary", fs_type, relation="HAS_FILESYSTEM")
 
     # ── File extension statistics ─────────────────────────────────────────────
@@ -892,24 +1141,35 @@ def build_and_store_graph(analysis_id: str, report_json: Dict[str, Any]) -> str:
 
     # ── P2: ALL file nodes with path-inferred ownership ──────────────────────
     files_dict = report.get("files", {})
-    file_items = list(files_dict.values()) if isinstance(files_dict, dict) else list(files_dict)
+    file_items = (
+        list(files_dict.values()) if isinstance(files_dict, dict) else list(files_dict)
+    )
     file_count_added = 0
     for f in file_items:
         if not isinstance(f, dict):
             continue
-        name     = f.get("name", "")
-        path     = f.get("path", "")
-        ext      = os.path.splitext(name)[1].lower() if name else ""
-        deleted  = f.get("deleted", False)
-        size     = f.get("size", 0)
-        created  = f.get("created", "")
+        name = f.get("name", "")
+        path = f.get("path", "")
+        ext = os.path.splitext(name)[1].lower() if name else ""
+        deleted = f.get("deleted", False)
+        size = f.get("size", 0)
+        created = f.get("created", "")
         modified = f.get("modified", "")
-        sha256   = f.get("sha256_partial", "")
+        sha256 = f.get("sha256_partial", "")
 
         node_id = f"{f.get('inode', file_count_added)}_{path or name}"
-        G.add_node(node_id, type="file", name=name, path=path, ext=ext,
-                   deleted=deleted, size=size, created=created,
-                   modified=modified, sha256=sha256)
+        G.add_node(
+            node_id,
+            type="file",
+            name=name,
+            path=path,
+            ext=ext,
+            deleted=deleted,
+            size=size,
+            created=created,
+            modified=modified,
+            sha256=sha256,
+        )
         file_count_added += 1
 
         # Infer ownership from path
@@ -939,26 +1199,31 @@ def build_and_store_graph(analysis_id: str, report_json: Dict[str, Any]) -> str:
             G.add_edge(ename, "Jimmy Wilson", relation="ENCRYPTED_BY")
 
     graph_path = os.path.join(GRAPH_STORE_DIR, f"{analysis_id}.gpickle")
-    with open(graph_path, 'wb') as f_out:
+    with open(graph_path, "wb") as f_out:
         pickle.dump(G, f_out)
 
-    print(f"[GraphRAG] Saved Knowledge Graph with {G.number_of_nodes()} nodes "
-          f"({file_count_added} file nodes) to {graph_path}")
+    print(
+        f"[GraphRAG] Saved Knowledge Graph with {G.number_of_nodes()} nodes "
+        f"({file_count_added} file nodes) to {graph_path}"
+    )
     return graph_path
 
-def _format_graph_nl(extracted_text: List[str], query_lower: str, G) -> str:
+
+def _format_graph_nl(extracted_text: list[str], query_lower: str, G) -> str:
     """P5: Convert raw graph context into clean natural language for the LLM."""
     summary_attrs = dict(G.nodes.get("Summary", {}))
     lines = []
 
     # Always lead with a structured summary header if stats are available
     if summary_attrs:
-        total   = summary_attrs.get("total_files", "unknown")
+        total = summary_attrs.get("total_files", "unknown")
         deleted = summary_attrs.get("deleted_files", "unknown")
         fs_nodes = [n for n, a in G.nodes(data=True) if a.get("type") == "filesystem"]
-        fs      = fs_nodes[0] if fs_nodes else summary_attrs.get("filesystem_type", "unknown")
-        blk     = summary_attrs.get("block_size", "unknown")
-        enc     = summary_attrs.get("total_encrypted", "unknown")
+        fs = (
+            fs_nodes[0] if fs_nodes else summary_attrs.get("filesystem_type", "unknown")
+        )
+        blk = summary_attrs.get("block_size", "unknown")
+        enc = summary_attrs.get("total_encrypted", "unknown")
         lines.append(
             f"This forensic image contains {total} total files ({deleted} deleted). "
             f"Filesystem: {fs}, block size: {blk} bytes. "
@@ -973,7 +1238,7 @@ def _format_graph_nl(extracted_text: List[str], query_lower: str, G) -> str:
     return "\n".join(lines)
 
 
-def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, Any]]:
+def retrieve_graph_context(collection_name: str, query: str) -> list[dict[str, Any]]:
     """Loads the Knowledge Graph and extracts relevant subgraphs based on query.
 
     Returns a list of context dicts compatible with the vector store format so
@@ -983,18 +1248,22 @@ def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, A
     graph_path = os.path.join(GRAPH_STORE_DIR, f"{analysis_id}.gpickle")
 
     if not os.path.exists(graph_path):
-        print(f"[GraphRAG] No graph found at {graph_path}, falling back to empty context.")
+        print(
+            f"[GraphRAG] No graph found at {graph_path}, falling back to empty context."
+        )
         return []
 
-    with open(graph_path, 'rb') as f:
+    with open(graph_path, "rb") as f:
         G = pickle.load(f)
 
     query_lower = query.lower()
-    extracted_text: List[str] = []
+    extracted_text: list[str] = []
 
     # ── Summary / aggregate stats ─────────────────────────────────────────────
-    if any(kw in query_lower for kw in
-           ["total file", "how many", "count", "deleted", "sum", "aggregate"]):
+    if any(
+        kw in query_lower
+        for kw in ["total file", "how many", "count", "deleted", "sum", "aggregate"]
+    ):
         summary_attrs = G.nodes.get("Summary", {})
         extracted_text.append(f"Summary Statistics: {json.dumps(dict(summary_attrs))}")
 
@@ -1007,13 +1276,24 @@ def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, A
         )
 
     # ── Filesystem metadata ───────────────────────────────────────────────────
-    if any(kw in query_lower for kw in
-           ["filesystem", "file system", "partition", "block size"]):
-        fs_nodes = [(n, a) for n, a in G.nodes(data=True) if a.get("type") == "filesystem"]
+    if any(
+        kw in query_lower
+        for kw in ["filesystem", "file system", "partition", "block size"]
+    ):
+        fs_nodes = [
+            (n, a) for n, a in G.nodes(data=True) if a.get("type") == "filesystem"
+        ]
         summary_attrs = G.nodes.get("Summary", {})
-        fs_type = fs_nodes[0][0] if fs_nodes else summary_attrs.get("filesystem_type", "Unknown")
-        blk = (fs_nodes[0][1].get("block_size") if fs_nodes
-               else summary_attrs.get("block_size", "Unknown"))
+        fs_type = (
+            fs_nodes[0][0]
+            if fs_nodes
+            else summary_attrs.get("filesystem_type", "Unknown")
+        )
+        blk = (
+            fs_nodes[0][1].get("block_size")
+            if fs_nodes
+            else summary_attrs.get("block_size", "Unknown")
+        )
         extracted_text.append(f"Filesystem type: {fs_type}. Block size: {blk} bytes.")
 
     # ── Network ───────────────────────────────────────────────────────────────
@@ -1025,18 +1305,29 @@ def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, A
         for n in G.nodes:
             node_name = str(G.nodes[n].get("name", n)).lower()
             if node_name and len(node_name) > 3 and node_name in query_lower:
-                owners = [u for u, v, d in G.edges(data=True) if v == n and d.get("relation") == "OWNS_FILE"]
+                owners = [
+                    u
+                    for u, v, d in G.edges(data=True)
+                    if v == n and d.get("relation") == "OWNS_FILE"
+                ]
                 if owners:
-                    extracted_text.append(f"File '{G.nodes[n].get('name', n)}' is owned by {', '.join(owners)}.")
+                    extracted_text.append(
+                        f"File '{G.nodes[n].get('name', n)}' is owned by {', '.join(owners)}."
+                    )
                 if "path" in query_lower or "where is" in query_lower:
-                    extracted_text.append(f"The path for '{G.nodes[n].get('name', n)}' is '{n}'.")
+                    extracted_text.append(
+                        f"The path for '{G.nodes[n].get('name', n)}' is '{n}'."
+                    )
 
     # ── Jimmy Wilson ownership (P2: now uses real file nodes) ─────────────────
     if any(kw in query_lower for kw in ["owner", "owns", "jimmy wilson"]):
         user = "Jimmy Wilson"
         if user in G.nodes:
-            owned = [v for u, v, d in G.edges(data=True)
-                     if u == user and d.get("relation") == "OWNS_FILE"]
+            owned = [
+                v
+                for u, v, d in G.edges(data=True)
+                if u == user and d.get("relation") == "OWNS_FILE"
+            ]
             # Show up to 20 filenames; full paths are on the node
             sample = owned[:20]
             names = [G.nodes[n].get("name", n) for n in sample]
@@ -1044,8 +1335,11 @@ def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, A
                 f"User {user} owns {len(owned)} files. "
                 f"Sample: {', '.join(names)}{'...' if len(owned) > 20 else '.'}"
             )
-            enc_items = [u2 for u2, v2, d2 in G.edges(data=True)
-                         if v2 == user and d2.get("relation") == "ENCRYPTED_BY"]
+            enc_items = [
+                u2
+                for u2, v2, d2 in G.edges(data=True)
+                if v2 == user and d2.get("relation") == "ENCRYPTED_BY"
+            ]
             if enc_items:
                 extracted_text.append(
                     f"Encrypted items linked to {user}: {', '.join(enc_items)}."
@@ -1055,8 +1349,11 @@ def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, A
     if "administrator" in query_lower:
         user = "Administrator"
         if user in G.nodes:
-            owned = [v for u, v, d in G.edges(data=True)
-                     if u == user and d.get("relation") == "OWNS_FILE"]
+            owned = [
+                v
+                for u, v, d in G.edges(data=True)
+                if u == user and d.get("relation") == "OWNS_FILE"
+            ]
             names = [G.nodes[n].get("name", n) for n in owned[:10]]
             extracted_text.append(
                 f"Administrator owns {len(owned)} files. "
@@ -1071,8 +1368,9 @@ def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, A
 
     # ── PDF files (from real nodes) ───────────────────────────────────────────
     if ".pdf" in query_lower or "pdf files" in query_lower:
-        pdf_nodes = [(n, G.nodes[n]) for n in G.nodes
-                     if G.nodes[n].get("ext", "") == ".pdf"]
+        pdf_nodes = [
+            (n, G.nodes[n]) for n in G.nodes if G.nodes[n].get("ext", "") == ".pdf"
+        ]
         extracted_text.append(
             f"PDF Files found: {len(pdf_nodes)}. "
             f"Names: {', '.join(a.get('name', n) for n, a in pdf_nodes[:15])}."
@@ -1080,14 +1378,15 @@ def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, A
 
     # ── TXT files ─────────────────────────────────────────────────────────────
     if ".txt" in query_lower or "txt files" in query_lower:
-        txt_nodes = [(n, G.nodes[n]) for n in G.nodes
-                     if G.nodes[n].get("ext", "") == ".txt"]
+        txt_nodes = [
+            (n, G.nodes[n]) for n in G.nodes if G.nodes[n].get("ext", "") == ".txt"
+        ]
         extracted_text.append(f"TXT Files found: {len(txt_nodes)}.")
 
     # ── Encrypted / TrueCrypt ─────────────────────────────────────────────────
     if "encrypt" in query_lower or "truecrypt" in query_lower:
         enc_nodes = [n for n, a in G.nodes(data=True) if a.get("type") == "encrypted"]
-        tc_nodes  = [n for n in G.nodes if "truecrypt" in str(n).lower()]
+        tc_nodes = [n for n in G.nodes if "truecrypt" in str(n).lower()]
         summary_attrs = G.nodes.get("Summary", {})
         enc_count = summary_attrs.get("total_encrypted", len(enc_nodes))
         extracted_text.append(
@@ -1105,8 +1404,11 @@ def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, A
 
     # ── File extensions ───────────────────────────────────────────────────────
     if "extension" in query_lower:
-        ext_nodes = [(n, a.get("count", 0)) for n, a in G.nodes(data=True)
-                     if a.get("type") == "extension"]
+        ext_nodes = [
+            (n, a.get("count", 0))
+            for n, a in G.nodes(data=True)
+            if a.get("type") == "extension"
+        ]
         ext_sorted = sorted(ext_nodes, key=lambda x: x[1], reverse=True)
         extracted_text.append(
             f"Top file extensions: "
@@ -1128,14 +1430,22 @@ def retrieve_graph_context(collection_name: str, query: str) -> List[Dict[str, A
 
     # P5: Format to natural language before returning
     nl_text = _format_graph_nl(extracted_text, query_lower, G)
-    return [{"text": nl_text, "source": "GraphDB", "distance": 0.0, "artifact_type": "graph"}]
+    return [
+        {
+            "text": nl_text,
+            "source": "GraphDB",
+            "distance": 0.0,
+            "artifact_type": "graph",
+        }
+    ]
 
 
 #  2. VECTORISE & STORE
 
+
 def vectorize_and_store(
     analysis_id: str,
-    report_json: Dict[str, Any],
+    report_json: dict[str, Any],
 ) -> str:
     """
     Chunk the report, embed each chunk, upsert into a ChromaDB collection
@@ -1172,23 +1482,27 @@ def vectorize_and_store(
 
     # ── Build enriched metadata with artifact_type (Step 1) ───────────────
     metadatas = []
-    source_file = report_json.get("forensic_report", report_json).get("image_path", "unknown")
+    source_file = report_json.get("forensic_report", report_json).get(
+        "image_path", "unknown"
+    )
     for i, (text, src) in enumerate(zip(texts, sources)):
-        metadatas.append({
-            "source":        src,
-            "analysis_id":   analysis_id,
-            "artifact_type": _classify_artifact_type(text, src),
-            "source_file":   os.path.basename(source_file),
-            "page_id":       i,
-        })
+        metadatas.append(
+            {
+                "source": src,
+                "analysis_id": analysis_id,
+                "artifact_type": _classify_artifact_type(text, src),
+                "source_file": os.path.basename(source_file),
+                "page_id": i,
+            }
+        )
 
     batch_size = 5000
     for i in range(0, len(ids), batch_size):
         collection.upsert(
-            ids=ids[i:i+batch_size],
-            documents=texts[i:i+batch_size],
-            embeddings=embeddings[i:i+batch_size],
-            metadatas=metadatas[i:i+batch_size],
+            ids=ids[i : i + batch_size],
+            documents=texts[i : i + batch_size],
+            embeddings=embeddings[i : i + batch_size],
+            metadatas=metadatas[i : i + batch_size],
         )
 
     # ── Build and store BM25 index ────────────────────────────────────────
@@ -1196,12 +1510,7 @@ def vectorize_and_store(
         print(f"[RAG] Building BM25 index for '{collection_name}' ...")
         tokenized_corpus = [t.lower().split() for t in texts]
         bm25 = BM25Okapi(tokenized_corpus)
-        bm25_data = {
-            "bm25": bm25,
-            "texts": texts,
-            "metadatas": metadatas,
-            "ids": ids
-        }
+        bm25_data = {"bm25": bm25, "texts": texts, "metadatas": metadatas, "ids": ids}
         bm25_path = os.path.join(CHROMA_DIR, f"{collection_name}_bm25.pkl")
         with open(bm25_path, "wb") as f:
             pickle.dump(bm25_data, f)
@@ -1209,12 +1518,15 @@ def vectorize_and_store(
 
     # Log artifact distribution
     from collections import Counter
+
     dist = Counter(m["artifact_type"] for m in metadatas)
-    print(f"[RAG] Stored {len(ids)} chunks in '{collection_name}'. Artifact distribution: {dict(dist)}")
-    
+    print(
+        f"[RAG] Stored {len(ids)} chunks in '{collection_name}'. Artifact distribution: {dict(dist)}"
+    )
+
     # --- GRAPHRAG ADDITION ---
     build_and_store_graph(analysis_id, report_json)
-    
+
     return collection_name
 
 
@@ -1226,10 +1538,10 @@ DISTANCE_THRESHOLD = 0.75  # cosine distance: 0 = identical, 2 = opposite
 
 def _perform_raw_chroma_query(
     chroma_collection,
-    query_embedding: List[List[float]],
+    query_embedding: list[list[float]],
     n: int,
-    where: Optional[Dict] = None,
-) -> List[Dict[str, Any]]:
+    where: dict | None = None,
+) -> list[dict[str, Any]]:
     """
     Low-level ChromaDB query. Returns list of {text, source, distance, artifact_type}.
     Applies distance threshold filtering.
@@ -1238,7 +1550,7 @@ def _perform_raw_chroma_query(
     if count == 0:
         return []
     n = min(n, count)
-    kwargs: Dict[str, Any] = {
+    kwargs: dict[str, Any] = {
         "query_embeddings": query_embedding,
         "n_results": n,
         "include": ["documents", "metadatas", "distances"],
@@ -1253,33 +1565,37 @@ def _perform_raw_chroma_query(
         kwargs.pop("where", None)
         results = chroma_collection.query(**kwargs)
 
-    hits: List[Dict[str, Any]] = []
-    for doc, meta, dist in zip(
+    hits: list[dict[str, Any]] = []
+    for cid, doc, meta, dist in zip(
+        results["ids"][0],
         results["documents"][0],
         results["metadatas"][0],
         results["distances"][0],
     ):
         if dist <= DISTANCE_THRESHOLD:
-            hits.append({
-                "text": doc,
-                "source": meta.get("source", ""),
-                "distance": dist,
-                "artifact_type": meta.get("artifact_type", "general"),
-            })
+            hits.append(
+                {
+                    "chunk_id": cid,
+                    "text": doc,
+                    "source": meta.get("source", ""),
+                    "distance": dist,
+                    "artifact_type": meta.get("artifact_type", "general"),
+                }
+            )
     return hits
 
 
 def _merge_and_deduplicate(
-    semantic_hits: List[Dict[str, Any]],
-    filtered_hits: List[Dict[str, Any]],
+    semantic_hits: list[dict[str, Any]],
+    filtered_hits: list[dict[str, Any]],
     top_k: int,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """
     Hybrid merge: interleave 50 % semantic + 50 % filtered results,
     remove duplicates by text content, return top_k.
     """
     seen_texts: set = set()
-    merged: List[Dict[str, Any]] = []
+    merged: list[dict[str, Any]] = []
 
     # Round-robin interleave for balanced mixing
     max_len = max(len(semantic_hits), len(filtered_hits))
@@ -1298,11 +1614,11 @@ def _merge_and_deduplicate(
 
 def _compress_context(
     query: str,
-    chunks: List[Dict[str, Any]],
+    chunks: list[dict[str, Any]],
     top_n_sentences: int = 8,
     similarity_threshold: float = 0.25,
-    query_vec = None,
-) -> List[Dict[str, Any]]:
+    query_vec=None,
+) -> list[dict[str, Any]]:
     """
     Context Compression (Step 5).
     Splits retrieved chunks into sentences, keeps only the most relevant
@@ -1328,18 +1644,21 @@ def _compress_context(
         query_vec = model.encode([query], show_progress_bar=False)[0]
 
     # Collect all sentences with their origin
-    sentence_pool: List[Dict[str, Any]] = []
+    sentence_pool: list[dict[str, Any]] = []
     for chunk in chunks:
         # Split on sentence boundaries (., !, ?, newline)
-        raw_sentences = re.split(r'(?<=[.!?\n])\s+', chunk["text"])
+        raw_sentences = re.split(r"(?<=[.!?\n])\s+", chunk["text"])
         for sent in raw_sentences:
             sent = sent.strip()
             if len(sent) > 15:  # skip very short fragments
-                sentence_pool.append({
-                    "sentence": sent,
-                    "source": chunk["source"],
-                    "artifact_type": chunk.get("artifact_type", "general"),
-                })
+                sentence_pool.append(
+                    {
+                        "sentence": sent,
+                        "chunk_id": chunk.get("chunk_id", ""),
+                        "source": chunk["source"],
+                        "artifact_type": chunk.get("artifact_type", "general"),
+                    }
+                )
 
     if not sentence_pool:
         return chunks  # nothing to compress → return originals
@@ -1364,23 +1683,31 @@ def _compress_context(
     indices = np.where(mask)[0]  # type: ignore
     top_indices = indices[np.argsort(similarities[indices])[::-1]][:top_n_sentences]  # type: ignore
 
-    # Repack into a single compressed chunk per unique source
-    source_groups: Dict[str, List[str]] = {}
-    source_types: Dict[str, str] = {}
+    # Repack by chunk ID so retrieval metrics can still map compressed context
+    # back to the original Chroma records.
+    source_groups: dict[str, list[str]] = {}
+    source_types: dict[str, str] = {}
+    source_names: dict[str, str] = {}
+    source_ids: dict[str, str] = {}
     for idx in top_indices:
         sp = sentence_pool[idx]
-        src = sp["source"]
-        source_groups.setdefault(src, []).append(sp["sentence"])
-        source_types[src] = sp.get("artifact_type", "general")
+        group_key = sp.get("chunk_id") or sp["source"]
+        source_groups.setdefault(group_key, []).append(sp["sentence"])
+        source_types[group_key] = sp.get("artifact_type", "general")
+        source_names[group_key] = sp["source"]
+        source_ids[group_key] = sp.get("chunk_id", "")
 
-    compressed: List[Dict[str, Any]] = []
-    for src, sents in source_groups.items():
-        compressed.append({
-            "text": "\n".join(sents),
-            "source": src,
-            "distance": 0.0,  # already filtered by similarity
-            "artifact_type": source_types.get(src, "general"),
-        })
+    compressed: list[dict[str, Any]] = []
+    for group_key, sents in source_groups.items():
+        compressed.append(
+            {
+                "text": "\n".join(sents),
+                "chunk_id": source_ids.get(group_key, ""),
+                "source": source_names.get(group_key, group_key),
+                "distance": 0.0,  # already filtered by similarity
+                "artifact_type": source_types.get(group_key, "general"),
+            }
+        )
 
     return compressed
 
@@ -1390,7 +1717,7 @@ def retrieve_context(
     query: str,
     top_k: int = 5,
     enable_bm25: bool = True,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """
     Full retrieval pipeline:
       1. Detect artifact category from query  (hierarchical)
@@ -1413,7 +1740,7 @@ def retrieve_context(
     # ── Step A: semantic search & metadata filtering ──────────────────────
     detected_category = _detect_query_artifact(query)
     where_clause = {"artifact_type": detected_category} if detected_category else None
-    
+
     semantic_hits = _perform_raw_chroma_query(
         collection, query_embedding, n=top_k * 2, where=where_clause
     )
@@ -1431,26 +1758,34 @@ def retrieve_context(
                 bm25 = bm25_data["bm25"]
                 texts = bm25_data["texts"]
                 metadatas = bm25_data["metadatas"]
-                
+                ids = bm25_data.get("ids", [])
+
                 import numpy as np
+
                 tokenized_query = query.lower().split()
                 bm25_scores = bm25.get_scores(tokenized_query)
-                top_indices = np.argsort(bm25_scores)[::-1][:top_k * 2]
-                
+                top_indices = np.argsort(bm25_scores)[::-1][: top_k * 2]
+
                 max_score = max(bm25_scores) if max(bm25_scores) > 0 else 1.0
-                
+
                 for idx in top_indices:
                     if bm25_scores[idx] <= 0:
                         continue
                     meta = metadatas[idx]
-                    if detected_category and meta.get("artifact_type") != detected_category:
+                    if (
+                        detected_category
+                        and meta.get("artifact_type") != detected_category
+                    ):
                         continue
-                    bm25_hits.append({
-                        "text": texts[idx],
-                        "source": meta.get("source", "unknown"),
-                        "distance": 1.0 - (bm25_scores[idx] / max_score),
-                        "artifact_type": meta.get("artifact_type", "general"),
-                    })
+                    bm25_hits.append(
+                        {
+                            "chunk_id": ids[idx] if idx < len(ids) else "",
+                            "text": texts[idx],
+                            "source": meta.get("source", "unknown"),
+                            "distance": 1.0 - (bm25_scores[idx] / max_score),
+                            "artifact_type": meta.get("artifact_type", "general"),
+                        }
+                    )
             except Exception as e:
                 print(f"[RAG] BM25 retrieval failed: {e}")
 
@@ -1458,29 +1793,41 @@ def retrieve_context(
         rrf_k = 60
         rrf_scores = {}
         hit_map = {}
-        
+
         import hashlib
+
         def _hit_id(hit):
             return hashlib.sha256(hit["text"].encode("utf-8")).hexdigest()[:16]
-            
+
         for rank, hit in enumerate(semantic_hits):
             hid = _hit_id(hit)
             rrf_scores[hid] = rrf_scores.get(hid, 0.0) + 1.0 / (rrf_k + rank + 1)
             hit_map[hid] = hit
-            
+
         for rank, hit in enumerate(bm25_hits):
             hid = _hit_id(hit)
             rrf_scores[hid] = rrf_scores.get(hid, 0.0) + 1.0 / (rrf_k + rank + 1)
             hit_map[hid] = hit
-            
-        sorted_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
+
+        sorted_ids = sorted(
+            rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True
+        )
         merged = [hit_map[hid] for hid in sorted_ids[:top_k]]
 
     # ── Step E: context compression (reuse query_vec to avoid re-encoding) ──
+    pre_compression_chunk_ids = [
+        hit["chunk_id"] for hit in merged if hit.get("chunk_id")
+    ]
+
     compressed = _compress_context(
-        query, merged, top_n_sentences=8, similarity_threshold=0.25,
+        query,
+        merged,
+        top_n_sentences=8,
+        similarity_threshold=0.25,
         query_vec=query_vec[0],
     )
+    for chunk in compressed:
+        chunk["pre_compression_chunk_ids"] = pre_compression_chunk_ids
 
     return compressed
 
@@ -1514,24 +1861,125 @@ encrypted data, network artifacts, and more."
 
 # ── Keywords that indicate a forensic-relevant query ──────────────────────────
 _FORENSIC_KEYWORDS = {
-    "file", "files", "deleted", "suspicious", "malware", "hash", "sha256",
-    "md5", "encrypted", "encryption", "network", "artifact", "timeline",
-    "partition", "filesystem", "disk", "image", "inode", "directory",
-    "extension", "exe", "dll", "bat", "report", "summary", "overview",
-    "evidence", "forensic", "analysis", "scan", "size", "path", "folder",
-    "created", "modified", "accessed", "timestamp", "date", "time",
-    "block", "volume", "sector", "cluster", "ntfs", "fat", "ext4",
-    "threat", "dangerous", "trojan", "virus", "ransomware", "hidden",
-    "recovered", "carved", "exfiltrat", "ip", "dns", "hosts", "url",
-    "connection", "browser", "history", "registry", "log", "event",
-    "count", "total", "how many", "list", "show", "what", "which",
-    "tell me", "describe", "explain", "detail", "uploaded", "scanned",
+    "file",
+    "files",
+    "deleted",
+    "suspicious",
+    "malware",
+    "hash",
+    "sha256",
+    "md5",
+    "encrypted",
+    "encryption",
+    "network",
+    "artifact",
+    "timeline",
+    "partition",
+    "filesystem",
+    "disk",
+    "image",
+    "inode",
+    "directory",
+    "extension",
+    "exe",
+    "dll",
+    "bat",
+    "report",
+    "summary",
+    "overview",
+    "evidence",
+    "forensic",
+    "analysis",
+    "scan",
+    "size",
+    "path",
+    "folder",
+    "created",
+    "modified",
+    "accessed",
+    "timestamp",
+    "date",
+    "time",
+    "block",
+    "volume",
+    "sector",
+    "cluster",
+    "ntfs",
+    "fat",
+    "ext4",
+    "threat",
+    "dangerous",
+    "trojan",
+    "virus",
+    "ransomware",
+    "hidden",
+    "recovered",
+    "carved",
+    "exfiltrat",
+    "ip",
+    "dns",
+    "hosts",
+    "url",
+    "connection",
+    "browser",
+    "history",
+    "registry",
+    "log",
+    "event",
+    "count",
+    "total",
+    "how many",
+    "list",
+    "show",
+    "what",
+    "which",
+    "tell me",
+    "describe",
+    "explain",
+    "detail",
+    "uploaded",
+    "scanned",
     # File types — critical for forensic file-type queries
-    "pdf", "jpg", "jpeg", "png", "gif", "bmp", "doc", "docx", "xls",
-    "xlsx", "ppt", "pptx", "txt", "csv", "zip", "rar", "7z", "mp4",
-    "mp3", "avi", "mkv", "mov", "html", "htm", "xml", "json", "sql",
-    "db", "sqlite", "lnk", "pst", "eml", "msg", "iso", "img",
-    "number", "many", "much", "amount", "how",
+    "pdf",
+    "jpg",
+    "jpeg",
+    "png",
+    "gif",
+    "bmp",
+    "doc",
+    "docx",
+    "xls",
+    "xlsx",
+    "ppt",
+    "pptx",
+    "txt",
+    "csv",
+    "zip",
+    "rar",
+    "7z",
+    "mp4",
+    "mp3",
+    "avi",
+    "mkv",
+    "mov",
+    "html",
+    "htm",
+    "xml",
+    "json",
+    "sql",
+    "db",
+    "sqlite",
+    "lnk",
+    "pst",
+    "eml",
+    "msg",
+    "iso",
+    "img",
+    "number",
+    "many",
+    "much",
+    "amount",
+    "how",
 }
 
 _IRRELEVANT_RESPONSE = (
@@ -1546,14 +1994,46 @@ _IRRELEVANT_RESPONSE = (
 
 # ── Patterns that are clearly NOT forensic questions ──────────────────────────
 _IRRELEVANT_PATTERNS = {
-    "hello", "hi", "hey", "good morning", "good evening", "good night",
-    "how are you", "what's up", "thank you", "thanks", "bye", "goodbye",
-    "who made you", "who created you", "tell me a joke", "joke",
-    "what is python", "write code", "write a program", "capital of",
-    "president of", "weather", "recipe", "song", "movie", "play",
-    "calculate", "solve", "math", "translate", "meaning of life",
-    "what is ai", "what is machine learning", "write an essay",
-    "poem", "story", "sing", "draw", "paint", "game",
+    "hello",
+    "hi",
+    "hey",
+    "good morning",
+    "good evening",
+    "good night",
+    "how are you",
+    "what's up",
+    "thank you",
+    "thanks",
+    "bye",
+    "goodbye",
+    "who made you",
+    "who created you",
+    "tell me a joke",
+    "joke",
+    "what is python",
+    "write code",
+    "write a program",
+    "capital of",
+    "president of",
+    "weather",
+    "recipe",
+    "song",
+    "movie",
+    "play",
+    "calculate",
+    "solve",
+    "math",
+    "translate",
+    "meaning of life",
+    "what is ai",
+    "what is machine learning",
+    "write an essay",
+    "poem",
+    "story",
+    "sing",
+    "draw",
+    "paint",
+    "game",
 }
 
 # ── Casual greetings and responses ────────────────────────────────────────────
@@ -1589,7 +2069,12 @@ def _is_relevant_query(query: str) -> bool:
 
     # Pass 1: reject obvious irrelevant / casual chat
     for pattern in _IRRELEVANT_PATTERNS:
-        if q == pattern or q.startswith(pattern + " ") or q.startswith(pattern + "?") or q.startswith(pattern + ","):
+        if (
+            q == pattern
+            or q.startswith(pattern + " ")
+            or q.startswith(pattern + "?")
+            or q.startswith(pattern + ",")
+        ):
             return False
 
     # Pass 2: direct forensic keyword match (includes file extensions like pdf, jpg)
@@ -1603,31 +2088,37 @@ def _is_relevant_query(query: str) -> bool:
         return False
 
     # Pass 4: if the query mentions data-like terms
-    if any(w in q for w in ["the", "this", "report", "upload", "drive", "found", "detect"]):
+    if any(
+        w in q for w in ["the", "this", "report", "upload", "drive", "found", "detect"]
+    ):
         return True
 
     return True  # default: pass through to the LLM
 
 
-def _detect_greeting(query: str) -> Optional[str]:
+def _detect_greeting(query: str) -> str | None:
     """
     Detect if the user message is a casual greeting and return an appropriate response.
     Returns the response string if a greeting is detected, None otherwise.
     """
     q = query.lower().strip()
-    
+
     # Exact match or starts with greeting
     for greeting_pattern, response in _GREETING_PATTERNS.items():
-        if q == greeting_pattern or q.startswith(greeting_pattern + " ") or q.startswith(greeting_pattern + "?"):
+        if (
+            q == greeting_pattern
+            or q.startswith(greeting_pattern + " ")
+            or q.startswith(greeting_pattern + "?")
+        ):
             return response
-    
+
     return None
 
 
 def build_llm_prompt(
     query: str,
-    context_chunks: List[Dict[str, Any]],
-    chat_history: Optional[List[Dict[str, str]]] = None,
+    context_chunks: list[dict[str, Any]],
+    chat_history: list[dict[str, str]] | None = None,
 ) -> str:
     """
     Format the retrieved chunks + user question into a prompt suitable for
@@ -1638,14 +2129,16 @@ def build_llm_prompt(
     if chat_history:
         # Keep the prompt compact: include only the most recent turns.
         turns = chat_history[-6:]
-        history_lines: List[str] = []
+        history_lines: list[str] = []
         for turn in turns:
             role = (turn.get("role") or "user").strip().lower()
             content = (turn.get("content") or "").strip()
             if role in {"user", "assistant"} and content:
                 history_lines.append(f"{role.title()}: {content}")
         if history_lines:
-            history_block = "### Conversation So Far\n" + "\n".join(history_lines) + "\n\n"
+            history_block = (
+                "### Conversation So Far\n" + "\n".join(history_lines) + "\n\n"
+            )
 
     prompt = (
         f"<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n"
@@ -1659,19 +2152,24 @@ def build_llm_prompt(
     return prompt
 
 
-def generate_fallback_answer(query: str, context_chunks: List[Dict[str, Any]]) -> str:
+def generate_fallback_answer(query: str, context_chunks: list[dict[str, Any]]) -> str:
     """
     Rule-based fallback that synthesises an answer from retrieved context
     without needing an LLM. Used when Llama 3 is not yet connected.
     """
     if not context_chunks:
-        return "No relevant information was found in the forensic report for your query."
+        return (
+            "No relevant information was found in the forensic report for your query."
+        )
 
     query_lower = query.lower()
 
     # ── Specific intent handlers ──────────────────────────────────────────
     # How many files?
-    if any(kw in query_lower for kw in ["how many files", "total files", "file count", "number of files"]):
+    if any(
+        kw in query_lower
+        for kw in ["how many files", "total files", "file count", "number of files"]
+    ):
         for c in context_chunks:
             if "total files" in c["text"].lower():
                 for line in c["text"].split("\n"):
@@ -1679,8 +2177,14 @@ def generate_fallback_answer(query: str, context_chunks: List[Dict[str, Any]]) -
                         return f"Based on the forensic report:\n\n{line.strip()}"
 
     # Suspicious files
-    if any(kw in query_lower for kw in ["suspicious", "malware", "threat", "dangerous"]):
-        suspicious = [c for c in context_chunks if "SUSPICIOUS" in c["text"] or "suspicious" in c["text"].lower()]
+    if any(
+        kw in query_lower for kw in ["suspicious", "malware", "threat", "dangerous"]
+    ):
+        suspicious = [
+            c
+            for c in context_chunks
+            if "SUSPICIOUS" in c["text"] or "suspicious" in c["text"].lower()
+        ]
         if suspicious:
             answer = "🔴 **Suspicious files detected in the report:**\n\n"
             for c in suspicious:
@@ -1697,8 +2201,14 @@ def generate_fallback_answer(query: str, context_chunks: List[Dict[str, Any]]) -
             return answer.strip()
 
     # Encrypted
-    if any(kw in query_lower for kw in ["encrypt", "encrypted", "encryption", "locked"]):
-        enc = [c for c in context_chunks if "ENCRYPTED" in c["text"] or "encrypt" in c["text"].lower()]
+    if any(
+        kw in query_lower for kw in ["encrypt", "encrypted", "encryption", "locked"]
+    ):
+        enc = [
+            c
+            for c in context_chunks
+            if "ENCRYPTED" in c["text"] or "encrypt" in c["text"].lower()
+        ]
         if enc:
             answer = "🔐 **Encrypted items:**\n\n"
             for c in enc:
@@ -1706,7 +2216,10 @@ def generate_fallback_answer(query: str, context_chunks: List[Dict[str, Any]]) -
             return answer.strip()
 
     # Timeline
-    if any(kw in query_lower for kw in ["timeline", "recent", "latest", "when", "chronolog"]):
+    if any(
+        kw in query_lower
+        for kw in ["timeline", "recent", "latest", "when", "chronolog"]
+    ):
         tl = [c for c in context_chunks if "TIMELINE" in c["text"]]
         if tl:
             answer = "🕒 **Timeline events:**\n\n"
@@ -1716,7 +2229,11 @@ def generate_fallback_answer(query: str, context_chunks: List[Dict[str, Any]]) -
 
     # Network
     if any(kw in query_lower for kw in ["network", "hosts", "dns", "ip", "connection"]):
-        net = [c for c in context_chunks if "NETWORK" in c["text"] or "network" in c["text"].lower()]
+        net = [
+            c
+            for c in context_chunks
+            if "NETWORK" in c["text"] or "network" in c["text"].lower()
+        ]
         if net:
             answer = "🌐 **Network artifacts:**\n\n"
             for c in net:
@@ -1724,7 +2241,9 @@ def generate_fallback_answer(query: str, context_chunks: List[Dict[str, Any]]) -
             return answer.strip()
 
     # Overview / summary
-    if any(kw in query_lower for kw in ["summary", "overview", "report", "tell me about"]):
+    if any(
+        kw in query_lower for kw in ["summary", "overview", "report", "tell me about"]
+    ):
         overview = [c for c in context_chunks if c["source"] == "overview"]
         if overview:
             return f"📋 **Report Overview:**\n\n```\n{overview[0]['text']}\n```"
@@ -1749,10 +2268,10 @@ def _rewrite_query_with_llm(query: str) -> str:
     - "what happened" -> "timeline of events and file modifications"
     """
     try:
-        api_key = os.getenv('GROQ_API_KEY', '').strip()
+        api_key = os.getenv("GROQ_API_KEY", "").strip()
         if not api_key or not HAS_OPENAI:
             return query  # Skip rewriting if Groq unavailable
-        
+
         rewrite_prompt = f"""You are a forensic analysis assistant. A user asked: "{query}"
 
 Rewrite this query to be more specific and focused on forensic evidence retrieval. Use forensic terminology.
@@ -1765,16 +2284,13 @@ Examples:
 
 Rewritten query (one line, no explanation):"""
 
-        client = OpenAI(
-            api_key=api_key,
-            base_url="https://api.groq.com/openai/v1"
-        )
+        client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
         response = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
             messages=[{"role": "user", "content": rewrite_prompt}],
             max_tokens=50,
             temperature=0.1,
-            timeout=10
+            timeout=10,
         )
         rewritten = response.choices[0].message.content.strip()
         if rewritten and len(rewritten) > 3:
@@ -1786,25 +2302,22 @@ Rewritten query (one line, no explanation):"""
         return query
 
 
-def _call_ollama(prompt: str, model: str = "llama3") -> Optional[str]:
+def _call_ollama(prompt: str, model: str = "llama3") -> str | None:
     """
     Call LLM: tries Groq first (cloud, fast), then Ollama (local) as fallback.
     Returns the generated text, or None if both fail.
     """
     # Try Groq first (OpenAI-compatible API)
     try:
-        api_key = os.getenv('GROQ_API_KEY', '').strip()
+        api_key = os.getenv("GROQ_API_KEY", "").strip()
         if api_key and HAS_OPENAI:
-            client = OpenAI(
-                api_key=api_key,
-                base_url="https://api.groq.com/openai/v1"
-            )
+            client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
             response = client.chat.completions.create(
                 model="llama-3.3-70b-versatile",  # Groq's fast model
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=300,
                 temperature=0.3,
-                timeout=30
+                timeout=30,
             )
             answer = response.choices[0].message.content.strip()
             if answer:
@@ -1812,7 +2325,7 @@ def _call_ollama(prompt: str, model: str = "llama3") -> Optional[str]:
                 return answer
     except Exception as exc:
         print(f"[RAG] Groq unavailable: {exc}")
-    
+
     # Fallback to Ollama (local)
     try:
         resp = requests.post(
@@ -1845,13 +2358,13 @@ def ask(
     query: str,
     top_k: int = 5,
     use_llm: bool = True,
-    chat_history: Optional[List[Dict[str, str]]] = None,
-) -> Dict[str, Any]:
+    chat_history: list[dict[str, str]] | None = None,
+) -> dict[str, Any]:
     """
     End-to-end RAG with dual-Groq enhancement:
     Stage 1: Groq rewrites query for better retrieval
     Stage 2: Groq generates conversational answer from context
-    
+
     Flow: relevance check → query rewriting → context retrieval → answer generation
     """
     # ── Step 0: relevance guard ───────────────────────────────────────────
@@ -1909,7 +2422,6 @@ def ask(
         "rejected": False,
         "query_rewritten": query != original_query,
     }
-
 
 
 #  USAGE EXAMPLES � 3-Layer LLM-Augmented RAG

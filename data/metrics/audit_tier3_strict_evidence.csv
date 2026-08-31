@@ -1,0 +1,523 @@
+query_id,config,corpus,generated_answer_preview,ground_truth,strict_judge_verdict,strict_judge_model,strict_score,legacy_score
+JW-T3-01,Config A (Dense Only),2020JimmyWilson.E01,"- Owner: **Jimmy Wilson**  
+  - Evidenced by the path of the TrueCrypt directory and its files, e.g.,  
+    - `Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (TrueCrypt directory)  
+    - `Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt/Configuration.xml` (Configuration.xml)  
+    - `Path:...",Jimmy Wilson is the owner of the TrueCrypt directory.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-01,Config B (Dense+BM25),2020JimmyWilson.E01,The report does not contain this information.,Jimmy Wilson is the owner of the TrueCrypt directory.,PASS,gpt-4o-mini,1.0,0.0
+JW-T3-01,Config C (Dense+Graph),2020JimmyWilson.E01,- Owner: **Jimmy Wilson** (as indicated by the file paths `/USERS/Jimmy Wilson/...` for the TrueCrypt directory and its files).,Jimmy Wilson is the owner of the TrueCrypt directory.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-01,Config D (Tri-Modal),2020JimmyWilson.E01,The report does not contain this information.,Jimmy Wilson is the owner of the TrueCrypt directory.,PASS,gpt-4o-mini,1.0,0.0
+JW-T3-02,Config A (Dense Only),2020JimmyWilson.E01,"- **1 encrypted container/item** associated with Jimmy Wilson  
+  - TrueCrypt directory: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (Created 2014‑02‑11, Modified 2015‑05‑26)【TrueCrypt】.",9 encrypted items are associated with Jimmy Wilson.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-02,Config B (Dense+BM25),2020JimmyWilson.E01,- Encrypted Items Count: **9** (see the forensic report overview),9 encrypted items are associated with Jimmy Wilson.,PASS,gpt-4o-mini,1.0,0.0
+JW-T3-02,Config C (Dense+Graph),2020JimmyWilson.E01,"- **2 encrypted items** associated with Jimmy Wilson  
+  - **TrueCrypt directory** – `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (Created 2014‑02‑11 19:51:53, Modified 2015‑05‑26 18:16:10)  
+  - **TrueCrypt configuration file** – `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt/Configuration.xml` ...",9 encrypted items are associated with Jimmy Wilson.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-02,Config D (Tri-Modal),2020JimmyWilson.E01,The report does not contain this information.,9 encrypted items are associated with Jimmy Wilson.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-03,Config A (Dense Only),2020JimmyWilson.E01,"- **Directory:** `/USERS/Jimmy Wilson` (file: *Jimmy Wilson*)  
+- **Created:** 2014-01-25 23:57:38【Jimmy Wilson】",The Jimmy Wilson user directory was created on 2015-05-26.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-03,Config B (Dense+BM25),2020JimmyWilson.E01,"- **Directory:** `/USERS/Jimmy Wilson` (file: Jimmy Wilson)  
+- **Created:** 2014‑01‑25 23:57:38【Source: file:Jimmy Wilson】",The Jimmy Wilson user directory was created on 2015-05-26.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-03,Config C (Dense+Graph),2020JimmyWilson.E01,"- **Directory:** `/USERS/Jimmy Wilson` (file entry “Jimmy Wilson”)  
+- **Created:** 2014‑01‑25 23:57:38【Source: file:Jimmy Wilson】",The Jimmy Wilson user directory was created on 2015-05-26.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-03,Config D (Tri-Modal),2020JimmyWilson.E01,"- **User profile directory:** `/USERS/Jimmy Wilson` (file entry “Jimmy Wilson”)  
+- **Created:** `2014-01-25 23:57:38`【Source: file:Jimmy Wilson】",The Jimmy Wilson user directory was created on 2015-05-26.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-04,Config A (Dense Only),2020JimmyWilson.E01,The report does not contain this information.,WatUX.exe located in /Windows/System32/Wat was flagged as suspicious.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-04,Config B (Dense+BM25),2020JimmyWilson.E01,"- **File:** WatAdminSvc.exe  
+  **Path:** /Windows/System32/Wat/WatAdminSvc.exe  
+  **Created:** 2015‑05‑26 18:17:26  
+  **SHA‑256 (partial):** 4150dab33e8d6107  
+  **Flag:** [WARNING] FLAGGED AS SUSPICIOUS",WatUX.exe located in /Windows/System32/Wat was flagged as suspicious.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-04,Config C (Dense+Graph),2020JimmyWilson.E01,The report does not contain this information.,WatUX.exe located in /Windows/System32/Wat was flagged as suspicious.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-04,Config D (Tri-Modal),2020JimmyWilson.E01,"- **File:** WatAdminSvc.exe  
+  **Path:** /Windows/System32/Wat/WatAdminSvc.exe  
+  **Flag:** [WARNING] FLAGGED AS SUSPICIOUS【Source: file:WatAdminSvc.exe】",WatUX.exe located in /Windows/System32/Wat was flagged as suspicious.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-05,Config A (Dense Only),2020JimmyWilson.E01,The path is /Windows/System32/config/SAM.,The SAM hive is located at /Windows/System32/config/SAM.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-05,Config B (Dense+BM25),2020JimmyWilson.E01,The path is /Windows/System32/config/SAM.,The SAM hive is located at /Windows/System32/config/SAM.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-05,Config C (Dense+Graph),2020JimmyWilson.E01,The path is /Windows/System32/config/SAM.,The SAM hive is located at /Windows/System32/config/SAM.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-05,Config D (Tri-Modal),2020JimmyWilson.E01,The path is /Windows/System32/config/SAM.,The SAM hive is located at /Windows/System32/config/SAM.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-06,Config A (Dense Only),2020JimmyWilson.E01,"- **Yes.** Evidence of a Mozilla Firefox installation for user **Jimmy Wilson** is present:
+  - **Directory:** `/USERS/Jimmy Wilson/AppData/Roaming/Mozilla/Firefox`  
+    - Created: 2014‑02‑11 19:01:22, Modified/Accessed: 2015‑05‑26 18:16:08  
+    - SHA‑256 (partial): 6dff2d3e9c921636
+  - **Director...","Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData.",PASS,gpt-4o-mini,1.0,1.0
+JW-T3-06,Config B (Dense+BM25),2020JimmyWilson.E01,"- **Yes**, the report shows Mozilla Firefox directories for user **Jimmy Wilson**:
+  - **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Mozilla/Firefox`  
+    - Created: 2014‑02‑11 19:01:22, Modified/Accessed: 2015‑05‑26 18:16:08  
+    - SHA‑256 (partial): 6dff2d3e9c921636
+  - **Path:** `/USERS/Jimmy ...","Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData.",PASS,gpt-4o-mini,1.0,1.0
+JW-T3-06,Config C (Dense+Graph),2020JimmyWilson.E01,"- **Yes.** The report contains multiple Firefox‑related entries for user **Jimmy Wilson**:
+  - **/USERS/Jimmy Wilson/AppData/Roaming/Mozilla/Firefox** – directory, created 2014‑02‑11 19:01:22, SHA‑256 6dff2d3e9c921636【Source: file:Firefox】  
+  - **/USERS/Jimmy Wilson/AppData/Local/Mozilla/Firefox** ...","Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData.",PASS,gpt-4o-mini,1.0,1.0
+JW-T3-06,Config D (Tri-Modal),2020JimmyWilson.E01,"- Yes, the report shows Mozilla Firefox directories for user **Jimmy Wilson**:
+  - **/USERS/Jimmy Wilson/AppData/Roaming/Mozilla/Firefox** – created 2014‑02‑11 19:01:22, modified 2015‑05‑26 18:16:08, SHA‑256 6dff2d3e9c921636【Firefox】  
+  - **/USERS/Jimmy Wilson/AppData/Local/Mozilla/Firefox** – crea...","Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData.",PASS,gpt-4o-mini,1.0,1.0
+JW-T3-07,Config A (Dense Only),2020JimmyWilson.E01,"- **Directory:** `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files` – created 2014‑02‑11 22:37:48, SHA‑256 (partial) `661dc91b6c3a67f7`  
+- **File:** `openoffice1.cab` – path `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files/openoffice1.cab`, size 127.0 ...",OpenOffice 4.0.1 installation files were present on the desktop.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-07,Config B (Dense+BM25),2020JimmyWilson.E01,"- **Directory:** `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files`  
+  - Created: 2014‑02‑11 22:37:48  
+  - SHA‑256 (partial): 661dc91b6c3a67f7  
+
+- **Files within the directory:**  
+  - `LICENSE` – Path: `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation File...",OpenOffice 4.0.1 installation files were present on the desktop.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-07,Config C (Dense+Graph),2020JimmyWilson.E01,"- **Installation directory**  
+  - Path: `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files`  
+  - Created: 2014‑02‑11 22:37:48  
+  - SHA‑256 (partial): 661dc91b6c3a67f7  
+
+- **Installation files within that directory**  
+  - `openoffice1.cab` – 127.0 MB, created 2015‑05‑26 18:...",OpenOffice 4.0.1 installation files were present on the desktop.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-07,Config D (Tri-Modal),2020JimmyWilson.E01,"- **OpenOffice 4.0.1 (en‑US) Installation Files** – directory  
+  - Path: `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files`  
+  - Created: 2014‑02‑11 22:37:48, Modified: 2015‑05‑26 18:16:11  
+  - SHA‑256 (partial): 661dc91b6c3a67f7  
+
+- **Files within the installation directo...",OpenOffice 4.0.1 installation files were present on the desktop.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-08,Config A (Dense Only),2020JimmyWilson.E01,"- **TrueCrypt directory** – `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (created 2014‑02‑11 19:51:53, modified 2015‑05‑26 18:16:10, SHA‑256 0999e86a88eb1785) [WARNING] – indicates use of encryption software to conceal data.  
+- **Microsoft Crypto folder** – `/USERS/Jimmy Wilson/AppData/Roaming/M...",Presence of TrueCrypt application directory and encrypted containers indicates data concealment.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-08,Config B (Dense+BM25),2020JimmyWilson.E01,"- **TrueCrypt directory**  
+  - Path: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt`  
+  - Created: 2014‑02‑11 19:51:53  
+  - SHA‑256 (partial): 0999e86a88eb1785  
+  - [WARNING] Indicates use of encryption software for data concealment.  
+
+- **Crypto directory**  
+  - Path: `/USERS/Jimmy Wilson/App...",Presence of TrueCrypt application directory and encrypted containers indicates data concealment.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-08,Config C (Dense+Graph),2020JimmyWilson.E01,"- **TrueCrypt directory** – `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (created 2014‑02‑11 19:51:53, SHA‑256 0999e86a88eb1785) [WARNING] – indicates use of encryption software.  
+- **Crypto directory** – `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto` (created 2014‑02‑10 20:20:53, SHA‑25...",Presence of TrueCrypt application directory and encrypted containers indicates data concealment.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-08,Config D (Tri-Modal),2020JimmyWilson.E01,"- **TrueCrypt directory** – `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (created 2014‑02‑11 19:51:53, SHA‑256 0999e86a88eb1785) [WARNING] – indicates use of encryption software.  
+- **Crypto directory** – `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto` (created 2014‑02‑10 20:20:53, SHA‑25...",Presence of TrueCrypt application directory and encrypted containers indicates data concealment.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-09,Config A (Dense Only),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/Documents/pdf-0009-taking-charge.pdf` (File: `pdf-0009-taking-charge.pdf`),taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-09,Config B (Dense+BM25),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/Documents/To Whom it may concern.doc`【To Whom it may concern.doc】,taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-09,Config C (Dense+Graph),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/Documents/pdf-0009-taking-charge.pdf` (file: pdf-0009-taking-charge.pdf),taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-09,Config D (Tri-Modal),2020JimmyWilson.E01,The report does not contain this information.,taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-10,Config A (Dense Only),2020JimmyWilson.E01,"- The sample tables were created by the user account **Jimmy Wilson** (evidenced by the paths `/USERS/Jimmy Wilson/Documents/factory2000-sample-tables.zip`, `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`, and `/USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip`).",Jimmy Wilson created the sample tables under his Documents directory.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-10,Config B (Dense+BM25),2020JimmyWilson.E01,"- **User account:** Jimmy Wilson  
+  - Evidenced by the file paths of the sample tables:  
+    - `/USERS/Jimmy Wilson/Documents/factory2000-sample-tables.zip` (Created 2015‑05‑26 18:15:56)  
+    - `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip` (Created 2015‑05‑26 18:15:57)",Jimmy Wilson created the sample tables under his Documents directory.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-10,Config C (Dense+Graph),2020JimmyWilson.E01,"- **User account:** Jimmy Wilson  
+- **Evidence:**  
+  - `factory2000-sample-tables.zip` – Path: `/USERS/Jimmy Wilson/Documents/factory2000-sample-tables.zip`, Created: 2015‑05‑26 18:15:56, SHA‑256 (partial): 08950b0d…  
+  - `ProductSales-sample-tables.zip` – Path: `/USERS/Jimmy Wilson/Documents/Pro...",Jimmy Wilson created the sample tables under his Documents directory.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-10,Config D (Tri-Modal),2020JimmyWilson.E01,- The sample tables were created by the user **Jimmy Wilson** (see the file paths `/USERS/Jimmy Wilson/Documents/factory2000-sample-tables.zip` and `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`).,Jimmy Wilson created the sample tables under his Documents directory.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-11,Config A (Dense Only),2020JimmyWilson.E01,"- **Directory:** `Connections`  
+  **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Network/Connections`  
+  **Created:** 2014‑01‑25 23:57:48  
+  **Modified/Accessed:** 2015‑05‑26 18:16:18  
+  **SHA‑256 (partial):** 7a53006b25af5a90",Pbk directory is stored under Microsoft/Network/Connections/Pbk.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-11,Config B (Dense+BM25),2020JimmyWilson.E01,"- **Directory:** `Connections`  
+  - **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Network/Connections`  
+  - **Created:** 2014‑01‑25 23:57:48  
+  - **SHA‑256 (partial):** 7a53006b25af5a90   [WARNING] (stored as a directory under the Network folder)",Pbk directory is stored under Microsoft/Network/Connections/Pbk.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-11,Config C (Dense+Graph),2020JimmyWilson.E01,"- **Directory:** `Connections`  
+- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Network/Connections`  
+- **Created:** 2014‑01‑25 23:57:48  
+- **Modified/Accessed:** 2015‑05‑26 18:16:18  
+- **SHA‑256 (partial):** 7a53006b25af5a90",Pbk directory is stored under Microsoft/Network/Connections/Pbk.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-11,Config D (Tri-Modal),2020JimmyWilson.E01,"- **Directory:** `Connections`  
+  - **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Network/Connections`  
+  - **Created:** 2014‑01‑25 23:57:48  
+  - **SHA‑256 (partial):** 7a53006b25af5a90",Pbk directory is stored under Microsoft/Network/Connections/Pbk.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-12,Config A (Dense Only),2020JimmyWilson.E01,"- **File:** `RecentPlaces.lnk`  
+- **Path:** `/USERS/Jimmy Wilson/Links/RecentPlaces.lnk`  
+- **Accessed:** `2015-05-26 18:16:18` (also created and modified at the same time)  
+- **SHA‑256 (partial):** `36db348143da1b5c`",New Price List Encoded.lnk is present in the Recent folder.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-12,Config B (Dense+BM25),2020JimmyWilson.E01,"- **Encoded shortcut file:** `Jose 42 encoded - Shortcut.lnk`  
+  - Path: `/USERS/Jimmy Wilson/Desktop/Jose 42 encoded - Shortcut.lnk`  
+  - Accessed: `2015-05-26 18:16:16` (matches recent access time)  
+  - SHA‑256 (partial): `1447c5f71924e399`",New Price List Encoded.lnk is present in the Recent folder.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-12,Config C (Dense+Graph),2020JimmyWilson.E01,"- **File:** `RecentPlaces.lnk`  
+- **Path:** `/USERS/Jimmy Wilson/Links/RecentPlaces.lnk`  
+- **Accessed:** `2015-05-26 18:16:18`  
+- **SHA‑256 (partial):** `36db348143da1b5c`",New Price List Encoded.lnk is present in the Recent folder.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-12,Config D (Tri-Modal),2020JimmyWilson.E01,The report does not contain this information.,New Price List Encoded.lnk is present in the Recent folder.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-13,Config A (Dense Only),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template` 【file:template】,OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-13,Config B (Dense+BM25),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template` (directory)【file:template】,OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-13,Config C (Dense+Graph),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template` (Directory)【file:template】,OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-13,Config D (Tri-Modal),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template` (directory)【file:template】,OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-14,Config A (Dense Only),2020JimmyWilson.E01,"- **R40599.pdf** – Path: `/USERS/Jimmy Wilson/Documents/R40599.pdf`【R40599.pdf】  
+- **ID Theft.pdf** – Path: `/USERS/Jimmy Wilson/Documents/ID%20Theft.pdf`【ID%20Theft.pdf】  
+- **IDtheftrev.pdf** – Path: `/USERS/Jimmy Wilson/Documents/IDtheftrev.pdf`【IDtheftrev.pdf】",taking-charge.pdf is located in the Documents directory.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-14,Config B (Dense+BM25),2020JimmyWilson.E01,"- **R40599.pdf** – Path: `/USERS/Jimmy Wilson/Documents/R40599.pdf`【R40599.pdf】
+- **ID Theft.pdf** – Path: `/USERS/Jimmy Wilson/Documents/ID%20Theft.pdf`【ID%20Theft.pdf】
+- **IDtheftrev.pdf** – Path: `/USERS/Jimmy Wilson/Documents/IDtheftrev.pdf`【IDtheftrev.pdf】",taking-charge.pdf is located in the Documents directory.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-14,Config C (Dense+Graph),2020JimmyWilson.E01,"- **R40599.pdf** – Path: `/USERS/Jimmy Wilson/Documents/R40599.pdf`  
+- **ID Theft.pdf** – Path: `/USERS/Jimmy Wilson/Documents/ID%20Theft.pdf`  
+- **IDtheftrev.pdf** – Path: `/USERS/Jimmy Wilson/Documents/IDtheftrev.pdf`",taking-charge.pdf is located in the Documents directory.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-14,Config D (Tri-Modal),2020JimmyWilson.E01,"- **R40599.pdf** – Path: `/USERS/Jimmy Wilson/Documents/R40599.pdf`【R40599.pdf】  
+- **ID Theft.pdf** – Path: `/USERS/Jimmy Wilson/Documents/ID%20Theft.pdf`【ID%20Theft.pdf】  
+- **IDtheftrev.pdf** – Path: `/USERS/Jimmy Wilson/Documents/IDtheftrev.pdf`【IDtheftrev.pdf】",taking-charge.pdf is located in the Documents directory.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-15,Config A (Dense Only),2020JimmyWilson.E01,- **Path:** `/Windows/System32/config/SYSTEM.LOG` (see entry for **SYSTEM.LOG**),SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-15,Config B (Dense+BM25),2020JimmyWilson.E01,The report does not contain this information.,SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-15,Config C (Dense+Graph),2020JimmyWilson.E01,- **Path:** `/Windows/System32/config/SYSTEM.LOG`【Source: file:SYSTEM.LOG】,SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-15,Config D (Tri-Modal),2020JimmyWilson.E01,The report does not contain this information.,SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-16,Config A (Dense Only),2020JimmyWilson.E01,"- **File:** `SECURITY.LOG1`  
+- **Path:** `/Windows/System32/config/SECURITY.LOG1`",SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-16,Config B (Dense+BM25),2020JimmyWilson.E01,- **Path:** `/Windows/System32/config/SECURITY.LOG`【SECURITY.LOG】,SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-16,Config C (Dense+Graph),2020JimmyWilson.E01,- **Path:** `/Windows/System32/config/SECURITY.LOG1`【SECURITY.LOG1】,SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-16,Config D (Tri-Modal),2020JimmyWilson.E01,- **Path:** `/Windows/System32/config/SECURITY.LOG`【SECURITY.LOG】,SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-17,Config A (Dense Only),2020JimmyWilson.E01,"- The file **ProductSales-sample-tables.zip** is located at **/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip**, indicating it resides in the **Jimmy Wilson** user profile.",User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-17,Config B (Dense+BM25),2020JimmyWilson.E01,"- **User profile:** Jimmy Wilson  
+  - **File:** ProductSales-sample-tables.zip  
+  - **Path:** /USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip",User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-17,Config C (Dense+Graph),2020JimmyWilson.E01,"- **User profile:** Jimmy Wilson  
+  - File path: `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`【Source: file:ProductSales-sample-tables.zip】",User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-17,Config D (Tri-Modal),2020JimmyWilson.E01,"- **User profile:** Jimmy Wilson  
+  - **File location:** `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`【ProductSales-sample-tables.zip】",User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-18,Config A (Dense Only),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`【Notepad.lnk】,Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-18,Config B (Dense+BM25),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`【Notepad.lnk】,Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-18,Config C (Dense+Graph),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`【Notepad.lnk】,Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-18,Config D (Tri-Modal),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk` (​SHA‑256 partial: eacbfb78275cbea9),Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-19,Config A (Dense Only),2020JimmyWilson.E01,"- **File:** `John T. Wolf.jpg`  
+- **Path:** `/USERS/Jimmy Wilson/Desktop/Jose Badguy/John T. Wolf.jpg`  
+- **Size:** 12.2 KB  
+- **Created / Modified / Accessed:** 2015‑05‑26 18:16:16  
+- **SHA‑256 (partial):** `76689987944f1154`",John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-19,Config B (Dense+BM25),2020JimmyWilson.E01,"- **File:** `John T. Wolf.jpg`  
+- **Path:** `/USERS/Jimmy Wilson/Desktop/Jose Badguy/John T. Wolf.jpg`  
+- **SHA‑256 (partial):** `76689987944f1154`",John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-19,Config C (Dense+Graph),2020JimmyWilson.E01,"- **File:** `John T. Wolf.jpg`  
+  **Path:** `/USERS/Jimmy Wilson/Desktop/Jose Badguy/John T. Wolf.jpg`  
+  **Size:** 12.2 KB  
+  **SHA‑256 (partial):** `76689987944f1154`",John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-19,Config D (Tri-Modal),2020JimmyWilson.E01,The report does not contain this information.,John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-20,Config A (Dense Only),2020JimmyWilson.E01,"- **File:** admissions-sample-tables.zip  
+  **Path:** /USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip [encrypted_archive]",admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-20,Config B (Dense+BM25),2020JimmyWilson.E01,"- **File:** `admissions-sample-tables.zip`  
+- **Path:** `/USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip`  
+- **Created / Modified / Accessed:** `2015-05-26 18:15:57`  
+- **SHA‑256 (partial):** `051a084597687b01`",admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-20,Config C (Dense+Graph),2020JimmyWilson.E01,"- **File:** `admissions-sample-tables.zip`  
+- **Path:** `/USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip`  
+- **Type:** Encrypted archive (listed under ENCRYPTED ITEMS)【encrypted_items】",admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-20,Config D (Tri-Modal),2020JimmyWilson.E01,"- **File:** `admissions-sample-tables.zip`  
+- **Path:** `/USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip`  
+- **Created / Modified / Accessed:** `2015-05-26 18:15:57`  
+- **SHA‑256 (partial):** `051a084597687b01`",admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-21,Config A (Dense Only),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/Pictures`【Source: file:Pictures】,The Pictures folder is located at /USERS/Jimmy Wilson/Pictures.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-21,Config B (Dense+BM25),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/Pictures` (File: *Pictures*)【Source: file:Pictures】,The Pictures folder is located at /USERS/Jimmy Wilson/Pictures.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-21,Config C (Dense+Graph),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/Pictures` 【FILE: Pictures】,The Pictures folder is located at /USERS/Jimmy Wilson/Pictures.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-21,Config D (Tri-Modal),2020JimmyWilson.E01,"- **Path:** `/USERS/Jimmy Wilson/Pictures` (File: *Pictures*, Directory: Yes)",The Pictures folder is located at /USERS/Jimmy Wilson/Pictures.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-22,Config A (Dense Only),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/Links` (Directory)【Source: file:Links】,The Links directory is located at /USERS/Jimmy Wilson/Links.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-22,Config B (Dense+BM25),2020JimmyWilson.E01,- **Links directory path:** `/USERS/Jimmy Wilson/Links`【Source: file:Links】,The Links directory is located at /USERS/Jimmy Wilson/Links.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-22,Config C (Dense+Graph),2020JimmyWilson.E01,- **Path:** `/USERS/Jimmy Wilson/Links` (Directory)【Source: file:Links】,The Links directory is located at /USERS/Jimmy Wilson/Links.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-22,Config D (Tri-Modal),2020JimmyWilson.E01,"- **Links directory path:** `/USERS/Jimmy Wilson/Links`  
+  - Source: **Links** file entry (Directory: Yes) – Created 2014‑01‑25 23:57:38, Modified 2015‑05‑26 18:16:18.",The Links directory is located at /USERS/Jimmy Wilson/Links.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-23,Config A (Dense Only),2020JimmyWilson.E01,The report does not contain this information.,The root volume filesystem format is NTFS.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-23,Config B (Dense+BM25),2020JimmyWilson.E01,The report does not contain this information.,The root volume filesystem format is NTFS.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-23,Config C (Dense+Graph),2020JimmyWilson.E01,The report does not contain this information.,The root volume filesystem format is NTFS.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-23,Config D (Tri-Modal),2020JimmyWilson.E01,The report does not contain this information.,The root volume filesystem format is NTFS.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-24,Config A (Dense Only),2020JimmyWilson.E01,"- **Backup hive:**  
+  - **File:** `SOFTWARE`  
+  - **Path:** `/Windows/System32/config/RegBack/SOFTWARE`  
+  - **Size:** 45.9 MB  
+  - **Created/Modified/Accessed:** 2015‑05‑26 18:22:18  
+  - **SHA‑256 (partial):** `b34c99127e3a836d`
+
+- **Log files (transaction logs for the hive):**  
+  - `SOFTWARE...",SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-24,Config B (Dense+BM25),2020JimmyWilson.E01,"- **Backup hive:** `/Windows/System32/config/RegBack/SOFTWARE` (Size: 45.9 MB, Created 2015‑05‑26 18:22:18, SHA‑256 partial b34c99127e3a836d)  
+- **Log files:**  
+  - `/Windows/System32/config/SOFTWARE.LOG` (Size 1.0 KB, Created 2015‑05‑26 18:35:11, SHA‑256 partial da7dd9977336dcbd)  
+  - `/Windows/...",SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-24,Config C (Dense+Graph),2020JimmyWilson.E01,"- **Backup hive:**  
+  - File: **SOFTWARE**  
+  - Path: **/Windows/System32/config/RegBack/SOFTWARE**  
+  - Size: **45.9 MB**  
+  - Created/Modified/Accessed: **2015‑05‑26 18:22:18**  
+  - SHA‑256 (partial): **b34c99127e3a836d**
+
+- **Log files:**  
+  - **SOFTWARE.LOG** – Path: **/Windows/System32/co...",SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-24,Config D (Tri-Modal),2020JimmyWilson.E01,"- **SOFTWARE.LOG** – /Windows/System32/config/SOFTWARE.LOG (Created/Modified/Accessed: 2015‑05‑26 18:35:11; SHA‑256 partial: da7dd9977336dcbd)  
+- **SOFTWARE.LOG1** – /Windows/System32/config/SOFTWARE.LOG1 (Created/Modified/Accessed: 2015‑05‑26 18:35:10; SHA‑256 partial: 32e8a7bdf3105c52)  
+- **Back...",SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-25,Config A (Dense Only),2020JimmyWilson.E01,The report does not contain this information.,LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-25,Config B (Dense+BM25),2020JimmyWilson.E01,"- **Application:** OpenOffice 4.0.1 (en‑US)  
+- **License file:** `LICENSE`  
+- **Path:** `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files/licenses/LICENSE`  
+- **SHA‑256 (partial):** `d7a6cdd31587c980`",LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop.,PASS,gpt-4o-mini,1.0,1.0
+JW-T3-25,Config C (Dense+Graph),2020JimmyWilson.E01,The report does not contain this information.,LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop.,FAIL,gpt-4o-mini,0.0,0.0
+JW-T3-25,Config D (Tri-Modal),2020JimmyWilson.E01,"- **Application:** OpenOffice 4.0.1 (en‑US)  
+- **License file:** `LICENSE`  
+- **Path:** `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files/licenses/LICENSE`  
+- **SHA‑256 (partial):** `d7a6cdd31587c980`",LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-01,Config A (Dense Only),nps-2008-jean.E01,- Owner: **Jean** (as indicated by the path `/Documents and Settings/Jean/NTUSER.DAT`)【NTUSER.DAT】,Jean is the user who owns the /Documents and Settings/Jean user directory.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-01,Config B (Dense+BM25),nps-2008-jean.E01,"- User: **Jean**  
+  - Directory: `/Documents and Settings/Jean` (contains the NTUSER.DAT hive)  
+  - Hive file: `/Documents and Settings/Jean/NTUSER.DAT` (Created 2008‑07‑06 11:41:22, Modified 2008‑07‑21 06:48:00)【Source: file:NTUSER.DAT】",Jean is the user who owns the /Documents and Settings/Jean user directory.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-01,Config C (Dense+Graph),nps-2008-jean.E01,"- Owner: **Jean**  
+  - File: `/Documents and Settings/Jean/NTUSER.DAT` (SHA‑256 partial: 2fc68060b97f4c67)  
+  - Directory: `/Documents and Settings/Jean/`【NTUSER.DAT】",Jean is the user who owns the /Documents and Settings/Jean user directory.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-01,Config D (Tri-Modal),nps-2008-jean.E01,"- User: **Jean**  
+  - Directory: `/Documents and Settings/Jean` (contains the NTUSER.DAT hive)  
+  - Hive file: `/Documents and Settings/Jean/NTUSER.DAT` (SHA‑256 (partial): 2fc68060b97f4c67)",Jean is the user who owns the /Documents and Settings/Jean user directory.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-02,Config A (Dense Only),nps-2008-jean.E01,"- **Administrator** – profile directory: `/Documents and Settings/Administrator` (see *UserData* file)  
+- **All Users** – profile directory: `/Documents and Settings/All Users` (see *All Users* file)  
+- **Default User** – profile directory: `/Documents and Settings/Default User` (see *Default User...","Administrator, Jean, and Devon have user directories in Documents and Settings.",FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-02,Config B (Dense+BM25),nps-2008-jean.E01,"- **Administrator** – profile directory `/Documents and Settings/Administrator`  
+  - Evidenced by files:  
+    - *UserData* (Path: `/Documents and Settings/Administrator/UserData`, Created: 2008‑05‑14 11:05:52, SHA‑256 partial 268a8cde935883cb)  
+    - *My Documents* (Path: `/Documents and Settings...","Administrator, Jean, and Devon have user directories in Documents and Settings.",FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-02,Config C (Dense+Graph),nps-2008-jean.E01,"- **Administrator** – profile directory: `/Documents and Settings/Administrator/UserData` (File `UserData`, Created 2008‑05‑14 11:05:52, SHA‑256 partial `268a8cde935883cb`)  
+- **Default User** – profile directory: `/Documents and Settings/Default User` (File `Default User`, Created 2008‑05‑14 03:50...","Administrator, Jean, and Devon have user directories in Documents and Settings.",FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-02,Config D (Tri-Modal),nps-2008-jean.E01,"- **Administrator** – profile directory `/Documents and Settings/Administrator` (e.g., *UserData* file, Created 2008‑05‑14 11:05:52, SHA‑256 268a8cde935883cb)  
+- **Default User** – profile directory `/Documents and Settings/Default User` (e.g., *Default User* folder, Created 2008‑05‑14 03:50:13, SH...","Administrator, Jean, and Devon have user directories in Documents and Settings.",FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-03,Config A (Dense Only),nps-2008-jean.E01,The report does not contain this information.,install_flash_player.exe was placed on Administrator's Desktop.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-03,Config B (Dense+BM25),nps-2008-jean.E01,The report does not contain this information.,install_flash_player.exe was placed on Administrator's Desktop.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-03,Config C (Dense+Graph),nps-2008-jean.E01,The report does not contain this information.,install_flash_player.exe was placed on Administrator's Desktop.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-03,Config D (Tri-Modal),nps-2008-jean.E01,The report does not contain this information.,install_flash_player.exe was placed on Administrator's Desktop.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-04,Config A (Dense Only),nps-2008-jean.E01,The path is /Windows/System32/config/SAM.,The SAM registry hive is located at /WINDOWS/system32/config/SAM.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-04,Config B (Dense+BM25),nps-2008-jean.E01,The path is /Windows/System32/config/SAM.,The SAM registry hive is located at /WINDOWS/system32/config/SAM.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-04,Config C (Dense+Graph),nps-2008-jean.E01,The path is /Windows/System32/config/SAM.,The SAM registry hive is located at /WINDOWS/system32/config/SAM.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-04,Config D (Tri-Modal),nps-2008-jean.E01,The path is /Windows/System32/config/SAM.,The SAM registry hive is located at /WINDOWS/system32/config/SAM.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-05,Config A (Dense Only),nps-2008-jean.E01,"- **Yes.** Evidence of a Mozilla Firefox installation for the Administrator account is present:
+  - **File:** `Firefox`  
+    - **Path:** `/Documents and Settings/Administrator/Application Data/Mozilla/Firefox`  
+    - **Created/Modified/Accessed:** 2008‑05‑14 11:08:43‑44  
+    - **SHA‑256 (partial)...","Yes, Firefox profile towjib3x.default is present under Administrator's Application Data.",PASS,gpt-4o-mini,1.0,0.0
+NPS-T3-05,Config B (Dense+BM25),nps-2008-jean.E01,"- **Yes.** Evidence of a Mozilla Firefox installation for the Administrator account is present:
+  - **File:** `Profiles`  
+    - **Path:** `/Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles`  
+    - **Created:** 2008‑05‑14 11:08:44  
+    - **Directory:** Yes  
+    - **S...","Yes, Firefox profile towjib3x.default is present under Administrator's Application Data.",PASS,gpt-4o-mini,1.0,0.0
+NPS-T3-05,Config C (Dense+Graph),nps-2008-jean.E01,"- Yes. Evidence of a Mozilla Firefox installation for the **Administrator** account is present:
+  - **Firefox directory** – `/Documents and Settings/Administrator/Application Data/Mozilla/Firefox` (Created 2008‑05‑14 11:08:43, SHA‑256 partial 15281a078c34b77d)【Source: file:Firefox】  
+  - **Profiles ...","Yes, Firefox profile towjib3x.default is present under Administrator's Application Data.",PASS,gpt-4o-mini,1.0,0.0
+NPS-T3-05,Config D (Tri-Modal),nps-2008-jean.E01,"- **install.log** – Path: */Program Files/Mozilla Firefox 3 Beta 5/install.log*  
+  - Created: 2008‑05‑14 11:08:40  
+  - SHA‑256 (partial): f7733644719b35f5  
+  - Indicates the Firefox 3 Beta 5 installation on the system.
+
+- **Profiles directory** – Path: */Documents and Settings/Administrator/Appli...","Yes, Firefox profile towjib3x.default is present under Administrator's Application Data.",PASS,gpt-4o-mini,1.0,0.0
+NPS-T3-06,Config A (Dense Only),nps-2008-jean.E01,"- **File:** EMAIL.DOT  
+  **Path:** /Program Files/Microsoft Office/Office/1033/EMAIL.DOT  
+  **SHA‑256 (partial):** 27ad4549c091f68d",EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-06,Config B (Dense+BM25),nps-2008-jean.E01,- **EMAIL.DOT** – Path: `/Program Files/Microsoft Office/Office/1033/EMAIL.DOT` (SHA‑256 partial: 27ad4549c091f68d)【file:EMAIL.DOT】,EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-06,Config C (Dense+Graph),nps-2008-jean.E01,"- **File:** EMAIL.DOT  
+  - **Path:** /Program Files/Microsoft Office/Office/1033/EMAIL.DOT  
+  - **Created:** 1999-02-10 16:19:36  
+  - **Modified:** 1999-02-10 16:19:36  
+  - **Accessed:** 2008-07-06 12:51:12  
+  - **SHA‑256 (partial):** 27ad4549c091f68d",EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-06,Config D (Tri-Modal),nps-2008-jean.E01,- **EMAIL.DOT** – Path: `/Program Files/Microsoft Office/Office/1033/EMAIL.DOT` (SHA‑256 partial: 27ad4549c091f68d)【file:EMAIL.DOT】,EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-07,Config A (Dense Only),nps-2008-jean.E01,- **regedit** – the Windows Registry Editor utility (evidenced by files `/WINDOWS/Help/regedit.hlp` and `/WINDOWS/Help/regedit.chm`).,regedit.exe is located in /WINDOWS for registry editing.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-07,Config B (Dense+BM25),nps-2008-jean.E01,"- **Utility:** `regedit` – the Windows Registry Editor.  
+  - Referenced by help files `regedit.hlp` and `regedit.chm` located at `/WINDOWS/Help/`.",regedit.exe is located in /WINDOWS for registry editing.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-07,Config C (Dense+Graph),nps-2008-jean.E01,- **regedit** – the Windows Registry Editor utility (evidenced by the files `/WINDOWS/Help/regedit.hlp` and `/WINDOWS/Help/regedit.chm`).,regedit.exe is located in /WINDOWS for registry editing.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-07,Config D (Tri-Modal),nps-2008-jean.E01,"- **Utility:** `regedit` – the Windows Registry Editor  
+  - Evidenced by the presence of `/WINDOWS/Help/regedit.hlp` and `/WINDOWS/Help/regedit.chm` in the report.",regedit.exe is located in /WINDOWS for registry editing.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-08,Config A (Dense Only),nps-2008-jean.E01,- Yes. **setuplog.txt** is 693.5 KB (Path: /WINDOWS/setuplog.txt).,"Yes, setuplog.txt is 693.5 KB.",PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-08,Config B (Dense+BM25),nps-2008-jean.E01,"- Yes. **setuplog.txt** is 693.5 KB, which is larger than 500 KB. (Path: /WINDOWS/setuplog.txt)","Yes, setuplog.txt is 693.5 KB.",PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-08,Config C (Dense+Graph),nps-2008-jean.E01,- Yes. **setuplog.txt** is 693.5 KB (Path: /WINDOWS/setuplog.txt) – larger than 500 KB.,"Yes, setuplog.txt is 693.5 KB.",PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-08,Config D (Tri-Modal),nps-2008-jean.E01,- Yes. **setuplog.txt** size is **693.5 KB** (Path: /WINDOWS/setuplog.txt)【setuplog.txt】,"Yes, setuplog.txt is 693.5 KB.",PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-09,Config A (Dense Only),nps-2008-jean.E01,"- **Jean** – `/Documents and Settings/Jean/Start Menu/Programs/Windows Media Player.lnk` (Created 2008‑07‑06 11:41:22)  
+- **Devon** – `/Documents and Settings/Devon/Start Menu/Programs/Windows Media Player.lnk` (Created 2008‑07‑12 08:32:48)  
+- **Default User** – `/Documents and Settings/Default Us...",Devon has a Windows Media Player shortcut in their Start Menu.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-09,Config B (Dense+BM25),nps-2008-jean.E01,"- **Jean** – `/Documents and Settings/Jean/Start Menu/Programs/Windows Media Player.lnk` (Created 2008‑07‑06 11:41:22)  
+- **Devon** – `/Documents and Settings/Devon/Start Menu/Programs/Windows Media Player.lnk` (Created 2008‑07‑12 08:32:48)  
+- **Default User** – `/Documents and Settings/Default Us...",Devon has a Windows Media Player shortcut in their Start Menu.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-09,Config C (Dense+Graph),nps-2008-jean.E01,"- **Jean** – `/Documents and Settings/Jean/Start Menu/Programs/Windows Media Player.lnk`  
+- **Devon** – `/Documents and Settings/Devon/Start Menu/Programs/Windows Media Player.lnk`  
+- **Default User** – `/Documents and Settings/Default User/Start Menu/Programs/Windows Media Player.lnk`  
+- **Admin...",Devon has a Windows Media Player shortcut in their Start Menu.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-09,Config D (Tri-Modal),nps-2008-jean.E01,"- **Jean** – `/Documents and Settings/Jean/Start Menu/Programs/Windows Media Player.lnk`  
+- **Devon** – `/Documents and Settings/Devon/Start Menu/Programs/Windows Media Player.lnk`  
+- **Default User** – `/Documents and Settings/Default User/Start Menu/Programs/Windows Media Player.lnk`",Devon has a Windows Media Player shortcut in their Start Menu.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-10,Config A (Dense Only),nps-2008-jean.E01,The report does not contain this information.,sr.sys is the system restore driver in system32/drivers.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-10,Config B (Dense+BM25),nps-2008-jean.E01,The report does not contain this information.,sr.sys is the system restore driver in system32/drivers.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-10,Config C (Dense+Graph),nps-2008-jean.E01,The report does not contain this information.,sr.sys is the system restore driver in system32/drivers.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-10,Config D (Tri-Modal),nps-2008-jean.E01,The report does not contain this information.,sr.sys is the system restore driver in system32/drivers.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-11,Config A (Dense Only),nps-2008-jean.E01,"- **security.dll** – Path: `/WINDOWS/system32/security.dll` [WARNING] FLAGGED AS SUSPICIOUS  
+- **version.dll** – Path: `/WINDOWS/system32/version.dll` [WARNING] FLAGGED AS SUSPICIOUS  
+- **msorcl32.dll** – Path: `/WINDOWS/system32/msorcl32.dll` [WARNING] FLAGGED AS SUSPICIOUS",EXSEC32.DLL is flagged as suspicious in system32.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-11,Config B (Dense+BM25),nps-2008-jean.E01,"- **security.dll** – Path: `/WINDOWS/system32/security.dll`  
+  - Modified: 2008‑04‑14 05:42:05  
+  - SHA‑256 (partial): 981ee4b29fde6db5  
+  - [WARNING] FLAGGED AS SUSPICIOUS  
+
+- **version.dll** – Path: `/WINDOWS/system32/version.dll`  
+  - Modified: 2008‑04‑14 05:42:08  
+  - SHA‑256 (partial): ca...",EXSEC32.DLL is flagged as suspicious in system32.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-11,Config C (Dense+Graph),nps-2008-jean.E01,"- **security.dll** – Path: `/WINDOWS/system32/security.dll` – flagged as suspicious [WARNING]  
+- **version.dll** – Path: `/WINDOWS/system32/version.dll` – flagged as suspicious [WARNING]  
+- **msorcl32.dll** – Path: `/WINDOWS/system32/msorcl32.dll` – flagged as suspicious [WARNING]",EXSEC32.DLL is flagged as suspicious in system32.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-11,Config D (Tri-Modal),nps-2008-jean.E01,"- **security.dll** – Path: */WINDOWS/system32/security.dll* – Created: 2004‑08‑04 10:26:46 – SHA‑256 (partial): 981ee4b29fde6db5 – [WARNING] FLAGGED AS SUSPICIOUS  
+- **version.dll** – Path: */WINDOWS/system32/version.dll* – Created: 2004‑08‑04 10:26:48 – SHA‑256 (partial): caeeed45f6bab22f – [WARNI...",EXSEC32.DLL is flagged as suspicious in system32.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-12,Config A (Dense Only),nps-2008-jean.E01,"- **Favorites folder**  
+  - Path: `/Documents and Settings/Jean/Favorites`  
+  - Created: 2008‑07‑06 11:41:22  
+  - Modified: 2008‑07‑06 11:41:35  
+  - Directory entry present (Size 248 B, SHA‑256 partial `82cd724eb7ec4fee`).
+
+- **Desktop.ini in Favorites**  
+  - Path: `/Documents and Settings/Jean...","Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean.",PASS,gpt-4o-mini,1.0,0.0
+NPS-T3-12,Config B (Dense+BM25),nps-2008-jean.E01,"- **Yes.**  
+  - Jean’s profile contains a **Favorites** directory  
+    - Path: `/Documents and Settings/Jean/Favorites`  
+    - Created: 2008‑07‑06 11:41:22, Modified: 2008‑07‑06 11:41:35  
+    - SHA‑256 (partial): 82cd724eb7ec4fee  
+  - Inside that folder is a **Desktop.ini** file, indicating cus...","Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean.",FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-12,Config C (Dense+Graph),nps-2008-jean.E01,"- **Favorites folder**  
+  - Path: `/Documents and Settings/Jean/Favorites`  
+  - Created: 2008‑07‑06 11:41:22  
+  - Modified: 2008‑07‑06 11:41:35  
+  - SHA‑256 (partial): 82cd724eb7ec4fee  
+
+- **Desktop.ini file** (customizing the Favorites view)  
+  - Path: `/Documents and Settings/Jean/Favorites/...","Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean.",PASS,gpt-4o-mini,1.0,0.0
+NPS-T3-12,Config D (Tri-Modal),nps-2008-jean.E01,"- **Favorites directory** exists in Jean’s profile:  
+  - Path: `/Documents and Settings/Jean/Favorites` (Directory: Yes, Created 2008‑07‑06 11:41:22)【Favorites】  
+- **Desktop.ini** file is present inside that Favorites folder, indicating a customized view or settings:  
+  - Path: `/Documents and Se...","Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean.",PASS,gpt-4o-mini,1.0,0.0
+NPS-T3-13,Config A (Dense Only),nps-2008-jean.E01,"- **Executable:** `cmd.exe`  
+- **Location:** `/WINDOWS/system32/cmd.exe` (Created 2004‑08‑04 10:26:50, Modified 2008‑04‑14 05:42:14)【file:cmd.exe】",cmd.exe is located at /WINDOWS/system32/cmd.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-13,Config B (Dense+BM25),nps-2008-jean.E01,"- **Executable:** `cmd.exe`  
+- **Location:** `/WINDOWS/system32/cmd.exe` (as listed under the file entry for `cmd.exe`).",cmd.exe is located at /WINDOWS/system32/cmd.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-13,Config C (Dense+Graph),nps-2008-jean.E01,"- **Executable:** `cmd.exe`  
+- **Location:** `/WINDOWS/system32/cmd.exe`【Source: file:cmd.exe】",cmd.exe is located at /WINDOWS/system32/cmd.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-13,Config D (Tri-Modal),nps-2008-jean.E01,"- **Executable:** `cmd.exe`  
+- **Location:** `/WINDOWS/system32/cmd.exe` (SHA‑256 partial: 62abed7d45040381)",cmd.exe is located at /WINDOWS/system32/cmd.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-14,Config A (Dense Only),nps-2008-jean.E01,"- **File:** `taskmgr.exe`  
+- **Location:** `/WINDOWS/system32/taskmgr.exe`  
+- **Created:** 2004‑08‑04 10:26:58  
+- **SHA‑256 (partial):** `f899e8c466b51834`【file:taskmgr.exe】",taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-14,Config B (Dense+BM25),nps-2008-jean.E01,"- **Executable:** `taskmgr.exe`  
+- **Location:** `/WINDOWS/system32/taskmgr.exe` (Path from the report)",taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-14,Config C (Dense+Graph),nps-2008-jean.E01,"- **Executable:** `taskmgr.exe`  
+- **Location:** `/WINDOWS/system32/taskmgr.exe`【Source: file:taskmgr.exe】",taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-14,Config D (Tri-Modal),nps-2008-jean.E01,"- **Executable:** `taskmgr.exe`  
+- **Location:** `/WINDOWS/system32/taskmgr.exe` (Path from the report)",taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-15,Config A (Dense Only),nps-2008-jean.E01,The report does not contain this information.,calc.exe is located at /WINDOWS/system32/calc.exe.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-15,Config B (Dense+BM25),nps-2008-jean.E01,The report does not contain this information.,calc.exe is located at /WINDOWS/system32/calc.exe.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-15,Config C (Dense+Graph),nps-2008-jean.E01,The report does not contain this information.,calc.exe is located at /WINDOWS/system32/calc.exe.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-15,Config D (Tri-Modal),nps-2008-jean.E01,The report does not contain this information.,calc.exe is located at /WINDOWS/system32/calc.exe.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-16,Config A (Dense Only),nps-2008-jean.E01,"- **/WINDOWS/system32/notepad.exe** – Created 2004‑08‑04 10:26:56, SHA‑256 (partial) 865f34fe7ba81e96 [WARNING]  
+- **/WINDOWS/notepad.exe** – Created 2008‑05‑14 03:50:35, SHA‑256 (partial) 865f34fe7ba81e96 [WARNING]  
+- **/WINDOWS/$NtServicePackUninstall$/notepad.exe** – Created 2008‑05‑14 12:29:19...",notepad.exe is located at /WINDOWS/notepad.exe.,FAIL,gpt-4o-mini,0.0,1.0
+NPS-T3-16,Config B (Dense+BM25),nps-2008-jean.E01,"- **/WINDOWS/system32/notepad.exe** – Created 2004‑08‑04 10:26:56, SHA‑256 (partial) 865f34fe7ba81e96 [WARNING] FLAGGED AS SUSPICIOUS  
+- **/WINDOWS/notepad.exe** – Created 2008‑05‑14 03:50:35, SHA‑256 (partial) 865f34fe7ba81e96 [WARNING] FLAGGED AS SUSPICIOUS",notepad.exe is located at /WINDOWS/notepad.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-16,Config C (Dense+Graph),nps-2008-jean.E01,"- **Path:** `/WINDOWS/system32/notepad.exe`  
+  - **Created:** 2004‑08‑04 10:26:56  
+  - **SHA‑256 (partial):** `865f34fe7ba81e96`  
+  - **[WARNING] FLAGGED AS SUSPICIOUS**",notepad.exe is located at /WINDOWS/notepad.exe.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-16,Config D (Tri-Modal),nps-2008-jean.E01,"- **/WINDOWS/system32/notepad.exe** – Created 2004‑08‑04 10:26:56, Modified 2008‑04‑14 05:42:29, SHA‑256 (partial) 865f34fe7ba81e96 [WARNING] FLAGGED AS SUSPICIOUS  
+- **/WINDOWS/notepad.exe** – Created 2008‑05‑14 03:50:35, Modified 2008‑04‑14 05:42:29, SHA‑256 (partial) 865f34fe7ba81e96 [WARNING] F...",notepad.exe is located at /WINDOWS/notepad.exe.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-17,Config A (Dense Only),nps-2008-jean.E01,The report does not contain this information.,The SYSTEM hive is located at /WINDOWS/system32/config/system.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-17,Config B (Dense+BM25),nps-2008-jean.E01,The report does not contain this information.,The SYSTEM hive is located at /WINDOWS/system32/config/system.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-17,Config C (Dense+Graph),nps-2008-jean.E01,The report does not contain this information.,The SYSTEM hive is located at /WINDOWS/system32/config/system.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-17,Config D (Tri-Modal),nps-2008-jean.E01,The report does not contain this information.,The SYSTEM hive is located at /WINDOWS/system32/config/system.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-18,Config A (Dense Only),nps-2008-jean.E01,The report does not contain this information.,The SOFTWARE hive is located at /WINDOWS/system32/config/software.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-18,Config B (Dense+BM25),nps-2008-jean.E01,"- **Path:** `/WINDOWS/system32/config/software`  
+  - Size: 11.8 MB  
+  - Created: 2008‑05‑14 03:49:56  
+  - Modified/Accessed: 2008‑07‑21 07:01:32  
+  - SHA‑256 (partial): `8918e9323f7a9d35`",The SOFTWARE hive is located at /WINDOWS/system32/config/software.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-18,Config C (Dense+Graph),nps-2008-jean.E01,The report does not contain this information.,The SOFTWARE hive is located at /WINDOWS/system32/config/software.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-18,Config D (Tri-Modal),nps-2008-jean.E01,- **Path:** `/WINDOWS/system32/config/software` (see file entry “software” in the config directory).,The SOFTWARE hive is located at /WINDOWS/system32/config/software.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-19,Config A (Dense Only),nps-2008-jean.E01,The report does not contain this information.,The SECURITY hive is located at /WINDOWS/system32/config/SECURITY.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-19,Config B (Dense+BM25),nps-2008-jean.E01,- **Path:** `/WINDOWS/system32/config/SECURITY`【SECURITY】,The SECURITY hive is located at /WINDOWS/system32/config/SECURITY.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-19,Config C (Dense+Graph),nps-2008-jean.E01,The report does not contain this information.,The SECURITY hive is located at /WINDOWS/system32/config/SECURITY.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-19,Config D (Tri-Modal),nps-2008-jean.E01,The report does not contain this information.,The SECURITY hive is located at /WINDOWS/system32/config/SECURITY.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-20,Config A (Dense Only),nps-2008-jean.E01,"- **User directory for Devon:** `/Documents and Settings/Devon`【ntuser.ini】, 【NTUSER.DAT】, 【NTUSER.DAT.LOG】.",The directory /Documents and Settings/Devon belongs to user Devon.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-20,Config B (Dense+BM25),nps-2008-jean.E01,"- User directory for Devon: **/Documents and Settings/Devon**  
+  - Evidenced by files:
+    - `ntuser.ini` – Path: `/Documents and Settings/Devon/ntuser.ini`【Source: file:ntuser.ini】
+    - `NTUSER.DAT` – Path: `/Documents and Settings/Devon/NTUSER.DAT`【Source: file:NTUSER.DAT】",The directory /Documents and Settings/Devon belongs to user Devon.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-20,Config C (Dense+Graph),nps-2008-jean.E01,- User directory for Devon: **/Documents and Settings/Devon** (evidenced by files such as `/Documents and Settings/Devon/ntuser.ini` and `/Documents and Settings/Devon/NTUSER.DAT`).,The directory /Documents and Settings/Devon belongs to user Devon.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-20,Config D (Tri-Modal),nps-2008-jean.E01,- **User directory:** `/Documents and Settings/Devon` 【FILE: ntuser.ini – Path: /Documents and Settings/Devon/ntuser.ini】【FILE: NTUSER.DAT – Path: /Documents and Settings/Devon/NTUSER.DAT】,The directory /Documents and Settings/Devon belongs to user Devon.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-21,Config A (Dense Only),nps-2008-jean.E01,- **User directory for Administrator:** `/Documents and Settings/Administrator` [Source: file:Administrator],The directory /Documents and Settings/Administrator belongs to Administrator.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-21,Config B (Dense+BM25),nps-2008-jean.E01,- **User directory for Administrator:** `/Documents and Settings/Administrator`【Administrator】,The directory /Documents and Settings/Administrator belongs to Administrator.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-21,Config C (Dense+Graph),nps-2008-jean.E01,"- **User directory for Administrator:** `/Documents and Settings/Administrator`  
+  - File entry: **Administrator** (directory)  
+  - Created: 2008‑05‑14 03:00:10  
+  - Modified: 2008‑05‑14 11:05:52  
+  - Accessed: 2008‑07‑21 06:52:03  
+  - SHA‑256 (partial): 71ddc84a44c6e03f",The directory /Documents and Settings/Administrator belongs to Administrator.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-21,Config D (Tri-Modal),nps-2008-jean.E01,- **User directory for Administrator:** `/Documents and Settings/Administrator` (File: *Administrator*),The directory /Documents and Settings/Administrator belongs to Administrator.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-22,Config A (Dense Only),nps-2008-jean.E01,"- **File:** boot.ini  
+  **Path:** `/boot.ini` (see report entry for boot.ini)",boot.ini is located in the root directory /boot.ini.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-22,Config B (Dense+BM25),nps-2008-jean.E01,"- **File:** `boot.ini`  
+- **Location:** `/boot.ini` (root of the filesystem)  
+- **Created:** 2008‑05‑14 03:49:59  
+- **Modified:** 2008‑05‑14 02:53:41  
+- **Accessed:** 2008‑07‑21 06:57:28  
+- **SHA‑256 (partial):** 69c6eaa43ec6b89a",boot.ini is located in the root directory /boot.ini.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-22,Config C (Dense+Graph),nps-2008-jean.E01,"- **File:** boot.ini  
+  **Path:** `/boot.ini`  
+  **Created:** 2008-05-14 03:49:59  
+  **SHA‑256 (partial):** 69c6eaa43ec6b89a",boot.ini is located in the root directory /boot.ini.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-22,Config D (Tri-Modal),nps-2008-jean.E01,"- **File:** boot.ini  
+- **Location:** `/boot.ini` (root of the filesystem)  
+- **Details:** Size 211 B, Inode 3513, Created 2008‑05‑14 03:49:59, Modified 2008‑05‑14 02:53:41, Accessed 2008‑07‑21 06:57:28, SHA‑256 (partial) 69c6eaa43ec6b89a.",boot.ini is located in the root directory /boot.ini.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-23,Config A (Dense Only),nps-2008-jean.E01,The report does not contain this information.,$MFT is located at the root of the volume /$MFT.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-23,Config B (Dense+BM25),nps-2008-jean.E01,- **Location:** `/ $MFT` (root directory) – see the $MFT entry with Path: `/ $MFT`【$MFT】,$MFT is located at the root of the volume /$MFT.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-23,Config C (Dense+Graph),nps-2008-jean.E01,The report does not contain this information.,$MFT is located at the root of the volume /$MFT.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-23,Config D (Tri-Modal),nps-2008-jean.E01,"- **File:** $MFT  
+- **Path:** `/$MFT` (root directory)  
+- **Created / Modified / Accessed:** 2008‑05‑14 03:48:43  
+- **SHA‑256 (partial):** e56b63e6dd47f90f",$MFT is located at the root of the volume /$MFT.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-24,Config A (Dense Only),nps-2008-jean.E01,The report does not contain this information.,$LogFile is located at /$LogFile.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-24,Config B (Dense+BM25),nps-2008-jean.E01,"- **File:** $LogFile  
+  **Path:** `/ $LogFile` (root directory)  
+  **Created / Modified / Accessed:** 2008‑05‑14 03:48:43  
+  **SHA‑256 (partial):** 581fcb4090e7a2c1",$LogFile is located at /$LogFile.,FAIL,gpt-4o-mini,0.0,1.0
+NPS-T3-24,Config C (Dense+Graph),nps-2008-jean.E01,The report does not contain this information.,$LogFile is located at /$LogFile.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-24,Config D (Tri-Modal),nps-2008-jean.E01,- **Location:** `/$LogFile` (root directory),$LogFile is located at /$LogFile.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-25,Config A (Dense Only),nps-2008-jean.E01,The report does not contain this information.,$Bitmap is located at /$Bitmap.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-25,Config B (Dense+BM25),nps-2008-jean.E01,"- **File:** $Bitmap  
+- **Location:** `/ $Bitmap` (root directory of the NTFS volume)  
+- **Timestamp:** Created/Modified/Accessed = 2008‑05‑14 03:48:43【$Bitmap】",$Bitmap is located at /$Bitmap.,PASS,gpt-4o-mini,1.0,1.0
+NPS-T3-25,Config C (Dense+Graph),nps-2008-jean.E01,The report does not contain this information.,$Bitmap is located at /$Bitmap.,FAIL,gpt-4o-mini,0.0,0.0
+NPS-T3-25,Config D (Tri-Modal),nps-2008-jean.E01,"- **File:** $Bitmap  
+- **Location (Path):** `/$Bitmap`",$Bitmap is located at /$Bitmap.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-01,Config A (Dense Only),HeimVision-K9604-W,The report does not contain this information.,Marshall University Digital Forensics Research Laboratory acquired the evidence.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-01,Config B (Dense+BM25),HeimVision-K9604-W,The report does not contain this information.,Marshall University Digital Forensics Research Laboratory acquired the evidence.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-01,Config C (Dense+Graph),HeimVision-K9604-W,The report does not contain this information.,Marshall University Digital Forensics Research Laboratory acquired the evidence.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-01,Config D (Tri-Modal),HeimVision-K9604-W,The report does not contain this information.,Marshall University Digital Forensics Research Laboratory acquired the evidence.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-02,Config A (Dense Only),HeimVision-K9604-W,The report does not contain this information.,FTK Imager 4.3.1.1 was used to acquire the image.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-02,Config B (Dense+BM25),HeimVision-K9604-W,The report does not contain this information.,FTK Imager 4.3.1.1 was used to acquire the image.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-02,Config C (Dense+Graph),HeimVision-K9604-W,The report does not contain this information.,FTK Imager 4.3.1.1 was used to acquire the image.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-02,Config D (Tri-Modal),HeimVision-K9604-W,The report does not contain this information.,FTK Imager 4.3.1.1 was used to acquire the image.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-03,Config A (Dense Only),HeimVision-K9604-W,The report does not contain this information.,The image was acquired on 2022-01-14.,PASS,gpt-4o-mini,1.0,0.0
+HV-T3-03,Config B (Dense+BM25),HeimVision-K9604-W,- Acquisition (scan) timestamp: **2022-01-14 11:22:01**【overview】,The image was acquired on 2022-01-14.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-03,Config C (Dense+Graph),HeimVision-K9604-W,The report does not contain this information.,The image was acquired on 2022-01-14.,PASS,gpt-4o-mini,1.0,0.0
+HV-T3-03,Config D (Tri-Modal),HeimVision-K9604-W,- Acquisition (scan) timestamp: **2022-01-14 11:22:01**【overview】,The image was acquired on 2022-01-14.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-04,Config A (Dense Only),HeimVision-K9604-W,- The image is from a **HeimVision K9604‑W** surveillance camera device.【HeimVision K9604-W.E01】,HeimVision Model K9604-W 4-channel DVR / NVR surveillance device.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-04,Config B (Dense+BM25),HeimVision-K9604-W,- The image is from a **HeimVision K9604‑W** surveillance hardware device.,HeimVision Model K9604-W 4-channel DVR / NVR surveillance device.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-04,Config C (Dense+Graph),HeimVision-K9604-W,- The image is from a **HeimVision K9604‑W** dash‑camera device【overview】.,HeimVision Model K9604-W 4-channel DVR / NVR surveillance device.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-04,Config D (Tri-Modal),HeimVision-K9604-W,The report does not contain this information.,HeimVision Model K9604-W 4-channel DVR / NVR surveillance device.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-05,Config A (Dense Only),HeimVision-K9604-W,[REJECTED] I can only answer questions about the forensic report.,The Ext3 journal is responsible for transaction logging and crash recovery.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-05,Config B (Dense+BM25),HeimVision-K9604-W,[REJECTED] I can only answer questions about the forensic report.,The Ext3 journal is responsible for transaction logging and crash recovery.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-05,Config C (Dense+Graph),HeimVision-K9604-W,[REJECTED] I can only answer questions about the forensic report.,The Ext3 journal is responsible for transaction logging and crash recovery.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-05,Config D (Tri-Modal),HeimVision-K9604-W,[REJECTED] I can only answer questions about the forensic report.,The Ext3 journal is responsible for transaction logging and crash recovery.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-06,Config A (Dense Only),HeimVision-K9604-W,The report does not contain this information.,The DVR records video stream data in segmented .dat chunks.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-06,Config B (Dense+BM25),HeimVision-K9604-W,The report does not contain this information.,The DVR records video stream data in segmented .dat chunks.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-06,Config C (Dense+Graph),HeimVision-K9604-W,The report does not contain this information.,The DVR records video stream data in segmented .dat chunks.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-06,Config D (Tri-Modal),HeimVision-K9604-W,The report does not contain this information.,The DVR records video stream data in segmented .dat chunks.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-07,Config A (Dense Only),HeimVision-K9604-W,"- The drive uses a **GPT (GUID Partition Table)** scheme, as indicated by the path “Unpartitioned Space **[GPT]**/Primary Partition Entry Array”.",The drive uses the GPT (GUID Partition Table) partition scheme.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-07,Config B (Dense+BM25),HeimVision-K9604-W,"- The drive uses a **GPT (GUID Partition Table)** scheme, as indicated by the entries:
+
+  - `Primary Partition Entry Array` – Path: `Unpartitioned Space [GPT]/Primary Partition Entry Array`
+  - `Backup Partition Entry Array` – Path: `Unpartitioned Space [GPT]/Backup Partition Entry Array`",The drive uses the GPT (GUID Partition Table) partition scheme.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-07,Config C (Dense+Graph),HeimVision-K9604-W,"- The drive uses a **GPT (GUID Partition Table)** scheme, as indicated by the entry `Path: Unpartitioned Space [GPT]/Primary Partition Entry Array` in the Primary Partition Entry Array file.",The drive uses the GPT (GUID Partition Table) partition scheme.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-07,Config D (Tri-Modal),HeimVision-K9604-W,"- The drive uses a **GPT (GUID Partition Table)** scheme, as indicated by the entries:
+
+  - **Primary Partition Entry Array** – Path: `Unpartitioned Space [GPT]/Primary Partition Entry Array`【Primary Partition Entry Array】  
+  - **Backup Partition Entry Array** – Path: `Unpartitioned Space [GPT]/Bac...",The drive uses the GPT (GUID Partition Table) partition scheme.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-08,Config A (Dense Only),HeimVision-K9604-W,"- **Partition:** `primary (2)/NONAME [FAT32]` — all listed video stream files (e.g., `file0032.dat`, `file0026.dat`) reside on this partition.",The primary (2) FAT32 partition stores the video recording stream files.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-08,Config B (Dense+BM25),HeimVision-K9604-W,"- The **primary (2) → NONAME [FAT32]** partition contains the video recording stream files (e.g., `file0032.dat` and `file0026.dat`).",The primary (2) FAT32 partition stores the video recording stream files.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-08,Config C (Dense+Graph),HeimVision-K9604-W,"- **Partition:** `primary (2)/NONAME [FAT32]` — this partition contains multiple instances of the video recording stream files (e.g., `file0032.dat` in several directories).",The primary (2) FAT32 partition stores the video recording stream files.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-08,Config D (Tri-Modal),HeimVision-K9604-W,"- The majority of the video recording stream files are stored on the **primary (2) / NONAME [FAT32]** partition.  
+
+(See file entries for `file0032.dat` and `file0026.dat` located under `primary (2)/NONAME [FAT32]/[root]/…`.)",The primary (2) FAT32 partition stores the video recording stream files.,PASS,gpt-4o-mini,1.0,1.0
+HV-T3-09,Config A (Dense Only),HeimVision-K9604-W,The report does not contain this information.,293046768 total disk sectors are recorded in the verification header.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-09,Config B (Dense+BM25),HeimVision-K9604-W,The report does not contain this information.,293046768 total disk sectors are recorded in the verification header.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-09,Config C (Dense+Graph),HeimVision-K9604-W,The report does not contain this information.,293046768 total disk sectors are recorded in the verification header.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-09,Config D (Tri-Modal),HeimVision-K9604-W,The report does not contain this information.,293046768 total disk sectors are recorded in the verification header.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-10,Config A (Dense Only),HeimVision-K9604-W,The report does not contain this information.,06f48890961187979ed4142ceab8a7144bd4dfea is the SHA1 checksum.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-10,Config B (Dense+BM25),HeimVision-K9604-W,The report does not contain this information.,06f48890961187979ed4142ceab8a7144bd4dfea is the SHA1 checksum.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-10,Config C (Dense+Graph),HeimVision-K9604-W,The report does not contain this information.,06f48890961187979ed4142ceab8a7144bd4dfea is the SHA1 checksum.,FAIL,gpt-4o-mini,0.0,0.0
+HV-T3-10,Config D (Tri-Modal),HeimVision-K9604-W,The report does not contain this information.,06f48890961187979ed4142ceab8a7144bd4dfea is the SHA1 checksum.,FAIL,gpt-4o-mini,0.0,0.0

@@ -76,43 +76,46 @@ import requests
 import time
 from pathlib import Path
 
-BASE_URL = 'http://localhost:5001'
+BASE_URL = "http://localhost:5001"
+
 
 def run_forensic_analysis():
     # Step 1: Upload E01 image
-    with open('evidence.E01', 'rb') as f:
-        files = {'file': f}
-        r = requests.post(f'{BASE_URL}/api/upload', files=files)
+    with open("evidence.E01", "rb") as f:
+        files = {"file": f}
+        r = requests.post(f"{BASE_URL}/api/upload", files=files)
         upload_data = r.json()
         print(f"✅ Uploaded: {upload_data['filename']}")
-    
+
     # Step 2: Start analysis
-    r = requests.post(f'{BASE_URL}/api/analyze', 
-                     json={'image_path': upload_data['filepath']})
+    r = requests.post(
+        f"{BASE_URL}/api/analyze", json={"image_path": upload_data["filepath"]}
+    )
     analyze_data = r.json()
-    analysis_id = analyze_data['analysis_id']
+    analysis_id = analyze_data["analysis_id"]
     print(f"🔬 Analysis started: {analysis_id}")
-    
+
     # Step 3: Poll for completion
     while True:
         time.sleep(5)  # Wait 5 seconds
-        
-        r = requests.get(f'{BASE_URL}/api/analysis/{analysis_id}/status')
+
+        r = requests.get(f"{BASE_URL}/api/analysis/{analysis_id}/status")
         status = r.json()
-        
+
         print(f"📊 Progress: {status['progress']}% - {status['message']}")
-        
-        if status['status'] == 'completed':
+
+        if status["status"] == "completed":
             break
-        elif status['status'] == 'failed':
+        elif status["status"] == "failed":
             raise Exception(f"Analysis failed: {', '.join(status['errors'])}")
-    
+
     # Step 4: Export PDF report
-    r = requests.get(f'{BASE_URL}/api/export/pdf')
-    Path(f'report_{analysis_id}.pdf').write_bytes(r.content)
+    r = requests.get(f"{BASE_URL}/api/export/pdf")
+    Path(f"report_{analysis_id}.pdf").write_bytes(r.content)
     print(f"📄 Report exported: report_{analysis_id}.pdf")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     run_forensic_analysis()
 ```
 
@@ -127,45 +130,46 @@ if __name__ == '__main__':
 ```python
 import requests
 
-BASE_URL = 'http://localhost:5001'
+BASE_URL = "http://localhost:5001"
+
 
 def query_evidence():
     # Step 1: Load forensic report for RAG
-    r = requests.post(f'{BASE_URL}/api/rag/load-report')
+    r = requests.post(f"{BASE_URL}/api/rag/load-report")
     load_data = r.json()
     print(f"✅ Loaded: {load_data['collection']}")
-    
+
     # Step 2: Ask questions
     questions = [
         "What suspicious files were found?",
         "Were there any deleted files?",
         "What network artifacts were discovered?",
         "List all executable files found",
-        "What encrypted files were detected?"
+        "What encrypted files were detected?",
     ]
-    
+
     for question in questions:
         print(f"\n❓ Q: {question}")
-        
-        r = requests.post(f'{BASE_URL}/api/rag/chat', json={
-            'query': question,
-            'top_k': 5,
-            'use_llm': True
-        })
-        
+
+        r = requests.post(
+            f"{BASE_URL}/api/rag/chat",
+            json={"query": question, "top_k": 5, "use_llm": True},
+        )
+
         response = r.json()
-        
-        if response['success']:
+
+        if response["success"]:
             print(f"✅ A: {response['answer']}")
-            
+
             # Show relevant evidence
             print("\n📄 Evidence:")
-            for i, ctx in enumerate(response['context'][:3], 1):
+            for i, ctx in enumerate(response["context"][:3], 1):
                 print(f"  {i}. {ctx['text'][:100]}...")
         else:
             print(f"❌ Error: {response.get('error')}")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     query_evidence()
 ```
 
@@ -232,60 +236,65 @@ queryEvidence().catch(console.error);
 ```python
 import requests
 
-BASE_URL = 'http://localhost:5001'
+BASE_URL = "http://localhost:5001"
 session = requests.Session()  # Maintains cookies across requests
+
 
 def auth_flow():
     # Step 1: Sign up
     print("📝 Signing up...")
-    r = session.post(f'{BASE_URL}/api/auth/signup', json={
-        'email': 'forensics@kmit.edu.in',
-        'full_name': 'John Doe',
-        'department': 'Cyber Forensics'
-    })
-    
+    r = session.post(
+        f"{BASE_URL}/api/auth/signup",
+        json={
+            "email": "forensics@kmit.edu.in",
+            "full_name": "John Doe",
+            "department": "Cyber Forensics",
+        },
+    )
+
     signup_data = r.json()
-    if not signup_data['success']:
+    if not signup_data["success"]:
         print(f"❌ Signup failed: {signup_data['error']}")
         return
-    
+
     print(f"✅ Account created!")
     print(f"   UID: {signup_data['uid']}")
     print(f"   Password: {signup_data['password']}")
     print(f"   ⚠️  SAVE THIS PASSWORD!")
-    
-    uid = signup_data['uid']
-    
+
+    uid = signup_data["uid"]
+
     # Step 2: Login
     print(f"\n🔐 Logging in with UID: {uid}")
-    r = session.post(f'{BASE_URL}/api/auth/login', json={'uid': uid})
-    
+    r = session.post(f"{BASE_URL}/api/auth/login", json={"uid": uid})
+
     login_data = r.json()
-    if not login_data['success']:
+    if not login_data["success"]:
         print(f"❌ Login failed: {login_data['error']}")
         return
-    
+
     print(f"✅ Logged in as: {login_data['email']}")
-    
+
     # Step 3: Access protected endpoint
     print("\n👤 Getting current user info...")
-    r = session.get(f'{BASE_URL}/api/auth/me')
-    
+    r = session.get(f"{BASE_URL}/api/auth/me")
+
     me_data = r.json()
-    if me_data['logged_in']:
+    if me_data["logged_in"]:
         print(f"✅ Authenticated user:")
         print(f"   UID: {me_data['uid']}")
         print(f"   Email: {me_data['email']}")
         print(f"   Name: {me_data.get('full_name', 'N/A')}")
     else:
         print("❌ Not logged in")
-    
+
     # Step 4: Logout
     print("\n👋 Logging out...")
-    r = session.post(f'{BASE_URL}/api/auth/logout')
+    r = session.post(f"{BASE_URL}/api/auth/logout")
     print("✅ Logged out successfully")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     auth_flow()
 ```
 
@@ -398,60 +407,65 @@ import requests
 import time
 from datetime import datetime
 
-BASE_URL = 'http://localhost:5001'
+BASE_URL = "http://localhost:5001"
+
 
 def monitor_analysis(analysis_id: str):
     """Monitor analysis progress with real-time updates"""
-    
+
     print(f"📊 Monitoring analysis: {analysis_id}\n")
-    
+
     last_progress = -1
     start_time = datetime.now()
-    
+
     while True:
         # Fetch current status
-        r = requests.get(f'{BASE_URL}/api/analysis/{analysis_id}/status')
+        r = requests.get(f"{BASE_URL}/api/analysis/{analysis_id}/status")
         status = r.json()
-        
+
         # Update display if progress changed
-        if status['progress'] != last_progress:
+        if status["progress"] != last_progress:
             elapsed = (datetime.now() - start_time).seconds
-            
+
             # Progress bar
             bar_length = 50
-            filled = int(bar_length * status['progress'] / 100)
-            bar = '█' * filled + '░' * (bar_length - filled)
-            
-            print(f"\r[{bar}] {status['progress']}% | {status['message']} | {elapsed}s", end='')
-            
-            last_progress = status['progress']
-        
+            filled = int(bar_length * status["progress"] / 100)
+            bar = "█" * filled + "░" * (bar_length - filled)
+
+            print(
+                f"\r[{bar}] {status['progress']}% | {status['message']} | {elapsed}s",
+                end="",
+            )
+
+            last_progress = status["progress"]
+
         # Check completion
-        if status['status'] == 'completed':
+        if status["status"] == "completed":
             print("\n\n✅ Analysis completed!")
             break
-        elif status['status'] == 'failed':
+        elif status["status"] == "failed":
             print(f"\n\n❌ Analysis failed!")
-            for error in status['errors']:
+            for error in status["errors"]:
                 print(f"   Error: {error}")
             break
-        
+
         # Errors during analysis
-        if status['errors']:
+        if status["errors"]:
             print(f"\n⚠️  Warnings:")
-            for error in status['errors']:
+            for error in status["errors"]:
                 print(f"   - {error}")
-        
+
         time.sleep(1)  # Poll every second
 
+
 # Example usage
-if __name__ == '__main__':
+if __name__ == "__main__":
     # Start an analysis first
-    r = requests.post(f'{BASE_URL}/api/analyze', json={
-        'image_path': '/uploads/evidence.E01'
-    })
-    analysis_id = r.json()['analysis_id']
-    
+    r = requests.post(
+        f"{BASE_URL}/api/analyze", json={"image_path": "/uploads/evidence.E01"}
+    )
+    analysis_id = r.json()["analysis_id"]
+
     # Monitor it
     monitor_analysis(analysis_id)
 ```
@@ -469,77 +483,76 @@ import requests
 import concurrent.futures
 from pathlib import Path
 
-BASE_URL = 'http://localhost:5001'
+BASE_URL = "http://localhost:5001"
+
 
 def analyze_single_file(file_path: str):
     """Analyze a single evidence file"""
     print(f"📤 Uploading: {file_path}")
-    
+
     # Upload
-    with open(file_path, 'rb') as f:
-        files = {'file': f}
-        r = requests.post(f'{BASE_URL}/api/upload', files=files)
+    with open(file_path, "rb") as f:
+        files = {"file": f}
+        r = requests.post(f"{BASE_URL}/api/upload", files=files)
         upload_data = r.json()
-    
+
     # Analyze
-    r = requests.post(f'{BASE_URL}/api/analyze', json={
-        'image_path': upload_data['filepath']
-    })
-    analysis_id = r.json()['analysis_id']
-    
+    r = requests.post(
+        f"{BASE_URL}/api/analyze", json={"image_path": upload_data["filepath"]}
+    )
+    analysis_id = r.json()["analysis_id"]
+
     print(f"🔬 Started analysis: {analysis_id}")
-    
+
     # Wait for completion
     while True:
-        r = requests.get(f'{BASE_URL}/api/analysis/{analysis_id}/status')
+        r = requests.get(f"{BASE_URL}/api/analysis/{analysis_id}/status")
         status = r.json()
-        
-        if status['status'] == 'completed':
+
+        if status["status"] == "completed":
             print(f"✅ Completed: {analysis_id}")
             return {
-                'file': file_path,
-                'analysis_id': analysis_id,
-                'results': status['results']
+                "file": file_path,
+                "analysis_id": analysis_id,
+                "results": status["results"],
             }
-        elif status['status'] == 'failed':
+        elif status["status"] == "failed":
             print(f"❌ Failed: {analysis_id}")
             return None
-        
+
         time.sleep(5)
+
 
 def batch_analyze(evidence_files: list):
     """Batch analyze multiple evidence files"""
     print(f"🚀 Starting batch analysis of {len(evidence_files)} files\n")
-    
+
     # Sequential processing (server may not support parallel)
     results = []
     for file_path in evidence_files:
         result = analyze_single_file(file_path)
         if result:
             results.append(result)
-    
+
     # Generate combined report
     print(f"\n📊 Batch Analysis Complete")
     print(f"   Total files: {len(evidence_files)}")
     print(f"   Successful: {len(results)}")
     print(f"   Failed: {len(evidence_files) - len(results)}")
-    
+
     return results
 
+
 # Example usage
-if __name__ == '__main__':
-    evidence_files = [
-        'evidence1.E01',
-        'evidence2.DD',
-        'evidence3.RAW'
-    ]
-    
+if __name__ == "__main__":
+    evidence_files = ["evidence1.E01", "evidence2.DD", "evidence3.RAW"]
+
     results = batch_analyze(evidence_files)
-    
+
     # Export all reports
     for result in results:
         print(f"\n📄 Exporting report for {result['analysis_id']}...")
-        r = requests.get(f'{BASE_URL}/api/export/pdf')
+        r = requests.get(f"{BASE_URL}/api/export/pdf")
         Path(f"report_{result['analysis_id']}.pdf").write_bytes(r.content)
 ```
 
@@ -737,33 +750,34 @@ export default EvidenceUpload;
 import requests
 from typing import Optional, Dict, Any
 
+
 class ForensicAPIClient:
-    def __init__(self, base_url: str = 'http://localhost:5001'):
+    def __init__(self, base_url: str = "http://localhost:5001"):
         self.base_url = base_url
         self.session = requests.Session()
-    
+
     def _handle_response(self, response: requests.Response) -> Dict[str, Any]:
         """Handle API response with proper error handling"""
         try:
             data = response.json()
         except ValueError:
             raise Exception(f"Invalid JSON response: {response.text}")
-        
+
         if response.status_code >= 400:
-            error_msg = data.get('error', 'Unknown error')
+            error_msg = data.get("error", "Unknown error")
             raise Exception(f"API Error ({response.status_code}): {error_msg}")
-        
+
         return data
-    
+
     def upload_file(self, file_path: str) -> Dict[str, Any]:
         """Upload evidence file with error handling"""
         try:
-            with open(file_path, 'rb') as f:
-                files = {'file': f}
+            with open(file_path, "rb") as f:
+                files = {"file": f}
                 response = self.session.post(
-                    f'{self.base_url}/api/upload',
+                    f"{self.base_url}/api/upload",
                     files=files,
-                    timeout=300  # 5 minute timeout for large files
+                    timeout=300,  # 5 minute timeout for large files
                 )
                 return self._handle_response(response)
         except FileNotFoundError:
@@ -772,61 +786,60 @@ class ForensicAPIClient:
             raise Exception("Upload timeout - file may be too large")
         except requests.ConnectionError:
             raise Exception("Cannot connect to API server")
-    
+
     def start_analysis(self, image_path: str) -> str:
         """Start analysis and return analysis ID"""
         response = self.session.post(
-            f'{self.base_url}/api/analyze',
-            json={'image_path': image_path},
-            timeout=30
+            f"{self.base_url}/api/analyze", json={"image_path": image_path}, timeout=30
         )
         data = self._handle_response(response)
-        return data['analysis_id']
-    
+        return data["analysis_id"]
+
     def wait_for_completion(
-        self, 
+        self,
         analysis_id: str,
         max_wait: int = 3600,  # 1 hour
-        poll_interval: int = 5
+        poll_interval: int = 5,
     ) -> Dict[str, Any]:
         """Wait for analysis to complete"""
         import time
-        
+
         elapsed = 0
         while elapsed < max_wait:
             response = self.session.get(
-                f'{self.base_url}/api/analysis/{analysis_id}/status'
+                f"{self.base_url}/api/analysis/{analysis_id}/status"
             )
             status = self._handle_response(response)
-            
-            if status['status'] == 'completed':
-                return status['results']
-            elif status['status'] == 'failed':
-                errors = ', '.join(status.get('errors', ['Unknown error']))
+
+            if status["status"] == "completed":
+                return status["results"]
+            elif status["status"] == "failed":
+                errors = ", ".join(status.get("errors", ["Unknown error"]))
                 raise Exception(f"Analysis failed: {errors}")
-            
+
             time.sleep(poll_interval)
             elapsed += poll_interval
-        
+
         raise Exception(f"Analysis timeout after {max_wait} seconds")
 
+
 # Usage
-if __name__ == '__main__':
+if __name__ == "__main__":
     client = ForensicAPIClient()
-    
+
     try:
         # Upload
-        upload_result = client.upload_file('evidence.E01')
+        upload_result = client.upload_file("evidence.E01")
         print(f"✅ Uploaded: {upload_result['filename']}")
-        
+
         # Analyze
-        analysis_id = client.start_analysis(upload_result['filepath'])
+        analysis_id = client.start_analysis(upload_result["filepath"])
         print(f"🔬 Analysis ID: {analysis_id}")
-        
+
         # Wait
         results = client.wait_for_completion(analysis_id)
         print(f"✅ Complete: {results}")
-        
+
     except Exception as e:
         print(f"❌ Error: {e}")
 ```

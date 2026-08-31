@@ -1,0 +1,241 @@
+query_id,config,corpus,strict_score,legacy_score,agreement
+JW-T3-01,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-01,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,0.0,False
+JW-T3-01,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-01,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,0.0,False
+JW-T3-02,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-02,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,0.0,False
+JW-T3-02,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-02,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-03,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-03,Config B (Dense+BM25),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-03,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-03,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-04,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-04,Config B (Dense+BM25),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-04,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-04,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-05,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-05,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-05,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-05,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-06,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-06,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-06,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-06,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-07,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-07,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-07,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-07,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-08,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-08,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-08,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-08,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-09,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-09,Config B (Dense+BM25),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-09,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-09,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-10,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-10,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-10,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-10,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-11,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-11,Config B (Dense+BM25),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-11,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-11,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-12,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-12,Config B (Dense+BM25),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-12,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-12,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-13,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-13,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-13,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-13,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-14,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-14,Config B (Dense+BM25),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-14,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-14,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-15,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-15,Config B (Dense+BM25),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-15,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-15,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-16,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-16,Config B (Dense+BM25),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-16,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-16,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-17,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-17,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-17,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-17,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-18,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-18,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-18,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-18,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-19,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-19,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-19,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-19,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-20,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-20,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-20,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-20,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-21,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-21,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-21,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-21,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-22,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-22,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-22,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-22,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-23,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-23,Config B (Dense+BM25),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-23,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-23,Config D (Tri-Modal),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-24,Config A (Dense Only),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-24,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-24,Config C (Dense+Graph),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-24,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-25,Config A (Dense Only),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-25,Config B (Dense+BM25),2020JimmyWilson.E01,1.0,1.0,True
+JW-T3-25,Config C (Dense+Graph),2020JimmyWilson.E01,0.0,0.0,True
+JW-T3-25,Config D (Tri-Modal),2020JimmyWilson.E01,1.0,1.0,True
+NPS-T3-01,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-01,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-01,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-01,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-02,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-02,Config B (Dense+BM25),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-02,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-02,Config D (Tri-Modal),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-03,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-03,Config B (Dense+BM25),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-03,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-03,Config D (Tri-Modal),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-04,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-04,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-04,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-04,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-05,Config A (Dense Only),nps-2008-jean.E01,1.0,0.0,False
+NPS-T3-05,Config B (Dense+BM25),nps-2008-jean.E01,1.0,0.0,False
+NPS-T3-05,Config C (Dense+Graph),nps-2008-jean.E01,1.0,0.0,False
+NPS-T3-05,Config D (Tri-Modal),nps-2008-jean.E01,1.0,0.0,False
+NPS-T3-06,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-06,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-06,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-06,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-07,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-07,Config B (Dense+BM25),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-07,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-07,Config D (Tri-Modal),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-08,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-08,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-08,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-08,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-09,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-09,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-09,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-09,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-10,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-10,Config B (Dense+BM25),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-10,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-10,Config D (Tri-Modal),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-11,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-11,Config B (Dense+BM25),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-11,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-11,Config D (Tri-Modal),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-12,Config A (Dense Only),nps-2008-jean.E01,1.0,0.0,False
+NPS-T3-12,Config B (Dense+BM25),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-12,Config C (Dense+Graph),nps-2008-jean.E01,1.0,0.0,False
+NPS-T3-12,Config D (Tri-Modal),nps-2008-jean.E01,1.0,0.0,False
+NPS-T3-13,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-13,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-13,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-13,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-14,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-14,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-14,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-14,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-15,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-15,Config B (Dense+BM25),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-15,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-15,Config D (Tri-Modal),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-16,Config A (Dense Only),nps-2008-jean.E01,0.0,1.0,False
+NPS-T3-16,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-16,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-16,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-17,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-17,Config B (Dense+BM25),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-17,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-17,Config D (Tri-Modal),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-18,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-18,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-18,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-18,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-19,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-19,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-19,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-19,Config D (Tri-Modal),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-20,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-20,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-20,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-20,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-21,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-21,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-21,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-21,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-22,Config A (Dense Only),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-22,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-22,Config C (Dense+Graph),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-22,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-23,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-23,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-23,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-23,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-24,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-24,Config B (Dense+BM25),nps-2008-jean.E01,0.0,1.0,False
+NPS-T3-24,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-24,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-25,Config A (Dense Only),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-25,Config B (Dense+BM25),nps-2008-jean.E01,1.0,1.0,True
+NPS-T3-25,Config C (Dense+Graph),nps-2008-jean.E01,0.0,0.0,True
+NPS-T3-25,Config D (Tri-Modal),nps-2008-jean.E01,1.0,1.0,True
+HV-T3-01,Config A (Dense Only),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-01,Config B (Dense+BM25),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-01,Config C (Dense+Graph),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-01,Config D (Tri-Modal),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-02,Config A (Dense Only),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-02,Config B (Dense+BM25),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-02,Config C (Dense+Graph),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-02,Config D (Tri-Modal),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-03,Config A (Dense Only),HeimVision-K9604-W,1.0,0.0,False
+HV-T3-03,Config B (Dense+BM25),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-03,Config C (Dense+Graph),HeimVision-K9604-W,1.0,0.0,False
+HV-T3-03,Config D (Tri-Modal),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-04,Config A (Dense Only),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-04,Config B (Dense+BM25),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-04,Config C (Dense+Graph),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-04,Config D (Tri-Modal),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-05,Config A (Dense Only),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-05,Config B (Dense+BM25),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-05,Config C (Dense+Graph),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-05,Config D (Tri-Modal),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-06,Config A (Dense Only),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-06,Config B (Dense+BM25),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-06,Config C (Dense+Graph),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-06,Config D (Tri-Modal),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-07,Config A (Dense Only),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-07,Config B (Dense+BM25),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-07,Config C (Dense+Graph),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-07,Config D (Tri-Modal),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-08,Config A (Dense Only),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-08,Config B (Dense+BM25),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-08,Config C (Dense+Graph),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-08,Config D (Tri-Modal),HeimVision-K9604-W,1.0,1.0,True
+HV-T3-09,Config A (Dense Only),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-09,Config B (Dense+BM25),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-09,Config C (Dense+Graph),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-09,Config D (Tri-Modal),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-10,Config A (Dense Only),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-10,Config B (Dense+BM25),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-10,Config C (Dense+Graph),HeimVision-K9604-W,0.0,0.0,True
+HV-T3-10,Config D (Tri-Modal),HeimVision-K9604-W,0.0,0.0,True

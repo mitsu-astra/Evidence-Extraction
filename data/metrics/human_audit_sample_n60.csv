@@ -1,0 +1,103 @@
+query_id,config,corpus,tier,query,generated_answer,ground_truth,judge_verdict,strict_score,human_verdict,notes
+JW-T1-04,Config D (Tri-Modal),2020JimmyWilson.E01,1,How many suspicious files were flagged in the Jimmy Wilson image?,The report does not contain this information.,381,0,,0,
+JW-T1-05,Config A (Dense Only),2020JimmyWilson.E01,1,How many encrypted items were found in the Jimmy Wilson image?,The report does not contain this information.,9,0,,0,
+JW-T1-05,Config D (Tri-Modal),2020JimmyWilson.E01,1,How many encrypted items were found in the Jimmy Wilson image?,The report does not contain this information.,9,0,,0,
+JW-T1-07,Config A (Dense Only),2020JimmyWilson.E01,1,How many partitions are present in the Jimmy Wilson image?,The report does not contain this information.,2,0,,0,
+JW-T1-08,Config B (Dense+BM25),2020JimmyWilson.E01,1,What is the filesystem type of the Jimmy Wilson forensic image?,The partition is formatted as NTFS.,NTFS,1,,1,
+JW-T1-08,Config C (Dense+Graph),2020JimmyWilson.E01,1,What is the filesystem type of the Jimmy Wilson forensic image?,The partition is formatted as NTFS.,NTFS,1,,1,
+JW-T1-13,Config D (Tri-Modal),2020JimmyWilson.E01,1,How many files have the .lnk extension in the Jimmy Wilson image?,- **.lnk files:** 40 file(s) 【extension_stats】,40,1,,1,
+JW-T1-14,Config D (Tri-Modal),2020JimmyWilson.E01,1,How many files have the .dat extension in the Jimmy Wilson image?,- **.dat files:** 43 file(s) 【extension_stats】,43,1,,1,
+JW-T1-17,Config C (Dense+Graph),2020JimmyWilson.E01,1,How many files have no extension in the Jimmy Wilson image?,"- No‑extension files: **1,223** (see “. (no extension): 1223 file(s)” in the extension statistics).",1223,1,,1,
+NPS-T1-02,Config A (Dense Only),nps-2008-jean.E01,1,How many deleted files were identified in the NPS Jean image?,"- **Deleted files identified:** 1  
+  - **File:** `A0001954.scr`  
+    - **Path:** `/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001954.scr`  
+    - **Deleted:** Yes (size 0.0 B, inode 0)【Source: file:A0001954.scr】",2015,0,,0,
+NPS-T1-04,Config C (Dense+Graph),nps-2008-jean.E01,1,How many suspicious files were flagged in the NPS Jean image?,"- **npptools.dll** – /WINDOWS/ServicePackFiles/i386/npptools.dll (Created 2008‑04‑14 05:42:02, SHA‑256 74a2e679ea023612)  
+- **npptools.dll** – /WINDOWS/system32/npptools.dll (Created 2004‑08‑04 10:26:46, SHA‑256 74a2e679ea023612)  
+- **npptools.dll** – /WINDOWS/system32/dllcache/npptools.dll (Created 2004‑08‑04 10:26:46, SHA‑256 0a35bf0290285f5f)  
+- **npdrmv2.dll** – /WINDOWS/system32/dllcache/npdrmv2.dll (Created 2008‑05‑14 02:54:53, SHA‑256 cd46017bec19218a)  
+- **nppagent.exe** – /WINDOWS/S...",12857,0,,0,
+NPS-T1-05,Config C (Dense+Graph),nps-2008-jean.E01,1,How many encrypted items were identified in the NPS Jean image?,The report does not contain this information.,876,0,,0,
+NPS-T1-06,Config A (Dense Only),nps-2008-jean.E01,1,How many network artifacts were found in the NPS Jean image?,0 network artifacts were found.,1,0,,0,
+NPS-T1-06,Config B (Dense+BM25),nps-2008-jean.E01,1,How many network artifacts were found in the NPS Jean image?,0 network artifacts were found.,1,0,,0,
+NPS-T1-07,Config B (Dense+BM25),nps-2008-jean.E01,1,How many partitions were detected on the NPS Jean drive image?,The report does not contain this information.,1,0,,0,
+NPS-T1-08,Config A (Dense Only),nps-2008-jean.E01,1,What is the filesystem type of the NPS Jean forensic image?,The partition is formatted as NTFS.,NTFS,1,,1,
+NPS-T1-13,Config A (Dense Only),nps-2008-jean.E01,1,How many files have the .dat extension in the NPS Jean image?,- **.dat files:** 136 file(s) 【extension_stats】,136,1,,1,
+NPS-T1-16,Config B (Dense+BM25),nps-2008-jean.E01,1,How many files have the .com extension in the NPS Jean image?,The report does not contain this information.,31,0,,0,
+NPS-T1-16,Config C (Dense+Graph),nps-2008-jean.E01,1,How many files have the .com extension in the NPS Jean image?,The report does not contain this information.,31,0,,0,
+NPS-T1-17,Config D (Tri-Modal),nps-2008-jean.E01,1,How many files have the .bak extension in the NPS Jean image?,- **.bak files:** 10 file(s) 【extension_stats: “.bak: 10 file(s)”】,10,1,,1,
+JW-T2-19,Config B (Dense+BM25),2020JimmyWilson.E01,2,What is the full file path for imagesLQ0FVIYL.jpg?,The report does not contain this information.,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg,0,,0,
+JW-T2-19,Config D (Tri-Modal),2020JimmyWilson.E01,2,What is the full file path for imagesLQ0FVIYL.jpg?,The report does not contain this information.,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg,0,,0,
+JW-T2-20,Config A (Dense Only),2020JimmyWilson.E01,2,What is the full file path for imagesMMPJZ7WE.jpg?,The report does not contain this information.,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesMMPJZ7WE.jpg,0,,0,
+JW-T2-20,Config C (Dense+Graph),2020JimmyWilson.E01,2,What is the full file path for imagesMMPJZ7WE.jpg?,The report does not contain this information.,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesMMPJZ7WE.jpg,0,,0,
+JW-T2-21,Config C (Dense+Graph),2020JimmyWilson.E01,2,What is the full file path for imagesT4WIFEKX.jpg?,The report does not contain this information.,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesT4WIFEKX.jpg,0,,0,
+JW-T2-39,Config C (Dense+Graph),2020JimmyWilson.E01,2,What is the inode number of st.ff9a530de9f2026fd5db08302a5b7881[1].js located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/st.ff9a530de9f2026fd5db08302a5b7881[1].js?,"- **File:** st.ff9a530de9f2026fd5db08302a5b7881[1].js  
+- **Path:** /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/st.ff9a530de9f2026fd5db08302a5b7881[1].js  
+- **Inode:** 1013【st.ff9a530de9f2026fd5db08302a5b7881[1].js】",1013,1,,1,
+JW-T2-47,Config A (Dense Only),2020JimmyWilson.E01,2,What is the file size in bytes of DB5RUC6K.htm at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/DB5RUC6K.htm?,The report does not contain this information.,413559,0,,0,
+JW-T2-49,Config B (Dense+BM25),2020JimmyWilson.E01,2,What is the file size in bytes of 8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC at /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData/8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC?,The report does not contain this information.,426,0,,0,
+JW-T2-55,Config C (Dense+Graph),2020JimmyWilson.E01,2,What is the file size in bytes of pomona_120x48_1392008362[1].jpg at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/pomona_120x48_1392008362[1].jpg?,The report does not contain this information.,4953,0,,0,
+NPS-T2-02,Config D (Tri-Modal),nps-2008-jean.E01,2,What is the full file path for xpti.dat?,The report does not contain this information.,/Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles/towjib3x.default/xpti.dat,0,,0,
+NPS-T2-09,Config D (Tri-Modal),nps-2008-jean.E01,2,What is the full file path for TMP4352$.TMP?,"- /Documents and Settings/Administrator/My Documents/TMP4352$.TMP  
+- /Documents and Settings/Devon/My Documents/TMP4352$.TMP",/Documents and Settings/Administrator/My Documents/TMP4352$.TMP,1,,1,
+NPS-T2-12,Config B (Dense+BM25),nps-2008-jean.E01,2,What is the full file path for 0.0.63?,The report does not contain this information.,/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/4/0.0.63,0,,0,
+NPS-T2-18,Config D (Tri-Modal),nps-2008-jean.E01,2,What is the full file path for MPC7E2.tmp?,- **Full file path:** `/Documents and Settings/Default User/MPC7E2.tmp`【file:MPC7E2.tmp】,/Documents and Settings/Default User/MPC7E2.tmp,1,,1,
+NPS-T2-27,Config D (Tri-Modal),nps-2008-jean.E01,2,What is the inode number of A0001073.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001073.dll?,The report does not contain this information.,10001,0,,0,
+NPS-T2-31,Config C (Dense+Graph),nps-2008-jean.E01,2,What is the inode number of A0001071.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001071.dll?,The report does not contain this information.,10004,0,,0,
+NPS-T2-32,Config D (Tri-Modal),nps-2008-jean.E01,2,What is the inode number of A0001070.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001070.dll?,The report does not contain this information.,10005,0,,0,
+NPS-T2-45,Config B (Dense+BM25),nps-2008-jean.E01,2,What is the file size in bytes of shellstyle.dll at /WINDOWS/Resources/Themes/Luna/Shell/Metallic/shellstyle.dll?,The report does not contain this information.,362496,0,,0,
+NPS-T2-47,Config B (Dense+BM25),nps-2008-jean.E01,2,What is the file size in bytes of mfc40.dll at /WINDOWS/system32/mfc40.dll?,"- **File:** mfc40.dll  
+- **Path:** /WINDOWS/system32/mfc40.dll  
+- **Size:** 902.8 KB → **924,467 bytes** (902.8 × 1024)【Source: file:mfc40.dll】",924432,0,,1,Check Calculation
+NPS-T2-54,Config C (Dense+Graph),nps-2008-jean.E01,2,What is the file size in bytes of quattro.wb2 at /WINDOWS/system32/config/systemprofile/Templates/quattro.wb2?,"- **File:** `quattro.wb2`  
+- **Path:** `/WINDOWS/system32/config/systemprofile/Templates/quattro.wb2`  
+- **Size:** 3.9 KB ≈ 3,994 bytes.",4017,0,,1,Check Calculation
+NPS-T2-55,Config C (Dense+Graph),nps-2008-jean.E01,2,What is the file size in bytes of presenta.shw at /WINDOWS/system32/config/systemprofile/Templates/presenta.shw?,"- **File:** presenta.shw  
+- **Path:** /WINDOWS/system32/config/systemprofile/Templates/presenta.shw  
+- **Size:** 461 bytes【presenta.shw】",461,1,,1,
+JW-T3-04,Config D (Tri-Modal),2020JimmyWilson.E01,3,What suspicious executable file located in System32 was flagged by the analysis?,"- **File:** WatAdminSvc.exe  
+  **Path:** /Windows/System32/Wat/WatAdminSvc.exe  
+  **Flag:** [WARNING] FLAGGED AS SUSPICIOUS【Source: file:WatAdminSvc.exe】",WatUX.exe located in /Windows/System32/Wat was flagged as suspicious.,0,0.0,1,
+JW-T3-08,Config C (Dense+Graph),2020JimmyWilson.E01,3,What application evidence suggests the user attempted data concealment or encryption?,"- **TrueCrypt directory** – `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (created 2014‑02‑11 19:51:53, SHA‑256 0999e86a88eb1785) [WARNING] – indicates use of encryption software.  
+- **Crypto directory** – `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto` (created 2014‑02‑10 20:20:53, SHA‑256 2d3c09e907dca0b7) – another location associated with cryptographic operations.  
+- **Protected data file** – `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Protect/S-1-5-21-1171287513-3642516788-235...",Presence of TrueCrypt application directory and encrypted containers indicates data concealment.,1,1.0,1,
+JW-T3-12,Config B (Dense+BM25),2020JimmyWilson.E01,3,What encoded shortcut file was recently accessed in Jimmy Wilson's Recent items?,"- **Encoded shortcut file:** `Jose 42 encoded - Shortcut.lnk`  
+  - Path: `/USERS/Jimmy Wilson/Desktop/Jose 42 encoded - Shortcut.lnk`  
+  - Accessed: `2015-05-26 18:16:16` (matches recent access time)  
+  - SHA‑256 (partial): `1447c5f71924e399`",New Price List Encoded.lnk is present in the Recent folder.,0,0.0,0,Verify Once
+JW-T3-15,Config A (Dense Only),2020JimmyWilson.E01,3,Where is the SYSTEM registry transaction log file located?,- **Path:** `/Windows/System32/config/SYSTEM.LOG` (see entry for **SYSTEM.LOG**),SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1.,0,0.0,0,
+JW-T3-17,Config C (Dense+Graph),2020JimmyWilson.E01,3,Which user profile contains the file ProductSales-sample-tables.zip?,"- **User profile:** Jimmy Wilson  
+  - File path: `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`【Source: file:ProductSales-sample-tables.zip】",User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents.,1,1.0,1,
+JW-T3-18,Config A (Dense Only),2020JimmyWilson.E01,3,Where is the Notepad executable shortcut located in the Start Menu for user Jimmy Wilson?,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`【Notepad.lnk】,Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.,1,1.0,1,
+JW-T3-18,Config B (Dense+BM25),2020JimmyWilson.E01,3,Where is the Notepad executable shortcut located in the Start Menu for user Jimmy Wilson?,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`【Notepad.lnk】,Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.,1,1.0,1,
+JW-T3-20,Config C (Dense+Graph),2020JimmyWilson.E01,3,What archive file containing admissions sample tables was found in Documents?,"- **File:** `admissions-sample-tables.zip`  
+- **Path:** `/USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip`  
+- **Type:** Encrypted archive (listed under ENCRYPTED ITEMS)【encrypted_items】",admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents.,1,1.0,1,
+JW-T3-21,Config C (Dense+Graph),2020JimmyWilson.E01,3,Where is the Pictures folder located for user Jimmy Wilson?,- **Path:** `/USERS/Jimmy Wilson/Pictures` 【FILE: Pictures】,The Pictures folder is located at /USERS/Jimmy Wilson/Pictures.,1,1.0,1,
+JW-T3-24,Config D (Tri-Modal),2020JimmyWilson.E01,3,Where is the SOFTWARE registry hive backup or log located?,"- **SOFTWARE.LOG** – /Windows/System32/config/SOFTWARE.LOG (Created/Modified/Accessed: 2015‑05‑26 18:35:11; SHA‑256 partial: da7dd9977336dcbd)  
+- **SOFTWARE.LOG1** – /Windows/System32/config/SOFTWARE.LOG1 (Created/Modified/Accessed: 2015‑05‑26 18:35:10; SHA‑256 partial: 32e8a7bdf3105c52)  
+- **Backup hive** – /Windows/System32/config/RegBack/SOFTWARE (Created/Modified/Accessed: 2015‑05‑26 18:22:18; SHA‑256 partial: b34c99127e3a836d)",SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1.,1,1.0,1,
+NPS-T3-04,Config D (Tri-Modal),nps-2008-jean.E01,3,Where is the SAM registry hive located in the Windows directory structure?,The path is /Windows/System32/config/SAM.,The SAM registry hive is located at /WINDOWS/system32/config/SAM.,1,1.0,1,
+NPS-T3-08,Config A (Dense Only),nps-2008-jean.E01,3,Is setuplog.txt larger than 500KB?,- Yes. **setuplog.txt** is 693.5 KB (Path: /WINDOWS/setuplog.txt).,"Yes, setuplog.txt is 693.5 KB.",1,1.0,1,
+NPS-T3-14,Config A (Dense Only),nps-2008-jean.E01,3,Where is the Windows Task Manager executable located in the system directory?,"- **File:** `taskmgr.exe`  
+- **Location:** `/WINDOWS/system32/taskmgr.exe`  
+- **Created:** 2004‑08‑04 10:26:58  
+- **SHA‑256 (partial):** `f899e8c466b51834`【file:taskmgr.exe】",taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe.,1,1.0,1,
+NPS-T3-15,Config C (Dense+Graph),nps-2008-jean.E01,3,Where is the Windows Calculator executable located in system32?,The report does not contain this information.,calc.exe is located at /WINDOWS/system32/calc.exe.,0,0.0,0,
+NPS-T3-17,Config B (Dense+BM25),nps-2008-jean.E01,3,Where is the SYSTEM registry hive located in the config directory?,The report does not contain this information.,The SYSTEM hive is located at /WINDOWS/system32/config/system.,0,0.0,0,
+NPS-T3-18,Config C (Dense+Graph),nps-2008-jean.E01,3,Where is the SOFTWARE registry hive located in the config directory?,The report does not contain this information.,The SOFTWARE hive is located at /WINDOWS/system32/config/software.,0,0.0,0,
+NPS-T3-19,Config C (Dense+Graph),nps-2008-jean.E01,3,Where is the SECURITY registry hive located in the config directory?,The report does not contain this information.,The SECURITY hive is located at /WINDOWS/system32/config/SECURITY.,0,0.0,0,
+NPS-T3-20,Config B (Dense+BM25),nps-2008-jean.E01,3,What user directory belongs to user Devon in Documents and Settings?,"- User directory for Devon: **/Documents and Settings/Devon**  
+  - Evidenced by files:
+    - `ntuser.ini` – Path: `/Documents and Settings/Devon/ntuser.ini`【Source: file:ntuser.ini】
+    - `NTUSER.DAT` – Path: `/Documents and Settings/Devon/NTUSER.DAT`【Source: file:NTUSER.DAT】",The directory /Documents and Settings/Devon belongs to user Devon.,1,1.0,1,
+NPS-T3-21,Config C (Dense+Graph),nps-2008-jean.E01,3,What user directory belongs to user Administrator in Documents and Settings?,"- **User directory for Administrator:** `/Documents and Settings/Administrator`  
+  - File entry: **Administrator** (directory)  
+  - Created: 2008‑05‑14 03:00:10  
+  - Modified: 2008‑05‑14 11:05:52  
+  - Accessed: 2008‑07‑21 06:52:03  
+  - SHA‑256 (partial): 71ddc84a44c6e03f",The directory /Documents and Settings/Administrator belongs to Administrator.,1,1.0,1,
+NPS-T3-22,Config C (Dense+Graph),nps-2008-jean.E01,3,Where is the boot configuration file boot.ini located on the filesystem?,"- **File:** boot.ini  
+  **Path:** `/boot.ini`  
+  **Created:** 2008-05-14 03:49:59  
+  **SHA‑256 (partial):** 69c6eaa43ec6b89a",boot.ini is located in the root directory /boot.ini.,1,1.0,1,

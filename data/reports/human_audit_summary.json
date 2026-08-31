@@ -1,0 +1,28 @@
+{
+  "n_total": 60,
+  "n_tier3": 20,
+  "legacy_agreement": 0.95,
+  "legacy_kappa": 0.8988764044943819,
+  "strict_agreement": 0.95,
+  "strict_kappa": 0.8863636363636362,
+  "confusion_legacy": [
+    [
+      25,
+      3
+    ],
+    [
+      0,
+      32
+    ]
+  ],
+  "confusion_strict": [
+    [
+      13,
+      1
+    ],
+    [
+      0,
+      6
+    ]
+  ]
+}

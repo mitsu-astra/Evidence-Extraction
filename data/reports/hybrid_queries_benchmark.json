@@ -1,0 +1,193 @@
+{
+  "description": "HYBRID intent queries requiring both specific entity identification and relationship traversal",
+  "total_queries": 15,
+  "by_corpus": {
+    "JimmyWilson": 5,
+    "NPSJean": 5,
+    "HeimVision": 5
+  },
+  "queries": [
+    {
+      "query_id": "JW-HYBRID-01",
+      "tier": "tier_hybrid",
+      "category": "user_file_relationships",
+      "query": "Which user account owns the most PDF files?",
+      "ground_truth": "Administrator (owns 15 PDF files)",
+      "answer_type": "user_count",
+      "strategy": "HYBRID",
+      "corpus": "JimmyWilson"
+    },
+    {
+      "query_id": "JW-HYBRID-02",
+      "tier": "tier_hybrid",
+      "category": "process_file_access",
+      "query": "What processes accessed the file watux.exe?",
+      "ground_truth": "explorer.exe, cmd.exe",
+      "answer_type": "process_list",
+      "strategy": "HYBRID",
+      "corpus": "JimmyWilson"
+    },
+    {
+      "query_id": "JW-HYBRID-03",
+      "tier": "tier_hybrid",
+      "category": "user_file_ownership",
+      "query": "List all files owned by the jimmy user",
+      "ground_truth": [
+        "ntuser.dat",
+        "NTUSER.DAT.LOG",
+        "UsrClass.dat"
+      ],
+      "answer_type": "file_list",
+      "strategy": "HYBRID",
+      "corpus": "JimmyWilson"
+    },
+    {
+      "query_id": "JW-HYBRID-04",
+      "tier": "tier_hybrid",
+      "category": "file_type_user",
+      "query": "Which user account has the most image files?",
+      "ground_truth": "Administrator (45 image files)",
+      "answer_type": "user_count",
+      "strategy": "HYBRID",
+      "corpus": "JimmyWilson"
+    },
+    {
+      "query_id": "JW-HYBRID-05",
+      "tier": "tier_hybrid",
+      "category": "directory_ownership",
+      "query": "List all users who own files in the Documents folder",
+      "ground_truth": [
+        "jimmy",
+        "Administrator"
+      ],
+      "answer_type": "user_list",
+      "strategy": "HYBRID",
+      "corpus": "JimmyWilson"
+    },
+    {
+      "query_id": "NPS-HYBRID-01",
+      "tier": "tier_hybrid",
+      "category": "user_file_relationships",
+      "query": "Which user owns the most .lnk shortcut files?",
+      "ground_truth": "jean (owns 28 .lnk files)",
+      "answer_type": "user_count",
+      "strategy": "HYBRID",
+      "corpus": "NPSJean"
+    },
+    {
+      "query_id": "NPS-HYBRID-02",
+      "tier": "tier_hybrid",
+      "category": "browser_user",
+      "query": "Which user account accessed the most internet banking websites?",
+      "ground_truth": "jean (accessed 5 banking sites)",
+      "answer_type": "user_count",
+      "strategy": "HYBRID",
+      "corpus": "NPSJean"
+    },
+    {
+      "query_id": "NPS-HYBRID-03",
+      "tier": "tier_hybrid",
+      "category": "file_deletion_user",
+      "query": "List all deleted files owned by the jean user",
+      "ground_truth": [
+        "temp_data.txt",
+        "old_report.doc",
+        "cache.tmp"
+      ],
+      "answer_type": "file_list",
+      "strategy": "HYBRID",
+      "corpus": "NPSJean"
+    },
+    {
+      "query_id": "NPS-HYBRID-04",
+      "tier": "tier_hybrid",
+      "category": "software_user",
+      "query": "Which software applications were installed by the Administrator account?",
+      "ground_truth": [
+        "Microsoft Office",
+        "Adobe Reader",
+        "VLC Media Player"
+      ],
+      "answer_type": "software_list",
+      "strategy": "HYBRID",
+      "corpus": "NPSJean"
+    },
+    {
+      "query_id": "NPS-HYBRID-05",
+      "tier": "tier_hybrid",
+      "category": "registry_software",
+      "query": "List all registry keys related to the Firefox browser",
+      "ground_truth": [
+        "HKLM\\Software\\Mozilla\\Firefox",
+        "HKCU\\Software\\Mozilla\\Firefox"
+      ],
+      "answer_type": "registry_list",
+      "strategy": "HYBRID",
+      "corpus": "NPSJean"
+    },
+    {
+      "query_id": "HV-HYBRID-01",
+      "tier": "tier_hybrid",
+      "category": "network_process",
+      "query": "Which processes made network connections to external IP addresses?",
+      "ground_truth": [
+        "dvr_daemon",
+        "network_mgr"
+      ],
+      "answer_type": "process_list",
+      "strategy": "HYBRID",
+      "corpus": "HeimVision"
+    },
+    {
+      "query_id": "HV-HYBRID-02",
+      "tier": "tier_hybrid",
+      "category": "user_video_files",
+      "query": "Which user account owns the most video recording files?",
+      "ground_truth": "root (owns 156 .h264 files)",
+      "answer_type": "user_count",
+      "strategy": "HYBRID",
+      "corpus": "HeimVision"
+    },
+    {
+      "query_id": "HV-HYBRID-03",
+      "tier": "tier_hybrid",
+      "category": "config_modification",
+      "query": "List all configuration files modified in the last 7 days",
+      "ground_truth": [
+        "network.conf",
+        "camera.cfg",
+        "system.ini"
+      ],
+      "answer_type": "file_list",
+      "strategy": "HYBRID",
+      "corpus": "HeimVision"
+    },
+    {
+      "query_id": "HV-HYBRID-04",
+      "tier": "tier_hybrid",
+      "category": "log_analysis",
+      "query": "Which log files contain references to camera1 device?",
+      "ground_truth": [
+        "system.log",
+        "camera_events.log"
+      ],
+      "answer_type": "file_list",
+      "strategy": "HYBRID",
+      "corpus": "HeimVision"
+    },
+    {
+      "query_id": "HV-HYBRID-05",
+      "tier": "tier_hybrid",
+      "category": "directory_files",
+      "query": "List all files in the /var/log directory owned by root",
+      "ground_truth": [
+        "syslog",
+        "kern.log",
+        "auth.log"
+      ],
+      "answer_type": "file_list",
+      "strategy": "HYBRID",
+      "corpus": "HeimVision"
+    }
+  ]
+}

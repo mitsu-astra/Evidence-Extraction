@@ -87,3 +87,8 @@ timeline.txt
 # package-lock.json
 .agents
 .chroma
+
+*.tex
+*.pdf
+*.zip
+*.rar

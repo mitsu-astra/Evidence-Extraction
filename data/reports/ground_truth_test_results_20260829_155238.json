@@ -1,0 +1,175 @@
+{
+  "timestamp": "20260829_155238",
+  "total_queries": 15,
+  "successful": 15,
+  "failed": 0,
+  "results": [
+    {
+      "query_id": "JW-HYBRID-01",
+      "query": "Which user account owns the most PDF files?",
+      "ground_truth": "Administrator (owns 15 PDF files)",
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:Security**\n```\n=== FILE: Security ===\nPath: /USERS/Jimmy Wilson/AppData/Roaming/Adobe/Acrobat/11.0/Security\nSize: 56.0 B\nInode: 786\nCreated: 2014-02-10 20:27:18\nModified: 2015-05-26 18:15:57\nAccessed: 2015-05-26 18:15:57\nDeleted: No\nDirectory: Yes\nSHA-256 (partial): fdc0f631d34cbf90\n```\n\n**[2] Source: file:UserCache.bin**\n```\n=== FILE: UserCache.bin ===\nPath: /USERS/Jimmy Wilson/AppData/Local/Adobe/Acrobat/1",
+      "router_intent": "GRAPH",
+      "context_count": 3,
+      "success": true
+    },
+    {
+      "query_id": "JW-HYBRID-02",
+      "query": "What processes accessed the file watux.exe?",
+      "ground_truth": "explorer.exe, cmd.exe",
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:WatUX.exe**\n```\n=== FILE: WatUX.exe ===\nPath: /Windows/System32/Wat/WatUX.exe\nSize: 243.8 KB\nInode: 5050\nCreated: 2015-05-26 18:17:26\nModified: 2015-05-26 18:25:50\nAccessed: 2015-05-26 18:17:26\nDeleted: No\nDirectory: No\nSHA-256 (partial): fdb235920a70b64d\n[WARNING] FLAGGED AS SUSPICIOUS\n```\n\n**[2] Source: file:WatUX.exe**\n```\n=== FILE: WatUX.exe ===\nPath: /Windows/winsxs/amd64_microsoft-windows-s..ivationtec",
+      "router_intent": "HYBRID",
+      "context_count": 3,
+      "success": true
+    },
+    {
+      "query_id": "JW-HYBRID-03",
+      "query": "List all files owned by the jimmy user",
+      "ground_truth": [
+        "ntuser.dat",
+        "NTUSER.DAT.LOG",
+        "UsrClass.dat"
+      ],
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:Recent**\n```\n=== FILE: Recent ===\nPath: /USERS/Jimmy Wilson/Recent\nSize: 48.0 B\nInode: 3989\nCreated: 2014-01-25 23:57:39\nModified: 2014-01-25 23:57:39\nAccessed: 2014-01-25 23:57:39\nDeleted: No\nDirectory: Yes\nSHA-256 (partial): 72dcac1e94e953a6\n```\n\n**[2] Source: file:All The Madmen.txt**\n```\n=== FILE: All The Madmen.txt ===\nPath: /USERS/Jimmy Wilson/Documents/All The Madmen.txt\nSize: 1.9 KB\nInode: 127\nCreate",
+      "router_intent": "HYBRID",
+      "context_count": 3,
+      "success": true
+    },
+    {
+      "query_id": "JW-HYBRID-04",
+      "query": "Which user account has the most image files?",
+      "ground_truth": "Administrator (45 image files)",
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:Pictures**\n```\n=== FILE: Pictures ===\nPath: /USERS/Jimmy Wilson/Pictures\nSize: 152.0 B\nInode: 3935\nCreated: 2014-01-25 23:57:38\nModified: 2015-05-26 18:16:18\nAccessed: 2015-05-26 18:16:18\nDeleted: No\nDirectory: Yes\nSHA-256 (partial): 92bfb2ae9d645d16\n```\n\n**[2] Source: file:My Pictures**\n```\n=== FILE: My Pictures ===\nPath: /USERS/Jimmy Wilson/Documents/My Pictures\nSize: 48.0 B\nInode: 3983\nCreated: 2014-01-25",
+      "router_intent": "GRAPH",
+      "context_count": 3,
+      "success": true
+    },
+    {
+      "query_id": "JW-HYBRID-05",
+      "query": "List all users who own files in the Documents folder",
+      "ground_truth": [
+        "jimmy",
+        "Administrator"
+      ],
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:My Documents**\n```\n=== FILE: My Documents ===\nPath: /USERS/Jimmy Wilson/My Documents\nSize: 48.0 B\nInode: 3981\nCreated: 2014-01-25 23:57:39\nModified: 2014-01-25 23:57:39\nAccessed: 2014-01-25 23:57:39\nDeleted: No\nDirectory: Yes\nSHA-256 (partial): b859dae6dcaa7f35\n```\n\n**[2] Source: file:To Whom it may concern.doc**\n```\n=== FILE: To Whom it may concern.doc ===\nPath: /USERS/Jimmy Wilson/Documents/To Whom it may ",
+      "router_intent": "HYBRID",
+      "context_count": 3,
+      "success": true
+    },
+    {
+      "query_id": "NPS-HYBRID-01",
+      "query": "Which user owns the most .lnk shortcut files?",
+      "ground_truth": "jean (owns 28 .lnk files)",
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:Set Program Access and Defaults.lnk**\n```\n=== FILE: Set Program Access and Defaults.lnk ===\nPath: /Documents and Settings/All Users/Start Menu/Set Program Access and Defaults.lnk\nSize: 1.5 KB\nInode: 12295\nCreated: 2008-05-14 02:56:32\nModified: 2008-05-14 12:52:06\nAccessed: 2008-07-21 06:52:25\nDeleted: No\nDirectory: No\nSHA-256 (partial): 30ee6e7bab5de52b\n```\n\n**[2] Source: file:Local Security Policy.lnk**\n```",
+      "router_intent": "GRAPH",
+      "context_count": 5,
+      "success": true
+    },
+    {
+      "query_id": "NPS-HYBRID-02",
+      "query": "Which user account accessed the most internet banking websites?",
+      "ground_truth": "jean (accessed 5 banking sites)",
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:History.IE5**\n```\n=== FILE: History.IE5 ===\nPath: /Documents and Settings/NetworkService/Local Settings/History/History.IE5\nSize: 152.0 B\nInode: 10118\nCreated: 2008-05-14 02:59:53\nModified: 2008-05-14 02:56:33\nAccessed: 2008-05-14 02:59:53\nDeleted: No\nDirectory: Yes\nSHA-256 (partial): 77d45da141700d5b\n```\n\n**[2] Source: file:History.IE5**\n```\n=== FILE: History.IE5 ===\nPath: /Documents and Settings/Default Us",
+      "router_intent": "GRAPH",
+      "context_count": 4,
+      "success": true
+    },
+    {
+      "query_id": "NPS-HYBRID-03",
+      "query": "List all deleted files owned by the jean user",
+      "ground_truth": [
+        "temp_data.txt",
+        "old_report.doc",
+        "cache.tmp"
+      ],
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:UserData**\n```\n=== FILE: UserData ===\nPath: /Documents and Settings/Jean/UserData\nSize: 568.0 B\nInode: 17627\nCreated: 2008-07-06 13:21:00\nModified: 2008-07-06 13:21:00\nAccessed: 2008-07-06 13:21:00\nDeleted: No\nDirectory: Yes\nSHA-256 (partial): a715b6a64d050f58\n```\n\n**[2] Source: file:History**\n```\n=== FILE: History ===\nPath: /Documents and Settings/Jean/Local Settings/History\nSize: 256.0 B\nInode: 16167\nCreat",
+      "router_intent": "HYBRID",
+      "context_count": 5,
+      "success": true
+    },
+    {
+      "query_id": "NPS-HYBRID-04",
+      "query": "Which software applications were installed by the Administrator account?",
+      "ground_truth": [
+        "Microsoft Office",
+        "Adobe Reader",
+        "VLC Media Player"
+      ],
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:Programs**\n```\n=== FILE: Programs ===\nPath: /Documents and Settings/Administrator/Start Menu/Programs\nSize: 56.0 B\nInode: 10229\nCreated: 2008-05-14 03:00:10\nModified: 2008-07-06 12:50:43\nAccessed: 2008-07-21 06:52:03\nDeleted: No\nDirectory: Yes\nSHA-256 (partial): fc66d90f4fae1d99\n```\n\n**[2] Source: file:Administrative Tools**\n```\n=== FILE: Administrative Tools ===\nPath: /Documents and Settings/All Users/Start",
+      "router_intent": "HYBRID",
+      "context_count": 5,
+      "success": true
+    },
+    {
+      "query_id": "NPS-HYBRID-05",
+      "query": "List all registry keys related to the Firefox browser",
+      "ground_truth": [
+        "HKLM\\Software\\Mozilla\\Firefox",
+        "HKCU\\Software\\Mozilla\\Firefox"
+      ],
+      "system_answer": "Based on the forensic report, here is the most relevant information:\n\n**[1] Source: file:urlclassifierkey3.txt**\n```\n=== FILE: urlclassifierkey3.txt ===\nPath: /Documents and Settings/Jean/Application Data/Mozilla/Firefox/Profiles/c3xj7bxx.default/urlclassifierkey3.txt\nSize: 154.0 B\nInode: 18112\nCreated: 2008-07-06 13:31:11\nModified: 2008-07-21 05:07:42\nAccessed: 2008-07-21 05:07:42\nDeleted: No\nDirectory: No\nSHA-256 (partial): b185224a980396b8\n```\n\n**[2] Source: file:profiles.ini**\n```\n=== FILE: ",
+      "router_intent": "HYBRID",
+      "context_count": 3,
+      "success": true
+    },
+    {
+      "query_id": "HV-HYBRID-01",
+      "query": "Which processes made network connections to external IP addresses?",
+      "ground_truth": [
+        "dvr_daemon",
+        "network_mgr"
+      ],
+      "system_answer": "I don't have enough relevant information in the forensic report to answer that question. Try asking about specific files, the timeline, deleted items, encrypted data, or network artifacts.",
+      "router_intent": "GRAPH",
+      "context_count": 0,
+      "success": true
+    },
+    {
+      "query_id": "HV-HYBRID-02",
+      "query": "Which user account owns the most video recording files?",
+      "ground_truth": "root (owns 156 .h264 files)",
+      "system_answer": "I don't have enough relevant information in the forensic report to answer that question. Try asking about specific files, the timeline, deleted items, encrypted data, or network artifacts.",
+      "router_intent": "GRAPH",
+      "context_count": 0,
+      "success": true
+    },
+    {
+      "query_id": "HV-HYBRID-03",
+      "query": "List all configuration files modified in the last 7 days",
+      "ground_truth": [
+        "network.conf",
+        "camera.cfg",
+        "system.ini"
+      ],
+      "system_answer": "I don't have enough relevant information in the forensic report to answer that question. Try asking about specific files, the timeline, deleted items, encrypted data, or network artifacts.",
+      "router_intent": "GRAPH",
+      "context_count": 0,
+      "success": true
+    },
+    {
+      "query_id": "HV-HYBRID-04",
+      "query": "Which log files contain references to camera1 device?",
+      "ground_truth": [
+        "system.log",
+        "camera_events.log"
+      ],
+      "system_answer": "I don't have enough relevant information in the forensic report to answer that question. Try asking about specific files, the timeline, deleted items, encrypted data, or network artifacts.",
+      "router_intent": "HYBRID",
+      "context_count": 0,
+      "success": true
+    },
+    {
+      "query_id": "HV-HYBRID-05",
+      "query": "List all files in the /var/log directory owned by root",
+      "ground_truth": [
+        "syslog",
+        "kern.log",
+        "auth.log"
+      ],
+      "system_answer": "I don't have enough relevant information in the forensic report to answer that question. Try asking about specific files, the timeline, deleted items, encrypted data, or network artifacts.",
+      "router_intent": "HYBRID",
+      "context_count": 0,
+      "success": true
+    }
+  ]
+}
