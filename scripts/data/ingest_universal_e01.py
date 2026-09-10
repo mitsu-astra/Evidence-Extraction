@@ -19,7 +19,7 @@ import sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 try:
-    from backend.core.forensic_pipeline_advanced import ForensicImageAnalyzer
+    from backend.core.forensic_pipeline_advanced import AdvancedForensicAnalyzer as ForensicImageAnalyzer
     from backend.rag.rag_engine import vectorize_and_store
 except ImportError as e:
     print(f"[!] Critical Import Error: {e}")
@@ -52,10 +52,10 @@ def main():
     report_json_path = os.path.join(output_dir, "universal_e01_report.json")
     
     success = analyzer.run_complete_analysis(
-        output_json=report_json_path,
-        output_timeline=os.path.join(output_dir, "universal_e01_timeline.txt"),
-        output_summary=os.path.join(output_dir, "universal_e01_summary.txt"),
-        output_extensions=os.path.join(output_dir, "universal_e01_extensions.txt")
+        json_output=report_json_path,
+        timeline_output=os.path.join(output_dir, "universal_e01_timeline.txt"),
+        summary_output=os.path.join(output_dir, "universal_e01_summary.txt"),
+        extension_output=os.path.join(output_dir, "universal_e01_extensions.txt")
     )
     
     if not success:

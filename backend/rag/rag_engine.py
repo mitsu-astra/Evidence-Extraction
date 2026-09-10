@@ -98,6 +98,7 @@ def _get_chroma():
         raise ImportError("ChromaDB not installed. Run: pip install chromadb")
     global _chroma_client
     if _chroma_client is None:
+        assert chromadb is not None
         _chroma_client = chromadb.PersistentClient(path=CHROMA_DIR)
     return _chroma_client
 
@@ -166,6 +167,7 @@ def _get_router_client():
         api_key = os.getenv("GROQ_API_KEY")
         base_url = "https://api.groq.com/openai/v1"
         if api_key and HAS_OPENAI:
+            assert OpenAI is not None
             _router_client = OpenAI(api_key=api_key, base_url=base_url)
             print(f"[LLM-Router] Groq router client initialised ({_ROUTER_MODEL})")
     return _router_client
@@ -238,7 +240,7 @@ def classify_query_intent(query: str) -> str:
             max_tokens=512,  # reasoning model needs budget for internal CoT before output
             temperature=1.0,  # qwen/qwen3.6-27b requires temp=1.0 (reasoning model constraint)
         )
-        content = resp.choices[0].message.content.strip().upper()
+        content = (resp.choices[0].message.content or "").strip().upper()
         # Reasoning models sometimes embed the answer in a code block — strip it
         for word in ("GRAPH", "VECTOR", "HYBRID"):
             if word in content:
@@ -600,6 +602,8 @@ def query_forensic_report_enhanced(
         metadata["rewritten_query"] = search_query if search_query != query else None
 
     try:
+        graph_chunks = []
+        vector_chunks = []
         if enable_fast_graph:
             # P3: Rank Fusion — get graph context PLUS top-3 vector chunks
             graph_chunks = retrieve_graph_context(collection_name, search_query)
@@ -868,7 +872,7 @@ Output ONLY the category name or NONE."""
             max_tokens=20,
             temperature=0.0,
         )
-        content = resp.choices[0].message.content.strip().lower()
+        content = (resp.choices[0].message.content or "").strip().lower()
         valid = {
             "usb_logs",
             "browser_history",
@@ -2284,6 +2288,7 @@ Examples:
 
 Rewritten query (one line, no explanation):"""
 
+        assert OpenAI is not None
         client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
         response = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
@@ -2292,7 +2297,7 @@ Rewritten query (one line, no explanation):"""
             temperature=0.1,
             timeout=10,
         )
-        rewritten = response.choices[0].message.content.strip()
+        rewritten = (response.choices[0].message.content or "").strip()
         if rewritten and len(rewritten) > 3:
             print(f"[RAG] Query rewritten: '{query}' → '{rewritten}'")
             return rewritten
@@ -2311,6 +2316,7 @@ def _call_ollama(prompt: str, model: str = "llama3") -> str | None:
     try:
         api_key = os.getenv("GROQ_API_KEY", "").strip()
         if api_key and HAS_OPENAI:
+            assert OpenAI is not None
             client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
             response = client.chat.completions.create(
                 model="llama-3.3-70b-versatile",  # Groq's fast model
@@ -2319,7 +2325,7 @@ def _call_ollama(prompt: str, model: str = "llama3") -> str | None:
                 temperature=0.3,
                 timeout=30,
             )
-            answer = response.choices[0].message.content.strip()
+            answer = (response.choices[0].message.content or "").strip()
             if answer:
                 print("[RAG] ✓ Answer generated via Groq")
                 return answer
