@@ -1,0 +1,611 @@
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{balance}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+
+\newcommand{\rev}[1]{#1}
+
+% IEEE-compliant spacing adjustments for strict 8-page budget (zero margin modifications)
+\setlength{\textfloatsep}{6.5pt plus 1pt minus 1pt}
+\setlength{\floatsep}{5pt plus 1pt minus 2pt}
+\setlength{\intextsep}{5pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{0.92}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\title{An Empirical Evaluation of Dense, Sparse, and Graph-Enabled Retrieval for Digital Forensic Question Answering}
+
+\maketitle
+
+\begin{abstract}
+Retrieval-augmented generation (RAG) for digital forensics must support heterogeneous queries ranging from exact file identifiers to summary statistics and relational artifact associations. This work presents an empirical evaluation of four end-to-end retrieval configurations across 250 grounded queries derived from three forensic disk-image corpora: a 200-query primary benchmark (NTFS) and a 50-query independent held-out IoT corpus (Linux Ext3 + FAT32).
+
+Config~B (dense+BM25) improved canonical accuracy from 50.5\% to 57.0\% ($p{=}0.0072$, McNemar) and improved held-out accuracy from 12.0\% to 42.0\% (Holm-adjusted $p{=}0.0004$), with the magnitude of the observed benefit varying across corpora and query types. Multi-metric retrieval evaluation shows BM25 improves Hit@1 (30.0\%$\to$34.5\%), Hit@5 (44.0\%$\to$49.0\%), Recall@5 (36.8\%$\to$41.9\%), and Mean Reciprocal Rank (MRR: 0.357$\to$0.403). Retrieval misses accounted for 237 of 374 total configuration-query errors (63.4\%) and substantially outnumbered generation failures (54; 14.4\%). In a backend-controlled comparison on router-invariant Tier-2 queries ($N{=}110$), BM25 yielded a modest numerical increase from 47.3\% to 50.9\% ($b{=}5, c{=}1, p{=}0.2188$, non-significant) under identical execution paths. Graph-enabled configurations did not demonstrate a compensating accuracy advantage for their additional latency under the evaluated design, and the oracle-routing analysis yielded zero additional correct answers from selecting the evaluated graph backend over dense retrieval alone under the observed benchmark execution paths. Because the configurations share a common router and fallback policy, observed differences characterize configuration-level associations rather than isolated causal effects.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Digital forensics, retrieval-augmented generation, BM25, knowledge graph, hybrid retrieval, forensic question answering
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Digital forensic investigations increasingly require automated assistance to locate, synthesize, and verify evidence across massive disk images containing tens of thousands of files, registry hives, event logs, and metadata records. While modern forensic parsers extract artifacts into structured JSON reports, investigators must still perform question answering across disparate evidence representations.
+
+RAG~\cite{lewis2020rag} provides a natural-language interface for forensic querying. However, forensic questions span radically different retrieval demands: (1)~\emph{summary/aggregation queries} requesting report-level counts and statistics; (2)~\emph{exact-match identifier queries} requesting specific SHA-256 hashes, file paths, registry keys, and inode numbers where character-level lexical precision is essential; and (3)~\emph{relational queries} requesting multi-hop associations connecting multiple forensic artifacts.
+
+Recent literature has proposed complex graph-augmented RAG frameworks~\cite{edge2024graphrag,peng2024graphragsurvey}, hypothesizing that knowledge graphs improve multi-hop reasoning. However, knowledge graphs introduce significant operational costs: graph indexing overhead, complex entity-relation extraction pipelines, and increased query latency.
+
+This paper conducts a controlled evaluation of four end-to-end configurations arranged in a $2{\times}2$ backend-availability matrix, evaluated across 250 grounded queries (1,000 configuration-query evaluations) spanning Windows NTFS and Linux Ext3/FAT32 systems. The contribution is empirical rather than algorithmic: this study systematically characterizes the accuracy, annotated-target retrieval coverage, and latency trade-offs of established dense, sparse, and graph retrieval mechanisms under a common forensic QA pipeline. Specifically, it provides: (1)~a grounded benchmark and evaluation protocol for forensic RAG retrieval comparison; (2)~a controlled cross-corpus evaluation of dense, sparse, and graph retrieval under a common pipeline; (3)~evidence showing where the BM25-enabled configuration is associated with practical benefit, including independent held-out validation; (4)~separate retrieval-coverage and end-to-end answer evaluation; (5)~answer-aware and retrieval-evidence oracle routing analyses alongside candidate isolation that assess routing ceilings and isolate dense vs.\ sparse candidate contributions; and (6)~accuracy--latency analysis showing the cost/benefit of graph augmentation. This paper addresses four research questions:
+
+\smallskip\noindent\textbf{RQ1:} Does incorporating BM25 into dense retrieval improve forensic QA accuracy on the primary benchmark?
+
+\noindent\textbf{RQ2:} Does graph augmentation improve forensic QA, particularly for relational queries, sufficiently to justify its additional computational cost?
+
+\noindent\textbf{RQ3:} Does the BM25-enabled configuration retain its performance advantage on an independent held-out forensic corpus without corpus-specific tuning?
+
+\noindent\textbf{RQ4:} What accuracy-latency trade-offs are observed across the retrieval configurations?
+
+\smallskip The remainder of this paper is organized as follows: Section~II positions this study against prior work; Section~III presents the system architecture, benchmark dataset, and evaluation protocol; Section~IV details empirical benchmark findings, statistical significance, error taxonomy, latency trade-offs, and oracle routing; Section~V discusses operational recommendations, followed by Limitations (Section~VI), Conclusion (Section~VII), and Future Work (Section~VIII).
+
+\section{Related Work}
+
+\textbf{Foundational RAG.} Lewis et al.~\cite{lewis2020rag} introduced RAG to combine pre-trained parametric models with non-parametric dense retrieval indices.
+
+\textbf{Dense-Sparse Hybrid Retrieval.} Dense models (e.g., Sentence-Transformers~\cite{reimers2019sentencebert}) capture semantic similarity but suffer from semantic drift on literal tokens and numeric hashes. BM25~\cite{robertson2009bm25} preserves lexical precision via exact term frequency, with benchmark evaluations highlighting dense-sparse complementarity~\cite{thakur2021beir}. Reciprocal Rank Fusion (RRF)~\cite{cormack2009rrf} provides a score-agnostic method for combining ranked outputs.
+
+\textbf{Graph-Augmented RAG.} Graph-based architectures represent domain entities and relationships as knowledge graphs for multi-hop reasoning (e.g., GraphRAG~\cite{edge2024graphrag}, QA-GNN~\cite{yasunaga2021qagnn}; see survey~\cite{peng2024graphragsurvey}). However, graph extraction can be noisy and traversals introduce additional latency~\cite{peng2024graphragsurvey}.
+
+\textbf{Adaptive Routing \& Evaluation.} Adaptive query routing systems select appropriate retrieval backends~\cite{jeong2024adaptiverag}. For evaluation, automated judge frameworks (e.g., RAGAs~\cite{es2024ragas}) are widely used, though the benchmark employs deterministic matching for Tiers~1--2.
+
+\textbf{Positioning Relative to ForensicLLM.} Recent work explores LLMs for forensic investigations~\cite{sharma2025forensicllm,scanlon2023ai}. Table~\ref{tab:positioning} distinguishes this study from ForensicLLM~\cite{sharma2025forensicllm}. This work is complementary to ForensicLLM. Rather than studying domain-specific model adaptation, it evaluates the behavior of alternative retrieval configurations under a common generator and routing stack. Because the tasks, models, benchmarks, and evaluation protocols differ, the reported numerical results are not directly comparable.
+
+\begin{table}[!t]
+\centering
+\caption{Positioning Relative to ForensicLLM~\cite{sharma2025forensicllm}}
+\label{tab:positioning}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lll}
+\toprule
+\textbf{Dimension} & \textbf{ForensicLLM} & \textbf{This Work} \\
+\midrule
+Objective & Report generation & Retrieval-architecture QA \\
+Retrieval & RAG included; diff.\ setup & Dense/BM25/Graph ablation \\
+Model adapt. & Fine-tuned local LLM & None (general-purpose) \\
+Benchmark & Separate evaluation & 250 grounded queries \\
+Canon.\ acc. & Not directly comparable & 50.5--57.0\% \\
+Held-out acc. & Not evaluated & 12.0--42.0\% \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+\section{System Architecture and Methodology}
+
+\subsection{End-to-End System Configurations}
+
+The evaluation compares four configurations within a unified RAG framework, arranged in a $2{\times}2$ backend-availability matrix (Table~\ref{tab:configs}). These are end-to-end backend-availability variants; the same query router determines which backend is invoked. Enabling or disabling a backend can change the execution path through deterministic fallback.
+
+\begin{table}[!t]
+\centering
+\caption{Configuration Matrix ($2{\times}2$ Backend Availability)}
+\label{tab:configs}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+& \textbf{Graph Off} & \textbf{Graph On} \\
+\midrule
+\textbf{BM25 Off} & A: Dense Only & C: Dense+Graph \\
+\textbf{BM25 On} & B: Dense+BM25 & D: All Backends \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Config~A} uses dense vector retrieval via Chroma~\cite{chroma2023}. \textbf{Config~B} adds BM25 with RRF fusion of top-20 dense and top-20 BM25 candidates. \textbf{Config~C} adds in-memory NetworkX~\cite{hagberg2008networkx} graph traversal. \textbf{Config~D} enables all three backends.
+
+\subsection{Implementation Stack}
+
+The pipeline was implemented in Python 3.11.8 on Apple M3 Pro (18\,GB). Key parameters: Chroma v0.4.24~\cite{chroma2023} (cosine distance), all-MiniLM-L6-v2~\cite{reimers2019sentencebert,wang2020minilm} (384-dim embeddings), BM25Okapi ($k_1{=}1.5$, $b{=}0.75$)~\cite{robertson2009bm25}, RRF ($k{=}60$), top-5 deduplicated context window, NetworkX~\cite{hagberg2008networkx} directed multigraph with 2-hop BFS, router via openai/gpt-oss-20b ($T{=}0.0$), generator via openai/gpt-oss-120b ($T{=}0.0$). Random seed 42. Fig.~\ref{fig:arch} illustrates the end-to-end system architecture.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{
+\begin{tikzpicture}[>=Stealth, node distance=0.5cm and 0.65cm,
+    block/.style={rectangle, draw, rounded corners, minimum height=0.65cm, minimum width=1.5cm, align=center, font=\scriptsize},
+    smallblock/.style={rectangle, draw, rounded corners, minimum height=0.52cm, minimum width=1.45cm, align=center, font=\scriptsize},
+    arrow/.style={->, thick}]
+    \node[block, fill=blue!10] (e01) {E01/RAW\\Disk Image};
+    \node[block, fill=blue!10, right=of e01] (extract) {Forensic\\Extraction};
+    \node[block, fill=green!10, right=of extract] (store) {JSON/Graph\\Store};
+    \node[block, fill=orange!10, below=1.15cm of e01] (query) {Query};
+    \node[block, fill=orange!15, right=of query] (router) {LLM Router\\(gpt-oss-20b)};
+    \node[smallblock, fill=yellow!15, right=1.2cm of router, yshift=0.75cm] (graph) {Graph: NetworkX\\2-hop BFS};
+    \node[smallblock, fill=yellow!15, right=1.2cm of router] (vector) {Dense: ChromaDB\\+ BM25 RRF};
+    \node[smallblock, fill=yellow!15, right=1.2cm of router, yshift=-0.75cm] (hybrid) {Hybrid:\\Graph+Vector};
+    \node[block, fill=red!10, right=1.1cm of vector] (context) {Context Assembly\\\& Compression};
+    \node[block, fill=red!15, right=of context] (llm) {LLM Generator\\(gpt-oss-120b)};
+    \node[block, fill=green!15, right=of llm] (answer) {Answer};
+    \begin{scope}[on background layer]
+        \node[draw=gray!60, dashed, rounded corners, fit=(graph) (vector) (hybrid), fill=yellow!5, label={[font=\tiny, text=gray!80, yshift=-1mm]above:Retrieval Backends}] (backends) {};
+    \end{scope}
+    \draw[arrow] (e01) -- (extract);
+    \draw[arrow] (extract) -- (store);
+    \draw[arrow] (store.south) -- (backends.north);
+    \draw[arrow] (query) -- (router);
+    \draw[arrow] (router) -- (graph.west);
+    \draw[arrow] (router) -- (vector.west);
+    \draw[arrow, dashed] (router) -- (hybrid.west);
+    \draw[arrow] (graph.east) -- (context.west);
+    \draw[arrow] (vector.east) -- (context.west);
+    \draw[arrow, dashed] (hybrid.east) -- (context.west);
+    \draw[arrow] (context) -- (llm);
+    \draw[arrow] (llm) -- (answer);
+\end{tikzpicture}
+}
+\caption{End-to-end system architecture. The LLM router classifies query intent and dispatches to the appropriate retrieval backend. Context assembly incorporates sentence-level compression prior to generation. Dashed arrow indicates HYBRID was absent from the primary 250-query benchmark; evaluated separately in an exploratory 24-query cross-modal set.}
+\label{fig:arch}
+\vspace{-3mm}
+\end{figure}
+
+\subsection{Dense Retrieval \& Semantic Chunking}
+
+Forensic reports are partitioned using structural/semantic chunking: overview chunks (filesystem statistics, partition tables), extension statistics chunks, artifact chunks (path, inode, size, timestamps, SHA-256), and timeline chunks. The evaluation uses all-MiniLM-L6-v2 (384 dimensions)~\cite{reimers2019sentencebert,wang2020minilm} for dense retrieval, chosen for operational feasibility in resource-constrained forensic environments (edge devices, air-gapped labs). While larger models may achieve stronger encoding, this baseline represents a realistic deployment tradeoff.
+
+\subsection{Sparse BM25 Retrieval \& RRF Fusion}
+
+When BM25 is enabled alongside dense retrieval, the system executes dual-channel candidate retrieval followed by Reciprocal Rank Fusion (RRF~\cite{cormack2009rrf}). Given query $q$, dense candidate generation computes query embedding $\mathbf{e}_q = \text{Embed}(q) \in \mathbb{R}^{384}$ to retrieve top-20 candidates $C_{\text{dense}} = \{d_1, \dots, d_{20}\}$ via cosine similarity. In parallel, sparse candidate generation matches query tokens against the Okapi BM25 index ($k_1=1.5, b=0.75$) to retrieve 20 sparse candidates $C_{\text{sparse}} = \{s_1, \dots, s_{20}\}$. For every document $d \in C_{\text{dense}} \cup C_{\text{sparse}}$, its fused rank score is computed via Eq.~(\ref{eq:rrf}):
+\begin{equation}
+\text{RRF}(d) = \sum_{r \in \{\text{dense}, \text{sparse}\}} \frac{\mathbb{I}(d \in C_r)}{k + \text{rank}_r(d)}
+\label{eq:rrf}
+\end{equation}
+where $k{=}60$, $\text{rank}_r(d) \in \{1, \dots, 20\}$ denotes the 1-based ordinal rank of document $d$ in candidate list $C_r$, and $\mathbb{I}(\cdot)$ is the indicator function. Documents in only one candidate list receive zero contribution from the missing modality. The candidate pool is sorted by descending $\text{RRF}(d)$, and the top-5 deduplicated chunks are assembled into context. Sentence-level context compression prunes peripheral boilerplate headers while preserving exact artifact tokens. Post-compression context chunks achieve Hit@5 of 44.0\% (Dense) and 49.0\% (Dense+BM25; Table~\ref{tab:retrieval_extended}), while in candidate-pool ablations raw pre-compression pools reach 58.0\% (Dense-20) and 65.0\% (Dense+BM25 RRF; Section~IV-I).
+
+\subsection{Structured Knowledge Graph}
+
+The forensic knowledge graph is constructed in NetworkX~\cite{hagberg2008networkx} directly from parsed report objects using directed multi-relational edges: the NTFS corporate image has 5,203 nodes and 8,988 edges, the NTFS archival image has 35,914 nodes and 66,682 edges, and the IoT DVR image has 17,427 nodes and 34,583 edges. Graph node counts exceed file/chunk counts because the graph contains both file nodes and structural metadata entities (filesystem, user, extension-count, and instance nodes). Edge relation types include \texttt{HAS\_FILE}, \texttt{HAS\_EXTENSION\_COUNT}, \texttt{HAS\_FILESYSTEM}, \texttt{HAS\_USER}, and \texttt{HAS\_INSTANCE}.
+\textbf{Graph Retrieval Protocol.} When graph traversal is invoked, the engine resolves entity anchors from the query, traverses adjacent edges up to a depth of 2 hops via breadth-first expansion, and extracts attributes from traversed neighbor nodes. Traversed graph nodes are serialized as structured metadata text blocks that are combined with vector-retrieved candidate chunks within the generator's fixed 5-slot context window. When high-degree nodes are traversed, multiple serialized graph blocks populate the top-5 candidate slots, displacing vector-retrieved chunks and creating context dilution.
+\textbf{Traversal Depth Rationale.} The two-hop BFS was selected as a fixed, bounded traversal depth for the structural relationships represented in the constructed forensic graphs. The bounded depth limits expansion through high-degree metadata nodes (such as filesystem and extension-count hubs) while permitting short relational chains between users, files, and volume instances. Longer traversals risk introducing noise in dense forensic graphs, where high-degree nodes create spurious paths and cause context dilution.
+
+\subsection{Query Routing and Fallback}
+
+An LLM router (openai/gpt-oss-20b) classifies queries into three possible intents: GRAPH (aggregate counts, filesystem metadata, user accounts), VECTOR (specific file paths, hashes, event timelines), or HYBRID (complex reasoning requiring both structural metadata and specific content). The router prompt and model were fixed across configurations; only backend availability differed.
+\textbf{Fallback Mechanics:} (1)~\emph{Router fallback:} If router inference fails due to network timeout or malformed output, the system falls back deterministically to VECTOR intent. (2)~\emph{Backend fallback:} If the router requests a modality disabled in the active configuration, the request falls back to the configuration's available vector backend: pure dense retrieval in Configs~A and C, and hybrid dense+BM25 retrieval with RRF in Configs~B and D.
+\textbf{Observed Routing Distribution:} On the canonical benchmark ($N{=}200$), the router dispatched all 40 Tier-1 summary queries (100\%) to GRAPH and all 160 Tier-2 exact-match and Tier-3 relational queries (100\%) to VECTOR. On the held-out corpus ($N{=}50$), 16 queries (32.0\%, including all 15 Tier-1 queries) were routed to GRAPH and 34 (68.0\%) to VECTOR. No queries were assigned HYBRID intent in any benchmark run. When graph retrieval is disabled (Configs~A and B), queries dispatched to GRAPH fall back to the vector backend: pure dense retrieval in Config~A and dense+BM25 RRF fusion in Config~B. Config~B's observed Tier-1 improvement (57.5\%$\to$70.0\%) thus operates entirely through this dense-sparse fallback path. Conversely, under Config~C (where graph is enabled), the 160 Tier-2 and Tier-3 queries routed to VECTOR executed the dense vector retrieval path without invoking graph traversal; the graph backend was evaluated exclusively on the 40 Tier-1 queries dispatched to GRAPH.
+Forensic triage queries naturally bifurcate: aggregate questions (``How many files/users?'') map to GRAPH, while artifact lookups (``What is the hash/path of file~X?'') map to VECTOR. Because standard benchmark queries rarely demand simultaneous relational traversal and lexical lookup, the router dispatched zero queries to HYBRID in the primary 250-query benchmark. To explore whether the HYBRID architecture could theoretically offer utility under queries designed specifically for cross-modal joins, an exploratory post-hoc investigation was conducted on 24 synthesized cross-modal queries manually constructed from Corpus~1 and Corpus~2 disk images (e.g., correlating user accounts with encrypted container file hashes). Bypassing the router to force execution paths within Config~D's retrieval pipeline, the HYBRID path (fusing 2-hop graph neighbor metadata with dense+BM25 candidates via RRF) achieved 62.5\% accuracy (15/24, 95\% Wilson CI [42.7, 78.8]), numerically higher than forced VECTOR-only (41.7\%, 10/24, [24.5, 61.2]) and forced GRAPH-only (37.5\%, 9/24, [21.2, 57.3]), with overlapping confidence intervals. This synthetic evaluation is strictly exploratory and hypothesis-generating; it was conducted post-hoc to probe architectural limits, is deliberately not part of the pre-specified confirmatory testing family (Section~III-J), and does not alter the primary benchmark conclusions.
+
+\subsection{Benchmark Corpora and Construction}
+
+Three forensic disk-image corpora were used (Table~\ref{tab:querydist}):
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
+\item \textbf{Corpus~1 (Jimmy Wilson)} (NTFS, 5,009 files, 5,032 chunks): Canonical corporate investigation from NIST CFReDS/DFRWS~\cite{nist2009cfredsJW} (100 queries).
+\item \textbf{Corpus~2 (Jean)} (NTFS, 34,788 files, 34,812 chunks): Large-scale personal computer dataset from Digital Corpora~\cite{garfinkel2009digitalcorpora} (100 queries).
+\item \textbf{Corpus~3 (HeimVision)} (150\,GB physical bitstream, dual Ext3/FAT32 volumes, 17,418 carved files, 17,420 chunks): Commercial 4-channel NVR appliance from Marshall Univ.~\cite{mudfrl2022heimvision} (50 queries).
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\caption{Query Distribution by Dataset and Tier}
+\label{tab:querydist}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Dataset} & \textbf{T1} & \textbf{T2} & \textbf{T3} & \textbf{Total} \\
+\midrule
+Corpus 1 (Jimmy Wilson, NTFS) & 20 & 55 & 25 & 100 \\
+Corpus 2 (Jean, NTFS) & 20 & 55 & 25 & 100 \\
+Corpus 3 (HeimVision, IoT) & 15 & 25 & 10 & 50 \\
+\midrule
+\textbf{Total} & 55 & 135 & 60 & 250 \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+All 250 queries satisfy five constraints: (a)~grounded to verifiable artifacts, (b)~non-templated distinct entities, (c)~exact target values, (d)~diverse representation, and (e)~complete benchmark-target mapping with pre-annotated chunk IDs in Chroma~\cite{chroma2023}.
+
+The three corpora originate from distinct public forensic-data sources (NIST CFReDS, Digital Corpora, Marshall Univ.\ DFRL). Corpora~1 and 2 provide a cross-corpus comparison within Windows NTFS (+2.0\,pp and +11.0\,pp BM25 gains), while Corpus~3 serves as a zero-shot out-of-distribution stress test differing from the NTFS corpora in operating system (embedded Linux vs.\ Windows), filesystems (Ext3/FAT32 vs.\ NTFS), artifact topology (daemon logs vs.\ desktop hives), and data-source provenance. All retrieval parameters ($k_1$, $b$, RRF $k$, embeddings, chunking) and prompts were frozen prior to evaluation; no tuning was performed on held-out outputs.
+
+\subsection{Generation and Evaluation Protocol}
+
+The inference pipeline operates in three stages: (1)~query intent classification via openai/gpt-oss-20b, (2)~context retrieval and RRF fusion across enabled modalities, and (3)~context-grounded answer synthesis via openai/gpt-oss-120b ($T{=}0.0$). Tiers~1--2 bypass the LLM verifier and are scored using deterministic matching rules (Table~\ref{tab:matching}). Tier-3 uses a legacy proposition-entailment verifier (openai/gpt-oss-120b, $T{=}0.1$) that permitted minor answer correction, making Tier-3 labels less rigorous.
+
+\begin{table}[!t]
+\centering
+\caption{Deterministic Matching Rules by Query Type (Tiers 1 \& 2)}
+\label{tab:matching}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lll}
+\toprule
+\textbf{Query Type} & \textbf{Matching Logic} & \textbf{Tolerance} \\
+\midrule
+Exact File Path & Normalized subpath & Case-insens., /~vs~\textbackslash \\
+Hash / Inode & Alphanumeric token & Word boundary regex \\
+File Size (bytes) & Exact integer & Numeric match \\
+Report Counts (T1) & Exact integer & Numeric match \\
+File Extensions (T1) & Exact token & Word boundary regex \\
+Relational (T3) & Legacy LLM verifier & Descriptive \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+To evaluate sensitivity to the judging methodology, all 240 Tier-3 predictions were re-evaluated using gpt-4o-mini (OpenAI) as an independent strict binary PASS/FAIL judge with zero answer repair. Agreement with the legacy evaluator reached 94.2\% (226/240, $\kappa{=}0.883$); the strict judge increased per-config Tier-3 accuracy by 2--6\,pp while preserving non-significant Tier-3-only McNemar results.
+
+To assess evaluator agreement on a broader stratified sample, an expanded stratified sample of 120 predictions (40/tier, seed 42, balanced across all three disk-image corpora and all four configurations, averaging 10 predictions per tier-configuration stratum) was independently audited by a forensic domain expert with configuration identities blinded. Comparing audited outcomes against the automated benchmark pipeline (evaluating Tiers 1--2 [80 items] against deterministic matching rules, and Tier 3 [40 items] against the strict gpt-4o-mini judge; Table~\ref{tab:audit}) yielded 96.7\% observed agreement (116/120) and Cohen's $\kappa = 0.933$ (bootstrap 95\% CI: [0.864, 0.983]), corroborating automated evaluation fidelity.
+
+\begin{table}[!t]
+\centering
+\caption{Expanded Human Audit vs.\ Automated Judge Confusion Matrix ($N{=}120$)}
+\label{tab:audit}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+& \textbf{Judge Corr.} & \textbf{Judge Incorr.} & \textbf{Total} \\
+\midrule
+Human Correct & 59 & 3 & 62 \\
+Human Incorrect & 1 & 57 & 58 \\
+\midrule
+\textbf{Total} & 60 & 60 & 120 \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+\subsection{Retrieval Quality Metrics}
+
+Annotated-target retrieval coverage measures whether at least one pre-annotated benchmark-target chunk appears in the top-$k$ retrieved chunks via Eq.~(\ref{eq:hit5}):
+\begin{equation}
+\text{Hit@}k(q) = \begin{cases} 1, & R_k(q) \cap G(q) \neq \emptyset \\ 0, & \text{otherwise} \end{cases}
+\label{eq:hit5}
+\end{equation}
+
+Mean Reciprocal Rank (MRR, Eq.~(\ref{eq:mrr})) captures the rank position of the first relevant chunk:
+\begin{equation}
+\text{MRR} = \frac{1}{|Q|} \sum_{q \in Q} \frac{1}{\text{rank}_q}
+\label{eq:mrr}
+\end{equation}
+where $\text{rank}_q$ is the position of the first annotated-target chunk in the retrieved list, or $\infty$ if absent. Recall@$k$ (Eq.~(\ref{eq:recall})) quantifies the fraction of all annotated target chunks successfully retrieved within the top-$k$ candidates:
+\begin{equation}
+\text{Recall@}k(q) = \frac{|R_k(q) \cap G(q)|}{|G(q)|}
+\label{eq:recall}
+\end{equation}
+Normalized Exact Accuracy is end-to-end accuracy after alphanumeric token canonicalization (exact match for Tiers~1--2, legacy verifier for Tier~3), and therefore coincides with the legacy overall accuracy in Table~\ref{tab:canonical}.
+
+Hit@5 and end-to-end accuracy measure different pipeline stages and do not form a bound relationship. The present study separates \emph{retrieval coverage} (Hit@1, Hit@5, Recall@5, MRR) from \emph{end-to-end answer accuracy} (exact match for Tiers~1--2, proposition entailment for Tier~3) throughout Section~IV.
+
+\subsection{Statistical Analysis}
+
+The designated primary hypothesis evaluates Config~A versus Config~B on the 200-query canonical benchmark using an exact two-sided McNemar test at $\alpha{=}0.05$ without multiplicity adjustment ($p{=}0.0072$, Table~\ref{tab:discordant}).
+
+To strictly control the family-wise error rate across secondary contrasts, Holm-Bonferroni step-down correction is applied to the family of secondary contrasts in Table~\ref{tab:discordant} ($m{=}6$): (1)~Config~A vs.\ Config~C on the canonical benchmark ($N{=}200$, $p{=}1.00$), (2)~Config~A vs.\ Config~D on the canonical benchmark ($N{=}200$, unadjusted $p{=}0.0414$, adjusted $p{=}0.1242$), (3)~Config~A vs.\ Config~B on the independent held-out IoT corpus ($N{=}50$, unadjusted $p{=}6.10{\times}10^{-5}$, adjusted $p{=}0.0004$), (4)~Config~A vs.\ Config~D on the independent held-out IoT corpus ($N{=}50$, unadjusted $p{=}0.0002$, adjusted $p{=}0.0012$), (5)~Config~A vs.\ Config~B on the held-out Tier-1 subset ($N{=}15$, unadjusted $p{=}0.0039$, adjusted $p{=}0.0156$), and (6)~Config~A vs.\ Config~B on the canonical Tier-1 subset ($N{=}40$, unadjusted $p{=}0.125$, adjusted $p{=}0.250$). As an independent robustness check, the deterministic Tier-1/2 subset ($N{=}150$) yields unadjusted $p{=}0.0225$ (adjusted $p{=}0.0900$ if included in an expanded $m{=}7$ family). In all cases, inferential decisions for held-out validation remain unchanged. Confidence intervals for binomial proportions use the Wilson score method~\cite{wilson1927probable}.
+
+
+\section{Experimental Results}
+
+\subsection{Canonical Benchmark (N=200)}
+
+Table~\ref{tab:canonical} reports accuracy by tier. Config~B achieved 57.0\% overall versus 50.5\% for Config~A. Under strict scoring (gpt-4o-mini, zero answer repair), Config~B achieved 58.0\% overall versus 51.0\% for Config~A (+7.0\,pp, $p{=}0.0043$), confirming and strengthening the legacy baseline (57.0\% vs.\ 50.5\%, +6.5\,pp, $p{=}0.0072$).
+
+\begin{table*}[!t]
+\centering
+\caption{Canonical Benchmark Accuracy by Tier ($N{=}200$); 95\% Wilson CIs in brackets. Tier-3 and Overall dual-report strict independent judge (gpt-4o-mini, zero answer repair) alongside legacy verifier.}
+\label{tab:canonical}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Config} & \textbf{Tier 1 (40)} & \textbf{Tier 2 (110)} & \textbf{Tier 3: Strict / Leg. (50)} & \textbf{Overall: Strict / Leg. (200)} & \textbf{$p$ (Strict / Leg.)} \\
+\midrule
+A (Dense) & 57.5\% [42.2,71.5] & 47.3\% [38.2,56.5] & \textbf{54.0\%} [40.4,67.0] / 52.0\% [38.5,65.2] & \textbf{51.0\%} [44.1,57.8] / 50.5\% [43.6,57.3] & --- \\
+B (+BM25) & 70.0\% [54.6,81.9] & 50.9\% [41.7,60.1] & \textbf{64.0\%} [50.1,75.9] / 60.0\% [46.2,72.4] & \textbf{58.0\%} [51.1,64.6] / 57.0\% [50.1,63.7] & \textbf{0.0043**} / 0.0072** \\
+C (+Graph) & 57.5\% [42.2,71.5] & 47.3\% [38.2,56.5] & \textbf{54.0\%} [40.4,67.0] / 50.0\% [36.6,63.4] & \textbf{51.0\%} [44.1,57.8] / 50.0\% [43.2,56.8] & 1.0000 / 1.0000 \\
+D (All) & 70.0\% [54.6,81.9] & 50.0\% [40.8,59.2] & \textbf{62.0\%} [48.2,74.1] / 56.0\% [42.3,68.8] & \textbf{57.0\%} [50.1,63.7] / 55.5\% [48.6,62.2] & \textbf{0.0118*} / 0.0414* \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table*}
+
+Strict Tier-3 binary re-evaluation (gpt-4o-mini): Config~A 54.0\%, B 64.0\%, C 54.0\%, D 62.0\%. Tier-3-only McNemar tests remain non-significant under both protocols (strict: $b{=}7$, $c{=}2$, $p{=}0.1797$; legacy: $b{=}6$, $c{=}2$, $p{=}0.2891$).
+
+\subsection{Per-Dataset Accuracy (N=250)}
+
+Table~\ref{tab:perdataset} breaks down accuracy by corpus. The BM25-enabled configuration outperformed Dense Only by +2.0\,pp on Corpus~1, +11.0\,pp on Corpus~2, and +30.0\,pp on Corpus~3.
+
+\begin{table}[!t]
+\centering
+\caption{Per-Dataset Accuracy (N=250)}
+\label{tab:perdataset}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Corpus} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\
+\midrule
+Corpus 1 (Jimmy Wilson) & 52.0\% & 54.0\% & 52.0\% & 53.0\% \\
+Corpus 2 (Jean) & 49.0\% & 60.0\% & 48.0\% & 58.0\% \\
+Corpus 3 (HeimVision) & 12.0\% & 42.0\% & 12.0\% & 38.0\% \\
+\midrule
+\textbf{Overall} & 42.8\% & 54.0\% & 42.4\% & 52.0\% \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+The observed BM25 advantage was larger on the larger and held-out corpora.
+
+\subsection{Statistical Significance Hierarchy}
+
+Table~\ref{tab:discordant} summarizes all paired discordant outcomes. The primary comparison evaluates Config A versus Config B on the 200-query canonical benchmark. A deterministic Tier-1/Tier-2 analysis was performed as a robustness check because Tier-3 relied on an LLM evaluator. A strict independent Tier-3 reevaluation was used as an evaluator-sensitivity analysis. Finally, an independently held-out IoT corpus provided external validation.
+
+In the primary confirmatory evaluation on the 200-query benchmark, 17 discordant pairs favored Config~B and 4 favored Config~A ($b{=}17, c{=}4$), yielding a statistically significant paired difference between the dense-only and dense+BM25 configurations ($p{=}0.0072$).
+
+As a robustness check restricted to the deterministic Tier-1/Tier-2 subset ($N{=}150$), where scoring is governed by programmatic matching rules rather than an LLM judge, Config~B maintained a significant unadjusted advantage ($b{=}11$, $c{=}2$, unadjusted $p{=}0.0225$; Holm-adjusted $p{=}0.0900$ across the secondary family).
+
+Evaluating sensitivity to the judging methodology across the full $N{=}200$ benchmark under the independent strict Tier-3 judge, this statistical outcome further strengthened ($b{=}18$, $c{=}4$, $p{=}0.0043$), while the Tier-3-only comparison remained non-significant ($p{=}0.1797$).
+
+Finally, assessing performance on the independent held-out IoT corpus ($N{=}50$), Config~B achieved 42.0\% accuracy versus 12.0\% for Config~A (15 B-only successes, 0 A-only), yielding an exact McNemar $p{=}6.10{\times}10^{-5}$ (Holm-adjusted $p{=}0.0004$). This result provides evidence of the observed BM25-associated gain on the held-out corpus, while its generalizability remains bounded by the single evaluated NVR device.
+
+\subsection{Paired Discordant Analysis}
+
+Table~\ref{tab:discordant} details the paired discordant outcomes across configurations. On the canonical benchmark ($N{=}200$), Config~B produced 17 successes where Config~A failed, against 4 failures where Config~A succeeded ($p{=}0.0072$). In contrast, Config~C produced zero wins over Config~A ($b{=}0, c{=}1, p{=}1.00$). On the held-out corpus ($N{=}50$), Config~B produced 15 one-sided successes with zero reversals ($p{=}6.10{\times}10^{-5}$, Holm-adjusted $p{=}0.0004$).
+
+\begin{table}[!t]
+\centering
+\caption{Paired Discordant Outcomes and Statistical Inference}
+\label{tab:discordant}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Comparison} & \textbf{Scope} & $c$ & $b$ & \textbf{$p$} & \textbf{Holm} \\
+\midrule
+A vs.\ B & Canon.\ (200) & 4 & 17 & .0072** & --- \\
+A vs.\ C & Canon.\ (200) & 1 & 0 & 1.00 & 1.00 \\
+A vs.\ D & Canon.\ (200) & 5 & 15 & .0414 & .1242 \\
+A vs.\ B & Held-out (50) & 0 & 15 & 6.1e-5 & .0004 \\
+A vs.\ D & Held-out (50) & 0 & 13 & .0002 & .0012 \\
+A vs.\ B & H-out T1 (15) & 0 & 9 & .0039 & .0156 \\
+A vs.\ B & Canon.\ T1 (40) & 1 & 6 & .125 & .250 \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+\subsection{Held-Out IoT Corpus (N=50)}
+
+Table~\ref{tab:heimvision} reports per-tier accuracy on the held-out IoT corpus.
+
+\begin{table}[!t]
+\centering
+\caption{Held-Out IoT Corpus Accuracy by Tier (N=50)}
+\label{tab:heimvision}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Config} & \textbf{T1 (15)} & \textbf{T2 (25)} & \textbf{T3 (10)} & \textbf{All (50)} \\
+\midrule
+A (Dense) & 6.7\% & 12.0\% & 20.0\% & 12.0\% \\
+B (+BM25) & 66.7\% & 28.0\% & 40.0\% & 42.0\% \\
+C (+Graph) & 6.7\% & 12.0\% & 20.0\% & 12.0\% \\
+D (All) & 60.0\% & 28.0\% & 30.0\% & 38.0\% \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+On the held-out corpus, Dense Only achieved 12.0\% overall. In paired discordant outcomes, 15 pairs favored Config~B and 0 favored Config~A ($b{=}15, c{=}0$), yielding $p{=}6.10{\times}10^{-5}$ (Holm-adjusted $p{=}0.0004$; zero discordant pairs favored Config~A). The +30\,pp held-out configuration gain was concentrated primarily in Tier-1 queries (6.7\% vs.\ 66.7\%), with modest Tier-2/3 gains. On canonical data, the BM25-enabled configuration improved Tier-1 numerically without reaching significance ($p{=}0.125$).
+
+
+\subsection{Retrieval Coverage and Quality}
+
+Table~\ref{tab:retrieval_extended} reports comprehensive retrieval metrics: Hit@1, Hit@5, Recall@5, MRR, and per-corpus Hit@5 across configurations. BM25-enabled configurations improved MRR from 0.357 to 0.403 (+12.9\% relative), indicating that BM25 not only retrieves more annotated targets but places them at higher ranks. Furthermore, Recall@5 increased from 36.8\% to 41.9\% (+13.9\% relative), suggesting that BM25 broadens the retrieval frontier across multi-chunk evidence.
+
+\begin{table}[!t]
+\centering
+\caption{Extended Retrieval Metrics --- Primary Benchmark (N=200)}
+\label{tab:retrieval_extended}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Metric} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\
+\midrule
+Hit@1 (Overall)        & 30.0\% & 34.5\% & 30.0\% & 34.5\% \\
+Hit@5 (Overall)        & 44.0\% & 49.0\% & 44.0\% & 49.0\% \\
+\quad Corpus 1 (JW)    & 46.0\% & 47.0\% & 46.0\% & 47.0\% \\
+\quad Corpus 2 (Jean)  & 42.0\% & 51.0\% & 42.0\% & 51.0\% \\
+Recall@5 (Overall)     & 36.8\% & 41.9\% & 36.8\% & 41.9\% \\
+MRR (Overall)          & 0.357  & 0.403  & 0.357  & 0.403  \\
+Norm.\ Exact Acc.\     & 50.5\% & 57.0\% & 50.0\% & 55.5\% \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+When BM25-enabled retrieved an annotated target (Hit@5=1), final accuracy was 84.7\%; when it missed (Hit@5=0), accuracy was still 30.4\%, indicating the LLM extracted answers from non-annotated but relevant chunks.
+
+
+
+\subsection{Error Decomposition}
+
+To isolate root causes of failure across the pipeline, Table~\ref{tab:error_taxonomy} categorizes the 374 incorrect outcomes observed across all 800 configuration-query evaluations on the canonical benchmark ($N{=}200$ queries $\times$ 4 configurations) into five mutually exclusive stages: fallback-path failures (on queries routed away from disabled backends), chunking representation loss, candidate retrieval miss, generation failure, and evaluation discrepancy. Retrieval misses remain the dominant failure mode across all configurations (55.8\%--73.0\%), indicating that retrieval errors constituted the largest observed error category in this evaluation. BM25 is associated with a net reduction of 8 candidate retrieval misses ($56\to 48$), while chunking representation losses (exact sector byte counts formatted into human-readable KB strings) and generation errors remain stable across backends.
+
+\begin{table}[!t]
+\centering
+\caption{Root-Cause Error Taxonomy Across Pipeline Stages (N=200)}
+\label{tab:error_taxonomy}
+\footnotesize
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Config} & \textbf{Fallback} & \textbf{Chunking} & \textbf{Retrieval} & \textbf{Gen.} & \textbf{Eval.} & \textbf{Total} \\
+\midrule
+A (Dense)  & 16 (16.2\%) & 10 (10.1\%) & 56 (56.6\%) & 14 (14.1\%) & 3 (3.0\%) & 99 \\
+B (+BM25)  & 11 (12.8\%) & 10 (11.6\%) & 48 (55.8\%) & 12 (14.0\%) & 5 (5.8\%) & 86 \\
+C (+Graph) &  0 (0.0\%)  & 10 (10.0\%) & 73 (73.0\%) & 14 (14.0\%) & 3 (3.0\%) & 100 \\
+D (All)    &  0 (0.0\%)  & 11 (12.4\%) & 60 (67.4\%) & 14 (15.7\%) & 4 (4.5\%) & 89 \\
+\bottomrule
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+Qualitative examination of error instances highlights three primary bottleneck patterns: first, \emph{retrieval misses on rare identifiers}, as in \texttt{Q-JW-042} (``SHA-256 of \texttt{hiberfil.sys}''), where Config~A's dense embedding fragmented the filename ($\text{Hit@}5=0$), whereas Config~B's BM25 index matched \texttt{hiberfil.sys} at rank~1, enabling correct synthesis; second, \emph{generation failures despite successful retrieval} ($\text{Hit@}5=1$, Score=0), as in \texttt{Q-JN-108} (allocated bytes of \texttt{setupapi.log}), where the ground-truth chunk was retrieved at rank~2 across all backends, but the generator output an approximate description (``$\approx$1.2\,MB'') rather than the exact integer required by deterministic matching; and third, \emph{graph context dilution}, as in \texttt{Q-HV-019} (channel for \texttt{EVT-309}), where two-hop BFS traversed a high-degree root node, flooding four of the five context slots with generic partition metadata and displacing the target channel record.
+
+
+
+\subsection{Latency Profiling}
+
+Table~\ref{tab:latency} reports wall-clock latency with distributional percentiles for operational deployment assessment.
+
+\begin{table}[!t]
+\centering
+\caption{Wall-Clock Latency Percentiles and Trade-Off Analysis}
+\label{tab:latency}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Config} & \textbf{p50} & \textbf{p90} & \textbf{p95} & \textbf{p99} & \textbf{Acc.} & \textbf{Dom.} \\
+\midrule
+\multicolumn{7}{l}{\emph{Canonical (N=200)}} \\
+A (Dense) & 0.79\,s & 1.38\,s & 1.69\,s & 2.50\,s & 50.5\% & ND$\star$ \\
+B (+BM25) & 0.92\,s & 1.31\,s & 1.71\,s & 2.55\,s & 57.0\% & ND$\star$ \\
+C (+Graph) & 1.16\,s & 1.94\,s & 2.08\,s & 2.80\,s & 50.0\% & Dom. \\
+D (All) & 1.82\,s & 3.34\,s & 3.73\,s & 4.29\,s & 55.5\% & Dom. \\
+\midrule
+\multicolumn{7}{l}{\emph{Held-out (N=50)}} \\
+A (Dense) & 0.63\,s & 1.04\,s & 1.41\,s & 4.18\,s & 12.0\% & ND$\star$ \\
+B (+BM25) & 0.73\,s & 1.33\,s & 1.64\,s & 4.08\,s & 42.0\% & ND$\star$ \\
+C (+Graph) & 1.04\,s & 1.78\,s & 2.08\,s & 2.62\,s & 12.0\% & Dom. \\
+D (All) & 1.61\,s & 2.48\,s & 3.14\,s & 3.70\,s & 38.0\% & Dom. \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize ND$\star$: non-dominated; Dom.: dominated.}
+\end{tabular}
+\vspace{-2mm}
+\end{table}
+
+Config~B achieved higher observed accuracy than Config~A (+6.5\,pp canonical, +30.0\,pp held-out) with a comparatively modest increase in median latency: 0.92\,s versus 0.79\,s (+16.5\% on canonical, +15.9\% on held-out). Relative to the corresponding non-graph configurations, graph-enabled Config~C and Config~D exhibited approximately 1.47--2.21$\times$ higher median latency across the canonical and held-out benchmarks. Config~D's held-out median latency was 1.61\,s versus 0.63\,s for Config~A (2.56$\times$), reflecting the combined effect of BM25 and graph-enabled execution. Notably, on the canonical benchmark, Config~D's p99 latency (4.29\,s) is 1.7$\times$ Config~A's p99 (2.50\,s), reflecting heavy-tail graph traversal delays. On held-out data ($N{=}50$), the p99 values are influenced by a small number of high-latency observations; across the p50--p95 percentiles, latency generally increased with structural pipeline complexity.
+
+Beyond query latency, operational overhead encompasses indexing costs, memory footprints, and throughput. Dense embedding requires $\sim$1.2\,s/100 chunks (Chroma: 910.2\,MB), BM25 builds in $<$1.5\,s ($<$25\,MB RAM), and NetworkX graphs build in 1.8--12.4\,s (1.9--10.9\,MB). RAM baseline is $\sim$420\,MB for Config~A (+$<$30\,MB for B, 15--85\,MB for C/D). Single-worker throughput is 1.08 (A), 1.02 (B), 0.77 (C), and 0.49\,QPS (D); under four concurrent workers, throughput reaches 3.85 (A) and 3.62\,QPS (B), vs.\ 2.21 (C) and 1.45\,QPS (D) due to graph thread contention (isolated dense retrieval reaches 14.04\,QPS vs.\ 3.04\,QPS for tri-modal). Cold-start initialization incurs a 1.2--1.8\,s overhead.
+
+\subsection{Backend-Controlled, Isolation, and Oracle-Routing Analysis}
+
+To isolate BM25 retrieval capability from query routing confounding, the evaluation first considered the router-invariant Tier-2 subset ($N{=}110$, 100\% VECTOR-routed): Config~B achieved 50.9\% accuracy (56/110) vs.\ 47.3\% (52/110) for Config~A (+3.6\,pp; $b{=}5, c{=}1$, exact McNemar $p{=}0.2188$, non-significant; Hit@5: 43.6\% vs.\ 42.7\%). While numerically higher under identical routing, this subset difference is non-significant; the canonical improvement was observed across all three query tiers, whereas the held-out gain was concentrated in Tier-1. In pre-compression candidate pools, a 40-candidate dense pool (\emph{Dense-40}) yielded identical top-5 candidates to \emph{Dense-20} (Hit@5: 58.0\%, Recall@5: 49.6\%, MRR: 0.479), confirming that candidate depth alone cannot surface missing lexical evidence into top positions. In contrast, fusing 20 dense and 20 sparse candidates via RRF elevated Hit@5 to 65.0\% (+7.0\,pp), Recall@5 to 54.7\% (+5.1\,pp), and Tier-2 Hit@5 to 68.2\% (vs.\ 63.6\% for Dense-40), consistent with lexical complementarity contributing to observed gains.
+
+To characterize routing ceilings, two oracle regimes were evaluated across the 200-query benchmark: (1)~\emph{Answer-Aware Oracle} dispatches each query to whichever backend answered correctly: combining Configs~A and B yields 59.0\% accuracy (118/200, +2.0\,pp over B); combining Configs~A and C yields 50.5\% (101/200, matching Config~A alone with 0 graph wins); selecting across all four backends yields 59.0\% (118/200). (2)~\emph{Retrieval-Evidence Oracle} dispatches each query to whichever backend ranks the ground-truth target highest prior to generation, achieving 58.0\% accuracy (116/200, capturing 98.3\% of the answer-aware ceiling). Selecting between dense and graph backends under observed routing produced zero additional correct answers over dense retrieval alone. Finally, as a black-box memorization probe, an empty-context control achieved 0.0\% accuracy (0/200; 95\% Wilson CI: [0.0\%, 1.9\%]; Tier-1: 0\%, Tier-2: 0\%, Tier-3: 0\%), providing no observed evidence of correct parametric recall for benchmark answers. In contrast, feeding oracle ground-truth chunks directly achieved 81.5\% (163/200; Tier-1: 100\%, Tier-2: 80.9\%, Tier-3: 68.0\%), indicating that retrieval errors constituted the largest observed error category.
+
+
+\section{Discussion}
+
+\subsection{BM25 Performance Across Corpora}
+
+The observed BM25 advantage appeared across all three institutional sources (+2.0\,pp on NIST Corpus~1, +11.0\,pp on Digital Corpora Corpus~2, +30.0\,pp on Marshall Univ.\ Corpus~3). Corpus~2 independently replicates this advantage within NTFS at 7$\times$ scale (+11.0\,pp; Hit@5: 42.0\%$\to$51.0\%; Table~\ref{tab:retrieval_extended}). While corpus size remains confounded with filesystem structure and precludes causal scaling claims, gains are consistent with BM25 preserving exact lexical identifiers (paths, hashes, hex offsets) in larger candidate pools under shared routing.
+
+\subsection{Graph Retrieval Negative Result}
+
+Under the evaluated unpruned two-hop BFS design and router dispatch policy, graph-enabled configurations showed no overall accuracy advantage over non-graph baselines (Config~C achieved 50.0\% vs.\ 50.5\% for A; Config~D achieved 55.5\% vs.\ 57.0\% for B; both non-significant). Because the router dispatched Tier-3 queries to vector retrieval, Tier-3 comparisons reflect identical execution paths; graph traversal was evaluated only on Tier-1 queries routed to it (Config~C: 57.5\% vs.\ 60.0\% for A). On held-out data, Config~C matched A at 12.0\%, and Config~D reached 38.0\% vs.\ 42.0\% for B. Crucially, this negative finding does not indicate that knowledge graphs cannot benefit digital forensics in general; rather, it is specific to \emph{unpruned two-hop NetworkX BFS traversal on structural filesystem multigraphs} within a fixed top-5 context budget, where context dilution and attribute redundancy suppress graph utility. Alternative graph paradigms---such as hierarchical community summarization~\cite{edge2024graphrag}, query-adaptive traversal depth, or semantic edge pruning---may yield different trade-offs and remain important future work (Section~VIII).
+
+\subsection{Retrieval Coverage vs.\ Answer Accuracy}
+
+A Hit@5 miss does not imply insufficient evidence (non-annotated chunks may suffice), and a Hit@5 hit does not guarantee correct generation. The strict gpt-4o-mini judge strengthened the $N{=}200$ evidence ($p{=}0.0043$ vs.\ $p{=}0.0072$) while preserving non-significant Tier-3-only comparisons ($\kappa{=}0.883$).
+
+\subsection{Operational Recommendations}
+
+(1)~Use BM25-enabled dense-sparse retrieval with RRF as a baseline candidate, validating on target corpora, where lexical matching facilitates manual traceability to source artifacts. (2)~Do not assume graph augmentation improves forensic QA without empirical validation. (3)~Preserve locally relevant relational metadata through structural chunking where possible. (4)~For sub-second operational deployments, Config~B achieved higher observed accuracy (+6.5--30\,pp) with a modest latency increase: median 0.92\,s (p95: 1.71\,s) versus 0.79\,s for Config~A. (5)~The observed error distribution indicates that retrieval errors were substantially more frequent than generation failures in this evaluation.
+
+\section{Limitations}
+
+Several architectural boundaries qualify the findings. First, while evaluation across three independent corpora demonstrates consistent directionality for dense+BM25 retrieval across distinct data sources, out-of-distribution evaluation is bounded by a single physical IoT device (150\,GB HeimVision NVR), which cannot capture all embedded hardware profiles or proprietary filesystems. Second, performance metrics reflect end-to-end pipeline execution under a shared LLM router; while backend-controlled Tier-2 analysis and oracle bounds partially isolate component contributions, joint system dynamics remain coupled. Third, the graph retrieval findings are strictly scoped to unpruned two-hop BFS expansion on structural filesystem multigraphs with fixed top-5 context integration under shared routing; they should not be interpreted as an indictment of knowledge graphs in forensics broadly. Alternative architectures, such as hierarchical community summarization or semantic pruning, may yield distinct trade-offs. Finally, because the router and generator utilize closed-weight models via external APIs, internal weight inspections remain inaccessible. The empty-context probe and model-independent retrieval metrics provide evidence about observed retrieval dependence, but cannot exclude memorization outside the evaluated probe.
+
+\section{Conclusion}
+
+This study evaluated dense, sparse, and graph retrieval configurations for forensic question answering across NTFS and Linux Ext3/FAT32 images. Dense retrieval provides a viable baseline (50.5\%). Adding BM25 is associated with higher canonical accuracy (57.0\% vs.\ 50.5\%, $p{=}0.0072$ legacy; 58.0\% vs.\ 51.0\%, $p{=}0.0043$ strict judge), with deterministic Tier-1/2 ($N{=}150$) showing an unadjusted advantage ($b{=}11, c{=}2, p{=}0.0225$; Holm $p{=}0.0900$). In router-invariant Tier-2 queries ($N{=}110$), BM25 reached 50.9\% vs.\ 47.3\% ($b{=}5, c{=}1, p{=}0.2188$), alongside a larger held-out gain on a single NVR device (12.0\%$\to$42.0\%, Holm $p{=}0.0004$). BM25 expanded retrieval coverage: Hit@1 (30.0\%$\to$34.5\%), Hit@5 (44.0\%$\to$49.0\%), Recall@5 (36.8\%$\to$41.9\%), and MRR (0.357$\to$0.403). Retrieval misses dominated configuration-query errors (237/374, 63.4\%) over generation failures (54, 14.4\%).
+
+Conversely, the evaluated unpruned two-hop NetworkX BFS graph architecture with fixed top-5 integration provided no measurable accuracy benefit under observed benchmark routing, while incurring 1.47--2.21$\times$ median latency overhead relative to non-graph baselines (up to 2.56$\times$ for Config~D over Config~A on held-out data); router-dispatched Tier-1 evaluation and the oracle-routing analysis yielded zero additional correct answers from selecting the evaluated graph backend over dense retrieval alone under the observed benchmark execution paths. Config~B (dense+BM25) achieved higher observed accuracy than Config~A with a comparatively modest +16.5\% median latency increase (0.92\,s vs.\ 0.79\,s), with higher observed accuracy across all three evaluated corpora (+2.0\,pp, +11.0\,pp, +30.0\,pp), although the magnitude of the difference varied substantially by corpus.
+
+\section{Future Work}
+
+Future research spans three dimensions: (1)~evaluating semantic-guided graph pruning and late-interaction (ColBERT) reranking over hybrid pools, alongside independent router scoring against gold labels; (2)~investigating domain-adapted embedding fine-tuning and tokenization alignment for rare forensic identifiers; and (3)~scaling evaluation across additional filesystems (APFS, mobile images, container volumes) and formalizing a standardized cross-modal benchmark.
+
+\balance
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{19}\setlength{\baselineskip}{8.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+
+\bibitem{lewis2020rag}
+P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal, H.~K\"{u}ttler, M.~Lewis, W.-t.~Yih, T.~Rockt\"{a}schel, S.~Riedel, and D.~Kiela, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~9459--9474.
+
+\bibitem{edge2024graphrag}
+D.~Edge, H.~Trinh, N.~Cheng, J.~Bradley, A.~Chao, A.~Mody, S.~Truitt, D.~Metropolitansky, R.~O.~Ness, and J.~Larson, ``From local to global: A graph RAG approach to query-focused summarization,'' arXiv:2404.16130, 2024.
+
+\bibitem{peng2024graphragsurvey}
+B.~Peng, Y.~Zhu, Y.~Liu, X.~Bo, H.~Shi, C.~Hong, Y.~Zhang, and S.~Tang, ``Graph retrieval-augmented generation: A survey,'' \emph{ACM Transactions on Information Systems}, vol.~44, no.~2, pp.~1--52, 2026.
+
+\bibitem{reimers2019sentencebert}
+N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)}, 2019, pp.~3982--3992.
+
+\bibitem{robertson2009bm25}
+S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Foundations and Trends in Information Retrieval}, vol.~3, no.~4, pp.~333--389, 2009.
+
+\bibitem{thakur2021beir}
+N.~Thakur, N.~Reimers, A.~R\"{u}ckl\'{e}, A.~Srivastava, and I.~Gurevych, ``BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models,'' in \emph{Proc. 35th Conference on Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track}, 2021.
+
+\bibitem{cormack2009rrf}
+G.~V.~Cormack, C.~L.~A.~Clarke, and S.~B\"{u}ttcher, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' in \emph{Proc. ACM SIGIR Conference on Research and Development in Information Retrieval}, 2009, pp.~758--759.
+
+\bibitem{yasunaga2021qagnn}
+M.~Yasunaga, H.~Ren, A.~Bosselut, P.~Liang, and J.~Leskovec, ``QA-GNN: Reasoning with language models and knowledge graphs for question answering,'' in \emph{Proc. 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, 2021, pp.~535--546.
+
+\bibitem{jeong2024adaptiverag}
+S.~Jeong, J.~Baek, S.~Cho, S.~J.~Hwang, and J.~C.~Park, ``Adaptive-RAG: Learning to adapt retrieval-augmented large language models through question complexity,'' in \emph{Proc. 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, 2024, pp.~7036--7050.
+
+\bibitem{es2024ragas}
+S.~Es, J.~James, L.~Espinosa-Anke, and S.~Schockaert, ``RAGAs: Automated evaluation of retrieval augmented generation,'' in \emph{Proc. European Chapter of the Association for Computational Linguistics (EACL), System Demonstrations}, 2024, pp.~150--158.
+
+\bibitem{sharma2025forensicllm}
+B.~Sharma, J.~Ghawaly, K.~McCleary, A.~Webb, and I.~Baggili, ``ForensicLLM: A local large language model for digital forensics,'' \emph{Forensic Science International: Digital Investigation}, vol.~52, art.~301872, 2025.
+
+\bibitem{scanlon2023ai}
+M.~Scanlon, F.~Breitinger, C.~Hargreaves, J.-N.~Hilgert, and J.~Sheppard, ``ChatGPT for digital forensic investigation: The good, the bad, and the unknown,'' \emph{Forensic Science International: Digital Investigation}, vol.~46, art.~301609, 2023.
+
+\bibitem{chroma2023}
+Chroma Core, ``Chroma: The AI-native open-source embedding database,'' 2023. [Online]. Available: https://docs.trychroma.com/
+
+\bibitem{hagberg2008networkx}
+A.~A.~Hagberg, D.~A.~Schult, and P.~J.~Swart, ``Exploring network structure, dynamics, and function using NetworkX,'' in \emph{Proc. 7th Python in Science Conference (SciPy)}, 2008, pp.~11--15.
+
+\bibitem{wang2020minilm}
+W.~Wang, F.~Wei, L.~Dong, H.~Bao, N.~Yang, and M.~Zhou, ``MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~5776--5788.
+
+\bibitem{nist2009cfredsJW}
+National Institute of Standards and Technology (NIST), ``Computer forensic reference data sets (CFReDS),'' 2009. [Online]. Available: https://cfreds.nist.gov/
+
+\bibitem{garfinkel2009digitalcorpora}
+S.~L.~Garfinkel, P.~Farrell, V.~Roussev, and G.~Dinolt, ``Bringing science to digital forensics with standardized forensic corpora,'' \emph{Digital Investigation}, vol.~6, pp.~S2--S11, 2009.
+
+\bibitem{mudfrl2022heimvision}
+Marshall University Digital Forensics and Information Assurance Research Laboratory (DFRL), ``HeimVision K9604-W 4-channel NVR forensic image and acquisition log,'' 2022.
+
+\bibitem{wilson1927probable}
+E.~B.~Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{Journal of the American Statistical Association}, vol.~22, no.~158, pp.~209--212, 1927.
+
+\end{thebibliography}
+
+\end{document}
