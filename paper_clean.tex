@@ -35,10 +35,22 @@
   \AddToShipoutPictureFG*{\put(\LenToUnit{#1\paperwidth},\LenToUnit{#2\paperheight}){\vtop{\null\makebox[0pt][c]{#3}}}}%
 }
 
-% Fixed-width author blocks keep the three columns aligned across both rows.
-\newcommand{\camerablock}[5]{%
-  \IEEEauthorblockN{\parbox[t]{0.31\textwidth}{\centering\scriptsize #1}}%
-  \IEEEauthorblockA{\parbox[t]{0.31\textwidth}{\centering\scriptsize #2\\#3\\#4\\\texttt{#5}}}%
+% A single fixed 3-column grid keeps authors 1/4, 2/5, and 3/6 stacked.
+\newcommand{\authorcell}[5]{%
+  \parbox[t]{0.30\textwidth}{\centering\scriptsize #1\\#2\\#3\\#4\\\texttt{#5}}%
+}
+\newcommand{\authorgrid}{%
+  \vtop{%
+    \hbox to \textwidth{\hfil
+      \authorcell{Kishorebabu Dasari}{Professor}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{dasari2kishore@gmail.com}\hfil
+      \authorcell{Anurag Krishna Vennela\textsuperscript{*}}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{anuragkrishnavennela@gmail.com}\hfil
+      \authorcell{Sweehar Akkala}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{akkalasweehar@gmail.com}\hfil}%
+    \vskip 2pt
+    \hbox to \textwidth{\hfil
+      \authorcell{Jakkala Abhinav Yadav}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{jabhinavyadav27@gmail.com}\hfil
+      \authorcell{Amrutha Tadepalli}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{tvsamrutha@gmail.com}\hfil
+      \authorcell{Pranay Gaurav Airva}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{pranaygaurav.airva@gmail.com}\hfil}%
+  }%
 }
 
 \newcommand{\rev}[1]{#1}
@@ -58,17 +70,7 @@
 \title{An Empirical Evaluation of Dense, Sparse, and Graph-Enabled Retrieval for Digital Forensic Question Answering}
 
 \author{%
-\camerablock{Kishorebabu Dasari}{Professor}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{dasari2kishore@gmail.com}
-\and
-\camerablock{Anurag Krishna Vennela\textsuperscript{*}}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{anuragkrishnavennela@gmail.com}
-\and
-\camerablock{Sweehar Akkala}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{akkalasweehar@gmail.com}
-\and[\par\noindent]
-\camerablock{Jakkala Abhinav Yadav}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{jabhinavyadav27@gmail.com}
-\and
-\camerablock{Amrutha Tadepalli}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{tvsamrutha@gmail.com}
-\and
-\camerablock{Pranay Gaurav Airva}{Student}{Department of Computer Science and Engineering}{Keshav Memorial Institute of Technology\\Hyderabad, Telangana, India}{pranaygaurav.airva@gmail.com}
+\IEEEauthorblockN{\authorgrid}
 \thanks{\textsuperscript{*}Corresponding author: Anurag Krishna Vennela.}
 }
 
