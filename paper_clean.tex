@@ -52,20 +52,24 @@
 \title{An Empirical Evaluation of Dense, Sparse, and Graph-Enabled Retrieval for Digital Forensic Question Answering}
 
 \author{%
-\IEEEauthorblockN{\footnotesize Dr.~Kishorebabu Dasari, Anurag Krishna Vennela, Sweehar Akkala,\\
-Jakkala Abhinav Yadav, Amrutha Tadepalli, and Pranay Gaurav Airva}
-\IEEEauthorblockA{\scriptsize\textit{Keshav Memorial Institute of Technology}, India\\
-\texttt{dasari2kishore@gmail.com}; \texttt{anuragkrishnavennela@gmail.com}; \texttt{akkalasweehar@gmail.com};\\
-\texttt{jabhinavyadav27@gmail.com}; \texttt{tvsamrutha@gmail.com}; \texttt{pranaygaurav.airva@gmail.com}}
+\IEEEauthorblockN{\scriptsize Kishorebabu Dasari\textsuperscript{1}, Anurag Krishna Vennela\textsuperscript{2,*}, Sweehar Akkala\textsuperscript{2}, Jakkala Abhinav Yadav\textsuperscript{2}, Amrutha Tadepalli\textsuperscript{2}, and Pranay Gaurav Airva\textsuperscript{2}}
+\IEEEauthorblockA{\scriptsize\textsuperscript{1}Professor; \textsuperscript{2}Students, Department of Computer Science and Engineering, Keshav Memorial Institute of Technology, Hyderabad, Telangana, India\\
+Kishorebabu Dasari: \texttt{dasari2kishore@gmail.com}\\
+Anurag Krishna Vennela: \texttt{anuragkrishnavennela@gmail.com}\\
+Sweehar Akkala: \texttt{akkalasweehar@gmail.com}\\
+Jakkala Abhinav Yadav: \texttt{jabhinavyadav27@gmail.com}\\
+Amrutha Tadepalli: \texttt{tvsamrutha@gmail.com}\\
+Pranay Gaurav Airva: \texttt{pranaygaurav.airva@gmail.com}}
+\thanks{\textsuperscript{*}Corresponding author: Anurag Krishna Vennela.}
 }
 
 \maketitle
 \placetextbox{.23}{0.055}{\small{979-8-3195-2455-3/26/\$31.00~\copyright 2026 IEEE}}
 
 \begin{abstract}
-Retrieval-augmented generation (RAG) for digital forensics must support heterogeneous queries ranging from exact file identifiers to summary statistics and relational artifact associations. This work presents an empirical evaluation of four end-to-end retrieval configurations across 250 grounded queries derived from three forensic disk-image corpora: a 200-query primary benchmark (NTFS) and a 50-query independent held-out IoT corpus (Linux Ext3 + FAT32).
+Retrieval-augmented generation (RAG) for digital forensics must handle exact identifiers, summary statistics, and relational artifact queries. This study evaluates four end-to-end retrieval configurations on 250 grounded queries from three forensic disk-image corpora: a 200-query NTFS benchmark and a 50-query held-out IoT corpus using Linux Ext3 and FAT32.
 
-Config~B (dense+BM25) improved canonical accuracy from 50.5\% to 57.0\% ($p{=}0.0072$, McNemar) and improved held-out accuracy from 12.0\% to 42.0\% (Holm-adjusted $p{=}0.0004$), with the magnitude of the observed benefit varying across corpora and query types. Multi-metric retrieval evaluation shows BM25 improves Hit@1 (30.0\%$\to$34.5\%), Hit@5 (44.0\%$\to$49.0\%), Recall@5 (36.8\%$\to$41.9\%), and Mean Reciprocal Rank (MRR: 0.357$\to$0.403). Retrieval misses accounted for 237 of 374 total configuration-query errors (63.4\%) and substantially outnumbered generation failures (54; 14.4\%). In a backend-controlled comparison on router-invariant Tier-2 queries ($N{=}110$), BM25 yielded a modest numerical increase from 47.3\% to 50.9\% ($b{=}5, c{=}1, p{=}0.2188$, non-significant) under identical execution paths. Graph-enabled configurations did not demonstrate a compensating accuracy advantage for their additional latency under the evaluated design, and the oracle-routing analysis yielded zero additional correct answers from selecting the evaluated graph backend over dense retrieval alone under the observed benchmark execution paths. Because the configurations share a common router and fallback policy, observed differences characterize configuration-level associations rather than isolated causal effects.
+The dense+BM25 configuration improved canonical accuracy from 50.5\% to 57.0\% ($p{=}0.0072$, McNemar) and held-out accuracy from 12.0\% to 42.0\% (Holm-adjusted $p{=}0.0004$). BM25 also improved Hit@1 (30.0\%$\to$34.5\%), Hit@5 (44.0\%$\to$49.0\%), Recall@5 (36.8\%$\to$41.9\%), and MRR (0.357$\to$0.403); retrieval misses accounted for 237 of 374 errors (63.4\%). On router-invariant Tier-2 queries ($N{=}110$), the increase from 47.3\% to 50.9\% was non-significant ($b{=}5$, $c{=}1$, $p{=}0.2188$). Graph-enabled configurations added latency without a compensating accuracy advantage under the evaluated design, and oracle routing found no additional correct answers from graph retrieval over dense retrieval alone. Because all configurations share a router and fallback policy, the results characterize configuration-level associations rather than isolated causal effects.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -90,13 +94,11 @@ This paper evaluates four end-to-end configurations in a $2{\times}2$ backend-av
 
 \noindent\textbf{RQ4:} What accuracy-latency trade-offs are observed across the retrieval configurations?
 
-\smallskip The remainder is organized as follows: Section~II covers related work; Section~III presents the architecture, benchmark, and protocol; Section~IV reports the empirical findings; Section~V discusses recommendations; and Sections~VI--VIII present limitations, conclusion, and future work.
-
 \section{Related Work}
 
 \textbf{Foundational RAG.} Lewis and colleagues~\cite{lewis2020rag} introduced RAG to combine pre-trained parametric models with non-parametric dense retrieval indices. Recent adaptive retrieval work further distinguishes retrieval, augmentation, and generation stages~\cite{asai2024selfrag}.
 
-\textbf{Dense-Sparse Hybrid Retrieval.} Dense models (e.g., Sentence-Transformers~\cite{reimers2019sentencebert}) capture semantic similarity but suffer from semantic drift on literal tokens and numeric hashes. Learned sparse representations such as SPLADE preserve lexical signals while expanding terms~\cite{formal2021splade,formal2024sparse}. BM25~\cite{robertson2009bm25} preserves lexical precision via exact term frequency, with benchmark evaluations highlighting dense-sparse complementarity~\cite{thakur2021beir}. Reciprocal Rank Fusion (RRF)~\cite{cormack2009rrf} provides a score-agnostic method for combining ranked outputs, while late-interaction retrieval offers a multi-vector alternative~\cite{santhanam2022colbertv2}.
+\textbf{Dense-Sparse Hybrid Retrieval.} Dense models (e.g., Sentence-Transformers~\cite{reimers2019sentencebert}) capture semantic similarity but suffer from semantic drift on literal tokens and numeric hashes. Recent dense retrievers use corpus-aware pre-training, contrastive span prediction, and relevance-aware contrastive learning~\cite{gao2022coaretrieval,ma2022span,lei2023relevance}. Learned sparse representations such as SPLADE preserve lexical signals while expanding terms~\cite{formal2021splade,formal2024sparse}. BM25~\cite{robertson2009bm25} preserves lexical precision via exact term frequency, with benchmark evaluations highlighting dense-sparse complementarity~\cite{thakur2021beir}. Reciprocal Rank Fusion (RRF)~\cite{cormack2009rrf} provides a score-agnostic method for combining ranked outputs, while late-interaction retrieval offers a multi-vector alternative~\cite{santhanam2022colbertv2}.
 
 \textbf{Graph-Augmented RAG.} Graph-based architectures represent domain entities and relationships as knowledge graphs for multi-hop reasoning (e.g., survey literature~\cite{peng2024graphragsurvey} and QA-GNN~\cite{yasunaga2021qagnn}). However, graph extraction can be noisy and traversals introduce additional latency~\cite{peng2024graphragsurvey}.
 
@@ -104,7 +106,7 @@ This paper evaluates four end-to-end configurations in a $2{\times}2$ backend-av
 
 \textbf{Positioning Relative to ForensicLLM.} Recent work explores LLMs for forensic investigations~\cite{sharma2025forensicllm,scanlon2023ai}. Table~\ref{tab:positioning} distinguishes this study from ForensicLLM~\cite{sharma2025forensicllm}. This work is complementary to ForensicLLM. Rather than studying domain-specific model adaptation, it evaluates the behavior of alternative retrieval configurations under a common generator and routing stack. Because the tasks, models, benchmarks, and evaluation protocols differ, the reported numerical results are not directly comparable.
 
-\begin{table}[!t]
+\begin{table}[!h]
 \centering
 \caption{Positioning Relative to ForensicLLM~\cite{sharma2025forensicllm}}
 \label{tab:positioning}
@@ -203,7 +205,7 @@ When BM25 is enabled alongside dense retrieval, the system executes dual-channel
 \text{RRF}(d) = \sum_{r \in \{\text{dense}, \text{sparse}\}} \frac{\mathbb{I}(d \in C_r)}{k + \text{rank}_r(d)}
 \label{eq:rrf}
 \end{equation}
-where $k{=}60$, $\text{rank}_r(d) \in \{1, \dots, 20\}$ denotes the 1-based ordinal rank of document $d$ in candidate list $C_r$, and $\mathbb{I}(\cdot)$ is the indicator function. Documents in only one candidate list receive zero contribution from the missing modality. The candidate pool is sorted by descending $\text{RRF}(d)$, and the top-5 deduplicated chunks are assembled into context. Sentence-level context compression prunes peripheral boilerplate headers while preserving exact artifact tokens. Post-compression context chunks achieve Hit@5 of 44.0\% (Dense) and 49.0\% (Dense+BM25; Table~\ref{tab:retrieval_extended}), while in candidate-pool ablations raw pre-compression pools reach 58.0\% (Dense-20) and 65.0\% (Dense+BM25 RRF; Section~IV-I).
+where $k{=}60$, $\text{rank}_r(d) \in \{1, \dots, 20\}$ denotes the 1-based ordinal rank of document $d$ in candidate list $C_r$, and $\mathbb{I}(\cdot)$ is the indicator function. Documents in only one candidate list receive zero contribution from the missing modality. The candidate pool is sorted by descending $\text{RRF}(d)$, and the top-5 deduplicated chunks are assembled into context. Sentence-level context compression prunes peripheral boilerplate headers while preserving exact artifact tokens. Post-compression context chunks achieve Hit@5 of 44.0\% (Dense) and 49.0\% (Dense+BM25), while candidate-pool ablations reach 58.0\% (Dense-20) and 65.0\% (Dense+BM25 RRF; Section~IV-I).
 
 \subsection{Structured Knowledge Graph}
 
@@ -321,9 +323,9 @@ Hit@5 and end-to-end accuracy measure different pipeline stages and do not form 
 
 \subsection{Statistical Analysis}
 
-The designated primary hypothesis evaluates Config~A versus Config~B on the 200-query canonical benchmark using an exact two-sided McNemar test at $\alpha{=}0.05$ without multiplicity adjustment ($p{=}0.0072$, Table~\ref{tab:discordant}).
+The designated primary hypothesis evaluates Config~A versus Config~B on the 200-query canonical benchmark using an exact two-sided McNemar test at $\alpha{=}0.05$ without multiplicity adjustment ($p{=}0.0072$).
 
-To strictly control the family-wise error rate across secondary contrasts, Holm-Bonferroni step-down correction is applied to the family of secondary contrasts in Table~\ref{tab:discordant} ($m{=}6$): (1)~Config~A vs.\ Config~C on the canonical benchmark ($N{=}200$, $p{=}1.00$), (2)~Config~A vs.\ Config~D on the canonical benchmark ($N{=}200$, unadjusted $p{=}0.0414$, adjusted $p{=}0.1242$), (3)~Config~A vs.\ Config~B on the independent held-out IoT corpus ($N{=}50$, unadjusted $p{=}6.10{\times}10^{-5}$, adjusted $p{=}0.0004$), (4)~Config~A vs.\ Config~D on the independent held-out IoT corpus ($N{=}50$, unadjusted $p{=}0.0002$, adjusted $p{=}0.0012$), (5)~Config~A vs.\ Config~B on the held-out Tier-1 subset ($N{=}15$, unadjusted $p{=}0.0039$, adjusted $p{=}0.0156$), and (6)~Config~A vs.\ Config~B on the canonical Tier-1 subset ($N{=}40$, unadjusted $p{=}0.125$, adjusted $p{=}0.250$). As an independent robustness check, the deterministic Tier-1/2 subset ($N{=}150$) yields unadjusted $p{=}0.0225$ (adjusted $p{=}0.0900$ if included in an expanded $m{=}7$ family). In all cases, inferential decisions for held-out validation remain unchanged. Confidence intervals for binomial proportions use the Wilson score method~\cite{wilson1927probable}.
+To strictly control the family-wise error rate across secondary contrasts, Holm-Bonferroni step-down correction is applied to the six secondary contrasts listed in the paired-discordance analysis below ($m{=}6$): (1)~Config~A vs.\ Config~C on the canonical benchmark ($N{=}200$, $p{=}1.00$), (2)~Config~A vs.\ Config~D on the canonical benchmark ($N{=}200$, unadjusted $p{=}0.0414$, adjusted $p{=}0.1242$), (3)~Config~A vs.\ Config~B on the independent held-out IoT corpus ($N{=}50$, unadjusted $p{=}6.10{\times}10^{-5}$, adjusted $p{=}0.0004$), (4)~Config~A vs.\ Config~D on the independent held-out IoT corpus ($N{=}50$, unadjusted $p{=}0.0002$, adjusted $p{=}0.0012$), (5)~Config~A vs.\ Config~B on the held-out Tier-1 subset ($N{=}15$, unadjusted $p{=}0.0039$, adjusted $p{=}0.0156$), and (6)~Config~A vs.\ Config~B on the canonical Tier-1 subset ($N{=}40$, unadjusted $p{=}0.125$, adjusted $p{=}0.250$). As an independent robustness check, the deterministic Tier-1/2 subset ($N{=}150$) yields unadjusted $p{=}0.0225$ (adjusted $p{=}0.0900$ if included in an expanded $m{=}7$ family). In all cases, inferential decisions for held-out validation remain unchanged. Confidence intervals for binomial proportions use the Wilson score method~\cite{wilson1927probable}.
 
 
 \section{Experimental Results}
@@ -403,15 +405,15 @@ Table~\ref{tab:discordant} details the paired discordant outcomes across configu
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{llcccc}
 \toprule
-\textbf{Comparison} & \textbf{Scope} & $c$ & $b$ & \textbf{$p$} & \textbf{Holm} \\
+\textbf{Comparison} & \textbf{Scope} & $b$ & $c$ & \textbf{$p$} & \textbf{Holm} \\
 \midrule
-A vs.\ B & Canon.\ (200) & 4 & 17 & .0072** & --- \\
-A vs.\ C & Canon.\ (200) & 1 & 0 & 1.00 & 1.00 \\
-A vs.\ D & Canon.\ (200) & 5 & 15 & .0414 & .1242 \\
-A vs.\ B & Held-out (50) & 0 & 15 & 6.1e-5 & .0004 \\
-A vs.\ D & Held-out (50) & 0 & 13 & .0002 & .0012 \\
-A vs.\ B & H-out T1 (15) & 0 & 9 & .0039 & .0156 \\
-A vs.\ B & Canon.\ T1 (40) & 1 & 6 & .125 & .250 \\
+A vs.\ B & Canon.\ (200) & 17 & 4 & .0072** & --- \\
+A vs.\ C & Canon.\ (200) & 0 & 1 & 1.00 & 1.00 \\
+A vs.\ D & Canon.\ (200) & 15 & 5 & .0414 & .1242 \\
+A vs.\ B & Held-out (50) & 15 & 0 & 6.1e-5 & .0004 \\
+A vs.\ D & Held-out (50) & 13 & 0 & .0002 & .0012 \\
+A vs.\ B & H-out T1 (15) & 9 & 0 & .0039 & .0156 \\
+A vs.\ B & Canon.\ T1 (40) & 6 & 1 & .125 & .250 \\
 \bottomrule
 \end{tabular}
 \vspace{-2mm}
@@ -536,7 +538,7 @@ Beyond query latency, operational overhead encompasses indexing costs, memory fo
 
 \subsection{Backend-Controlled, Isolation, and Oracle-Routing Analysis}
 
-To isolate BM25 retrieval capability from query routing confounding, the evaluation first considered the router-invariant Tier-2 subset ($N{=}110$, 100\% VECTOR-routed): Config~B achieved 50.9\% accuracy (56/110) vs.\ 47.3\% (52/110) for Config~A (+3.6\,pp; $b{=}5, c{=}1$, exact McNemar $p{=}0.2188$, non-significant; Hit@5: 43.6\% vs.\ 42.7\%). While numerically higher under identical routing, this subset difference is non-significant; the canonical improvement was observed across all three query tiers, whereas the held-out gain was concentrated in Tier-1. In pre-compression candidate pools, a 40-candidate dense pool (\emph{Dense-40}) yielded identical top-5 candidates to \emph{Dense-20} (Hit@5: 58.0\%, Recall@5: 49.6\%, MRR: 0.479), confirming that candidate depth alone cannot surface missing lexical evidence into top positions. In contrast, fusing 20 dense and 20 sparse candidates via RRF elevated Hit@5 to 65.0\% (+7.0\,pp), Recall@5 to 54.7\% (+5.1\,pp), and Tier-2 Hit@5 to 68.2\% (vs.\ 63.6\% for Dense-40), consistent with lexical complementarity contributing to observed gains.
+To isolate BM25 retrieval capability from query routing confounding, the evaluation first considered the router-invariant Tier-2 subset ($N{=}110$, 100\% VECTOR-routed): Config~B achieved 50.9\% accuracy (56/110) vs.\ 47.3\% (52/110) for Config~A (+3.6\,pp; $b{=}5, c{=}1$, exact McNemar $p{=}0.2188$, non-significant; Hit@5: 43.6\% vs.\ 42.7\%). The shared VECTOR label denotes the same routing decision, not identical sampled outputs; the small B/D Tier-2 difference (50.9\% vs.\ 50.0\%) is therefore treated as run-level generation/API variability rather than an isolated backend effect. While numerically higher under identical routing, this subset difference is non-significant; the canonical improvement was observed across all three query tiers, whereas the held-out gain was concentrated in Tier-1. In pre-compression candidate pools, a 40-candidate dense pool (\emph{Dense-40}) yielded identical top-5 candidates to \emph{Dense-20} (Hit@5: 58.0\%, Recall@5: 49.6\%, MRR: 0.479), confirming that candidate depth alone cannot surface missing lexical evidence into top positions. In contrast, fusing 20 dense and 20 sparse candidates via RRF elevated Hit@5 to 65.0\% (+7.0\,pp), Recall@5 to 54.7\% (+5.1\,pp), and Tier-2 Hit@5 to 68.2\% (vs.\ 63.6\% for Dense-40), consistent with lexical complementarity contributing to observed gains.
 
 To characterize routing ceilings, two oracle regimes were evaluated across the 200-query benchmark: (1)~\emph{Answer-Aware Oracle} dispatches each query to whichever backend answered correctly: combining Configs~A and B yields 59.0\% accuracy (118/200, +2.0\,pp over B); combining Configs~A and C yields 50.5\% (101/200, matching Config~A alone with 0 graph wins); selecting across all four backends yields 59.0\% (118/200). (2)~\emph{Retrieval-Evidence Oracle} dispatches each query to whichever backend ranks the ground-truth target highest prior to generation, achieving 58.0\% accuracy (116/200, capturing 98.3\% of the answer-aware ceiling). Selecting between dense and graph backends under observed routing produced zero additional correct answers over dense retrieval alone. Finally, as a black-box memorization probe, an empty-context control achieved 0.0\% accuracy (0/200; 95\% Wilson CI: [0.0\%, 1.9\%]; Tier-1: 0\%, Tier-2: 0\%, Tier-3: 0\%), providing no observed evidence of correct parametric recall for benchmark answers. In contrast, feeding oracle ground-truth chunks directly achieved 81.5\% (163/200; Tier-1: 100\%, Tier-2: 80.9\%, Tier-3: 68.0\%), indicating that retrieval errors constituted the largest observed error category.
 
@@ -549,15 +551,11 @@ The observed BM25 advantage appeared across all three institutional sources (+2.
 
 \subsection{Graph Retrieval Negative Result}
 
-Under the evaluated unpruned two-hop BFS design and router dispatch policy, graph-enabled configurations showed no overall accuracy advantage over non-graph baselines (Config~C achieved 50.0\% vs.\ 50.5\% for A; Config~D achieved 55.5\% vs.\ 57.0\% for B; both non-significant). Because the router dispatched Tier-3 queries to vector retrieval, Tier-3 comparisons reflect identical execution paths; graph traversal was evaluated only on Tier-1 queries routed to it (Config~C: 57.5\% vs.\ 60.0\% for A). On held-out data, Config~C matched A at 12.0\%, and Config~D reached 38.0\% vs.\ 42.0\% for B. Crucially, this negative finding does not indicate that knowledge graphs cannot benefit digital forensics in general; rather, it is specific to \emph{unpruned two-hop NetworkX BFS traversal on structural filesystem multigraphs} within a fixed top-5 context budget, where context dilution and attribute redundancy suppress graph utility. Alternative graph paradigms---such as hierarchical community summarization~\cite{peng2024graphragsurvey}, query-adaptive traversal depth, or semantic edge pruning---may yield different trade-offs and remain important future work (Section~VIII).
-
-\subsection{Retrieval Coverage vs.\ Answer Accuracy}
-
-A Hit@5 miss does not imply insufficient evidence (non-annotated chunks may suffice), and a Hit@5 hit does not guarantee correct generation. The strict gpt-4o-mini judge strengthened the $N{=}200$ evidence ($p{=}0.0043$ vs.\ $p{=}0.0072$) while preserving non-significant Tier-3-only comparisons ($\kappa{=}0.883$).
+Under the evaluated unpruned two-hop BFS design and router dispatch policy, graph-enabled configurations showed no overall accuracy advantage over non-graph baselines (Config~C achieved 50.0\% vs.\ 50.5\% for A; Config~D achieved 55.5\% vs.\ 57.0\% for B; both non-significant). Because the router dispatched Tier-3 queries to vector retrieval, the retrieval backend path was shared for Tier-3 comparisons; however, the legacy verifier used $T{=}0.1$ and can introduce output variability, so the resulting scores need not be identical. Graph traversal was evaluated only on Tier-1 queries routed to it (Config~C: 57.5\% vs.\ 57.5\% for A). On held-out data, Config~C matched A at 12.0\%, and Config~D reached 38.0\% vs.\ 42.0\% for B. Crucially, this negative finding does not indicate that knowledge graphs cannot benefit digital forensics in general; rather, it is specific to \emph{unpruned two-hop NetworkX BFS traversal on structural filesystem multigraphs} within a fixed top-5 context budget, where context dilution and attribute redundancy suppress graph utility. Alternative graph paradigms---such as hierarchical community summarization~\cite{peng2024graphragsurvey}, query-adaptive traversal depth, or semantic edge pruning---may yield different trade-offs and remain important future work (Section~VIII).
 
 \subsection{Operational Recommendations}
 
-(1)~Use BM25-enabled dense-sparse retrieval with RRF as a baseline candidate, validating on target corpora, where lexical matching facilitates manual traceability to source artifacts. (2)~Do not assume graph augmentation improves forensic QA without empirical validation. (3)~Preserve locally relevant relational metadata through structural chunking where possible. (4)~For sub-second operational deployments, Config~B achieved higher observed accuracy (+6.5--30\,pp) with a modest latency increase: median 0.92\,s (p95: 1.71\,s) versus 0.79\,s for Config~A. (5)~The observed error distribution indicates that retrieval errors were substantially more frequent than generation failures in this evaluation.
+(1)~Use BM25-enabled dense-sparse retrieval with RRF as a baseline candidate, validating on target corpora, where lexical matching facilitates manual traceability to source artifacts. (2)~Do not assume graph augmentation improves forensic QA without empirical validation. (3)~Preserve locally relevant relational metadata through structural chunking where possible. (4)~For deployments targeting a median latency under one second, Config~B achieved higher observed accuracy (+6.5--30\,pp) with a modest latency increase: median 0.92\,s (p95: 1.71\,s) versus 0.79\,s for Config~A. (5)~The observed error distribution indicates that retrieval errors were substantially more frequent than generation failures in this evaluation.
 
 \section{Limitations}
 
@@ -576,7 +574,7 @@ Future work includes semantic graph pruning and late-interaction reranking with 
 \balance
 \vspace{-8mm}
 \bibliographystyle{IEEEtran}
-\begin{thebibliography}{24}\setlength{\baselineskip}{7.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\begin{thebibliography}{27}\setlength{\baselineskip}{7.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 
 \bibitem{lewis2020rag}
 P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal, H.~K\"{u}ttler, M.~Lewis, W.-t.~Yih, T.~Rockt\"{a}schel, S.~Riedel, and D.~Kiela, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~9459--9474.
@@ -589,6 +587,15 @@ A.~Asai, Z.~Wu, Y.~Wang, A.~Sil, and H.~Hajishirzi, ``Self-RAG: Learning to retr
 
 \bibitem{reimers2019sentencebert}
 N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)}, 2019, pp.~3982--3992.
+
+\bibitem{gao2022coaretrieval}
+L.~Gao and J.~Callan, ``Unsupervised corpus-aware language model pre-training for dense passage retrieval,'' in \emph{Proc. 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, 2022, pp.~2843--2853.
+
+\bibitem{ma2022span}
+X.~Ma, J.~Guo, R.~Zhang, Y.~Fan, and X.~Cheng, ``Pre-train a discriminative text encoder for dense retrieval via contrastive span prediction,'' in \emph{Proc. 45th International ACM SIGIR Conference on Research and Development in Information Retrieval}, 2022, pp.~848--858.
+
+\bibitem{lei2023relevance}
+Y.~Lei, L.~Ding, Y.~Cao, C.~Zan, A.~Yates, and D.~Tao, ``Unsupervised dense retrieval with relevance-aware contrastive pre-training,'' in \emph{Findings of the Association for Computational Linguistics: ACL 2023}, 2023, pp.~10932--10940.
 
 \bibitem{formal2021splade}
 T.~Formal, B.~Piwowarski, and S.~Clinchant, ``SPLADE: Sparse lexical and expansion model for first stage ranking,'' in \emph{Proc. 44th International ACM SIGIR Conference on Research and Development in Information Retrieval}, 2021, pp.~2288--2292.
