@@ -51,6 +51,15 @@
 
 \title{An Empirical Evaluation of Dense, Sparse, and Graph-Enabled Retrieval for Digital Forensic Question Answering}
 
+\author{%
+\IEEEauthorblockN{\footnotesize Dr.~Kishorebabu Dasari, Anurag Krishna Vennela\textsuperscript{*}, Sweehar Akkala,\\
+Jakkala Abhinav Yadav, Amrutha Tadepalli, and Pranay Gaurav Airva}
+\IEEEauthorblockA{\scriptsize\textit{Keshav Memorial Institute of Technology}, India\\
+\texttt{dasari2kishore@gmail.com}; \texttt{anuragkrishnavennela@gmail.com}; \texttt{akkalasweehar@gmail.com};\\
+\texttt{jabhinavyadav27@gmail.com}; \texttt{tvsamrutha@gmail.com}; \texttt{pranaygaurav.airva@gmail.com}}
+\thanks{\textsuperscript{*}Corresponding author: Anurag Krishna Vennela.}
+}
+
 \maketitle
 \placetextbox{.23}{0.055}{\small{979-8-3195-2455-3/26/\$31.00~\copyright 2026 IEEE}}
 
@@ -72,7 +81,7 @@ RAG~\cite{lewis2020rag} provides a natural-language interface for forensic query
 
 Recent literature has proposed complex graph-augmented RAG frameworks~\cite{peng2024graphragsurvey}, hypothesizing that knowledge graphs improve multi-hop reasoning. However, knowledge graphs introduce significant operational costs: graph indexing overhead, complex entity-relation extraction pipelines, and increased query latency.
 
-This paper conducts a controlled evaluation of four end-to-end configurations arranged in a $2{\times}2$ backend-availability matrix, evaluated across 250 grounded queries (1,000 configuration-query evaluations) spanning Windows NTFS and Linux Ext3/FAT32 systems. The contribution is empirical rather than algorithmic: this study systematically characterizes the accuracy, annotated-target retrieval coverage, and latency trade-offs of established dense, sparse, and graph retrieval mechanisms under a common forensic QA pipeline. Specifically, it provides: (1)~a grounded benchmark and evaluation protocol for forensic RAG retrieval comparison; (2)~a controlled cross-corpus evaluation of dense, sparse, and graph retrieval under a common pipeline; (3)~evidence showing where the BM25-enabled configuration is associated with practical benefit, including independent held-out validation; (4)~separate retrieval-coverage and end-to-end answer evaluation; (5)~answer-aware and retrieval-evidence oracle routing analyses alongside candidate isolation that assess routing ceilings and isolate dense vs.\ sparse candidate contributions; and (6)~accuracy--latency analysis showing the cost/benefit of graph augmentation. This paper addresses four research questions:
+This paper evaluates four end-to-end configurations in a $2{\times}2$ backend-availability matrix over 250 grounded queries (1,000 configuration-query evaluations) spanning Windows NTFS and Linux Ext3/FAT32 systems. It characterizes accuracy, annotated-target retrieval coverage, and latency for established dense, sparse, and graph retrieval in a common forensic QA pipeline. The study provides: (1)~a grounded benchmark and evaluation protocol; (2)~a controlled cross-corpus comparison; (3)~evidence on BM25-associated benefit with independent held-out validation; (4)~separate retrieval-coverage and answer evaluation; (5)~oracle-routing and candidate-isolation analyses; and (6)~accuracy--latency analysis of graph augmentation. This paper addresses four research questions:
 
 \smallskip\noindent\textbf{RQ1:} Does incorporating BM25 into dense retrieval improve forensic QA accuracy on the primary benchmark?
 
@@ -82,7 +91,7 @@ This paper conducts a controlled evaluation of four end-to-end configurations ar
 
 \noindent\textbf{RQ4:} What accuracy-latency trade-offs are observed across the retrieval configurations?
 
-\smallskip The remainder of this paper is organized as follows: Section~II positions this study against prior work; Section~III presents the system architecture, benchmark dataset, and evaluation protocol; Section~IV details empirical benchmark findings, statistical significance, error taxonomy, latency trade-offs, and oracle routing; Section~V discusses operational recommendations, followed by Limitations (Section~VI), Conclusion (Section~VII), and Future Work (Section~VIII).
+\smallskip The remainder is organized as follows: Section~II covers related work; Section~III presents the architecture, benchmark, and protocol; Section~IV reports the empirical findings; Section~V discusses recommendations; and Sections~VI--VIII present limitations, conclusion, and future work.
 
 \section{Related Work}
 
@@ -566,8 +575,9 @@ The evaluated unpruned two-hop NetworkX BFS graph path provided no measurable ac
 Future work includes semantic graph pruning and late-interaction reranking with independent router scoring, domain-adapted embeddings and tokenization for rare identifiers, and evaluation across additional filesystems with a standardized cross-modal benchmark.
 
 \balance
+\vspace{-8mm}
 \bibliographystyle{IEEEtran}
-\begin{thebibliography}{24}\setlength{\baselineskip}{8.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\begin{thebibliography}{24}\setlength{\baselineskip}{7.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 
 \bibitem{lewis2020rag}
 P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal, H.~K\"{u}ttler, M.~Lewis, W.-t.~Yih, T.~Rockt\"{a}schel, S.~Riedel, and D.~Kiela, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~9459--9474.
