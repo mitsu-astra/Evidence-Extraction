@@ -50,7 +50,7 @@ Digital forensic investigations increasingly require automated assistance to loc
 
 RAG~\cite{lewis2020rag} provides a natural-language interface for forensic querying. However, forensic questions span radically different retrieval demands: (1)~\emph{summary/aggregation queries} requesting report-level counts and statistics; (2)~\emph{exact-match identifier queries} requesting specific SHA-256 hashes, file paths, registry keys, and inode numbers where character-level lexical precision is essential; and (3)~\emph{relational queries} requesting multi-hop associations connecting multiple forensic artifacts.
 
-Recent literature has proposed complex graph-augmented RAG frameworks~\cite{edge2024graphrag,peng2024graphragsurvey}, hypothesizing that knowledge graphs improve multi-hop reasoning. However, knowledge graphs introduce significant operational costs: graph indexing overhead, complex entity-relation extraction pipelines, and increased query latency.
+Recent literature has proposed complex graph-augmented RAG frameworks~\cite{peng2024graphragsurvey}, hypothesizing that knowledge graphs improve multi-hop reasoning. However, knowledge graphs introduce significant operational costs: graph indexing overhead, complex entity-relation extraction pipelines, and increased query latency.
 
 This paper conducts a controlled evaluation of four end-to-end configurations arranged in a $2{\times}2$ backend-availability matrix, evaluated across 250 grounded queries (1,000 configuration-query evaluations) spanning Windows NTFS and Linux Ext3/FAT32 systems. The contribution is empirical rather than algorithmic: this study systematically characterizes the accuracy, annotated-target retrieval coverage, and latency trade-offs of established dense, sparse, and graph retrieval mechanisms under a common forensic QA pipeline. Specifically, it provides: (1)~a grounded benchmark and evaluation protocol for forensic RAG retrieval comparison; (2)~a controlled cross-corpus evaluation of dense, sparse, and graph retrieval under a common pipeline; (3)~evidence showing where the BM25-enabled configuration is associated with practical benefit, including independent held-out validation; (4)~separate retrieval-coverage and end-to-end answer evaluation; (5)~answer-aware and retrieval-evidence oracle routing analyses alongside candidate isolation that assess routing ceilings and isolate dense vs.\ sparse candidate contributions; and (6)~accuracy--latency analysis showing the cost/benefit of graph augmentation. This paper addresses four research questions:
 
@@ -66,11 +66,11 @@ This paper conducts a controlled evaluation of four end-to-end configurations ar
 
 \section{Related Work}
 
-\textbf{Foundational RAG.} Lewis et al.~\cite{lewis2020rag} introduced RAG to combine pre-trained parametric models with non-parametric dense retrieval indices. Recent surveys and adaptive retrieval frameworks further distinguish retrieval, augmentation, and generation stages~\cite{gao2024ragsurvey,asai2024selfrag}.
+\textbf{Foundational RAG.} Lewis and colleagues~\cite{lewis2020rag} introduced RAG to combine pre-trained parametric models with non-parametric dense retrieval indices. Recent adaptive retrieval work further distinguishes retrieval, augmentation, and generation stages~\cite{asai2024selfrag}.
 
-\textbf{Dense-Sparse Hybrid Retrieval.} Dense models (e.g., Sentence-Transformers~\cite{reimers2019sentencebert}) capture semantic similarity but suffer from semantic drift on literal tokens and numeric hashes. Learned sparse representations such as SPLADE preserve lexical signals while expanding terms~\cite{formal2021splade}. BM25~\cite{robertson2009bm25} preserves lexical precision via exact term frequency, with benchmark evaluations highlighting dense-sparse complementarity~\cite{thakur2021beir}. Reciprocal Rank Fusion (RRF)~\cite{cormack2009rrf} provides a score-agnostic method for combining ranked outputs, while late-interaction retrieval offers a multi-vector alternative~\cite{santhanam2022colbertv2}.
+\textbf{Dense-Sparse Hybrid Retrieval.} Dense models (e.g., Sentence-Transformers~\cite{reimers2019sentencebert}) capture semantic similarity but suffer from semantic drift on literal tokens and numeric hashes. Learned sparse representations such as SPLADE preserve lexical signals while expanding terms~\cite{formal2021splade,formal2024sparse}. BM25~\cite{robertson2009bm25} preserves lexical precision via exact term frequency, with benchmark evaluations highlighting dense-sparse complementarity~\cite{thakur2021beir}. Reciprocal Rank Fusion (RRF)~\cite{cormack2009rrf} provides a score-agnostic method for combining ranked outputs, while late-interaction retrieval offers a multi-vector alternative~\cite{santhanam2022colbertv2}.
 
-\textbf{Graph-Augmented RAG.} Graph-based architectures represent domain entities and relationships as knowledge graphs for multi-hop reasoning (e.g., GraphRAG and its survey literature~\cite{edge2024graphrag,peng2024graphragsurvey}, and QA-GNN~\cite{yasunaga2021qagnn}). However, graph extraction can be noisy and traversals introduce additional latency~\cite{peng2024graphragsurvey}.
+\textbf{Graph-Augmented RAG.} Graph-based architectures represent domain entities and relationships as knowledge graphs for multi-hop reasoning (e.g., survey literature~\cite{peng2024graphragsurvey} and QA-GNN~\cite{yasunaga2021qagnn}). However, graph extraction can be noisy and traversals introduce additional latency~\cite{peng2024graphragsurvey}.
 
 \textbf{Adaptive Routing \& Evaluation.} Adaptive query routing systems select appropriate retrieval backends~\cite{jeong2024adaptiverag}. For evaluation, automated judge frameworks such as ARES~\cite{saadfalcon2024ares} and RAGAs~\cite{es2024ragas} are widely used, though the benchmark employs deterministic matching for Tiers~1--2.
 
@@ -180,7 +180,7 @@ where $k{=}60$, $\text{rank}_r(d) \in \{1, \dots, 20\}$ denotes the 1-based ordi
 \subsection{Structured Knowledge Graph}
 
 The forensic knowledge graph is constructed in NetworkX~\cite{hagberg2008networkx} directly from parsed report objects using directed multi-relational edges: the NTFS corporate image has 5,203 nodes and 8,988 edges, the NTFS archival image has 35,914 nodes and 66,682 edges, and the IoT DVR image has 17,427 nodes and 34,583 edges. Graph node counts exceed file/chunk counts because the graph contains both file nodes and structural metadata entities (filesystem, user, extension-count, and instance nodes). Edge relation types include \texttt{HAS\_FILE}, \texttt{HAS\_EXTENSION\_COUNT}, \texttt{HAS\_FILESYSTEM}, \texttt{HAS\_USER}, and \texttt{HAS\_INSTANCE}.
-\textbf{Graph Retrieval Protocol.} When graph traversal is invoked, the engine resolves entity anchors from the query, traverses adjacent edges up to a depth of 2 hops via breadth-first expansion, and extracts attributes from traversed neighbor nodes. Traversed graph nodes are serialized as structured metadata text blocks that are combined with vector-retrieved candidate chunks within the generator's fixed 5-slot context window. When high-degree nodes are traversed, multiple serialized graph blocks populate the top-5 candidate slots, displacing vector-retrieved chunks and creating context dilution.
+\textbf{Graph Retrieval Protocol.} When graph traversal is invoked, the engine resolves entity anchors from the query, traverses adjacent edges up to a depth of 2 hops via breadth-first expansion, and extracts attributes from traversed neighbor nodes. Traversed graph nodes are serialized as structured metadata text blocks that are combined with vector-retrieved candidate chunks within the generator's fixed 5-slot context window. When high-degree nodes are traversed, multiple serialized graph blocks populate the top-5 candidate slots, displacing vector-retrieved chunks and creating context dilution. This placement sensitivity is consistent with evidence that relevant information can be harder for language models to use when it occurs in the middle of a long context~\cite{liu2024lostmiddle}.
 \textbf{Traversal Depth Rationale.} The two-hop BFS was selected as a fixed, bounded traversal depth for the structural relationships represented in the constructed forensic graphs. The bounded depth limits expansion through high-degree metadata nodes (such as filesystem and extension-count hubs) while permitting short relational chains between users, files, and volume instances. Longer traversals risk introducing noise in dense forensic graphs, where high-degree nodes create spurious paths and cause context dilution.
 
 \subsection{Query Routing and Fallback}
@@ -521,7 +521,7 @@ The observed BM25 advantage appeared across all three institutional sources (+2.
 
 \subsection{Graph Retrieval Negative Result}
 
-Under the evaluated unpruned two-hop BFS design and router dispatch policy, graph-enabled configurations showed no overall accuracy advantage over non-graph baselines (Config~C achieved 50.0\% vs.\ 50.5\% for A; Config~D achieved 55.5\% vs.\ 57.0\% for B; both non-significant). Because the router dispatched Tier-3 queries to vector retrieval, Tier-3 comparisons reflect identical execution paths; graph traversal was evaluated only on Tier-1 queries routed to it (Config~C: 57.5\% vs.\ 60.0\% for A). On held-out data, Config~C matched A at 12.0\%, and Config~D reached 38.0\% vs.\ 42.0\% for B. Crucially, this negative finding does not indicate that knowledge graphs cannot benefit digital forensics in general; rather, it is specific to \emph{unpruned two-hop NetworkX BFS traversal on structural filesystem multigraphs} within a fixed top-5 context budget, where context dilution and attribute redundancy suppress graph utility. Alternative graph paradigms---such as hierarchical community summarization~\cite{edge2024graphrag}, query-adaptive traversal depth, or semantic edge pruning---may yield different trade-offs and remain important future work (Section~VIII).
+Under the evaluated unpruned two-hop BFS design and router dispatch policy, graph-enabled configurations showed no overall accuracy advantage over non-graph baselines (Config~C achieved 50.0\% vs.\ 50.5\% for A; Config~D achieved 55.5\% vs.\ 57.0\% for B; both non-significant). Because the router dispatched Tier-3 queries to vector retrieval, Tier-3 comparisons reflect identical execution paths; graph traversal was evaluated only on Tier-1 queries routed to it (Config~C: 57.5\% vs.\ 60.0\% for A). On held-out data, Config~C matched A at 12.0\%, and Config~D reached 38.0\% vs.\ 42.0\% for B. Crucially, this negative finding does not indicate that knowledge graphs cannot benefit digital forensics in general; rather, it is specific to \emph{unpruned two-hop NetworkX BFS traversal on structural filesystem multigraphs} within a fixed top-5 context budget, where context dilution and attribute redundancy suppress graph utility. Alternative graph paradigms---such as hierarchical community summarization~\cite{peng2024graphragsurvey}, query-adaptive traversal depth, or semantic edge pruning---may yield different trade-offs and remain important future work (Section~VIII).
 
 \subsection{Retrieval Coverage vs.\ Answer Accuracy}
 
@@ -552,23 +552,20 @@ Future work includes semantic graph pruning and late-interaction reranking with 
 \bibitem{lewis2020rag}
 P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal, H.~K\"{u}ttler, M.~Lewis, W.-t.~Yih, T.~Rockt\"{a}schel, S.~Riedel, and D.~Kiela, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~9459--9474.
 
-\bibitem{edge2024graphrag}
-D.~Edge, H.~Trinh, N.~Cheng, J.~Bradley, A.~Chao, A.~Mody, S.~Truitt, D.~Metropolitansky, R.~O.~Ness, and J.~Larson, ``From local to global: A graph RAG approach to query-focused summarization,'' arXiv:2404.16130, 2024.
-
 \bibitem{peng2024graphragsurvey}
 B.~Peng, Y.~Zhu, Y.~Liu, X.~Bo, H.~Shi, C.~Hong, Y.~Zhang, and S.~Tang, ``Graph retrieval-augmented generation: A survey,'' \emph{ACM Transactions on Information Systems}, vol.~44, no.~2, pp.~1--52, 2026.
 
-\bibitem{gao2024ragsurvey}
-Y.~Gao, Y.~Xiong, X.~Gao, K.~Jia, J.~Pan, Y.~Bi, Y.~Dai, J.~Sun, M.~Wang, and H.~Wang, ``Retrieval-augmented generation for large language models: A survey,'' arXiv:2312.10997, 2024.
-
 \bibitem{asai2024selfrag}
-A.~Asai, Z.~Wu, Y.~Wang, A.~Sil, and H.~Hajishirzi, ``Self-RAG: Learning to retrieve, generate, and critique through self-reflection,'' arXiv:2310.11511, 2023.
+A.~Asai, Z.~Wu, Y.~Wang, A.~Sil, and H.~Hajishirzi, ``Self-RAG: Learning to retrieve, generate, and critique through self-reflection,'' in \emph{Proc. International Conference on Learning Representations (ICLR)}, 2024.
 
 \bibitem{reimers2019sentencebert}
 N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)}, 2019, pp.~3982--3992.
 
 \bibitem{formal2021splade}
-T.~Formal, B.~Piwowarski, and S.~Clinchant, ``SPLADE: Sparse lexical and expansion model for first stage ranking,'' arXiv:2107.05720, 2021.
+T.~Formal, B.~Piwowarski, and S.~Clinchant, ``SPLADE: Sparse lexical and expansion model for first stage ranking,'' in \emph{Proc. 44th International ACM SIGIR Conference on Research and Development in Information Retrieval}, 2021, pp.~2288--2292.
+
+\bibitem{formal2024sparse}
+T.~Formal, C.~Lassance, B.~Piwowarski, and S.~Clinchant, ``Towards effective and efficient sparse neural information retrieval,'' \emph{ACM Transactions on Information Systems}, vol.~42, no.~5, art.~116, pp.~1--46, 2024.
 
 \bibitem{robertson2009bm25}
 S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Foundations and Trends in Information Retrieval}, vol.~3, no.~4, pp.~333--389, 2009.
@@ -608,6 +605,9 @@ A.~A.~Hagberg, D.~A.~Schult, and P.~J.~Swart, ``Exploring network structure, dyn
 
 \bibitem{wang2020minilm}
 W.~Wang, F.~Wei, L.~Dong, H.~Bao, N.~Yang, and M.~Zhou, ``MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~5776--5788.
+
+\bibitem{liu2024lostmiddle}
+N.~F.~Liu, K.~Lin, J.~Hewitt, A.~Paranjape, M.~Bevilacqua, F.~Petroni, and P.~Kiela, ``Lost in the middle: How language models use long contexts,'' \emph{Transactions of the Association for Computational Linguistics}, vol.~12, pp.~157--173, 2024.
 
 \bibitem{nist2009cfredsJW}
 National Institute of Standards and Technology (NIST), ``Computer forensic reference data sets (CFReDS),'' 2009. [Online]. Available: https://cfreds.nist.gov/
