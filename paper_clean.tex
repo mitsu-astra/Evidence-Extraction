@@ -1,5 +1,20 @@
 \documentclass[conference,a4paper]{IEEEtran}
 
+\IEEEoverridecommandlockouts
+\makeatletter
+\let\old@ps@headings\ps@headings
+\let\old@ps@IEEEtitlepagestyle\ps@IEEEtitlepagestyle
+\def\confheader#1{%
+  \def\ps@IEEEtitlepagestyle{%
+    \old@ps@IEEEtitlepagestyle%
+    \def\@oddhead{\strut\hfill#1\hfill\strut}%
+    \def\@evenhead{\strut\hfill#1\hfill\strut}%
+  }%
+  \ps@headings%
+}
+\makeatother
+\confheader{2026 International Conference on Intelligent Computing and Secure Communication Systems (ICICSCS)}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
@@ -12,7 +27,13 @@
 \usepackage{array}
 \usepackage{balance}
 \usepackage{tikz}
+\usepackage[pscoord]{eso-pic}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+
+\newcommand{\placetextbox}[3]{%
+  \setbox0=\hbox{#3}%
+  \AddToShipoutPictureFG*{\put(\LenToUnit{#1\paperwidth},\LenToUnit{#2\paperheight}){\vtop{\null\makebox[0pt][c]{#3}}}}%
+}
 
 \newcommand{\rev}[1]{#1}
 
@@ -26,13 +47,12 @@
 \setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
 \renewcommand{\arraystretch}{0.92}
 
-\pagestyle{empty}
-
 \begin{document}
 
 \title{An Empirical Evaluation of Dense, Sparse, and Graph-Enabled Retrieval for Digital Forensic Question Answering}
 
 \maketitle
+\placetextbox{.23}{0.055}{\small{979-8-3195-2455-3/26/\$31.00~\copyright 2026 IEEE}}
 
 \begin{abstract}
 Retrieval-augmented generation (RAG) for digital forensics must support heterogeneous queries ranging from exact file identifiers to summary statistics and relational artifact associations. This work presents an empirical evaluation of four end-to-end retrieval configurations across 250 grounded queries derived from three forensic disk-image corpora: a 200-query primary benchmark (NTFS) and a 50-query independent held-out IoT corpus (Linux Ext3 + FAT32).
