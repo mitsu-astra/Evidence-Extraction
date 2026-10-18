@@ -47,6 +47,10 @@ Evidence-Extraction/
 ├── analysis_output/            # Generated JSON reports
 ├── chromadb_store/             # Vector database storage
 ├── uploads/                    # User uploaded disk images
+├── Dockerfile                  # Reproducible backend image build
+├── Makefile                    # Offline test/build entry points
+├── package-lock.json            # Locked frontend dependency tree
+├── .nvmrc / .python-version     # Pinned runtime versions
 ├── START_ALL.bat               # One-click launcher (Windows)
 ├── start_mac.sh                # One-click launcher (macOS)
 └── .env                        # Environment variables (not committed)
@@ -54,49 +58,179 @@ Evidence-Extraction/
 
 ---
 
-## 🚀 Quick Start
+## 🔁 Reproducible Linux setup
 
 ### Prerequisites
 
-- **Python 3.8+** with pip
-- **Node.js 18+** with npm
-- **Git** for version control
+- **Python 3.12.8** with `venv` and pip (the version is pinned in
+  `.python-version`)
+- **Node.js 20.19.1** with npm (the version is pinned in `.nvmrc`)
+- **GNU Make**
+- **Git**
+- **Docker 24+** only when using the container deployment path
 
-### Installation
+The commands below install dependencies inside this checkout only. They do not
+require a global npm or Python package install.
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
    cd Evidence-Extraction
    ```
 
-2. **Backend Setup**
+2. **Select the pinned runtimes**
+
+   With `pyenv` and `nvm` (recommended):
+
+   ```bash
+   pyenv install 3.12.8       # once, if not already installed
+   pyenv local 3.12.8
+   nvm install 20.19.1        # once, if not already installed
+   nvm use 20.19.1
+   ```
+
+   Verify them before continuing:
+
+   ```bash
+   python --version           # Python 3.12.8
+   node --version             # v20.19.1
+   npm --version
+   ```
+
+   If a version manager is not used, install these exact versions with the
+   Linux distribution's local toolchain and run the same verification.
+
+3. **Create the project-local Python environment and install the web stack**
+
    ```bash
    python -m venv .venv
-   
-   # Windows:
-   .venv\Scripts\activate
-   # Linux/Mac:
    source .venv/bin/activate
-   
-   pip install -r requirements.txt
+   python -m pip install --upgrade pip
+   python -m pip install --requirement requirements_web.txt
    ```
 
-3. **Frontend Setup**
+   `requirements_web.txt` is the small web/API runtime used by the Docker
+   image. The larger `requirements.txt` additionally installs the RAG,
+   embedding, and forensic native-library stack:
+
    ```bash
-   npm install
+   python -m pip install --requirement requirements.txt
    ```
 
-4. **Configure Environment**
+   Install that second file only when those optional capabilities are needed;
+   `pytsk3`, `libewf-python`, PyTorch, and the embedding model may require
+   platform-specific wheels, native build tools, or a first-run model download.
+
+4. **Install the locked frontend dependency tree**
+
+   ```bash
+   npm ci
+   ```
+
+   `npm ci` uses the committed `package-lock.json`; do not replace it with
+   `npm install` when rebuilding.
+
+5. **Configure optional services**
+
    ```bash
    cp .env.example .env
-   # Edit .env and add your API keys:
-   # - GROQ_API_KEY (get free at console.groq.com)
-   # - SUPABASE_URL and SUPABASE_KEY (required for auth & history)
-   # - SUPABASE_SERVICE_ROLE_KEY (required for backend DB operations)
+   # Edit .env only if using Groq, Supabase, SMTP, or production settings.
    ```
 
-### Running the Application
+   The built-in test accounts and the health endpoint work without those
+   services. Keep `.env` local and never commit it.
+
+### Running locally
+
+Start the backend in one terminal:
+
+```bash
+source .venv/bin/activate
+python -m gunicorn backend.web.forensic_web_app:app \
+  --bind 127.0.0.1:5001 --timeout 120
+```
+
+Start the Vite frontend in a second terminal:
+
+```bash
+npm run dev -- --host 127.0.0.1
+```
+
+Open `http://127.0.0.1:5173`. Vite proxies `/api` requests to the backend at
+`http://127.0.0.1:5001`. The backend health check is
+`http://127.0.0.1:5001/api/health`.
+
+For the existing convenience launchers, use `./start_mac.sh` on macOS or
+`START_ALL.bat` on Windows. They are not required for a Linux rebuild.
+
+### Offline test command
+
+After setup, run the one repository test command:
+
+```bash
+make test
+```
+
+This runs `tests/test_local.py` and the existing `npm run build`. It performs
+no package installation, network request, cloud-service call, SMTP delivery,
+or model download. The Groq and RAG scripts under `tests/` are interactive
+integration checks and are intentionally not part of this offline command.
+
+### Container build and run
+
+The Dockerfile pins Node 20.19.1 and Python 3.12.8, runs `npm ci`, builds the
+frontend, installs the web/API requirements, and starts Gunicorn:
+
+```bash
+docker build --tag evidence-extraction:local .
+docker run --rm --publish 5001:5001 evidence-extraction:local
+curl --fail http://127.0.0.1:5001/api/health
+```
+
+To provide configured services to the container, pass the local environment
+file explicitly:
+
+```bash
+docker run --rm --env-file .env --publish 5001:5001 evidence-extraction:local
+```
+
+The container is the backend/API service. The frontend artifact is built inside
+the image and is available locally at `dist/` after `npm run build`; publish
+that directory with the static-hosting service of your choice and set
+`VITE_API_BASE_URL` to the deployed backend URL before building it.
+
+### Deployment
+
+For a container registry or Linux VM deployment:
+
+```bash
+docker build --tag registry.example.com/evidence-extraction:2.1.0 .
+docker push registry.example.com/evidence-extraction:2.1.0
+docker pull registry.example.com/evidence-extraction:2.1.0
+docker run --detach --name evidence-extraction \
+  --env-file .env --publish 5001:5001 \
+  registry.example.com/evidence-extraction:2.1.0
+curl --fail http://127.0.0.1:5001/api/health
+```
+
+For a platform that uses the committed `Procfile`, install the web stack with
+`python -m pip install --requirement requirements_web.txt` and use this start
+command:
+
+```bash
+gunicorn backend.web.forensic_web_app:app --bind 0.0.0.0:${PORT:-5001} --timeout 120
+```
+
+Build and deploy the frontend separately with `npm ci && npm run build`, then
+configure the frontend's `VITE_API_BASE_URL` to the backend service URL.
+
+---
+
+## 🚀 Quick Start (legacy convenience)
+
+The commands above are the reproducible Linux path. The following existing
+launchers remain available for local desktop use.
 
 **Option 1: One-Click Start (Recommended)**
 ```bash
@@ -182,7 +316,7 @@ npm run dev
 ## 📊 Technology Stack
 
 ### Backend
-- **Python 3.8+**
+- **Python 3.12.8**
 - **pytsk3** — Forensic disk analysis
 - **pyewf** — E01 image support
 - **Flask** — Web framework + REST API
@@ -247,15 +381,30 @@ npm run dev
 
 ## 🧪 Testing
 
-### Test Groq API Connection
+### Offline local checks
+
 ```bash
-python tests/test_groq_simple.py
+make test
+```
+
+### External integration checks
+
+These checks require credentials and network access; they are not included in
+`make test`:
+
+```bash
+python tests/test_groq.py
 ```
 
 ### Test RAG Pipeline
 ```bash
 python tests/test_rag_groq.py
 ```
+
+The RAG path also requires the larger `requirements.txt` environment and a
+locally available embedding model. Supabase persistence, Groq generation, and
+SMTP delivery remain external services and cannot be verified by an offline
+repository rebuild.
 
 ---
 
