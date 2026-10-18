@@ -66,13 +66,13 @@ This paper conducts a controlled evaluation of four end-to-end configurations ar
 
 \section{Related Work}
 
-\textbf{Foundational RAG.} Lewis et al.~\cite{lewis2020rag} introduced RAG to combine pre-trained parametric models with non-parametric dense retrieval indices.
+\textbf{Foundational RAG.} Lewis et al.~\cite{lewis2020rag} introduced RAG to combine pre-trained parametric models with non-parametric dense retrieval indices. Recent surveys and adaptive retrieval frameworks further distinguish retrieval, augmentation, and generation stages~\cite{gao2024ragsurvey,asai2024selfrag}.
 
-\textbf{Dense-Sparse Hybrid Retrieval.} Dense models (e.g., Sentence-Transformers~\cite{reimers2019sentencebert}) capture semantic similarity but suffer from semantic drift on literal tokens and numeric hashes. BM25~\cite{robertson2009bm25} preserves lexical precision via exact term frequency, with benchmark evaluations highlighting dense-sparse complementarity~\cite{thakur2021beir}. Reciprocal Rank Fusion (RRF)~\cite{cormack2009rrf} provides a score-agnostic method for combining ranked outputs.
+\textbf{Dense-Sparse Hybrid Retrieval.} Dense models (e.g., Sentence-Transformers~\cite{reimers2019sentencebert}) capture semantic similarity but suffer from semantic drift on literal tokens and numeric hashes. Learned sparse representations such as SPLADE preserve lexical signals while expanding terms~\cite{formal2021splade}. BM25~\cite{robertson2009bm25} preserves lexical precision via exact term frequency, with benchmark evaluations highlighting dense-sparse complementarity~\cite{thakur2021beir}. Reciprocal Rank Fusion (RRF)~\cite{cormack2009rrf} provides a score-agnostic method for combining ranked outputs, while late-interaction retrieval offers a multi-vector alternative~\cite{santhanam2022colbertv2}.
 
-\textbf{Graph-Augmented RAG.} Graph-based architectures represent domain entities and relationships as knowledge graphs for multi-hop reasoning (e.g., GraphRAG~\cite{edge2024graphrag}, QA-GNN~\cite{yasunaga2021qagnn}; see survey~\cite{peng2024graphragsurvey}). However, graph extraction can be noisy and traversals introduce additional latency~\cite{peng2024graphragsurvey}.
+\textbf{Graph-Augmented RAG.} Graph-based architectures represent domain entities and relationships as knowledge graphs for multi-hop reasoning (e.g., GraphRAG and its survey literature~\cite{edge2024graphrag,peng2024graphragsurvey}, and QA-GNN~\cite{yasunaga2021qagnn}). However, graph extraction can be noisy and traversals introduce additional latency~\cite{peng2024graphragsurvey}.
 
-\textbf{Adaptive Routing \& Evaluation.} Adaptive query routing systems select appropriate retrieval backends~\cite{jeong2024adaptiverag}. For evaluation, automated judge frameworks (e.g., RAGAs~\cite{es2024ragas}) are widely used, though the benchmark employs deterministic matching for Tiers~1--2.
+\textbf{Adaptive Routing \& Evaluation.} Adaptive query routing systems select appropriate retrieval backends~\cite{jeong2024adaptiverag}. For evaluation, automated judge frameworks such as ARES~\cite{saadfalcon2024ares} and RAGAs~\cite{es2024ragas} are widely used, though the benchmark employs deterministic matching for Tiers~1--2.
 
 \textbf{Positioning Relative to ForensicLLM.} Recent work explores LLMs for forensic investigations~\cite{sharma2025forensicllm,scanlon2023ai}. Table~\ref{tab:positioning} distinguishes this study from ForensicLLM~\cite{sharma2025forensicllm}. This work is complementary to ForensicLLM. Rather than studying domain-specific model adaptation, it evaluates the behavior of alternative retrieval configurations under a common generator and routing stack. Because the tasks, models, benchmarks, and evaluation protocols differ, the reported numerical results are not directly comparable.
 
@@ -533,21 +533,21 @@ A Hit@5 miss does not imply insufficient evidence (non-annotated chunks may suff
 
 \section{Limitations}
 
-Several architectural boundaries qualify the findings. First, while evaluation across three independent corpora demonstrates consistent directionality for dense+BM25 retrieval across distinct data sources, out-of-distribution evaluation is bounded by a single physical IoT device (150\,GB HeimVision NVR), which cannot capture all embedded hardware profiles or proprietary filesystems. Second, performance metrics reflect end-to-end pipeline execution under a shared LLM router; while backend-controlled Tier-2 analysis and oracle bounds partially isolate component contributions, joint system dynamics remain coupled. Third, the graph retrieval findings are strictly scoped to unpruned two-hop BFS expansion on structural filesystem multigraphs with fixed top-5 context integration under shared routing; they should not be interpreted as an indictment of knowledge graphs in forensics broadly. Alternative architectures, such as hierarchical community summarization or semantic pruning, may yield distinct trade-offs. Finally, because the router and generator utilize closed-weight models via external APIs, internal weight inspections remain inaccessible. The empty-context probe and model-independent retrieval metrics provide evidence about observed retrieval dependence, but cannot exclude memorization outside the evaluated probe.
+Several boundaries qualify the findings. First, out-of-distribution evaluation covers one physical IoT device (150\,GB HeimVision NVR), so it cannot represent all embedded hardware profiles or proprietary filesystems. Second, end-to-end metrics share an LLM router; the backend-controlled Tier-2 and oracle analyses only partially isolate component contributions. Third, the graph result applies specifically to unpruned two-hop NetworkX BFS over structural filesystem multigraphs with a fixed top-5 context and shared routing, not to graph-augmented RAG generally. Finally, closed-weight APIs prevent internal model inspection; the empty-context probe and retrieval metrics show observed retrieval dependence but cannot exclude memorization beyond the evaluated probe.
 
 \section{Conclusion}
 
-This study evaluated dense, sparse, and graph retrieval configurations for forensic question answering across NTFS and Linux Ext3/FAT32 images. Dense retrieval provides a viable baseline (50.5\%). Adding BM25 is associated with higher canonical accuracy (57.0\% vs.\ 50.5\%, $p{=}0.0072$ legacy; 58.0\% vs.\ 51.0\%, $p{=}0.0043$ strict judge), with deterministic Tier-1/2 ($N{=}150$) showing an unadjusted advantage ($b{=}11, c{=}2, p{=}0.0225$; Holm $p{=}0.0900$). In router-invariant Tier-2 queries ($N{=}110$), BM25 reached 50.9\% vs.\ 47.3\% ($b{=}5, c{=}1, p{=}0.2188$), alongside a larger held-out gain on a single NVR device (12.0\%$\to$42.0\%, Holm $p{=}0.0004$). BM25 expanded retrieval coverage: Hit@1 (30.0\%$\to$34.5\%), Hit@5 (44.0\%$\to$49.0\%), Recall@5 (36.8\%$\to$41.9\%), and MRR (0.357$\to$0.403). Retrieval misses dominated configuration-query errors (237/374, 63.4\%) over generation failures (54, 14.4\%).
+This study evaluated dense, sparse, and graph retrieval for forensic QA across NTFS and Linux Ext3/FAT32 images. Dense retrieval reached 50.5\% canonical accuracy; the BM25-enabled configuration reached 57.0\% (legacy $p{=}0.0072$) and 58.0\% under strict judging ($p{=}0.0043$). The deterministic Tier-1/2 analysis showed an unadjusted advantage ($b{=}11, c{=}2, p{=}0.0225$; Holm $p{=}0.0900$), while router-invariant Tier-2 accuracy was 50.9\% vs.\ 47.3\% ($b{=}5, c{=}1, p{=}0.2188$). On the single held-out NVR corpus, accuracy increased from 12.0\% to 42.0\% (Holm $p{=}0.0004$). BM25 also improved Hit@1, Hit@5, Recall@5, and MRR from 30.0\%, 44.0\%, 36.8\%, and 0.357 to 34.5\%, 49.0\%, 41.9\%, and 0.403, respectively; retrieval misses accounted for 237/374 errors (63.4\%).
 
-Conversely, the evaluated unpruned two-hop NetworkX BFS graph architecture with fixed top-5 integration provided no measurable accuracy benefit under observed benchmark routing, while incurring 1.47--2.21$\times$ median latency overhead relative to non-graph baselines (up to 2.56$\times$ for Config~D over Config~A on held-out data); router-dispatched Tier-1 evaluation and the oracle-routing analysis yielded zero additional correct answers from selecting the evaluated graph backend over dense retrieval alone under the observed benchmark execution paths. Config~B (dense+BM25) achieved higher observed accuracy than Config~A with a comparatively modest +16.5\% median latency increase (0.92\,s vs.\ 0.79\,s), with higher observed accuracy across all three evaluated corpora (+2.0\,pp, +11.0\,pp, +30.0\,pp), although the magnitude of the difference varied substantially by corpus.
+The evaluated unpruned two-hop NetworkX BFS graph path provided no measurable accuracy benefit under observed routing and incurred 1.47--2.21$\times$ median latency overhead, while the oracle analysis found no additional correct answers from graph over dense retrieval. Config~B increased median latency by 16.5\% (0.92\,s vs.\ 0.79\,s) and improved accuracy across all three corpora (+2.0, +11.0, and +30.0 percentage points).
 
 \section{Future Work}
 
-Future research spans three dimensions: (1)~evaluating semantic-guided graph pruning and late-interaction (ColBERT) reranking over hybrid pools, alongside independent router scoring against gold labels; (2)~investigating domain-adapted embedding fine-tuning and tokenization alignment for rare forensic identifiers; and (3)~scaling evaluation across additional filesystems (APFS, mobile images, container volumes) and formalizing a standardized cross-modal benchmark.
+Future work includes semantic graph pruning and late-interaction reranking with independent router scoring, domain-adapted embeddings and tokenization for rare identifiers, and evaluation across additional filesystems with a standardized cross-modal benchmark.
 
 \balance
 \bibliographystyle{IEEEtran}
-\begin{thebibliography}{19}\setlength{\baselineskip}{8.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\begin{thebibliography}{24}\setlength{\baselineskip}{8.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 
 \bibitem{lewis2020rag}
 P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal, H.~K\"{u}ttler, M.~Lewis, W.-t.~Yih, T.~Rockt\"{a}schel, S.~Riedel, and D.~Kiela, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~9459--9474.
@@ -558,8 +558,17 @@ D.~Edge, H.~Trinh, N.~Cheng, J.~Bradley, A.~Chao, A.~Mody, S.~Truitt, D.~Metropo
 \bibitem{peng2024graphragsurvey}
 B.~Peng, Y.~Zhu, Y.~Liu, X.~Bo, H.~Shi, C.~Hong, Y.~Zhang, and S.~Tang, ``Graph retrieval-augmented generation: A survey,'' \emph{ACM Transactions on Information Systems}, vol.~44, no.~2, pp.~1--52, 2026.
 
+\bibitem{gao2024ragsurvey}
+Y.~Gao, Y.~Xiong, X.~Gao, K.~Jia, J.~Pan, Y.~Bi, Y.~Dai, J.~Sun, M.~Wang, and H.~Wang, ``Retrieval-augmented generation for large language models: A survey,'' arXiv:2312.10997, 2024.
+
+\bibitem{asai2024selfrag}
+A.~Asai, Z.~Wu, Y.~Wang, A.~Sil, and H.~Hajishirzi, ``Self-RAG: Learning to retrieve, generate, and critique through self-reflection,'' arXiv:2310.11511, 2023.
+
 \bibitem{reimers2019sentencebert}
 N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)}, 2019, pp.~3982--3992.
+
+\bibitem{formal2021splade}
+T.~Formal, B.~Piwowarski, and S.~Clinchant, ``SPLADE: Sparse lexical and expansion model for first stage ranking,'' arXiv:2107.05720, 2021.
 
 \bibitem{robertson2009bm25}
 S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Foundations and Trends in Information Retrieval}, vol.~3, no.~4, pp.~333--389, 2009.
@@ -570,11 +579,17 @@ N.~Thakur, N.~Reimers, A.~R\"{u}ckl\'{e}, A.~Srivastava, and I.~Gurevych, ``BEIR
 \bibitem{cormack2009rrf}
 G.~V.~Cormack, C.~L.~A.~Clarke, and S.~B\"{u}ttcher, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' in \emph{Proc. ACM SIGIR Conference on Research and Development in Information Retrieval}, 2009, pp.~758--759.
 
+\bibitem{santhanam2022colbertv2}
+K.~Santhanam, O.~Khattab, J.~Saad-Falcon, C.~Potts, and M.~Zaharia, ``ColBERTv2: Effective and efficient retrieval via lightweight late interaction,'' in \emph{Proc. 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}, 2022.
+
 \bibitem{yasunaga2021qagnn}
 M.~Yasunaga, H.~Ren, A.~Bosselut, P.~Liang, and J.~Leskovec, ``QA-GNN: Reasoning with language models and knowledge graphs for question answering,'' in \emph{Proc. 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, 2021, pp.~535--546.
 
 \bibitem{jeong2024adaptiverag}
 S.~Jeong, J.~Baek, S.~Cho, S.~J.~Hwang, and J.~C.~Park, ``Adaptive-RAG: Learning to adapt retrieval-augmented large language models through question complexity,'' in \emph{Proc. 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, 2024, pp.~7036--7050.
+
+\bibitem{saadfalcon2024ares}
+J.~Saad-Falcon, O.~Khattab, C.~Potts, and M.~Zaharia, ``ARES: An automated evaluation framework for retrieval-augmented generation systems,'' in \emph{Proc. 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}, 2024, pp.~338--354.
 
 \bibitem{es2024ragas}
 S.~Es, J.~James, L.~Espinosa-Anke, and S.~Schockaert, ``RAGAs: Automated evaluation of retrieval augmented generation,'' in \emph{Proc. European Chapter of the Association for Computational Linguistics (EACL), System Demonstrations}, 2024, pp.~150--158.
