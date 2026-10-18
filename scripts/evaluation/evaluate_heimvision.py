@@ -28,10 +28,9 @@ print("=" * 80)
 print("EVALUATING SEQUESTERED HEIMVISION DVR DATASET (LINUX EXT3 + FAT32, N=50)")
 print("=" * 80)
 
-api_key = (
-    os.getenv("GROQ_API_KEY")
-    or "REDACTED_GROQ_API_KEY"
-)
+api_key = os.getenv("GROQ_API_KEY")
+if not api_key:
+    raise RuntimeError("GROQ_API_KEY is required for this evaluation.")
 configure_llm(
     api_key=api_key,
     base_url="https://api.groq.com/openai/v1",

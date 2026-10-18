@@ -505,7 +505,7 @@ This document presents the results of re-evaluating all 60 Tier-3 forensic queri
 
 ## Judge Model Independence
 
-**Generator Model**: openai/gpt-oss-120b (Llama 3.1 70B) via Groq  
+**Generator Model**: gpt-oss-120b via Groq (quantization not recorded)
 **Judge Model**: {judge_model} ({judge_family})
 
 ### Independence Assessment
@@ -574,14 +574,12 @@ This document presents the results of re-evaluating all 60 Tier-3 forensic queri
             - stats["heimvision"]["legacy_accuracy"]
         ),
         can_agree=stats["agreement"]["canonical_agreement_count"],
-        can_total=stats["canonical"]["total"],
         can_agree_pct=stats["agreement"]["canonical_agreement_pct"],
         kappa=stats["agreement"]["canonical_cohens_kappa"],
         can_agree_interp="Substantial agreement between strict and legacy labels"
         if stats["agreement"]["canonical_cohens_kappa"] >= 0.61
         else "Moderate agreement between strict and legacy labels",
         hv_agree=stats["agreement"]["heimvision_agreement_count"],
-        hv_total=stats["heimvision"]["total"],
         hv_agree_pct=stats["agreement"]["heimvision_agreement_pct"],
         b_strict=stats["mcnemar"].get("strict", {}).get("b", "N/A"),
         c_strict=stats["mcnemar"].get("strict", {}).get("c", "N/A"),

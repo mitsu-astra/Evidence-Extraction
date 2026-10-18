@@ -292,11 +292,10 @@ def run_evaluation():
         benchmark = json.load(f)
 
     collection_name = "forensic_forensic_eval_jimmywilson"
-    client = OpenAI(
-        api_key=os.environ.get("GROQ_API_KEY")
-        or "REDACTED_GROQ_API_KEY",
-        base_url="https://api.groq.com/openai/v1",
-    )
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY is required for this evaluation.")
+    client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
 
     configs = {
         "Config_A": {"name": "Config A (Dense Only)", "mode": "dense_only"},
