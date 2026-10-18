@@ -29,8 +29,9 @@ RUN apt-get update \
     && apt-get install --yes --no-install-recommends build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements_web.txt ./
-RUN python -m pip install --no-cache-dir --requirement requirements_web.txt
+# Install the resolver-generated web lock so transitive versions do not drift.
+COPY requirements_web.lock ./
+RUN python -m pip install --no-cache-dir --requirement requirements_web.lock
 
 COPY backend ./backend
 COPY config ./config

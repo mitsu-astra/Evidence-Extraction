@@ -50,6 +50,7 @@ Evidence-Extraction/
 ├── Dockerfile                  # Reproducible backend image build
 ├── Makefile                    # Offline test/build entry points
 ├── package-lock.json            # Locked frontend dependency tree
+├── requirements_web.lock        # Locked web/API Python dependency tree
 ├── .nvmrc / .python-version     # Pinned runtime versions
 ├── START_ALL.bat               # One-click launcher (Windows)
 ├── start_mac.sh                # One-click launcher (macOS)
@@ -107,12 +108,14 @@ require a global npm or Python package install.
    python -m venv .venv
    source .venv/bin/activate
    python -m pip install --upgrade pip
-   python -m pip install --requirement requirements_web.txt
+   python -m pip install --requirement requirements_web.lock
    ```
 
-   `requirements_web.txt` is the small web/API runtime used by the Docker
-   image. The larger `requirements.txt` additionally installs the RAG,
-   embedding, and forensic native-library stack:
+   `requirements_web.lock` is resolved from the direct web/API requirements in
+   `requirements_web.txt` for Python 3.12 and pins their transitive
+   dependencies as well. The Docker image installs this lock directly. The
+   larger `requirements.txt` additionally installs the RAG, embedding, and
+   forensic native-library stack:
 
    ```bash
    python -m pip install --requirement requirements.txt
@@ -129,7 +132,8 @@ require a global npm or Python package install.
    ```
 
    `npm ci` uses the committed `package-lock.json`; do not replace it with
-   `npm install` when rebuilding.
+   `npm install` when rebuilding. The optional `requirements.txt` path uses
+   lower-bound requirements and is not part of the locked web/API image.
 
 5. **Configure optional services**
 
@@ -180,7 +184,7 @@ integration checks and are intentionally not part of this offline command.
 ### Container build and run
 
 The Dockerfile pins Node 20.19.1 and Python 3.12.8, runs `npm ci`, builds the
-frontend, installs the web/API requirements, and starts Gunicorn:
+frontend, installs `requirements_web.lock`, and starts Gunicorn:
 
 ```bash
 docker build --tag evidence-extraction:local .
@@ -215,7 +219,7 @@ curl --fail http://127.0.0.1:5001/api/health
 ```
 
 For a platform that uses the committed `Procfile`, install the web stack with
-`python -m pip install --requirement requirements_web.txt` and use this start
+`python -m pip install --requirement requirements_web.lock` and use this start
 command:
 
 ```bash
