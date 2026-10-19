@@ -1,0 +1,266 @@
+{
+  "retrieval_metrics_canonical": {
+    "Config A (Dense Only)": {
+      "hit_at_1": 0.3,
+      "hit_at_5": 0.44,
+      "mrr": 0.3568,
+      "n": 200
+    },
+    "Config B (Dense+BM25)": {
+      "hit_at_1": 0.345,
+      "hit_at_5": 0.49,
+      "mrr": 0.4027,
+      "n": 200
+    },
+    "Config C (Dense+Graph)": {
+      "hit_at_1": 0.3,
+      "hit_at_5": 0.44,
+      "mrr": 0.3568,
+      "n": 200
+    },
+    "Config D (Tri-Modal)": {
+      "hit_at_1": 0.345,
+      "hit_at_5": 0.49,
+      "mrr": 0.4027,
+      "n": 200
+    }
+  },
+  "error_taxonomy_canonical": {
+    "Config A (Dense Only)": {
+      "total": 200,
+      "correct": 101,
+      "errors": 99,
+      "retrieval_miss": 83,
+      "retrieval_miss_pct": 83.83838383838383,
+      "generation_fail": 16,
+      "generation_fail_pct": 16.161616161616163
+    },
+    "Config B (Dense+BM25)": {
+      "total": 200,
+      "correct": 114,
+      "errors": 86,
+      "retrieval_miss": 71,
+      "retrieval_miss_pct": 82.55813953488372,
+      "generation_fail": 15,
+      "generation_fail_pct": 17.441860465116278
+    },
+    "Config C (Dense+Graph)": {
+      "total": 200,
+      "correct": 100,
+      "errors": 100,
+      "retrieval_miss": 84,
+      "retrieval_miss_pct": 84.0,
+      "generation_fail": 16,
+      "generation_fail_pct": 16.0
+    },
+    "Config D (Tri-Modal)": {
+      "total": 200,
+      "correct": 111,
+      "errors": 89,
+      "retrieval_miss": 73,
+      "retrieval_miss_pct": 82.02247191011236,
+      "generation_fail": 16,
+      "generation_fail_pct": 17.97752808988764
+    }
+  },
+  "error_taxonomy_5stage_canonical": {
+    "Config A (Dense Only)": {
+      "counts": {
+        "Routing": 16,
+        "Chunking": 10,
+        "Retrieval": 56,
+        "Generation": 14,
+        "Evaluation": 3
+      },
+      "percentages": {
+        "Routing": 16.2,
+        "Chunking": 10.1,
+        "Retrieval": 56.6,
+        "Generation": 14.1,
+        "Evaluation": 3.0
+      },
+      "total_errors": 99
+    },
+    "Config B (Dense+BM25)": {
+      "counts": {
+        "Routing": 11,
+        "Chunking": 10,
+        "Retrieval": 48,
+        "Generation": 12,
+        "Evaluation": 5
+      },
+      "percentages": {
+        "Routing": 12.8,
+        "Chunking": 11.6,
+        "Retrieval": 55.8,
+        "Generation": 14.0,
+        "Evaluation": 5.8
+      },
+      "total_errors": 86
+    },
+    "Config C (Dense+Graph)": {
+      "counts": {
+        "Routing": 0,
+        "Chunking": 10,
+        "Retrieval": 73,
+        "Generation": 14,
+        "Evaluation": 3
+      },
+      "percentages": {
+        "Routing": 0.0,
+        "Chunking": 10.0,
+        "Retrieval": 73.0,
+        "Generation": 14.0,
+        "Evaluation": 3.0
+      },
+      "total_errors": 100
+    },
+    "Config D (Tri-Modal)": {
+      "counts": {
+        "Routing": 0,
+        "Chunking": 11,
+        "Retrieval": 60,
+        "Generation": 14,
+        "Evaluation": 4
+      },
+      "percentages": {
+        "Routing": 0.0,
+        "Chunking": 12.4,
+        "Retrieval": 67.4,
+        "Generation": 15.7,
+        "Evaluation": 4.5
+      },
+      "total_errors": 89
+    }
+  },
+  "latency_canonical": {
+    "Config A (Dense Only)": {
+      "n": 200,
+      "mean": 0.8886,
+      "std": 0.4246,
+      "p50": 0.7905,
+      "p90": 1.3789,
+      "p95": 1.6891,
+      "p99": 2.4954,
+      "min": 0.203,
+      "max": 3.45
+    },
+    "Config B (Dense+BM25)": {
+      "n": 200,
+      "mean": 0.9764,
+      "std": 0.4059,
+      "p50": 0.923,
+      "p90": 1.3123,
+      "p95": 1.7076,
+      "p99": 2.5453,
+      "min": 0.192,
+      "max": 3.247
+    },
+    "Config C (Dense+Graph)": {
+      "n": 200,
+      "mean": 1.2924,
+      "std": 0.5497,
+      "p50": 1.1645,
+      "p90": 1.9386,
+      "p95": 2.0755,
+      "p99": 2.7987,
+      "min": 0.435,
+      "max": 4.779
+    },
+    "Config D (Tri-Modal)": {
+      "n": 200,
+      "mean": 2.0219,
+      "std": 0.8727,
+      "p50": 1.8155,
+      "p90": 3.3434,
+      "p95": 3.7251,
+      "p99": 4.2901,
+      "min": 0.571,
+      "max": 5.279
+    }
+  },
+  "latency_heldout": {
+    "Config A (Dense Only)": {
+      "n": 50,
+      "mean": 0.8318,
+      "std": 0.8859,
+      "p50": 0.6296,
+      "p90": 1.041,
+      "p95": 1.4085,
+      "p99": 4.1756,
+      "min": 0.4413,
+      "max": 6.7989
+    },
+    "Config B (Dense+BM25)": {
+      "n": 50,
+      "mean": 0.9259,
+      "std": 0.7508,
+      "p50": 0.7278,
+      "p90": 1.331,
+      "p95": 1.641,
+      "p99": 4.0827,
+      "min": 0.5112,
+      "max": 5.4732
+    },
+    "Config C (Dense+Graph)": {
+      "n": 50,
+      "mean": 1.212,
+      "std": 0.4509,
+      "p50": 1.0349,
+      "p90": 1.7794,
+      "p95": 2.0832,
+      "p99": 2.6219,
+      "min": 0.7155,
+      "max": 2.8075
+    },
+    "Config D (Tri-Modal)": {
+      "n": 50,
+      "mean": 1.7315,
+      "std": 0.6806,
+      "p50": 1.6065,
+      "p90": 2.4813,
+      "p95": 3.1393,
+      "p99": 3.7015,
+      "min": 0.7097,
+      "max": 3.8448
+    }
+  },
+  "vector_subset_canonical": {
+    "Config A (Dense Only)": {
+      "t1_n": 40,
+      "t1_acc": 0.575,
+      "t2_n": 110,
+      "t2_acc": 0.4727,
+      "t2_hit5": 0.4273,
+      "t3_n": 50,
+      "t3_acc": 0.52
+    },
+    "Config B (Dense+BM25)": {
+      "t1_n": 40,
+      "t1_acc": 0.7,
+      "t2_n": 110,
+      "t2_acc": 0.5091,
+      "t2_hit5": 0.4364,
+      "t3_n": 50,
+      "t3_acc": 0.6
+    },
+    "Config C (Dense+Graph)": {
+      "t1_n": 40,
+      "t1_acc": 0.575,
+      "t2_n": 110,
+      "t2_acc": 0.4727,
+      "t2_hit5": 0.4273,
+      "t3_n": 50,
+      "t3_acc": 0.5
+    },
+    "Config D (Tri-Modal)": {
+      "t1_n": 40,
+      "t1_acc": 0.7,
+      "t2_n": 110,
+      "t2_acc": 0.5,
+      "t2_hit5": 0.4364,
+      "t3_n": 50,
+      "t3_acc": 0.56
+    }
+  }
+}

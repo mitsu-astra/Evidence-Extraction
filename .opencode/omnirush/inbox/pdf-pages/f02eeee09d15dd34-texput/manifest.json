@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "sha256": "f02eeee09d15dd343fbe5f91493f62c6dc5c133f694beaf84a6a18f7414fbf28",
+  "filename": "texput.pdf",
+  "pageCount": 1,
+  "textPages": 1,
+  "textBudgetExhausted": false,
+  "pagesWithoutText": [],
+  "renderedPages": [
+    {
+      "page": 1,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 55096,
+      "mime": "image/png",
+      "fileName": "page-001.png"
+    }
+  ],
+  "renderBudgetExhausted": false
+}

@@ -1,0 +1,410 @@
+query_id,dataset_id,tier,category,query,expected,actual,score
+JW-T1-01,2020JimmyWilson.E01,tier_1,summary_aggregate,How many total files were found in the Jimmy Wilson forensic image?,5009,"- **Total files found:** **5**  
+
+  - `/USERS/Jimmy Wilson/Pictures` (directory) – Created 2014‑01‑25 23:57:38, SHA‑256 partial `92bfb2ae9d645d16`  
+  - `/USERS/Jimmy Wilson` (directory) – Created 2014‑01‑25 23:57:38, SHA‑256 partial `5c460c391ba7c7dd`  
+  - `/USERS/Jimmy Wilson/Documents` (directory) – Created 2014‑01‑25 23:57:38, SHA‑256 partial `a3ceaa193c6573fc`  
+  - `/USERS/Jimmy Wilson/Documents/My Pictures` (directory) – Created 2014‑01‑25 23:57:39, SHA‑256 partial `45e3fb5b53846659`  
+  - `/USERS/Jimmy Wilson/Desktop/Jose Badguy/John T./Wolf.jpg` (file) – Created 2015‑05‑26 18:16:16, SHA‑256 partial `76689987944f1154`",0.0
+JW-T1-02,2020JimmyWilson.E01,tier_1,summary_aggregate,How many deleted files were identified in the Jimmy Wilson image?,54,- **Deleted files identified:** 0 ( all listed entries show “Deleted: No”),0.0
+JW-T1-03,2020JimmyWilson.E01,tier_1,summary_aggregate,What is the block size of the filesystem in the Jimmy Wilson image?,4096,The block size is 4096 bytes.,1.0
+JW-T1-04,2020JimmyWilson.E01,tier_1,summary_aggregate,How many suspicious files were flagged in the Jimmy Wilson image?,381,The report does not contain this information.,0.0
+JW-T1-05,2020JimmyWilson.E01,tier_1,summary_aggregate,How many encrypted items were found in the Jimmy Wilson image?,9,The report does not contain this information.,0.0
+JW-T1-06,2020JimmyWilson.E01,tier_1,summary_aggregate,How many network artifacts were detected in the Jimmy Wilson image?,0,0 network artifacts were found.,1.0
+JW-T1-07,2020JimmyWilson.E01,tier_1,summary_aggregate,How many partitions are present in the Jimmy Wilson image?,2,The report does not contain this information.,0.0
+JW-T1-08,2020JimmyWilson.E01,tier_1,summary_aggregate,What is the filesystem type of the Jimmy Wilson forensic image?,NTFS,The partition is formatted as NTFS.,1.0
+JW-T1-09,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .txt extension in the Jimmy Wilson image?,116,- **.txt files:** 116 file(s)【extension_stats】,1.0
+JW-T1-10,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .pdf extension in the Jimmy Wilson image?,18,- **.pdf files:** 18 file(s) 【extension_stats】,1.0
+JW-T1-11,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .jpg extension in the Jimmy Wilson image?,1584,- **.jpg files:** 1584 file(s) 【extension_stats】,1.0
+JW-T1-12,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .ini extension in the Jimmy Wilson image?,49,- **.ini files:** 49 files (as shown in the extension statistics)【extension_stats】.,1.0
+JW-T1-13,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .lnk extension in the Jimmy Wilson image?,40,"- **.lnk files:** 40 files (as shown in the extension statistics)【extension_stats】  
+  *Example .lnk artifacts:*  
+  - `Jose 42 encoded - Shortcut.lnk` – Path: `/USERS/Jimmy Wilson/Desktop/Jose 42 encoded - Shortcut.lnk` – Created/Modified/Accessed: 2015‑05‑26 18:16:16 – SHA‑256 (partial): 1447c5f71924e399【Jose 42 encoded - Shortcut.lnk】  
+  - `Desktop.lnk` – Path: `/USERS/Jimmy Wilson/Links/Desktop.lnk` – Created/Modified/Accessed: 2015‑05‑26 18:16:18 – SHA‑256 (partial): 870c591c6a7f896e【Desktop.lnk】",1.0
+JW-T1-14,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .dat extension in the Jimmy Wilson image?,43,- **.dat files:** 43 file(s) 【extension_stats】,1.0
+JW-T1-15,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .blf extension in the Jimmy Wilson image?,7,- **.blf files:** 7 file(s) 【extension_stats: .blf: 7 file(s)】,1.0
+JW-T1-16,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .bin extension in the Jimmy Wilson image?,6,- **.bin files:** 6 file(s) 【Source: extension_stats】,1.0
+JW-T1-17,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have no extension in the Jimmy Wilson image?,1223,- No‑extension files: **1223** (as listed in the “. (no extension): 1223 file(s)” entry of the extension statistics),1.0
+JW-T1-18,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .url extension in the Jimmy Wilson image?,12,- **.url files:** 12 file(s) 【extension_stats】,1.0
+JW-T1-19,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .mdb extension in the Jimmy Wilson image?,3,- **.mdb files:** 18 file(s) 【extension_stats】,0.0
+JW-T1-20,2020JimmyWilson.E01,tier_1,summary_aggregate,How many files have the .lst extension in the Jimmy Wilson image?,4,- **.lst files:** 4 file(s) 【extension_stats: .lst: 4 file(s)】,1.0
+NPS-T1-01,nps-2008-jean.E01,tier_1,summary_aggregate,How many total files were found in the NPS Jean forensic image?,34788,"- **Jean** – Path: `/Documents and Settings/Jean` – Created: 2008‑07‑06 11:41:22 – SHA‑256 (partial): 2d46a2e78cb36a7f  
+- **Sample Pictures.lnk** – Path: `/Documents and Settings/Jean/My Documents/My Pictures/Sample Pictures.lnk` – Created: 2008‑07‑06 11:41:28 – SHA‑256 (partial): 81df525442a43179  
+- **bg_mytourphotos[1].jpg** – Path: `/Documents and Settings/Jean/Local Settings/Temporary Internet Files/Content.IE5/20S83G5U/bg_mytourphotos[1].jpg` – Created: 2008‑07‑18 10:01:22 – SHA‑256 (partial): 9c4f8efb3043243d  
+- **Templates** – Path: `/Documents and Settings/Jean/Templates` – Created: 2008‑07‑06 11:41:22 – SHA‑256 (partial): 18df616b773c2d01  
+- **Jean.bmp** – Path: `/Documents and Settings/All Users/Application Data/Microsoft/User Account Pictures/Jean.bmp` – Created: 2008‑05‑14 11:03:08 – SHA‑256 (partial): f7127d898ab2f22a  
+
+**Total files found:** **5**.",0.0
+NPS-T1-02,nps-2008-jean.E01,tier_1,summary_aggregate,How many deleted files were identified in the NPS Jean image?,2015,"- **Deleted files identified:** 1  
+  - **File:** `A0001954.scr`  
+    - **Path:** `/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001954.scr`  
+    - **Deleted:** Yes (size 0.0 B, inode 0)【Source: file:A0001954.scr】",0.0
+NPS-T1-03,nps-2008-jean.E01,tier_1,summary_aggregate,What is the block size of the filesystem in the NPS Jean image?,4096,The block size is 4096 bytes.,1.0
+NPS-T1-04,nps-2008-jean.E01,tier_1,summary_aggregate,How many suspicious files were flagged in the NPS Jean image?,12857,"- **/WINDOWS/ServicePackFiles/i386/npptools.dll** – Created 2008‑04‑14 05:42:02, SHA‑256 partial 74a2e679ea023612 [WARNING]  
+- **/WINDOWS/system32/npptools.dll** – Created 2004‑08‑04 10:26:46, SHA‑256 partial 74a2e679ea023612 [WARNING]  
+- **/WINDOWS/system32/dllcache/npptools.dll** – Created 2004‑08‑04 10:26:46, SHA‑256 partial 0a35bf0290285f5f [WARNING]  
+- **/WINDOWS/system32/dllcache/npdrmv2.dll** – Created 2008‑05‑14 02:54:53, SHA‑256 partial cd46017bec19218a [WARNING]  
+- **/WINDOWS/ServicePackFiles/i386/nppagent.exe** – Created 2008‑04‑14 05:42:29, SHA‑256 partial eb7d173dd94c5079 [WARNING]  
+
+**Total suspicious files flagged:** 5.",0.0
+NPS-T1-05,nps-2008-jean.E01,tier_1,summary_aggregate,How many encrypted items were identified in the NPS Jean image?,876,The report does not contain this information.,0.0
+NPS-T1-06,nps-2008-jean.E01,tier_1,summary_aggregate,How many network artifacts were found in the NPS Jean image?,1,0 network artifacts were found.,0.0
+NPS-T1-07,nps-2008-jean.E01,tier_1,summary_aggregate,How many partitions were detected on the NPS Jean drive image?,1,The report does not contain this information.,0.0
+NPS-T1-08,nps-2008-jean.E01,tier_1,summary_aggregate,What is the filesystem type of the NPS Jean forensic image?,NTFS,The partition is formatted as NTFS.,1.0
+NPS-T1-09,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .sys extension in the NPS Jean image?,904,"- **1 file** with a *.sys* extension:  
+  - **File:** `CONFIG.SYS`  
+  - **Path:** `/CONFIG.SYS`  
+  - **Created:** 2008-05-14 02:56:31  
+  - **SHA‑256 (partial):** `3ad673bb17177916`",0.0
+NPS-T1-10,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .ini extension in the NPS Jean image?,399,"- **setup.ini** – Path: `/Documents and Settings/Jean/Local Settings/Temp/setup.ini` – SHA‑256 (partial): `1a861158db87889b`
+- **desktop.ini** – Path: `/Documents and Settings/Jean/Application Data/desktop.ini` – SHA‑256 (partial): `ec097199b6931ee3`
+- **desktop.ini** – Path: `/Documents and Settings/Jean/Local Settings/desktop.ini` – SHA‑256 (partial): `df2c10a79522275b`
+
+**Total .ini files:** 3.",0.0
+NPS-T1-11,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .txt extension in the NPS Jean image?,284,- .txt: 284 file(s)【extension_stats】,1.0
+NPS-T1-12,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .lnk extension in the NPS Jean image?,256,"- **Sample Pictures.lnk** – /Documents and Settings/Jean/My Documents/My Pictures/Sample Pictures.lnk  
+- **My Pictures.lnk** – /Documents and Settings/Jean/Recent/My Pictures.lnk  
+- **Command Prompt.lnk** – /Documents and Settings/Jean/Start Menu/Programs/Accessories/Command Prompt.lnk  
+
+**Total .lnk files in the NPS Jean image: 3**",0.0
+NPS-T1-13,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .dat extension in the NPS Jean image?,136,- **.dat files:** 136 file(s) 【extension_stats】,1.0
+NPS-T1-14,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .swf extension in the NPS Jean image?,122,- 5 .swf files are listed in the report.,0.0
+NPS-T1-15,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .bat extension in the NPS Jean image?,21,- **.bat files:** 21 file(s) 【extension_stats: “.bat: 21 file(s)”】,1.0
+NPS-T1-16,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .com extension in the NPS Jean image?,31,The report does not contain this information.,0.0
+NPS-T1-17,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .bak extension in the NPS Jean image?,10,- **.bak files:** 10 file(s) 【extension_stats】,1.0
+NPS-T1-18,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .sol extension in the NPS Jean image?,9,- **.sol files:** 9 file(s)【extension_stats】,1.0
+NPS-T1-19,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have the .htt extension in the NPS Jean image?,9,- **.htt files:** 9 file(s)【extension_stats】,1.0
+NPS-T1-20,nps-2008-jean.E01,tier_1,summary_aggregate,How many files have no extension in the NPS Jean image?,4019,- 4019 files have no extension 【extension_stats: (no extension): 4019 file(s)】,1.0
+JW-T2-01,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for $MFT?,/$MFT,- Full file path for **$MFT**: **/$MFT** (as listed under “Path” for the $MFT entry).,1.0
+JW-T2-02,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for GreenBubbles.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/GreenBubbles.jpg,The report does not contain this information.,0.0
+JW-T2-03,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for OrangeCircles.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/OrangeCircles.jpg,"- **File:** OrangeCircles.jpg  
+  **Full path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/OrangeCircles.jpg`  
+  **Created:** 2015-05-26 18:16:17  
+  **SHA‑256 (partial):** `3faf84e3dc054023`",1.0
+JW-T2-04,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for RH2Z0AVI?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/EEOW472X/RH2Z0AVI,The report does not contain this information.,0.0
+JW-T2-05,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for images24CHX7BY.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg,- **Full file path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg` (SHA‑256 (partial): `e348efa6ad3327e8`; Deleted: Yes),1.0
+JW-T2-06,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for images90Z5G7VT.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images90Z5G7VT.jpg,The report does not contain this information.,0.0
+JW-T2-07,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesDV4ZLGGB.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesDV4ZLGGB.jpg,The report does not contain this information.,0.0
+JW-T2-08,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesMGN6NW3L.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesMGN6NW3L.jpg,The report does not contain this information.,0.0
+JW-T2-09,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesS93C0SKE.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesS93C0SKE.jpg,The report does not contain this information.,0.0
+JW-T2-10,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for likes-rest-legacy[1].js?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/likes-rest-legacy[1].js,- Full file path: **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/likes-rest-legacy[1].js** [WARNING] (appears both as a deleted 0 B entry and a non‑deleted 27.6 KB entry).,1.0
+JW-T2-11,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for images3JHTMQJG.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/images3JHTMQJG.jpg,The report does not contain this information.,0.0
+JW-T2-12,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesB5DEP1CS.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg,- **Full file path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg`【Source: file:imagesB5DEP1CS.jpg】,1.0
+JW-T2-13,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesJBMOO4X9.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesJBMOO4X9.jpg,The report does not contain this information.,0.0
+JW-T2-14,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesLXICC8CR.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesLXICC8CR.jpg,The report does not contain this information.,0.0
+JW-T2-15,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesZKUJ3PLY.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesZKUJ3PLY.jpg,The report does not contain this information.,0.0
+JW-T2-16,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for images5FJU1VFE.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images5FJU1VFE.jpg,The report does not contain this information.,0.0
+JW-T2-17,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for images6P7EY075.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images6P7EY075.jpg,The report does not contain this information.,0.0
+JW-T2-18,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for images9S97FKXP.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images9S97FKXP.jpg,The report does not contain this information.,0.0
+JW-T2-19,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesLQ0FVIYL.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg,The report does not contain this information.,0.0
+JW-T2-20,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesMMPJZ7WE.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesMMPJZ7WE.jpg,The report does not contain this information.,0.0
+JW-T2-21,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesT4WIFEKX.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesT4WIFEKX.jpg,The report does not contain this information.,0.0
+JW-T2-22,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for imagesTDN5YNA3.jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesTDN5YNA3.jpg,The report does not contain this information.,0.0
+JW-T2-23,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for new[1].js?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/new[1].js,"- **File:** `new[1].js`  
+  **Full Path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/new[1].js`  
+  **Details:**  
+  - Deleted entry (size 0 B, SHA‑256 e348efa6ad3327e8)  
+  - Existing entry (size 1 B, created/modified/accessed 2015‑05‑26 18:16:01, SHA‑256 41b805ea7ac014e2)",1.0
+JW-T2-24,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg,The report does not contain this information.,0.0
+JW-T2-25,2020JimmyWilson.E01,tier_2,file_path,What is the full file path for fancybox-x[1].png?,/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/fancybox-x[1].png,- **Full file path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/fancybox-x[1].png`【file:fancybox-x[1].png】,1.0
+JW-T2-26,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of 8PKR7GTR.txt located at /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/8PKR7GTR.txt?,1000,"- **File:** 8PKR7GTR.txt  
+- **Path:** /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/8PKR7GTR.txt  
+- **Inode:** 1000",1.0
+JW-T2-27,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of favicon[2].ico located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/APVJDFZY/favicon[2].ico?,1001,"- Inode: **1001** (File: favicon[2].ico, Path: /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/APVJDFZY/favicon[2].ico)",1.0
+JW-T2-28,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of LF8B2VK2.txt located at /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/LF8B2VK2.txt?,1002,"- **File:** LF8B2VK2.txt  
+- **Path:** /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/LF8B2VK2.txt  
+- **Inode:** 1002【Source: file:LF8B2VK2.txt】",1.0
+JW-T2-29,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of buttons.b53d53949b67e7ea0adacde4c2838c6a[1].css located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/buttons.b53d53949b67e7ea0adacde4c2838c6a[1].css?,1003,- **Inode:** 1003 (File: `buttons.b53d53949b67e7ea0adacde4c2838c6a[1].css`; Path: `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/buttons.b53d53949b67e7ea0adacde4c2838c6a[1].css`),1.0
+JW-T2-30,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of check-big[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/check-big[1].png?,1004,The report does not contain this information.,0.0
+JW-T2-31,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of facebook_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/facebook_counter[1].png?,1005,"- **Inode:** 1005  
+  - **File:** facebook_counter[1].png  
+  - **Path:** /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/facebook_counter[1].png  
+  - **Created/Modified/Accessed:** 2015-05-26 18:15:57  
+  - **SHA‑256 (partial):** 6d83f5f368fb5786",1.0
+JW-T2-32,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of pinterest_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/pinterest_counter[1].png?,1006,The report does not contain this information.,0.0
+JW-T2-33,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of linkedin_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/linkedin_counter[1].png?,1007,"- **File:** linkedin_counter[1].png  
+- **Path:** /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/linkedin_counter[1].png  
+- **Inode:** 1007",1.0
+JW-T2-34,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of email_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/email_counter[1].png?,1008,"- **File:** email_counter[1].png  
+- **Path:** /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/email_counter[1].png  
+- **Inode:** 1008",1.0
+JW-T2-35,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of sharethis_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/sharethis_counter[1].png?,1009,"- **File:** sharethis_counter[1].png  
+- **Path:** /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/sharethis_counter[1].png  
+- **Inode:** 1009",1.0
+JW-T2-36,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of twitter_counter[1].png located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/twitter_counter[1].png?,1010,"- **File:** twitter_counter[1].png  
+- **Path:** /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/twitter_counter[1].png  
+- **Inode:** 1010",1.0
+JW-T2-37,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of index.60f47fb0837636a7ce1ad2eeefe14324[1].htm located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/index.60f47fb0837636a7ce1ad2eeefe14324[1].htm?,1011,"- **File:** `index.60f47fb0837636a7ce1ad2eeefe14324[1].htm`  
+- **Path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/index.60f47fb0837636a7ce1ad2eeefe14324[1].htm`  
+- **Inode:** `1011`",1.0
+JW-T2-38,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of stcommon.7571e3b49848361700523476c1412e56[1].js located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/stcommon.7571e3b49848361700523476c1412e56[1].js?,1012,"- **File:** `stcommon.7571e3b49848361700523476c1412e56[1].js`  
+- **Path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/stcommon.7571e3b49848361700523476c1412e56[1].js`  
+- **Inode:** **1012** (Created: 2015‑05‑26 18:15:58)  
+- **SHA‑256 (partial):** `d2cb1f05ab32547e`",1.0
+JW-T2-39,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of st.ff9a530de9f2026fd5db08302a5b7881[1].js located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/st.ff9a530de9f2026fd5db08302a5b7881[1].js?,1013,"- **Inode:** 1013  
+  - **File:** st.ff9a530de9f2026fd5db08302a5b7881[1].js  
+  - **Path:** /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/st.ff9a530de9f2026fd5db08302a5b7881[1].js  
+  - **Created:** 2015-05-26 18:15:58  
+  - **SHA‑256 (partial):** d818e4738a7b8726",1.0
+JW-T2-40,2020JimmyWilson.E01,tier_2,inode_lookup,What is the inode number of qsml[4].xml located at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/qsml[4].xml?,1014,"- **File:** qsml[4].xml  
+- **Path:** /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/qsml[4].xml  
+- **Inode:** 1014  
+- **Created/Modified/Accessed:** 2015-05-26 18:15:58  
+- **SHA‑256 (partial):** 64c76e26b290f095",1.0
+JW-T2-41,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of qsml[6].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/qsml[6].xml?,1186,"- **File:** `qsml[6].xml`  
+- **Path:** `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/qsml[6].xml`  
+- **Size:** 1.2 KB → ≈ 1.2 × 1024 = **1,229 bytes**【Source: file:qsml[6].xml】",0.0
+JW-T2-42,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of qsml[5].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/qsml[5].xml?,1195,The report does not contain this information.,0.0
+JW-T2-43,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of qsml[5].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/qsml[5].xml?,1229,The report does not contain this information.,0.0
+JW-T2-44,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of qsml[7].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/qsml[7].xml?,1229,"- File size: **1.2 KB ≈ 1,229 bytes**  
+  (Path: /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/qsml[7].xml)",0.0
+JW-T2-45,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of qsml[5].xml at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/qsml[5].xml?,1247,The report does not contain this information.,0.0
+JW-T2-46,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of srp-sprite-201311141711[1].png at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/srp-sprite-201311141711[1].png?,2444,The report does not contain this information.,0.0
+JW-T2-47,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of DB5RUC6K.htm at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/DB5RUC6K.htm?,413559,The report does not contain this information.,0.0
+JW-T2-48,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of den2[1].gif at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/den2[1].gif?,2132,The report does not contain this information.,0.0
+JW-T2-49,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of 8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC at /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData/8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC?,426,The report does not contain this information.,0.0
+JW-T2-50,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of 8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC at /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC?,471,The report does not contain this information.,0.0
+JW-T2-51,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA at /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData/AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA?,438,"- **File:** `AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA`  
+- **Path:** `/USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData/AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA`  
+- **Size:** **438 bytes**.",1.0
+JW-T2-52,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA at /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA?,471,- Size: **471 bytes** (Path: /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA),1.0
+JW-T2-53,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of transparent-1093278[1].png at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/transparent-1093278[1].png?,98,"- **File:** transparent-1093278[1].png  
+- **Path:** /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/transparent-1093278[1].png  
+- **Size:** 98 bytes【transparent-1093278[1].png】",1.0
+JW-T2-54,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of combo[1].css at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/combo[1].css?,42488,"- File: **combo[1].css**  
+- Path: **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/combo[1].css**  
+- Size: **41.5 KB** → **41.5 KB × 1024 bytes/KB = 42,496 bytes**【Source: file:combo[1].css】",0.0
+JW-T2-55,2020JimmyWilson.E01,tier_2,file_size,What is the file size in bytes of pomona_120x48_1392008362[1].jpg at /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/pomona_120x48_1392008362[1].jpg?,4953,The report does not contain this information.,0.0
+NPS-T2-01,nps-2008-jean.E01,tier_2,file_path,What is the full file path for $MFT?,/$MFT,- Full file path: **/$MFT**,1.0
+NPS-T2-02,nps-2008-jean.E01,tier_2,file_path,What is the full file path for xpti.dat?,/Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles/towjib3x.default/xpti.dat,The report does not contain this information.,0.0
+NPS-T2-03,nps-2008-jean.E01,tier_2,file_path,What is the full file path for se_bg[1].gif?,/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/se_bg[1].gif,- **Full file path:** `/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/se_bg[1].gif`【se_bg[1].gif】,1.0
+NPS-T2-04,nps-2008-jean.E01,tier_2,file_path,What is the full file path for topMain[1].gif?,/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/topMain[1].gif,"- **File:** topMain[1].gif  
+- **Full Path:** `/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/topMain[1].gif`",1.0
+NPS-T2-05,nps-2008-jean.E01,tier_2,file_path,What is the full file path for 6BB8CE532967FF58AA65D220AE3[1].jpg?,/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/6BB8CE532967FF58AA65D220AE3[1].jpg,The report does not contain this information.,0.0
+NPS-T2-06,nps-2008-jean.E01,tier_2,file_path,What is the full file path for toc[1].htm?,/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/toc[1].htm,The report does not contain this information.,0.0
+NPS-T2-07,nps-2008-jean.E01,tier_2,file_path,What is the full file path for tzpop.freud[1].jpg?,/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/tzpop.freud[1].jpg,- **Full file path:** `/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/tzpop.freud[1].jpg`,1.0
+NPS-T2-08,nps-2008-jean.E01,tier_2,file_path,What is the full file path for webcomtop[1].js?,/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/webcomtop[1].js,"- **/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/webcomtop[1].js** – Created 2008‑07‑05 04:22:56, SHA‑256 (partial) dd7634834ff96e96  
+- **/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/49UBS5MV/webcomtop[1].js** – Created 2008‑05‑14 11:57:02, SHA‑256 (partial) dd7634834ff96e96  
+- **/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/webcomtop[1].js** – Created 2008‑05‑14 11:57:15, SHA‑256 (partial) dd7634834ff96e96  
+- **/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/webcomtop[1].js** (deleted, 0 B) – SHA‑256 (partial) e56b63e6dd47f90f [WARNING]",1.0
+NPS-T2-09,nps-2008-jean.E01,tier_2,file_path,What is the full file path for TMP4352$.TMP?,/Documents and Settings/Administrator/My Documents/TMP4352$.TMP,"- **/Documents and Settings/Administrator/My Documents/TMP4352$.TMP**【TMP4352$.TMP】  
+- **/Documents and Settings/Devon/My Documents/TMP4352$.TMP**【TMP4352$.TMP】",1.0
+NPS-T2-10,nps-2008-jean.E01,tier_2,file_path,What is the full file path for ~msexist.tmp?,/Documents and Settings/Administrator/Start Menu/Programs/~msexist.tmp,"- [WARNING] /Documents and Settings/Administrator/Start Menu/Programs/~msexist.tmp  
+- [WARNING] /WINDOWS/~msexist.tmp  
+- [WARNING] /WINDOWS/system/~msexist.tmp  
+- [WARNING] /WINDOWS/system32/~msexist.tmp",1.0
+NPS-T2-11,nps-2008-jean.E01,tier_2,file_path,What is the full file path for 0.1058.1?,/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/12/0.1058.1,The report does not contain this information.,0.0
+NPS-T2-12,nps-2008-jean.E01,tier_2,file_path,What is the full file path for 0.0.63?,/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/4/0.0.63,The report does not contain this information.,0.0
+NPS-T2-13,nps-2008-jean.E01,tier_2,file_path,What is the full file path for Plylst9.wpl?,/Documents and Settings/All Users/Documents/My Music/Sample Playlists/Plylst9.wpl,The report does not contain this information.,0.0
+NPS-T2-14,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC7BA.tmp?,/Documents and Settings/Default User/MPC7BA.tmp,- Full file path: **/Documents and Settings/Default User/MPC7BA.tmp**,1.0
+NPS-T2-15,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC7BB.tmp?,/Documents and Settings/Default User/MPC7BB.tmp,- Full file path: **/Documents and Settings/Default User/MPC7BB.tmp**,1.0
+NPS-T2-16,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC7CE.tmp?,/Documents and Settings/Default User/MPC7CE.tmp,- **Full file path:** `/Documents and Settings/Default User/MPC7CE.tmp`【MPC7CE.tmp】,1.0
+NPS-T2-17,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC7CF.tmp?,/Documents and Settings/Default User/MPC7CF.tmp,- Full file path: **/Documents and Settings/Default User/MPC7CF.tmp**,1.0
+NPS-T2-18,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC7E2.tmp?,/Documents and Settings/Default User/MPC7E2.tmp,- **Full file path for MPC7E2.tmp:** `/Documents and Settings/Default User/MPC7E2.tmp`,1.0
+NPS-T2-19,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC7E4.tmp?,/Documents and Settings/Default User/MPC7E4.tmp,- Full file path: **/Documents and Settings/Default User/MPC7E4.tmp**,1.0
+NPS-T2-20,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC7F6.tmp?,/Documents and Settings/Default User/MPC7F6.tmp,- Full file path: **/Documents and Settings/Default User/MPC7F6.tmp**,1.0
+NPS-T2-21,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC7F8.tmp?,/Documents and Settings/Default User/MPC7F8.tmp,- **Path:** /Documents and Settings/Default User/MPC7F8.tmp,1.0
+NPS-T2-22,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC80A.tmp?,/Documents and Settings/Default User/MPC80A.tmp,- Full file path for **MPC80A.tmp**: `/Documents and Settings/Default User/MPC80A.tmp`,1.0
+NPS-T2-23,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC80C.tmp?,/Documents and Settings/Default User/MPC80C.tmp,"- **File:** MPC80C.tmp  
+- **Full path:** `/Documents and Settings/Default User/MPC80C.tmp`",1.0
+NPS-T2-24,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC81E.tmp?,/Documents and Settings/Default User/MPC81E.tmp,- Full file path: **/Documents and Settings/Default User/MPC81E.tmp**,1.0
+NPS-T2-25,nps-2008-jean.E01,tier_2,file_path,What is the full file path for MPC820.tmp?,/Documents and Settings/Default User/MPC820.tmp,- Full file path for **MPC820.tmp**: `/Documents and Settings/Default User/MPC820.tmp`,1.0
+NPS-T2-26,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of A0000434.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000434.dll?,10000,The report does not contain this information.,0.0
+NPS-T2-27,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of A0001073.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001073.dll?,10001,The report does not contain this information.,0.0
+NPS-T2-28,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of A0001072.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001072.dll?,10002,The report does not contain this information.,0.0
+NPS-T2-29,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of A0000433.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000433.dll?,10003,The report does not contain this information.,0.0
+NPS-T2-30,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of sprb0424.dll.new located at /WINDOWS/system32/dllcache/sprb0424.dll.new?,10003,"- **File:** sprb0424.dll.new  
+- **Path:** /WINDOWS/system32/dllcache/sprb0424.dll.new  
+- **Inode:** 10003  
+- **SHA‑256 (partial):** a3d9894198d0c1bc",1.0
+NPS-T2-31,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of A0001071.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001071.dll?,10004,The report does not contain this information.,0.0
+NPS-T2-32,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of A0001070.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001070.dll?,10005,The report does not contain this information.,0.0
+NPS-T2-33,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of A0001069.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001069.dll?,10006,The report does not contain this information.,0.0
+NPS-T2-34,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of A0000181.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000181.dll?,10007,The report does not contain this information.,0.0
+NPS-T2-35,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of xpsp2res.dll.new located at /WINDOWS/system32/dllcache/xpsp2res.dll.new?,10007,"- **File:** xpsp2res.dll.new  
+- **Path:** /WINDOWS/system32/dllcache/xpsp2res.dll.new  
+- **Inode:** 10007",1.0
+NPS-T2-36,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of zclientm.exe located at /WINDOWS/system32/dllcache/zclientm.exe?,10008,"- **File:** zclientm.exe  
+- **Path:** /WINDOWS/system32/dllcache/zclientm.exe  
+- **Inode:** 10008",1.0
+NPS-T2-37,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of zcorem.dll located at /WINDOWS/system32/dllcache/zcorem.dll?,10009,"- **File:** zcorem.dll  
+- **Path:** /WINDOWS/system32/dllcache/zcorem.dll  
+- **Inode:** 10009",1.0
+NPS-T2-38,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of merlin.acs located at /WINDOWS/msagent/chars/merlin.acs?,1000,"- **File:** merlin.acs  
+- **Path:** /WINDOWS/msagent/chars/merlin.acs  
+- **Inode:** 1000",1.0
+NPS-T2-39,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of zeeverm.dll located at /WINDOWS/system32/dllcache/zeeverm.dll?,10010,"- **File:** zeeverm.dll  
+- **Path:** /WINDOWS/system32/dllcache/zeeverm.dll  
+- **Inode:** 10010",1.0
+NPS-T2-40,nps-2008-jean.E01,tier_2,inode_lookup,What is the inode number of A0000180.dll located at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000180.dll?,10011,The report does not contain this information.,0.0
+NPS-T2-41,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of znetm.dll at /WINDOWS/system32/dllcache/znetm.dll?,29760,"- **znetm.dll** – Path: */WINDOWS/system32/dllcache/znetm.dll* – Size: **≈ 29,822 bytes** (29.1 KB).",0.0
+NPS-T2-42,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of zoneclim.dll at /WINDOWS/system32/dllcache/zoneclim.dll?,113222,The report does not contain this information.,0.0
+NPS-T2-43,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of zonelibm.dll at /WINDOWS/system32/dllcache/zonelibm.dll?,13894,The report does not contain this information.,0.0
+NPS-T2-44,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of zoneoc.dll at /WINDOWS/system32/dllcache/zoneoc.dll?,8261,The report does not contain this information.,0.0
+NPS-T2-45,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of shellstyle.dll at /WINDOWS/Resources/Themes/Luna/Shell/Metallic/shellstyle.dll?,362496,"- **File:** /WINDOWS/Resources/Themes/Luna/Shell/Metallic/shellstyle.dll  
+- **Size:** 354.0 KB → 354 × 1024 = 362,496 bytes【shellstyle.dll】",0.0
+NPS-T2-46,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of mf.inf at /WINDOWS/inf/mf.inf?,1316,The report does not contain this information.,0.0
+NPS-T2-47,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of mfc40.dll at /WINDOWS/system32/mfc40.dll?,924432,The report does not contain this information.,0.0
+NPS-T2-48,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of A0002258.dll at /System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0002258.dll?,924432,The report does not contain this information.,0.0
+NPS-T2-49,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of wordpfct.wpg at /WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpg?,57,"- **File:** `wordpfct.wpg`  
+- **Path:** `/WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpg`  
+- **Size:** 57 bytes (57.0 B)【Source: file:wordpfct.wpg】",1.0
+NPS-T2-50,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of wordpfct.wpd at /WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpd?,30,"- **File:** `wordpfct.wpd`  
+- **Path:** `/WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpd`  
+- **Size:** 30 bytes (30.0 B)【source】",1.0
+NPS-T2-51,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of winword.doc at /WINDOWS/system32/config/systemprofile/Templates/winword.doc?,4608,"- **File:** winword.doc  
+- **Path:** /WINDOWS/system32/config/systemprofile/Templates/winword.doc  
+- **Size:** 4.5 KB → **4,608 bytes** (4.5 × 1024)  
+- **SHA‑256 (partial):** 0a711ee12e73f924",0.0
+NPS-T2-52,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of sndrec.wav at /WINDOWS/system32/config/systemprofile/Templates/sndrec.wav?,58,"- **File:** /WINDOWS/system32/config/systemprofile/Templates/sndrec.wav  
+- **Size:** 58 bytes (58.0 B)",1.0
+NPS-T2-53,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of mfcuix.hlp at /WINDOWS/Help/mfcuix.hlp?,23439,The report does not contain this information.,0.0
+NPS-T2-54,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of quattro.wb2 at /WINDOWS/system32/config/systemprofile/Templates/quattro.wb2?,4017,The report does not contain this information.,0.0
+NPS-T2-55,nps-2008-jean.E01,tier_2,file_size,What is the file size in bytes of presenta.shw at /WINDOWS/system32/config/systemprofile/Templates/presenta.shw?,461,"- **File:** `presenta.shw`  
+- **Path:** `/WINDOWS/system32/config/systemprofile/Templates/presenta.shw`  
+- **Size:** 461 bytes (461.0 B)【presenta.shw】",1.0
+JW-T3-01,2020JimmyWilson.E01,tier_3,relational_reasoning,Who is the owner of the TrueCrypt directory and related files?,Jimmy Wilson is the owner of the TrueCrypt directory.,"- Owner: **Jimmy Wilson**  
+  - Evidenced by the path of the TrueCrypt directory and its files, e.g.,  
+    - `Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (TrueCrypt directory)  
+    - `Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt/Configuration.xml` (Configuration.xml)  
+    - `Path: /USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/...` (cached files)  
+
+These paths indicate that the user “Jimmy Wilson” owns the TrueCrypt directory and associated files.",1.0
+JW-T3-02,2020JimmyWilson.E01,tier_3,relational_reasoning,How many encrypted containers or items are associated with Jimmy Wilson?,9 encrypted items are associated with Jimmy Wilson.,"- **1 encrypted container/item** associated with Jimmy Wilson  
+  - TrueCrypt directory: `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (Created 2014‑02‑11, Modified 2015‑05‑26)【TrueCrypt】.",0.0
+JW-T3-03,2020JimmyWilson.E01,tier_3,relational_reasoning,When was the Jimmy Wilson user profile directory created?,The Jimmy Wilson user directory was created on 2015-05-26.,"- **Directory:** `/USERS/Jimmy Wilson` (file: *Jimmy Wilson*)  
+- **Created:** 2014-01-25 23:57:38【Jimmy Wilson】",0.0
+JW-T3-04,2020JimmyWilson.E01,tier_3,relational_reasoning,What suspicious executable file located in System32 was flagged by the analysis?,WatUX.exe located in /Windows/System32/Wat was flagged as suspicious.,The report does not contain this information.,0.0
+JW-T3-05,2020JimmyWilson.E01,tier_3,relational_reasoning,Where is the SAM registry hive located in the filesystem?,The SAM hive is located at /Windows/System32/config/SAM.,The path is /Windows/System32/config/SAM.,1.0
+JW-T3-06,2020JimmyWilson.E01,tier_3,relational_reasoning,Is there evidence of Mozilla Firefox browser installation for user Jimmy Wilson?,"Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData.","- **Yes.** Evidence of a Mozilla Firefox installation for user **Jimmy Wilson** is present:
+  - **Directory:** `/USERS/Jimmy Wilson/AppData/Roaming/Mozilla/Firefox`  
+    - Created: 2014‑02‑11 19:01:22, Modified/Accessed: 2015‑05‑26 18:16:08  
+    - SHA‑256 (partial): 6dff2d3e9c921636
+  - **Directory:** `/USERS/Jimmy Wilson/AppData/Local/Mozilla/Firefox`  
+    - Created: 2014‑02‑11 19:01:22, Modified/Accessed: 2014‑02‑11 19:01:22  
+    - SHA‑256 (partial): 6750d8c6c218870d
+  - **Profiles folder:** `/USERS/Jimmy Wilson/AppData/Local/Mozilla/Firefox/Profiles`  
+    - Created: 2014‑02‑11 19:01:22  
+    - SHA‑256 (partial): 2fd897a673ae3cc8
+  - **Webapps folder:** `/USERS/Jimmy Wilson/AppData/Roaming/Mozilla/Firefox/Profiles/8pp14cbi.default/webapps`  
+    - Created: 2014‑02‑11 19:01:28, Modified/Accessed: 2015‑05‑26 18:16:09  
+    - SHA‑256 (partial): cbf4e0eeec29abf4
+  - **Crash report file:** `/USERS/Jimmy Wilson/AppData/Roaming/Mozilla/Firefox/Crash Reports/InstallTime20140127194636`  
+    - Created/Modified/Accessed: 2015‑05‑26 18:16:02  
+    - SHA‑256 (partial): 86c869dd89d9a4c7",1.0
+JW-T3-07,2020JimmyWilson.E01,tier_3,relational_reasoning,What office suite installation files were present on Jimmy Wilson's Desktop?,OpenOffice 4.0.1 installation files were present on the desktop.,"- **Directory:** `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files` – created 2014‑02‑11 22:37:48, SHA‑256 (partial) `661dc91b6c3a67f7`  
+- **File:** `openoffice1.cab` – path `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files/openoffice1.cab`, size 127.0 MB, created 2015‑05‑26 18:16:10, SHA‑256 (partial) `52cba21dda5765b0`  
+- **Directory:** `licenses` – path `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files/licenses`, created 2014‑02‑11 22:37:50, SHA‑256 (partial) `9aba2b07d198599d`  
+- **File:** `LICENSE` – path `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files/licenses/LICENSE`, size 210.5 KB, created 2015‑05‑26 18:16:11, SHA‑256 (partial) `d7a6cdd31587c980`  
+- **File:** `NOTICE` – path `/USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files/licenses/NOTICE`, size 5.9 KB, created 2015‑05‑26 18:16:11, SHA‑256 (partial) `3349a5355b7cc103`",1.0
+JW-T3-08,2020JimmyWilson.E01,tier_3,relational_reasoning,What application evidence suggests the user attempted data concealment or encryption?,Presence of TrueCrypt application directory and encrypted containers indicates data concealment.,"- **TrueCrypt directory** – `/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt` (created 2014‑02‑11 19:51:53, modified 2015‑05‑26 18:16:10, SHA‑256 0999e86a88eb1785) [WARNING] – indicates use of encryption software to conceal data.  
+- **Microsoft Crypto folder** – `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Crypto` (created 2014‑02‑10 20:20:53, modified 2015‑05‑26 18:15:54, SHA‑256 2d3c09e907dca0b7) – stores cryptographic material, suggesting encryption activity.  
+- **Protect GUID file** – `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Protect/S-1-5-21-1171287513-3642516788-2358256967-1004/8bd95eab-db60-4f81-b26b-a195f9b178e3` (created 2015‑05‑26 18:16:17, SHA‑256 48e2a355a6071a0b) – part of Windows DPAPI, used to protect encrypted data.",1.0
+JW-T3-09,2020JimmyWilson.E01,tier_3,relational_reasoning,What is the path of the taking-charge document found in Jimmy Wilson's profile?,taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf.,- **Path:** `/USERS/Jimmy Wilson/Documents/pdf-0009-taking-charge.pdf` (File: `pdf-0009-taking-charge.pdf`),0.0
+JW-T3-10,2020JimmyWilson.E01,tier_3,relational_reasoning,Which user account created the sample tables in the Documents directory?,Jimmy Wilson created the sample tables under his Documents directory.,"- The sample tables were created by the user account **Jimmy Wilson** (evidenced by the paths `/USERS/Jimmy Wilson/Documents/factory2000-sample-tables.zip`, `/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`, and `/USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip`).",1.0
+JW-T3-11,2020JimmyWilson.E01,tier_3,relational_reasoning,What network configuration directory is stored under Jimmy Wilson's AppData Network folder?,Pbk directory is stored under Microsoft/Network/Connections/Pbk.,"- **Directory:** `Connections`  
+  **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Network/Connections`  
+  **Created:** 2014‑01‑25 23:57:48  
+  **Modified/Accessed:** 2015‑05‑26 18:16:18  
+  **SHA‑256 (partial):** 7a53006b25af5a90",0.0
+JW-T3-12,2020JimmyWilson.E01,tier_3,relational_reasoning,What encoded shortcut file was recently accessed in Jimmy Wilson's Recent items?,New Price List Encoded.lnk is present in the Recent folder.,"- **File:** `RecentPlaces.lnk`  
+- **Path:** `/USERS/Jimmy Wilson/Links/RecentPlaces.lnk`  
+- **Accessed:** `2015-05-26 18:16:18` (also created and modified at the same time)  
+- **SHA‑256 (partial):** `36db348143da1b5c`",0.0
+JW-T3-13,2020JimmyWilson.E01,tier_3,relational_reasoning,Where are the OpenOffice configuration templates stored in Jimmy Wilson's profile?,OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template.,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template` 【file:template】,1.0
+JW-T3-14,2020JimmyWilson.E01,tier_3,relational_reasoning,What PDF document is located in Jimmy Wilson's Documents folder?,taking-charge.pdf is located in the Documents directory.,"- **R40599.pdf** – Path: `/USERS/Jimmy Wilson/Documents/R40599.pdf`【R40599.pdf】  
+- **ID Theft.pdf** – Path: `/USERS/Jimmy Wilson/Documents/ID%20Theft.pdf`【ID%20Theft.pdf】  
+- **IDtheftrev.pdf** – Path: `/USERS/Jimmy Wilson/Documents/IDtheftrev.pdf`【IDtheftrev.pdf】",0.0
+JW-T3-15,2020JimmyWilson.E01,tier_3,relational_reasoning,Where is the SYSTEM registry transaction log file located?,SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1.,- **Path:** `/Windows/System32/config/SYSTEM.LOG` (see entry for **SYSTEM.LOG**),0.0
+JW-T3-16,2020JimmyWilson.E01,tier_3,relational_reasoning,Where is the SECURITY registry transaction log file located?,SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1.,"- **File:** `SECURITY.LOG1`  
+- **Path:** `/Windows/System32/config/SECURITY.LOG1`",1.0
+JW-T3-17,2020JimmyWilson.E01,tier_3,relational_reasoning,Which user profile contains the file ProductSales-sample-tables.zip?,User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents.,"- The file **ProductSales-sample-tables.zip** is located at **/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip**, indicating it resides in the **Jimmy Wilson** user profile.",1.0
+JW-T3-18,2020JimmyWilson.E01,tier_3,relational_reasoning,Where is the Notepad executable shortcut located in the Start Menu for user Jimmy Wilson?,Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.,- **Path:** `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk`【Notepad.lnk】,1.0
+JW-T3-19,2020JimmyWilson.E01,tier_3,relational_reasoning,What image file of John T. Wolf was present on the desktop?,John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder.,"- **File:** `John T. Wolf.jpg`  
+- **Path:** `/USERS/Jimmy Wilson/Desktop/Jose Badguy/John T. Wolf.jpg`  
+- **Size:** 12.2 KB  
+- **Created / Modified / Accessed:** 2015‑05‑26 18:16:16  
+- **SHA‑256 (partial):** `76689987944f1154`",1.0
+JW-T3-20,2020JimmyWilson.E01,tier_3,relational_reasoning,What archive file containing admissions sample tables was found in Documents?,admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents.,"- **File:** admissions-sample-tables.zip  
+  **Path:** /USERS/Jimmy Wilson/Documents/admissions-sample-tables.zip [encrypted_archive]",1.0
+JW-T3-21,2020JimmyWilson.E01,tier_3,relational_reasoning,Where is the Pictures folder located for user Jimmy Wilson?,The Pictures folder is located at /USERS/Jimmy Wilson/Pictures.,- **Path:** `/USERS/Jimmy Wilson/Pictures`【Source: file:Pictures】,1.0
+JW-T3-22,2020JimmyWilson.E01,tier_3,relational_reasoning,Where is the Links directory located for user Jimmy Wilson?,The Links directory is located at /USERS/Jimmy Wilson/Links.,- **Path:** `/USERS/Jimmy Wilson/Links` (Directory)【Source: file:Links】,1.0
+JW-T3-23,2020JimmyWilson.E01,tier_3,relational_reasoning,What is the root volume filesystem format identified in the image?,The root volume filesystem format is NTFS.,The report does not contain this information.,0.0
+JW-T3-24,2020JimmyWilson.E01,tier_3,relational_reasoning,Where is the SOFTWARE registry hive backup or log located?,SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1.,"- **Backup hive:**  
+  - **File:** `SOFTWARE`  
+  - **Path:** `/Windows/System32/config/RegBack/SOFTWARE`  
+  - **Size:** 45.9 MB  
+  - **Created/Modified/Accessed:** 2015‑05‑26 18:22:18  
+  - **SHA‑256 (partial):** `b34c99127e3a836d`
+
+- **Log files (transaction logs for the hive):**  
+  - `SOFTWARE.LOG` – `/Windows/System32/config/SOFTWARE.LOG` – 1.0 KB – Created/Modified/Accessed: 2015‑05‑26 18:35:11 – SHA‑256 (partial): `da7dd9977336dcbd`  
+  - `SOFTWARE.LOG1` – `/Windows/System32/config/SOFTWARE.LOG1` – 256.0 KB – Created/Modified/Accessed: 2015‑05‑26 18:35:10 – SHA‑256 (partial): `32e8a7bdf3105c52`  
+  - `SOFTWARE.LOG2` – `/Windows/System32/config/SOFTWARE.LOG2` – 0.0 B – Created/Modified/Accessed: 2015‑05‑26 18:35:11 – SHA‑256 (partial): `1bfc7ada954fb6ac`",1.0
+JW-T3-25,2020JimmyWilson.E01,tier_3,relational_reasoning,What application license file was found on the desktop installation path?,LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop.,The report does not contain this information.,0.0
+NPS-T3-01,nps-2008-jean.E01,tier_3,relational_reasoning,Which user owns the Documents and Settings/Jean user directory and NTUSER.DAT hive?,Jean is the user who owns the /Documents and Settings/Jean user directory.,- Owner: **Jean** (as indicated by the path `/Documents and Settings/Jean/NTUSER.DAT`)【NTUSER.DAT】,1.0
+NPS-T3-02,nps-2008-jean.E01,tier_3,relational_reasoning,What user accounts have profile directories in Documents and Settings?,"Administrator, Jean, and Devon have user directories in Documents and Settings.","- **Administrator** – profile directory: `/Documents and Settings/Administrator` (see *UserData* file)  
+- **All Users** – profile directory: `/Documents and Settings/All Users` (see *All Users* file)  
+- **Default User** – profile directory: `/Documents and Settings/Default User` (see *Default User* file)",0.0
+NPS-T3-03,nps-2008-jean.E01,tier_3,relational_reasoning,What executable installation file was placed on Administrator's Desktop?,install_flash_player.exe was placed on Administrator's Desktop.,The report does not contain this information.,0.0
+NPS-T3-04,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the SAM registry hive located in the Windows directory structure?,The SAM registry hive is located at /WINDOWS/system32/config/SAM.,The path is /Windows/System32/config/SAM.,1.0
+NPS-T3-05,nps-2008-jean.E01,tier_3,relational_reasoning,Is there evidence of Mozilla Firefox browser installation for the Administrator account?,"Yes, Firefox profile towjib3x.default is present under Administrator's Application Data.","- **Yes.** Evidence of a Mozilla Firefox installation for the Administrator account is present:
+  - **File:** `Firefox`  
+    - **Path:** `/Documents and Settings/Administrator/Application Data/Mozilla/Firefox`  
+    - **Created/Modified/Accessed:** 2008‑05‑14 11:08:43‑44  
+    - **SHA‑256 (partial):** `15281a078c34b77d`
+  - **File:** `Profiles` (directory)  
+    - **Path:** `/Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles`  
+    - **Created/Modified:** 2008‑05‑14 11:08:44  
+    - **SHA‑256 (partial):** `2d0434fec1602cb5`
+  - **File:** `install.log` (system‑wide installer)  
+    - **Path:** `/Program Files/Mozilla Firefox 3 Beta 5/install.log`  
+    - **Created/Modified/Accessed:** 2008‑05‑14 11:08:40‑41  
+    - **SHA‑256 (partial):** `f7733644719b35f5`",0.0
+NPS-T3-06,nps-2008-jean.E01,tier_3,relational_reasoning,What email-related template file is present under Microsoft Office?,EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033.,"- **File:** EMAIL.DOT  
+  **Path:** /Program Files/Microsoft Office/Office/1033/EMAIL.DOT  
+  **SHA‑256 (partial):** 27ad4549c091f68d",1.0
+NPS-T3-07,nps-2008-jean.E01,tier_3,relational_reasoning,What system utility in /WINDOWS is used to edit the Windows registry?,regedit.exe is located in /WINDOWS for registry editing.,- **regedit** – the Windows Registry Editor utility (evidenced by files `/WINDOWS/Help/regedit.hlp` and `/WINDOWS/Help/regedit.chm`).,0.0
+NPS-T3-08,nps-2008-jean.E01,tier_3,relational_reasoning,Is setuplog.txt larger than 500KB?,"Yes, setuplog.txt is 693.5 KB.",- Yes. **setuplog.txt** is 693.5 KB (Path: /WINDOWS/setuplog.txt).,1.0
+NPS-T3-09,nps-2008-jean.E01,tier_3,relational_reasoning,Which user profile has a shortcut for Windows Media Player in their Start Menu?,Devon has a Windows Media Player shortcut in their Start Menu.,"- **Jean** – `/Documents and Settings/Jean/Start Menu/Programs/Windows Media Player.lnk` (Created 2008‑07‑06 11:41:22)  
+- **Devon** – `/Documents and Settings/Devon/Start Menu/Programs/Windows Media Player.lnk` (Created 2008‑07‑12 08:32:48)  
+- **Default User** – `/Documents and Settings/Default User/Start Menu/Programs/Windows Media Player.lnk` (Created 2008‑05‑14 02:56:31)  
+- **Administrator** – `/Documents and Settings/Administrator/Start Menu/Programs/Windows Media Player.lnk` (Created 2008‑05‑14 03:00:10)  
+- **System profile** – `/WINDOWS/system32/config/systemprofile/Start Menu/Programs/Windows Media Player.lnk` (Created 2008‑05‑14 02:59:31)",1.0
+NPS-T3-10,nps-2008-jean.E01,tier_3,relational_reasoning,What system driver file in system32/drivers is related to System Restore?,sr.sys is the system restore driver in system32/drivers.,The report does not contain this information.,0.0
+NPS-T3-11,nps-2008-jean.E01,tier_3,relational_reasoning,What suspicious DLL is located in the Windows system32 directory?,EXSEC32.DLL is flagged as suspicious in system32.,"- **security.dll** – Path: `/WINDOWS/system32/security.dll` [WARNING] FLAGGED AS SUSPICIOUS  
+- **version.dll** – Path: `/WINDOWS/system32/version.dll` [WARNING] FLAGGED AS SUSPICIOUS  
+- **msorcl32.dll** – Path: `/WINDOWS/system32/msorcl32.dll` [WARNING] FLAGGED AS SUSPICIOUS",0.0
+NPS-T3-12,nps-2008-jean.E01,tier_3,relational_reasoning,Did user Jean have custom Favorites or Desktop configured in their user profile?,"Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean.","- **Favorites folder**  
+  - Path: `/Documents and Settings/Jean/Favorites`  
+  - Created: 2008‑07‑06 11:41:22  
+  - Modified: 2008‑07‑06 11:41:35  
+  - Directory entry present (Size 248 B, SHA‑256 partial `82cd724eb7ec4fee`).
+
+- **Desktop.ini in Favorites**  
+  - Path: `/Documents and Settings/Jean/Favorites/Desktop.ini`  
+  - Created: 2008‑07‑06 11:41:35  
+  - Modified: 2008‑07‑06 11:41:35  
+  - File entry present (Size 122 B, SHA‑256 partial `df6e1089c40792e6`).  
+
+**Conclusion:** User **Jean** had a custom **Favorites** directory and an associated **Desktop.ini** configuration in their profile.",0.0
+NPS-T3-13,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the Windows Command Prompt executable located in the system directory?,cmd.exe is located at /WINDOWS/system32/cmd.exe.,"- **Executable:** `cmd.exe`  
+- **Location:** `/WINDOWS/system32/cmd.exe` (Created 2004‑08‑04 10:26:50, Modified 2008‑04‑14 05:42:14)【file:cmd.exe】",1.0
+NPS-T3-14,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the Windows Task Manager executable located in the system directory?,taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe.,"- **File:** `taskmgr.exe`  
+- **Location:** `/WINDOWS/system32/taskmgr.exe`  
+- **Created:** 2004‑08‑04 10:26:58  
+- **SHA‑256 (partial):** `f899e8c466b51834`【file:taskmgr.exe】",1.0
+NPS-T3-15,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the Windows Calculator executable located in system32?,calc.exe is located at /WINDOWS/system32/calc.exe.,The report does not contain this information.,0.0
+NPS-T3-16,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the Windows Notepad executable located in the Windows directory?,notepad.exe is located at /WINDOWS/notepad.exe.,"- **/WINDOWS/system32/notepad.exe** – Created 2004‑08‑04 10:26:56, SHA‑256 (partial) 865f34fe7ba81e96 [WARNING]  
+- **/WINDOWS/notepad.exe** – Created 2008‑05‑14 03:50:35, SHA‑256 (partial) 865f34fe7ba81e96 [WARNING]  
+- **/WINDOWS/$NtServicePackUninstall$/notepad.exe** – Created 2008‑05‑14 12:29:19, SHA‑256 (partial) fefeac4c10bbe237 [WARNING]",1.0
+NPS-T3-17,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the SYSTEM registry hive located in the config directory?,The SYSTEM hive is located at /WINDOWS/system32/config/system.,The report does not contain this information.,0.0
+NPS-T3-18,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the SOFTWARE registry hive located in the config directory?,The SOFTWARE hive is located at /WINDOWS/system32/config/software.,The report does not contain this information.,0.0
+NPS-T3-19,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the SECURITY registry hive located in the config directory?,The SECURITY hive is located at /WINDOWS/system32/config/SECURITY.,The report does not contain this information.,0.0
+NPS-T3-20,nps-2008-jean.E01,tier_3,relational_reasoning,What user directory belongs to user Devon in Documents and Settings?,The directory /Documents and Settings/Devon belongs to user Devon.,"- **User directory for Devon:** `/Documents and Settings/Devon`【ntuser.ini】, 【NTUSER.DAT】, 【NTUSER.DAT.LOG】.",1.0
+NPS-T3-21,nps-2008-jean.E01,tier_3,relational_reasoning,What user directory belongs to user Administrator in Documents and Settings?,The directory /Documents and Settings/Administrator belongs to Administrator.,- **User directory for Administrator:** `/Documents and Settings/Administrator` [Source: file:Administrator],1.0
+NPS-T3-22,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the boot configuration file boot.ini located on the filesystem?,boot.ini is located in the root directory /boot.ini.,"- **File:** boot.ini  
+  **Path:** `/boot.ini` (see report entry for boot.ini)",1.0
+NPS-T3-23,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the NTFS master file table $MFT located?,$MFT is located at the root of the volume /$MFT.,The report does not contain this information.,0.0
+NPS-T3-24,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the NTFS transaction log file $LogFile located?,$LogFile is located at /$LogFile.,The report does not contain this information.,0.0
+NPS-T3-25,nps-2008-jean.E01,tier_3,relational_reasoning,Where is the NTFS volume bitmap file $Bitmap located?,$Bitmap is located at /$Bitmap.,The report does not contain this information.,0.0

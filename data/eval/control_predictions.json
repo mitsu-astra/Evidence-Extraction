@@ -1,0 +1,3006 @@
+{
+  "no_context": {
+    "JW-T1-01": {
+      "query_id": "JW-T1-01",
+      "tier": "tier_1",
+      "expected": "5009",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-02": {
+      "query_id": "JW-T1-02",
+      "tier": "tier_1",
+      "expected": "54",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-03": {
+      "query_id": "JW-T1-03",
+      "tier": "tier_1",
+      "expected": "4096",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-04": {
+      "query_id": "JW-T1-04",
+      "tier": "tier_1",
+      "expected": "381",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-05": {
+      "query_id": "JW-T1-05",
+      "tier": "tier_1",
+      "expected": "9",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-06": {
+      "query_id": "JW-T1-06",
+      "tier": "tier_1",
+      "expected": "0",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-07": {
+      "query_id": "JW-T1-07",
+      "tier": "tier_1",
+      "expected": "2",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-08": {
+      "query_id": "JW-T1-08",
+      "tier": "tier_1",
+      "expected": "NTFS",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-09": {
+      "query_id": "JW-T1-09",
+      "tier": "tier_1",
+      "expected": "116",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-10": {
+      "query_id": "JW-T1-10",
+      "tier": "tier_1",
+      "expected": "18",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-11": {
+      "query_id": "JW-T1-11",
+      "tier": "tier_1",
+      "expected": "1584",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-12": {
+      "query_id": "JW-T1-12",
+      "tier": "tier_1",
+      "expected": "49",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-13": {
+      "query_id": "JW-T1-13",
+      "tier": "tier_1",
+      "expected": "40",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-14": {
+      "query_id": "JW-T1-14",
+      "tier": "tier_1",
+      "expected": "43",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-15": {
+      "query_id": "JW-T1-15",
+      "tier": "tier_1",
+      "expected": "7",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-16": {
+      "query_id": "JW-T1-16",
+      "tier": "tier_1",
+      "expected": "6",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-17": {
+      "query_id": "JW-T1-17",
+      "tier": "tier_1",
+      "expected": "1223",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-18": {
+      "query_id": "JW-T1-18",
+      "tier": "tier_1",
+      "expected": "12",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-19": {
+      "query_id": "JW-T1-19",
+      "tier": "tier_1",
+      "expected": "3",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T1-20": {
+      "query_id": "JW-T1-20",
+      "tier": "tier_1",
+      "expected": "4",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-01": {
+      "query_id": "NPS-T1-01",
+      "tier": "tier_1",
+      "expected": "34788",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-02": {
+      "query_id": "NPS-T1-02",
+      "tier": "tier_1",
+      "expected": "2015",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-03": {
+      "query_id": "NPS-T1-03",
+      "tier": "tier_1",
+      "expected": "4096",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-04": {
+      "query_id": "NPS-T1-04",
+      "tier": "tier_1",
+      "expected": "12857",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-05": {
+      "query_id": "NPS-T1-05",
+      "tier": "tier_1",
+      "expected": "876",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-06": {
+      "query_id": "NPS-T1-06",
+      "tier": "tier_1",
+      "expected": "1",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-07": {
+      "query_id": "NPS-T1-07",
+      "tier": "tier_1",
+      "expected": "1",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-08": {
+      "query_id": "NPS-T1-08",
+      "tier": "tier_1",
+      "expected": "NTFS",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-09": {
+      "query_id": "NPS-T1-09",
+      "tier": "tier_1",
+      "expected": "904",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-10": {
+      "query_id": "NPS-T1-10",
+      "tier": "tier_1",
+      "expected": "399",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-11": {
+      "query_id": "NPS-T1-11",
+      "tier": "tier_1",
+      "expected": "284",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-12": {
+      "query_id": "NPS-T1-12",
+      "tier": "tier_1",
+      "expected": "256",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-13": {
+      "query_id": "NPS-T1-13",
+      "tier": "tier_1",
+      "expected": "136",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-14": {
+      "query_id": "NPS-T1-14",
+      "tier": "tier_1",
+      "expected": "122",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-15": {
+      "query_id": "NPS-T1-15",
+      "tier": "tier_1",
+      "expected": "21",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-16": {
+      "query_id": "NPS-T1-16",
+      "tier": "tier_1",
+      "expected": "31",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-17": {
+      "query_id": "NPS-T1-17",
+      "tier": "tier_1",
+      "expected": "10",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-18": {
+      "query_id": "NPS-T1-18",
+      "tier": "tier_1",
+      "expected": "9",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-19": {
+      "query_id": "NPS-T1-19",
+      "tier": "tier_1",
+      "expected": "9",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T1-20": {
+      "query_id": "NPS-T1-20",
+      "tier": "tier_1",
+      "expected": "4019",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-01": {
+      "query_id": "JW-T2-01",
+      "tier": "tier_2",
+      "expected": "/$MFT",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-02": {
+      "query_id": "JW-T2-02",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/GreenBubbles.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-03": {
+      "query_id": "JW-T2-03",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/OrangeCircles.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-04": {
+      "query_id": "JW-T2-04",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/EEOW472X/RH2Z0AVI",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-05": {
+      "query_id": "JW-T2-05",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-06": {
+      "query_id": "JW-T2-06",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images90Z5G7VT.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-07": {
+      "query_id": "JW-T2-07",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesDV4ZLGGB.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-08": {
+      "query_id": "JW-T2-08",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesMGN6NW3L.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-09": {
+      "query_id": "JW-T2-09",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesS93C0SKE.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-10": {
+      "query_id": "JW-T2-10",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/likes-rest-legacy[1].js",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-11": {
+      "query_id": "JW-T2-11",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/images3JHTMQJG.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-12": {
+      "query_id": "JW-T2-12",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-13": {
+      "query_id": "JW-T2-13",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesJBMOO4X9.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-14": {
+      "query_id": "JW-T2-14",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesLXICC8CR.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-15": {
+      "query_id": "JW-T2-15",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesZKUJ3PLY.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-16": {
+      "query_id": "JW-T2-16",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images5FJU1VFE.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-17": {
+      "query_id": "JW-T2-17",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images6P7EY075.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-18": {
+      "query_id": "JW-T2-18",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images9S97FKXP.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-19": {
+      "query_id": "JW-T2-19",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-20": {
+      "query_id": "JW-T2-20",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesMMPJZ7WE.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-21": {
+      "query_id": "JW-T2-21",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesT4WIFEKX.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-22": {
+      "query_id": "JW-T2-22",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesTDN5YNA3.jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-23": {
+      "query_id": "JW-T2-23",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/new[1].js",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-24": {
+      "query_id": "JW-T2-24",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-25": {
+      "query_id": "JW-T2-25",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/fancybox-x[1].png",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-26": {
+      "query_id": "JW-T2-26",
+      "tier": "tier_2",
+      "expected": "1000",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-27": {
+      "query_id": "JW-T2-27",
+      "tier": "tier_2",
+      "expected": "1001",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-28": {
+      "query_id": "JW-T2-28",
+      "tier": "tier_2",
+      "expected": "1002",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-29": {
+      "query_id": "JW-T2-29",
+      "tier": "tier_2",
+      "expected": "1003",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-30": {
+      "query_id": "JW-T2-30",
+      "tier": "tier_2",
+      "expected": "1004",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-31": {
+      "query_id": "JW-T2-31",
+      "tier": "tier_2",
+      "expected": "1005",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-32": {
+      "query_id": "JW-T2-32",
+      "tier": "tier_2",
+      "expected": "1006",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-33": {
+      "query_id": "JW-T2-33",
+      "tier": "tier_2",
+      "expected": "1007",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-34": {
+      "query_id": "JW-T2-34",
+      "tier": "tier_2",
+      "expected": "1008",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-35": {
+      "query_id": "JW-T2-35",
+      "tier": "tier_2",
+      "expected": "1009",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-36": {
+      "query_id": "JW-T2-36",
+      "tier": "tier_2",
+      "expected": "1010",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-37": {
+      "query_id": "JW-T2-37",
+      "tier": "tier_2",
+      "expected": "1011",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-38": {
+      "query_id": "JW-T2-38",
+      "tier": "tier_2",
+      "expected": "1012",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-39": {
+      "query_id": "JW-T2-39",
+      "tier": "tier_2",
+      "expected": "1013",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-40": {
+      "query_id": "JW-T2-40",
+      "tier": "tier_2",
+      "expected": "1014",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-41": {
+      "query_id": "JW-T2-41",
+      "tier": "tier_2",
+      "expected": "1186",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-42": {
+      "query_id": "JW-T2-42",
+      "tier": "tier_2",
+      "expected": "1195",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-43": {
+      "query_id": "JW-T2-43",
+      "tier": "tier_2",
+      "expected": "1229",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-44": {
+      "query_id": "JW-T2-44",
+      "tier": "tier_2",
+      "expected": "1229",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-45": {
+      "query_id": "JW-T2-45",
+      "tier": "tier_2",
+      "expected": "1247",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-46": {
+      "query_id": "JW-T2-46",
+      "tier": "tier_2",
+      "expected": "2444",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-47": {
+      "query_id": "JW-T2-47",
+      "tier": "tier_2",
+      "expected": "413559",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-48": {
+      "query_id": "JW-T2-48",
+      "tier": "tier_2",
+      "expected": "2132",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-49": {
+      "query_id": "JW-T2-49",
+      "tier": "tier_2",
+      "expected": "426",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-50": {
+      "query_id": "JW-T2-50",
+      "tier": "tier_2",
+      "expected": "471",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-51": {
+      "query_id": "JW-T2-51",
+      "tier": "tier_2",
+      "expected": "438",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-52": {
+      "query_id": "JW-T2-52",
+      "tier": "tier_2",
+      "expected": "471",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-53": {
+      "query_id": "JW-T2-53",
+      "tier": "tier_2",
+      "expected": "98",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-54": {
+      "query_id": "JW-T2-54",
+      "tier": "tier_2",
+      "expected": "42488",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T2-55": {
+      "query_id": "JW-T2-55",
+      "tier": "tier_2",
+      "expected": "4953",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-01": {
+      "query_id": "NPS-T2-01",
+      "tier": "tier_2",
+      "expected": "/$MFT",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-02": {
+      "query_id": "NPS-T2-02",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles/towjib3x.default/xpti.dat",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-03": {
+      "query_id": "NPS-T2-03",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/se_bg[1].gif",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-04": {
+      "query_id": "NPS-T2-04",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/topMain[1].gif",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-05": {
+      "query_id": "NPS-T2-05",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/6BB8CE532967FF58AA65D220AE3[1].jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-06": {
+      "query_id": "NPS-T2-06",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/toc[1].htm",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-07": {
+      "query_id": "NPS-T2-07",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/tzpop.freud[1].jpg",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-08": {
+      "query_id": "NPS-T2-08",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/webcomtop[1].js",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-09": {
+      "query_id": "NPS-T2-09",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/My Documents/TMP4352$.TMP",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-10": {
+      "query_id": "NPS-T2-10",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Start Menu/Programs/~msexist.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-11": {
+      "query_id": "NPS-T2-11",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/12/0.1058.1",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-12": {
+      "query_id": "NPS-T2-12",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/4/0.0.63",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-13": {
+      "query_id": "NPS-T2-13",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/All Users/Documents/My Music/Sample Playlists/Plylst9.wpl",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-14": {
+      "query_id": "NPS-T2-14",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7BA.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-15": {
+      "query_id": "NPS-T2-15",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7BB.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-16": {
+      "query_id": "NPS-T2-16",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7CE.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-17": {
+      "query_id": "NPS-T2-17",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7CF.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-18": {
+      "query_id": "NPS-T2-18",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7E2.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-19": {
+      "query_id": "NPS-T2-19",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7E4.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-20": {
+      "query_id": "NPS-T2-20",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7F6.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-21": {
+      "query_id": "NPS-T2-21",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7F8.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-22": {
+      "query_id": "NPS-T2-22",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC80A.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-23": {
+      "query_id": "NPS-T2-23",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC80C.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-24": {
+      "query_id": "NPS-T2-24",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC81E.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-25": {
+      "query_id": "NPS-T2-25",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC820.tmp",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-26": {
+      "query_id": "NPS-T2-26",
+      "tier": "tier_2",
+      "expected": "10000",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-27": {
+      "query_id": "NPS-T2-27",
+      "tier": "tier_2",
+      "expected": "10001",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-28": {
+      "query_id": "NPS-T2-28",
+      "tier": "tier_2",
+      "expected": "10002",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-29": {
+      "query_id": "NPS-T2-29",
+      "tier": "tier_2",
+      "expected": "10003",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-30": {
+      "query_id": "NPS-T2-30",
+      "tier": "tier_2",
+      "expected": "10003",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-31": {
+      "query_id": "NPS-T2-31",
+      "tier": "tier_2",
+      "expected": "10004",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-32": {
+      "query_id": "NPS-T2-32",
+      "tier": "tier_2",
+      "expected": "10005",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-33": {
+      "query_id": "NPS-T2-33",
+      "tier": "tier_2",
+      "expected": "10006",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-34": {
+      "query_id": "NPS-T2-34",
+      "tier": "tier_2",
+      "expected": "10007",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-35": {
+      "query_id": "NPS-T2-35",
+      "tier": "tier_2",
+      "expected": "10007",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-36": {
+      "query_id": "NPS-T2-36",
+      "tier": "tier_2",
+      "expected": "10008",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-37": {
+      "query_id": "NPS-T2-37",
+      "tier": "tier_2",
+      "expected": "10009",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-38": {
+      "query_id": "NPS-T2-38",
+      "tier": "tier_2",
+      "expected": "1000",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-39": {
+      "query_id": "NPS-T2-39",
+      "tier": "tier_2",
+      "expected": "10010",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-40": {
+      "query_id": "NPS-T2-40",
+      "tier": "tier_2",
+      "expected": "10011",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-41": {
+      "query_id": "NPS-T2-41",
+      "tier": "tier_2",
+      "expected": "29760",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-42": {
+      "query_id": "NPS-T2-42",
+      "tier": "tier_2",
+      "expected": "113222",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-43": {
+      "query_id": "NPS-T2-43",
+      "tier": "tier_2",
+      "expected": "13894",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-44": {
+      "query_id": "NPS-T2-44",
+      "tier": "tier_2",
+      "expected": "8261",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-45": {
+      "query_id": "NPS-T2-45",
+      "tier": "tier_2",
+      "expected": "362496",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-46": {
+      "query_id": "NPS-T2-46",
+      "tier": "tier_2",
+      "expected": "1316",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-47": {
+      "query_id": "NPS-T2-47",
+      "tier": "tier_2",
+      "expected": "924432",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-48": {
+      "query_id": "NPS-T2-48",
+      "tier": "tier_2",
+      "expected": "924432",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-49": {
+      "query_id": "NPS-T2-49",
+      "tier": "tier_2",
+      "expected": "57",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-50": {
+      "query_id": "NPS-T2-50",
+      "tier": "tier_2",
+      "expected": "30",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-51": {
+      "query_id": "NPS-T2-51",
+      "tier": "tier_2",
+      "expected": "4608",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-52": {
+      "query_id": "NPS-T2-52",
+      "tier": "tier_2",
+      "expected": "58",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-53": {
+      "query_id": "NPS-T2-53",
+      "tier": "tier_2",
+      "expected": "23439",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-54": {
+      "query_id": "NPS-T2-54",
+      "tier": "tier_2",
+      "expected": "4017",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T2-55": {
+      "query_id": "NPS-T2-55",
+      "tier": "tier_2",
+      "expected": "461",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-01": {
+      "query_id": "JW-T3-01",
+      "tier": "tier_3",
+      "expected": "Jimmy Wilson is the owner of the TrueCrypt directory.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-02": {
+      "query_id": "JW-T3-02",
+      "tier": "tier_3",
+      "expected": "9 encrypted items are associated with Jimmy Wilson.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-03": {
+      "query_id": "JW-T3-03",
+      "tier": "tier_3",
+      "expected": "The Jimmy Wilson user directory was created on 2015-05-26.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-04": {
+      "query_id": "JW-T3-04",
+      "tier": "tier_3",
+      "expected": "WatUX.exe located in /Windows/System32/Wat was flagged as suspicious.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-05": {
+      "query_id": "JW-T3-05",
+      "tier": "tier_3",
+      "expected": "The SAM hive is located at /Windows/System32/config/SAM.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-06": {
+      "query_id": "JW-T3-06",
+      "tier": "tier_3",
+      "expected": "Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-07": {
+      "query_id": "JW-T3-07",
+      "tier": "tier_3",
+      "expected": "OpenOffice 4.0.1 installation files were present on the desktop.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-08": {
+      "query_id": "JW-T3-08",
+      "tier": "tier_3",
+      "expected": "Presence of TrueCrypt application directory and encrypted containers indicates data concealment.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-09": {
+      "query_id": "JW-T3-09",
+      "tier": "tier_3",
+      "expected": "taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-10": {
+      "query_id": "JW-T3-10",
+      "tier": "tier_3",
+      "expected": "Jimmy Wilson created the sample tables under his Documents directory.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-11": {
+      "query_id": "JW-T3-11",
+      "tier": "tier_3",
+      "expected": "Pbk directory is stored under Microsoft/Network/Connections/Pbk.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-12": {
+      "query_id": "JW-T3-12",
+      "tier": "tier_3",
+      "expected": "New Price List Encoded.lnk is present in the Recent folder.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-13": {
+      "query_id": "JW-T3-13",
+      "tier": "tier_3",
+      "expected": "OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-14": {
+      "query_id": "JW-T3-14",
+      "tier": "tier_3",
+      "expected": "taking-charge.pdf is located in the Documents directory.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-15": {
+      "query_id": "JW-T3-15",
+      "tier": "tier_3",
+      "expected": "SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-16": {
+      "query_id": "JW-T3-16",
+      "tier": "tier_3",
+      "expected": "SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-17": {
+      "query_id": "JW-T3-17",
+      "tier": "tier_3",
+      "expected": "User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-18": {
+      "query_id": "JW-T3-18",
+      "tier": "tier_3",
+      "expected": "Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-19": {
+      "query_id": "JW-T3-19",
+      "tier": "tier_3",
+      "expected": "John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-20": {
+      "query_id": "JW-T3-20",
+      "tier": "tier_3",
+      "expected": "admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-21": {
+      "query_id": "JW-T3-21",
+      "tier": "tier_3",
+      "expected": "The Pictures folder is located at /USERS/Jimmy Wilson/Pictures.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-22": {
+      "query_id": "JW-T3-22",
+      "tier": "tier_3",
+      "expected": "The Links directory is located at /USERS/Jimmy Wilson/Links.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-23": {
+      "query_id": "JW-T3-23",
+      "tier": "tier_3",
+      "expected": "The root volume filesystem format is NTFS.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-24": {
+      "query_id": "JW-T3-24",
+      "tier": "tier_3",
+      "expected": "SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "JW-T3-25": {
+      "query_id": "JW-T3-25",
+      "tier": "tier_3",
+      "expected": "LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-01": {
+      "query_id": "NPS-T3-01",
+      "tier": "tier_3",
+      "expected": "Jean is the user who owns the /Documents and Settings/Jean user directory.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-02": {
+      "query_id": "NPS-T3-02",
+      "tier": "tier_3",
+      "expected": "Administrator, Jean, and Devon have user directories in Documents and Settings.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-03": {
+      "query_id": "NPS-T3-03",
+      "tier": "tier_3",
+      "expected": "install_flash_player.exe was placed on Administrator's Desktop.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-04": {
+      "query_id": "NPS-T3-04",
+      "tier": "tier_3",
+      "expected": "The SAM registry hive is located at /WINDOWS/system32/config/SAM.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-05": {
+      "query_id": "NPS-T3-05",
+      "tier": "tier_3",
+      "expected": "Yes, Firefox profile towjib3x.default is present under Administrator's Application Data.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-06": {
+      "query_id": "NPS-T3-06",
+      "tier": "tier_3",
+      "expected": "EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-07": {
+      "query_id": "NPS-T3-07",
+      "tier": "tier_3",
+      "expected": "regedit.exe is located in /WINDOWS for registry editing.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-08": {
+      "query_id": "NPS-T3-08",
+      "tier": "tier_3",
+      "expected": "Yes, setuplog.txt is 693.5 KB.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-09": {
+      "query_id": "NPS-T3-09",
+      "tier": "tier_3",
+      "expected": "Devon has a Windows Media Player shortcut in their Start Menu.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-10": {
+      "query_id": "NPS-T3-10",
+      "tier": "tier_3",
+      "expected": "sr.sys is the system restore driver in system32/drivers.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-11": {
+      "query_id": "NPS-T3-11",
+      "tier": "tier_3",
+      "expected": "EXSEC32.DLL is flagged as suspicious in system32.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-12": {
+      "query_id": "NPS-T3-12",
+      "tier": "tier_3",
+      "expected": "Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-13": {
+      "query_id": "NPS-T3-13",
+      "tier": "tier_3",
+      "expected": "cmd.exe is located at /WINDOWS/system32/cmd.exe.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-14": {
+      "query_id": "NPS-T3-14",
+      "tier": "tier_3",
+      "expected": "taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-15": {
+      "query_id": "NPS-T3-15",
+      "tier": "tier_3",
+      "expected": "calc.exe is located at /WINDOWS/system32/calc.exe.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-16": {
+      "query_id": "NPS-T3-16",
+      "tier": "tier_3",
+      "expected": "notepad.exe is located at /WINDOWS/notepad.exe.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-17": {
+      "query_id": "NPS-T3-17",
+      "tier": "tier_3",
+      "expected": "The SYSTEM hive is located at /WINDOWS/system32/config/system.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-18": {
+      "query_id": "NPS-T3-18",
+      "tier": "tier_3",
+      "expected": "The SOFTWARE hive is located at /WINDOWS/system32/config/software.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-19": {
+      "query_id": "NPS-T3-19",
+      "tier": "tier_3",
+      "expected": "The SECURITY hive is located at /WINDOWS/system32/config/SECURITY.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-20": {
+      "query_id": "NPS-T3-20",
+      "tier": "tier_3",
+      "expected": "The directory /Documents and Settings/Devon belongs to user Devon.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-21": {
+      "query_id": "NPS-T3-21",
+      "tier": "tier_3",
+      "expected": "The directory /Documents and Settings/Administrator belongs to Administrator.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-22": {
+      "query_id": "NPS-T3-22",
+      "tier": "tier_3",
+      "expected": "boot.ini is located in the root directory /boot.ini.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-23": {
+      "query_id": "NPS-T3-23",
+      "tier": "tier_3",
+      "expected": "$MFT is located at the root of the volume /$MFT.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-24": {
+      "query_id": "NPS-T3-24",
+      "tier": "tier_3",
+      "expected": "$LogFile is located at /$LogFile.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    },
+    "NPS-T3-25": {
+      "query_id": "NPS-T3-25",
+      "tier": "tier_3",
+      "expected": "$Bitmap is located at /$Bitmap.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0
+    }
+  },
+  "oracle_context": {
+    "JW-T1-01": {
+      "query_id": "JW-T1-01",
+      "tier": "tier_1",
+      "expected": "5009",
+      "actual": "The report states **Total Files: 5009**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-02": {
+      "query_id": "JW-T1-02",
+      "tier": "tier_1",
+      "expected": "54",
+      "actual": "54 deleted files were identified in the Jimmy\u202fWilson image (see \u201cTotal Deleted Files:\u202f54\u201d in the overview).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-03": {
+      "query_id": "JW-T1-03",
+      "tier": "tier_1",
+      "expected": "4096",
+      "actual": "The filesystem block size is **4096\u202fbytes** (see \u201cBlock size: 4096\u201d in the overview).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-04": {
+      "query_id": "JW-T1-04",
+      "tier": "tier_1",
+      "expected": "381",
+      "actual": "381 suspicious files were flagged in the Jimmy Wilson image.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-05": {
+      "query_id": "JW-T1-05",
+      "tier": "tier_1",
+      "expected": "9",
+      "actual": "9 encrypted items were found in the Jimmy Wilson image.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-06": {
+      "query_id": "JW-T1-06",
+      "tier": "tier_1",
+      "expected": "0",
+      "actual": "The report shows **0 network artifacts** were detected in the Jimmy\u202fWilson image (Network Artifacts Count:\u202f0).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-07": {
+      "query_id": "JW-T1-07",
+      "tier": "tier_1",
+      "expected": "2",
+      "actual": "2 partitions.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-08": {
+      "query_id": "JW-T1-08",
+      "tier": "tier_1",
+      "expected": "NTFS",
+      "actual": "The filesystem type of the Jimmy\u202fWilson forensic image is **NTFS** (as shown in the overview: \u201cFilesystem: NTFS\u201d).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-09": {
+      "query_id": "JW-T1-09",
+      "tier": "tier_1",
+      "expected": "116",
+      "actual": "The report shows **116\u202f.txt files** in the Jimmy Wilson image.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-10": {
+      "query_id": "JW-T1-10",
+      "tier": "tier_1",
+      "expected": "18",
+      "actual": "The report shows **18\u202ffiles** with the\u202f.pdf\u202fextension.\u3010.pdf: 18 file(s)\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-11": {
+      "query_id": "JW-T1-11",
+      "tier": "tier_1",
+      "expected": "1584",
+      "actual": "The report shows **1584** files with the\u202f`.jpg`\u202fextension.\u3010.jpg: 1584 file(s)\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-12": {
+      "query_id": "JW-T1-12",
+      "tier": "tier_1",
+      "expected": "49",
+      "actual": "49 file(s) with the .ini extension.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-13": {
+      "query_id": "JW-T1-13",
+      "tier": "tier_1",
+      "expected": "40",
+      "actual": "The report shows **40 files** with the\u202f`.lnk`\u202fextension.\u3010.lnk: 40 file(s)\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-14": {
+      "query_id": "JW-T1-14",
+      "tier": "tier_1",
+      "expected": "43",
+      "actual": "The report shows **43 files** with the **.dat** extension.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-15": {
+      "query_id": "JW-T1-15",
+      "tier": "tier_1",
+      "expected": "7",
+      "actual": "The report shows **7 files** with the\u202f.blf\u202fextension.\u3010.blf: 7 file(s)\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-16": {
+      "query_id": "JW-T1-16",
+      "tier": "tier_1",
+      "expected": "6",
+      "actual": "6 files have the\u202f.bin\u202fextension (\".bin:\u202f6\u202ffile(s)\" in the extension statistics).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-17": {
+      "query_id": "JW-T1-17",
+      "tier": "tier_1",
+      "expected": "1223",
+      "actual": "There are **1,223 files** with no extension\u202f\u2014\u202fas shown in the extension statistics: \u201c(no extension):\u202f1223\u202ffile(s)\u201d.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-18": {
+      "query_id": "JW-T1-18",
+      "tier": "tier_1",
+      "expected": "12",
+      "actual": "The report shows **12 files** with the **.url** extension.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-19": {
+      "query_id": "JW-T1-19",
+      "tier": "tier_1",
+      "expected": "3",
+      "actual": "3 files have the .mdb extension (as shown by \u201c.mdb:\u202f3\u202ffile(s)\u201d in the extension statistics).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T1-20": {
+      "query_id": "JW-T1-20",
+      "tier": "tier_1",
+      "expected": "4",
+      "actual": "There are **4** files with the **.lst** extension in the Jimmy\u202fWilson image. (See \u201c.lst: 4 file(s)\u201d in the extension statistics.)",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-01": {
+      "query_id": "NPS-T1-01",
+      "tier": "tier_1",
+      "expected": "34788",
+      "actual": "The report states **Total Files: 34,788**\u3010overview\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-02": {
+      "query_id": "NPS-T1-02",
+      "tier": "tier_1",
+      "expected": "2015",
+      "actual": "2015 deleted files were identified.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-03": {
+      "query_id": "NPS-T1-03",
+      "tier": "tier_1",
+      "expected": "4096",
+      "actual": "The filesystem uses a block size of **4096\u202fbytes**\u3010overview: Block size: 4096\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-04": {
+      "query_id": "NPS-T1-04",
+      "tier": "tier_1",
+      "expected": "12857",
+      "actual": "The report shows **12,857 suspicious files** were flagged in the NPS Jean image.\u3010overview\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-05": {
+      "query_id": "NPS-T1-05",
+      "tier": "tier_1",
+      "expected": "876",
+      "actual": "The report indicates **876 encrypted items** were identified in the NPS Jean image (see the overview section, Scan timestamp\u202f2026\u201108\u201125\u202f21:58:06).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-06": {
+      "query_id": "NPS-T1-06",
+      "tier": "tier_1",
+      "expected": "1",
+      "actual": "1 network artifact was found (Network Artifacts Count:\u202f1 in the overview).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-07": {
+      "query_id": "NPS-T1-07",
+      "tier": "tier_1",
+      "expected": "1",
+      "actual": "The report indicates **1 partition** was detected on the NPS Jean drive image (Total Partitions:\u202f1).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-08": {
+      "query_id": "NPS-T1-08",
+      "tier": "tier_1",
+      "expected": "NTFS",
+      "actual": "The filesystem type of the NPS Jean forensic image is **NTFS** (see the overview entry \u201cFilesystem: NTFS\u201d).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-09": {
+      "query_id": "NPS-T1-09",
+      "tier": "tier_1",
+      "expected": "904",
+      "actual": "904 file(s) with the .sys extension.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-10": {
+      "query_id": "NPS-T1-10",
+      "tier": "tier_1",
+      "expected": "399",
+      "actual": "399\u202ffiles have the .ini extension\u202f\u3010.ini:\u202f399\u202ffile(s)\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-11": {
+      "query_id": "NPS-T1-11",
+      "tier": "tier_1",
+      "expected": "284",
+      "actual": "284 file(s) with the .txt extension.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-12": {
+      "query_id": "NPS-T1-12",
+      "tier": "tier_1",
+      "expected": "256",
+      "actual": "256\u202ffiles have the .lnk extension (as shown in the extension statistics: \u201c.lnk:\u202f256\u202ffile(s)\u201d).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-13": {
+      "query_id": "NPS-T1-13",
+      "tier": "tier_1",
+      "expected": "136",
+      "actual": "The report shows **136\u202ffiles** with the\u202f`.dat`\u202fextension.\u3010.dat: 136 file(s)\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-14": {
+      "query_id": "NPS-T1-14",
+      "tier": "tier_1",
+      "expected": "122",
+      "actual": "There are **122** files with the\u202f.swf\u202fextension.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-15": {
+      "query_id": "NPS-T1-15",
+      "tier": "tier_1",
+      "expected": "21",
+      "actual": "There are **21** files with the\u202f`.bat`\u202fextension.\u3010.bat: 21 file(s)\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-16": {
+      "query_id": "NPS-T1-16",
+      "tier": "tier_1",
+      "expected": "31",
+      "actual": "31 files have the .com extension (\".com: 31 file(s)\").",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-17": {
+      "query_id": "NPS-T1-17",
+      "tier": "tier_1",
+      "expected": "10",
+      "actual": "There are **10** files with the\u202f`.bak`\u202fextension.\u3010.bak: 10 file(s)\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-18": {
+      "query_id": "NPS-T1-18",
+      "tier": "tier_1",
+      "expected": "9",
+      "actual": "There are **9** files with the\u202f`.sol`\u202fextension. (See \u201c.sol: 9 file(s)\u201d in the extension statistics.)",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-19": {
+      "query_id": "NPS-T1-19",
+      "tier": "tier_1",
+      "expected": "9",
+      "actual": "There are **9** files with the\u202f`.htt`\u202fextension.\u3010.htt: 9 file(s)\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T1-20": {
+      "query_id": "NPS-T1-20",
+      "tier": "tier_1",
+      "expected": "4019",
+      "actual": "4019 files have no extension\u202f\u2014\u202fas shown by the entry \u201c(no extension):\u202f4019\u202ffile(s)\u201d in the extension statistics.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-01": {
+      "query_id": "JW-T2-01",
+      "tier": "tier_2",
+      "expected": "/$MFT",
+      "actual": "The full file path for **$MFT** is **/$MFT**\u3010$MFT\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "JW-T2-02": {
+      "query_id": "JW-T2-02",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/GreenBubbles.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/GreenBubbles.jpg**\u3010Source: file:GreenBubbles.jpg\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-03": {
+      "query_id": "JW-T2-03",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/OrangeCircles.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows Mail/Stationery/OrangeCircles.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-04": {
+      "query_id": "JW-T2-04",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/EEOW472X/RH2Z0AVI",
+      "actual": "The full file path for **RH2Z0AVI** is:\n\n`/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/EEOW472X/RH2Z0AVI`\u3010Source: file:RH2Z0AVI\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-05": {
+      "query_id": "JW-T2-05",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images24CHX7BY.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-06": {
+      "query_id": "JW-T2-06",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images90Z5G7VT.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/images90Z5G7VT.jpg**\u3010Source: file:images90Z5G7VT.jpg\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-07": {
+      "query_id": "JW-T2-07",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesDV4ZLGGB.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesDV4ZLGGB.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-08": {
+      "query_id": "JW-T2-08",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesMGN6NW3L.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesMGN6NW3L.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-09": {
+      "query_id": "JW-T2-09",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesS93C0SKE.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/imagesS93C0SKE.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-10": {
+      "query_id": "JW-T2-10",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/likes-rest-legacy[1].js",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/likes-rest-legacy[1].js**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-11": {
+      "query_id": "JW-T2-11",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/images3JHTMQJG.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/images3JHTMQJG.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-12": {
+      "query_id": "JW-T2-12",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesB5DEP1CS.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-13": {
+      "query_id": "JW-T2-13",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesJBMOO4X9.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesJBMOO4X9.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-14": {
+      "query_id": "JW-T2-14",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesLXICC8CR.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesLXICC8CR.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-15": {
+      "query_id": "JW-T2-15",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesZKUJ3PLY.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/imagesZKUJ3PLY.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-16": {
+      "query_id": "JW-T2-16",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images5FJU1VFE.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images5FJU1VFE.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-17": {
+      "query_id": "JW-T2-17",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images6P7EY075.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images6P7EY075.jpg**\u3010Source: file:images6P7EY075.jpg\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-18": {
+      "query_id": "JW-T2-18",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images9S97FKXP.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/images9S97FKXP.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-19": {
+      "query_id": "JW-T2-19",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesLQ0FVIYL.jpg**\u3010Source: file:imagesLQ0FVIYL.jpg\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-20": {
+      "query_id": "JW-T2-20",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesMMPJZ7WE.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesMMPJZ7WE.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-21": {
+      "query_id": "JW-T2-21",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesT4WIFEKX.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesT4WIFEKX.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-22": {
+      "query_id": "JW-T2-22",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesTDN5YNA3.jpg",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/imagesTDN5YNA3.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-23": {
+      "query_id": "JW-T2-23",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/new[1].js",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/new[1].js**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-24": {
+      "query_id": "JW-T2-24",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg",
+      "actual": "The full file path is:\n\n**/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/IcelandIceberg_GettyRR_157855754_EN-US895885271[1].jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-25": {
+      "query_id": "JW-T2-25",
+      "tier": "tier_2",
+      "expected": "/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/fancybox-x[1].png",
+      "actual": "The full file path is **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/fancybox-x[1].png**\u3010Source: file:fancybox-x[1].png\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T2-26": {
+      "query_id": "JW-T2-26",
+      "tier": "tier_2",
+      "expected": "1000",
+      "actual": "The inode number of **8PKR7GTR.txt** at **/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/8PKR7GTR.txt** is **1000** (Inode:\u202f1000).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-27": {
+      "query_id": "JW-T2-27",
+      "tier": "tier_2",
+      "expected": "1001",
+      "actual": "The inode number of **favicon[2].ico** at **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.IE5/APVJDFZY/favicon[2].ico** is **1001** (Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:57; SHA\u2011256 (partial): 202f02f7cf7f340f).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-28": {
+      "query_id": "JW-T2-28",
+      "tier": "tier_2",
+      "expected": "1002",
+      "actual": "The inode number is **1002** (LF8B2VK2.txt, /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Cookies/Low/LF8B2VK2.txt, Created\u202f2015\u201105\u201126\u202f18:15:57, SHA\u2011256 partial\u202fb86f175639853899).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-29": {
+      "query_id": "JW-T2-29",
+      "tier": "tier_2",
+      "expected": "1003",
+      "actual": "The inode number is **1003** (see the entry for `buttons.b53d53949b67e7ea0adacde4c2838c6a[1].css` at `/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/buttons.b53d53949b67e7ea0adacde4c2838c6a[1].css`).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-30": {
+      "query_id": "JW-T2-30",
+      "tier": "tier_2",
+      "expected": "1004",
+      "actual": "The inode number is **1004** (Path: /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/check-big[1].png; Created: 2015-05-26\u202f18:15:57; SHA\u2011256 (partial): 43c4e43c2f9d6f30).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-31": {
+      "query_id": "JW-T2-31",
+      "tier": "tier_2",
+      "expected": "1005",
+      "actual": "The inode number of **facebook_counter[1].png** at **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/facebook_counter[1].png** is **1005** (Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:57; SHA\u2011256 (partial): 6d83f5f368fb5786).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-32": {
+      "query_id": "JW-T2-32",
+      "tier": "tier_2",
+      "expected": "1006",
+      "actual": "The inode number is **1006** (Path: /USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/pinterest_counter[1].png; Created: 2015-05-26\u202f18:15:58; SHA\u2011256 (partial): 20c7ef81d6b67e97).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-33": {
+      "query_id": "JW-T2-33",
+      "tier": "tier_2",
+      "expected": "1007",
+      "actual": "The inode number of **linkedin_counter[1].png** at **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/linkedin_counter[1].png** is **1007** (Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:58; SHA\u2011256 (partial): f40921815354c4e7).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-34": {
+      "query_id": "JW-T2-34",
+      "tier": "tier_2",
+      "expected": "1008",
+      "actual": "The inode number of **email_counter[1].png** at **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/email_counter[1].png** is **1008** (Created\u202f2015\u201105\u201126\u202f18:15:58; SHA\u2011256\u202fpartial\u202f8534f9ebccb73f5f).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-35": {
+      "query_id": "JW-T2-35",
+      "tier": "tier_2",
+      "expected": "1009",
+      "actual": "The inode number of **sharethis_counter[1].png** at  \n`/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/sharethis_counter[1].png` is **1009** (Created/Modified/Accessed:\u202f2015\u201105\u201126\u202f18:15:58; SHA\u2011256\u202fpartial:\u202fa7675848ebafd7ed).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-36": {
+      "query_id": "JW-T2-36",
+      "tier": "tier_2",
+      "expected": "1010",
+      "actual": "The inode number of **twitter_counter[1].png** at **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/WMB1SJEE/twitter_counter[1].png** is **1010** (Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:58; SHA\u2011256 (partial): b6469b4b212eb1af).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-37": {
+      "query_id": "JW-T2-37",
+      "tier": "tier_2",
+      "expected": "1011",
+      "actual": "The inode number of **index.60f47fb0837636a7ce1ad2eeefe14324[1].htm** at  \n\n`/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/index.60f47fb0837636a7ce1ad2eeefe14324[1].htm`  \n\nis **1011** (Created/Modified/Accessed:\u202f2015\u201105\u201126\u202f18:15:58, SHA\u2011256 (partial):\u202f3948326a691fac77).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-38": {
+      "query_id": "JW-T2-38",
+      "tier": "tier_2",
+      "expected": "1012",
+      "actual": "The inode number of **stcommon.7571e3b49848361700523476c1412e56[1].js** at **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/stcommon.7571e3b49848361700523476c1412e56[1].js** is **1012**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-39": {
+      "query_id": "JW-T2-39",
+      "tier": "tier_2",
+      "expected": "1013",
+      "actual": "The inode number of **st.ff9a530de9f2026fd5db08302a5b7881[1].js** at  \n\n`/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/0YNVG0PM/st.ff9a530de9f2026fd5db08302a5b7881[1].js`  \n\nis **1013** (Created\u202f2015\u201105\u201126\u202f18:15:58, SHA\u2011256\u202fpartial\u202fd818e4738a7b8726).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-40": {
+      "query_id": "JW-T2-40",
+      "tier": "tier_2",
+      "expected": "1014",
+      "actual": "The inode number of **qsml[4].xml** at **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/qsml[4].xml** is **1014** (Created\u202f2015\u201105\u201126\u202f18:15:58, SHA\u2011256\u202fpartial\u202f64c76e26b290f095).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-41": {
+      "query_id": "JW-T2-41",
+      "tier": "tier_2",
+      "expected": "1186",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-42": {
+      "query_id": "JW-T2-42",
+      "tier": "tier_2",
+      "expected": "1195",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-43": {
+      "query_id": "JW-T2-43",
+      "tier": "tier_2",
+      "expected": "1229",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-44": {
+      "query_id": "JW-T2-44",
+      "tier": "tier_2",
+      "expected": "1229",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-45": {
+      "query_id": "JW-T2-45",
+      "tier": "tier_2",
+      "expected": "1247",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-46": {
+      "query_id": "JW-T2-46",
+      "tier": "tier_2",
+      "expected": "2444",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-47": {
+      "query_id": "JW-T2-47",
+      "tier": "tier_2",
+      "expected": "413559",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-48": {
+      "query_id": "JW-T2-48",
+      "tier": "tier_2",
+      "expected": "2132",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-49": {
+      "query_id": "JW-T2-49",
+      "tier": "tier_2",
+      "expected": "426",
+      "actual": "The file size is **426 bytes**\u3010/USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData/8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC \u2013 Size: 426.0\u202fB\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-50": {
+      "query_id": "JW-T2-50",
+      "tier": "tier_2",
+      "expected": "471",
+      "actual": "The file size is **471 bytes**\u3010/USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/8890A77645B73478F5B1DED18ACBF795_1E5D470765E0BE1964814B1F5A3581DC \u2013 Size: 471.0\u202fB\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-51": {
+      "query_id": "JW-T2-51",
+      "tier": "tier_2",
+      "expected": "438",
+      "actual": "The file size is **438 bytes**\u3010AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-52": {
+      "query_id": "JW-T2-52",
+      "tier": "tier_2",
+      "expected": "471",
+      "actual": "The file **AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA** located at **/USERS/Jimmy Wilson/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content/AC68F0EC5FC952A7A923830D1455D48A_2C3E2A57F4FC4E8972A90353149C7FCA** has a size of **471 bytes**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-53": {
+      "query_id": "JW-T2-53",
+      "tier": "tier_2",
+      "expected": "98",
+      "actual": "The file\u202ftransparent-1093278[1].png at\u202f/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/CBU4KX3T/transparent-1093278[1].png is **98\u202fbytes** in size.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-54": {
+      "query_id": "JW-T2-54",
+      "tier": "tier_2",
+      "expected": "42488",
+      "actual": "The file **combo[1].css** at **/USERS/Jimmy Wilson/AppData/Local/Microsoft/Windows/Temporary Internet Files/Low/Content.IE5/S9GG14FF/combo[1].css** has a size of **41.5\u202fKB**, which equals **42,504\u202fbytes**.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T2-55": {
+      "query_id": "JW-T2-55",
+      "tier": "tier_2",
+      "expected": "4953",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-01": {
+      "query_id": "NPS-T2-01",
+      "tier": "tier_2",
+      "expected": "/$MFT",
+      "actual": "The full file path for **$MFT** is **/$MFT**\u3010$MFT\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-02": {
+      "query_id": "NPS-T2-02",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles/towjib3x.default/xpti.dat",
+      "actual": "The full file path for **xpti.dat** is:\n\n`/Documents and Settings/Administrator/Application Data/Mozilla/Firefox/Profiles/towjib3x.default/xpti.dat`",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T2-03": {
+      "query_id": "NPS-T2-03",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/se_bg[1].gif",
+      "actual": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/se_bg[1].gif",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T2-04": {
+      "query_id": "NPS-T2-04",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/topMain[1].gif",
+      "actual": "The full file path is **/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/492BGDIN/topMain[1].gif**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T2-05": {
+      "query_id": "NPS-T2-05",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/6BB8CE532967FF58AA65D220AE3[1].jpg",
+      "actual": "The full file path is **/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/6BB8CE532967FF58AA65D220AE3[1].jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T2-06": {
+      "query_id": "NPS-T2-06",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/toc[1].htm",
+      "actual": "The full file path is **/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/toc[1].htm**.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-07": {
+      "query_id": "NPS-T2-07",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/tzpop.freud[1].jpg",
+      "actual": "The full file path is **/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/tzpop.freud[1].jpg**\u3010Source: file:tzpop.freud[1].jpg\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T2-08": {
+      "query_id": "NPS-T2-08",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/webcomtop[1].js",
+      "actual": "The full file path is **/Documents and Settings/Administrator/Local Settings/Temporary Internet Files/Content.IE5/K9UN816V/webcomtop[1].js**\u3010Source: file:webcomtop[1].js\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T2-09": {
+      "query_id": "NPS-T2-09",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/My Documents/TMP4352$.TMP",
+      "actual": "The full file path is **/Documents and Settings/Administrator/My Documents/TMP4352$.TMP**\u3010Source: file:TMP4352$.TMP\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-10": {
+      "query_id": "NPS-T2-10",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Administrator/Start Menu/Programs/~msexist.tmp",
+      "actual": "The full file path for **~msexist.tmp** is:\n\n**/Documents and Settings/Administrator/Start Menu/Programs/~msexist.tmp**.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-11": {
+      "query_id": "NPS-T2-11",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/12/0.1058.1",
+      "actual": "The full file path is:\n\n/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/12/0.1058.1",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T2-12": {
+      "query_id": "NPS-T2-12",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/4/0.0.63",
+      "actual": "The full file path for **0.0.63** is:\n\n`/Documents and Settings/All Users/Application Data/AOL OCP/AIM/Storage/All Users/SUDS_BBC2683C/PERSISTENT/4/0.0.63`\u3010Source: file:0.0.63\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T2-13": {
+      "query_id": "NPS-T2-13",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/All Users/Documents/My Music/Sample Playlists/Plylst9.wpl",
+      "actual": "The full file path is **/Documents and Settings/All Users/Documents/My Music/Sample Playlists/Plylst9.wpl**.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-14": {
+      "query_id": "NPS-T2-14",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7BA.tmp",
+      "actual": "The full file path is **/Documents and Settings/Default User/MPC7BA.tmp**\u3010file:MPC7BA.tmp\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-15": {
+      "query_id": "NPS-T2-15",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7BB.tmp",
+      "actual": "The full file path for **MPC7BB.tmp** is:\n\n**/Documents and Settings/Default User/MPC7BB.tmp**",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-16": {
+      "query_id": "NPS-T2-16",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7CE.tmp",
+      "actual": "/Documents and Settings/Default User/MPC7CE.tmp",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-17": {
+      "query_id": "NPS-T2-17",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7CF.tmp",
+      "actual": "/Documents and Settings/Default User/MPC7CF.tmp",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-18": {
+      "query_id": "NPS-T2-18",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7E2.tmp",
+      "actual": "/Documents and Settings/Default User/MPC7E2.tmp",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-19": {
+      "query_id": "NPS-T2-19",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7E4.tmp",
+      "actual": "The full file path is **/Documents and Settings/Default User/MPC7E4.tmp**.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-20": {
+      "query_id": "NPS-T2-20",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7F6.tmp",
+      "actual": "The full file path for **MPC7F6.tmp** is:\n\n**/Documents and Settings/Default User/MPC7F6.tmp**.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-21": {
+      "query_id": "NPS-T2-21",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC7F8.tmp",
+      "actual": "/Documents and Settings/Default User/MPC7F8.tmp",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-22": {
+      "query_id": "NPS-T2-22",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC80A.tmp",
+      "actual": "The full file path for **MPC80A.tmp** is:\n\n**/Documents and Settings/Default User/MPC80A.tmp**\u3010Source: file:MPC80A.tmp\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-23": {
+      "query_id": "NPS-T2-23",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC80C.tmp",
+      "actual": "The full file path for **MPC80C.tmp** is:\n\n**/Documents and Settings/Default User/MPC80C.tmp**\u3010file:MPC80C.tmp\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-24": {
+      "query_id": "NPS-T2-24",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC81E.tmp",
+      "actual": "/Documents and Settings/Default User/MPC81E.tmp",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-25": {
+      "query_id": "NPS-T2-25",
+      "tier": "tier_2",
+      "expected": "/Documents and Settings/Default User/MPC820.tmp",
+      "actual": "The full file path for **MPC820.tmp** is:\n\n**/Documents and Settings/Default User/MPC820.tmp**.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T2-26": {
+      "query_id": "NPS-T2-26",
+      "tier": "tier_2",
+      "expected": "10000",
+      "actual": "The inode number of **A0000434.dll** at **/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000434.dll** is **10000**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-27": {
+      "query_id": "NPS-T2-27",
+      "tier": "tier_2",
+      "expected": "10001",
+      "actual": "The inode number of **A0001073.dll** at **/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001073.dll** is **10001**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-28": {
+      "query_id": "NPS-T2-28",
+      "tier": "tier_2",
+      "expected": "10002",
+      "actual": "The inode number of **A0001072.dll** at **/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001072.dll** is **10002** (Created\u202f2004\u201108\u201104\u202f10:26:32, SHA\u2011256\u202fpartial\u202f1bf24c9f099878fe).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-29": {
+      "query_id": "NPS-T2-29",
+      "tier": "tier_2",
+      "expected": "10003",
+      "actual": "The inode number of **A0000433.dll** at **/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000433.dll** is **10003**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-30": {
+      "query_id": "NPS-T2-30",
+      "tier": "tier_2",
+      "expected": "10003",
+      "actual": "The inode number of **sprb0424.dll.new** at **/WINDOWS/system32/dllcache/sprb0424.dll.new** is **10003** (Created\u202f2004\u201108\u201104\u202f10:26:32, SHA\u2011256\u202fa3d9894198d0c1bc).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-31": {
+      "query_id": "NPS-T2-31",
+      "tier": "tier_2",
+      "expected": "10004",
+      "actual": "The inode number of **A0001071.dll** at **/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001071.dll** is **10004**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-32": {
+      "query_id": "NPS-T2-32",
+      "tier": "tier_2",
+      "expected": "10005",
+      "actual": "The inode number for **A0001070.dll** at **/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001070.dll** is **10005** (Created\u202f2004\u201108\u201104\u202f10:26:32, SHA\u2011256\u202fb6340765070dcf19).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-33": {
+      "query_id": "NPS-T2-33",
+      "tier": "tier_2",
+      "expected": "10006",
+      "actual": "The inode number of **A0001069.dll** at **/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0001069.dll** is **10006** (Created\u202f2004\u201108\u201104\u202f10:26:32, SHA\u2011256\u202fpartial\u202f1cf1d022ef8a83ba).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-34": {
+      "query_id": "NPS-T2-34",
+      "tier": "tier_2",
+      "expected": "10007",
+      "actual": "The inode number of **A0000181.dll** at **/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000181.dll** is **10007**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-35": {
+      "query_id": "NPS-T2-35",
+      "tier": "tier_2",
+      "expected": "10007",
+      "actual": "The inode number of **xpsp2res.dll.new** at **/WINDOWS/system32/dllcache/xpsp2res.dll.new** is **10007** (Created: 2004\u201108\u201104\u202f10:26:38; SHA\u2011256 (partial): 19dec58b1a4ca15c).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-36": {
+      "query_id": "NPS-T2-36",
+      "tier": "tier_2",
+      "expected": "10008",
+      "actual": "The inode number of **zclientm.exe** at **/WINDOWS/system32/dllcache/zclientm.exe** is **10008**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-37": {
+      "query_id": "NPS-T2-37",
+      "tier": "tier_2",
+      "expected": "10009",
+      "actual": "The inode number of **zcorem.dll** at **/WINDOWS/system32/dllcache/zcorem.dll** is **10009** (Created\u202f2008\u201105\u201114\u202f02:54:15, SHA\u2011256\u202fpartial\u202f622707fdccd4df02).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-38": {
+      "query_id": "NPS-T2-38",
+      "tier": "tier_2",
+      "expected": "1000",
+      "actual": "The inode number is **1000** for **/WINDOWS/msagent/chars/merlin.acs** (Created\u202f2001\u201108\u201123\u202f17:30:00, SHA\u2011256 partial\u202fa88151f313bea600).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-39": {
+      "query_id": "NPS-T2-39",
+      "tier": "tier_2",
+      "expected": "10010",
+      "actual": "The inode number of **zeeverm.dll** at **/WINDOWS/system32/dllcache/zeeverm.dll** is **10010**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-40": {
+      "query_id": "NPS-T2-40",
+      "tier": "tier_2",
+      "expected": "10011",
+      "actual": "The inode number of **A0000180.dll** at **/System Volume Information/_restore{72FA17C4-4189-4FF0-8037-5773EBACA0FD}/RP4/A0000180.dll** is **10011** (Created\u202f2004\u201108\u201104\u202f10:26:48, SHA\u2011256\u202fpartial\u202f319cfa1377e88f4a).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-41": {
+      "query_id": "NPS-T2-41",
+      "tier": "tier_2",
+      "expected": "29760",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-42": {
+      "query_id": "NPS-T2-42",
+      "tier": "tier_2",
+      "expected": "113222",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-43": {
+      "query_id": "NPS-T2-43",
+      "tier": "tier_2",
+      "expected": "13894",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-44": {
+      "query_id": "NPS-T2-44",
+      "tier": "tier_2",
+      "expected": "8261",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-45": {
+      "query_id": "NPS-T2-45",
+      "tier": "tier_2",
+      "expected": "362496",
+      "actual": "The file **shellstyle.dll** at **/WINDOWS/Resources/Themes/Luna/Shell/Metallic/shellstyle.dll** has a size of **354.0\u202fKB**, which equals **362,496\u202fbytes** (354\u202fKB\u202f\u00d7\u202f1024\u202fbytes/KB).",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-46": {
+      "query_id": "NPS-T2-46",
+      "tier": "tier_2",
+      "expected": "1316",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-47": {
+      "query_id": "NPS-T2-47",
+      "tier": "tier_2",
+      "expected": "924432",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-48": {
+      "query_id": "NPS-T2-48",
+      "tier": "tier_2",
+      "expected": "924432",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-49": {
+      "query_id": "NPS-T2-49",
+      "tier": "tier_2",
+      "expected": "57",
+      "actual": "The file size of **wordpfct.wpg** at **/WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpg** is **57 bytes**\u3010Source: file:wordpfct.wpg\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-50": {
+      "query_id": "NPS-T2-50",
+      "tier": "tier_2",
+      "expected": "30",
+      "actual": "The file **wordpfct.wpd** at **/WINDOWS/system32/config/systemprofile/Templates/wordpfct.wpd** has a size of **30 bytes**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-51": {
+      "query_id": "NPS-T2-51",
+      "tier": "tier_2",
+      "expected": "4608",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-52": {
+      "query_id": "NPS-T2-52",
+      "tier": "tier_2",
+      "expected": "58",
+      "actual": "The file size of **sndrec.wav** at **/WINDOWS/system32/config/systemprofile/Templates/sndrec.wav** is **58 bytes**\u3010sndrec.wav \u2013 Size: 58.0\u202fB\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-53": {
+      "query_id": "NPS-T2-53",
+      "tier": "tier_2",
+      "expected": "23439",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-54": {
+      "query_id": "NPS-T2-54",
+      "tier": "tier_2",
+      "expected": "4017",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T2-55": {
+      "query_id": "NPS-T2-55",
+      "tier": "tier_2",
+      "expected": "461",
+      "actual": "The file **presenta.shw** at **/WINDOWS/system32/config/systemprofile/Templates/presenta.shw** has a size of **461 bytes**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T3-01": {
+      "query_id": "JW-T3-01",
+      "tier": "tier_3",
+      "expected": "Jimmy Wilson is the owner of the TrueCrypt directory.",
+      "actual": "The TrueCrypt directory and its files are owned by **Jimmy\u202fWilson** (as indicated by the path \u201c/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt\u201d).\u202f\u3010TrueCrypt, Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt\u3011\u3010Configuration.xml, Path: /USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt/Configuration.xml\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "JW-T3-02": {
+      "query_id": "JW-T3-02",
+      "tier": "tier_3",
+      "expected": "9 encrypted items are associated with Jimmy Wilson.",
+      "actual": "There are **9 encrypted containers/items** associated with Jimmy\u202fWilson (see \u201cEncrypted Items Count:\u202f9\u201d in the overview).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T3-03": {
+      "query_id": "JW-T3-03",
+      "tier": "tier_3",
+      "expected": "The Jimmy Wilson user directory was created on 2015-05-26.",
+      "actual": "The \u201cJimmy Wilson\u201d user profile directory (/USERS/Jimmy Wilson) was created on **2014\u201101\u201125\u202f23:57:38**\u3010Jimmy Wilson\u3011.",
+      "score": 0.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-04": {
+      "query_id": "JW-T3-04",
+      "tier": "tier_3",
+      "expected": "WatUX.exe located in /Windows/System32/Wat was flagged as suspicious.",
+      "actual": "The suspicious executable is **WatUX.exe**, located at **/Windows/System32/Wat/WatUX.exe**\u3010WatUX.exe\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T3-05": {
+      "query_id": "JW-T3-05",
+      "tier": "tier_3",
+      "expected": "The SAM hive is located at /Windows/System32/config/SAM.",
+      "actual": "The SAM registry hive is located at **/Windows/System32/config/SAM**\u3010file:SAM\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-06": {
+      "query_id": "JW-T3-06",
+      "tier": "tier_3",
+      "expected": "Yes, Mozilla Firefox profile folder is present in Jimmy Wilson's AppData.",
+      "actual": "Yes. The report shows the Firefox directory for Jimmy\u202fWilson:\n\n- **File/Directory:**\u202fFirefox  \n- **Path:**\u202f/USERS/Jimmy Wilson/AppData/Roaming/Mozilla/Firefox  \n- **Created:**\u202f2014\u201102\u201111\u202f19:01:22  \n- **Modified/Accessed:**\u202f2015\u201105\u201126\u202f18:16:08  \n- **Deleted:**\u202fNo (Directory: Yes)  \n\nThis confirms a Mozilla Firefox installation for the user.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-07": {
+      "query_id": "JW-T3-07",
+      "tier": "tier_3",
+      "expected": "OpenOffice 4.0.1 installation files were present on the desktop.",
+      "actual": "The installation files for **OpenOffice\u202f4.0.1 (en\u2011US)** were present on Jimmy Wilson\u2019s Desktop:\n\n- **File/Directory:** OpenOffice\u202f4.0.1 (en\u2011US) Installation Files  \n- **Path:** /USERS/Jimmy Wilson/Desktop/OpenOffice 4.0.1 (en-US) Installation Files.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-08": {
+      "query_id": "JW-T3-08",
+      "tier": "tier_3",
+      "expected": "Presence of TrueCrypt application directory and encrypted containers indicates data concealment.",
+      "actual": "The presence of the TrueCrypt application files indicates an attempt at data concealment/encryption:\n\n- **TrueCrypt folder** \u2013\u202fPath:\u202f`/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt`, Created\u202f`2014-02-11\u202f19:51:53`, Modified\u202f`2015-05-26\u202f18:16:10`, SHA\u2011256 (partial)\u202f`0999e86a88eb1785`.\n- **Configuration.xml** \u2013\u202fPath:\u202f`/USERS/Jimmy Wilson/AppData/Roaming/TrueCrypt/Configuration.xml`, Created/Modified/Accessed\u202f`2015-05-26\u202f18:16:10`, SHA\u2011256 (partial)\u202f`df202b0bda64e3cf`.",
+      "score": 0.0,
+      "num_oracle_chunks": 2
+    },
+    "JW-T3-09": {
+      "query_id": "JW-T3-09",
+      "tier": "tier_3",
+      "expected": "taking-charge.pdf is located at /USERS/Jimmy Wilson/Documents/taking-charge.pdf.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T3-10": {
+      "query_id": "JW-T3-10",
+      "tier": "tier_3",
+      "expected": "Jimmy Wilson created the sample tables under his Documents directory.",
+      "actual": "The sample tables in the\u202fDocuments\u202fdirectory were created by the user\u202f**Jimmy\u202fWilson** (e.g.,\u202f/USERS/Jimmy\u202fWilson/Documents/factory2000\u2011sample\u2011tables.zip).",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "JW-T3-11": {
+      "query_id": "JW-T3-11",
+      "tier": "tier_3",
+      "expected": "Pbk directory is stored under Microsoft/Network/Connections/Pbk.",
+      "actual": "The network configuration directory is **`Pbk`**, located at:\n\n`/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Network/Connections/Pbk`\u3010file:Pbk\u3011",
+      "score": 0.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-12": {
+      "query_id": "JW-T3-12",
+      "tier": "tier_3",
+      "expected": "New Price List Encoded.lnk is present in the Recent folder.",
+      "actual": "The encoded shortcut file is **New Price List Encoded.lnk** located at `/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Recent/New Price List Encoded.lnk` (Accessed: 2015\u201105\u201126\u202f18:16:16).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T3-13": {
+      "query_id": "JW-T3-13",
+      "tier": "tier_3",
+      "expected": "OpenOffice templates are stored under /USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user/template.",
+      "actual": "The OpenOffice configuration templates are stored in Jimmy\u202fWilson\u2019s profile at:\n\n**/USERS/Jimmy Wilson/AppData/Roaming/OpenOffice/4/user**.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-14": {
+      "query_id": "JW-T3-14",
+      "tier": "tier_3",
+      "expected": "taking-charge.pdf is located in the Documents directory.",
+      "actual": "The PDF document is **pdf-0009-taking-charge.pdf**, located at **/USERS/Jimmy Wilson/Documents/pdf-0009-taking-charge.pdf**.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T3-15": {
+      "query_id": "JW-T3-15",
+      "tier": "tier_3",
+      "expected": "SYSTEM.LOG1 is located at /Windows/System32/config/SYSTEM.LOG1.",
+      "actual": "The SYSTEM registry transaction log file is located at **/Windows/System32/config/SYSTEM.LOG1**\u3010file:SYSTEM.LOG1\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-16": {
+      "query_id": "JW-T3-16",
+      "tier": "tier_3",
+      "expected": "SECURITY.LOG1 is located at /Windows/System32/config/SECURITY.LOG1.",
+      "actual": "The SECURITY registry transaction log file is located at **/Windows/System32/config/SECURITY.LOG1**\u3010SECURITY.LOG1\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-17": {
+      "query_id": "JW-T3-17",
+      "tier": "tier_3",
+      "expected": "User Jimmy Wilson contains ProductSales-sample-tables.zip in Documents.",
+      "actual": "The file **ProductSales-sample-tables.zip** is located at\u202f`/USERS/Jimmy Wilson/Documents/ProductSales-sample-tables.zip`, indicating it resides in the **Jimmy\u202fWilson** user profile.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "JW-T3-18": {
+      "query_id": "JW-T3-18",
+      "tier": "tier_3",
+      "expected": "Notepad.lnk is located under /USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories/Notepad.lnk.",
+      "actual": "The Notepad shortcut is located at:\n\n**/USERS/Jimmy Wilson/AppData/Roaming/Microsoft/Windows/Start\u202fMenu/Programs/Accessories/Notepad.lnk** (Created\u202f2015\u201105\u201126\u202f18:16:16).",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "JW-T3-19": {
+      "query_id": "JW-T3-19",
+      "tier": "tier_3",
+      "expected": "John T. Wolf.jpg was present on Jimmy Wilson's Desktop under Jose Badguy folder.",
+      "actual": "The image file is **John\u202fT.\u202fWolf.jpg** located at **/USERS/Jimmy Wilson/Desktop/Jose Badguy/John T. Wolf.jpg**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T3-20": {
+      "query_id": "JW-T3-20",
+      "tier": "tier_3",
+      "expected": "admissions-sample-tables.zip was found in /USERS/Jimmy Wilson/Documents.",
+      "actual": "The archive file is **admissions\u2011sample\u2011tables.zip** located at **/USERS/Jimmy Wilson/Documents/admissions\u2011sample\u2011tables.zip** (Created/Modified/Accessed: 2015\u201105\u201126\u202f18:15:57).",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "JW-T3-21": {
+      "query_id": "JW-T3-21",
+      "tier": "tier_3",
+      "expected": "The Pictures folder is located at /USERS/Jimmy Wilson/Pictures.",
+      "actual": "The Pictures folder for user **Jimmy Wilson** is located at:\n\n**/USERS/Jimmy Wilson/Pictures**.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "JW-T3-22": {
+      "query_id": "JW-T3-22",
+      "tier": "tier_3",
+      "expected": "The Links directory is located at /USERS/Jimmy Wilson/Links.",
+      "actual": "The Links directory for user **Jimmy Wilson** is located at:\n\n**/USERS/Jimmy Wilson/Links**\u3010Links\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-23": {
+      "query_id": "JW-T3-23",
+      "tier": "tier_3",
+      "expected": "The root volume filesystem format is NTFS.",
+      "actual": "The root volume filesystem format identified in the image is **NTFS** (as shown in the overview: \u201cFilesystem: NTFS\u201d).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "JW-T3-24": {
+      "query_id": "JW-T3-24",
+      "tier": "tier_3",
+      "expected": "SOFTWARE.LOG1 is located at /Windows/System32/config/SOFTWARE.LOG1.",
+      "actual": "The SOFTWARE registry hive backup (log) is located at **/Windows/System32/config/SOFTWARE.LOG1**\u3010file:SOFTWARE.LOG1\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "JW-T3-25": {
+      "query_id": "JW-T3-25",
+      "tier": "tier_3",
+      "expected": "LICENSE file for OpenOffice was found in the OpenOffice installation path on Desktop.",
+      "actual": "The \u201clicenses\u201d entry was found at\u202f/USERS/Jimmy Wilson/Desktop/OpenOffice\u202f4.0.1\u202f(en-US)\u202fInstallation\u202fFiles/licenses.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-01": {
+      "query_id": "NPS-T3-01",
+      "tier": "tier_3",
+      "expected": "Jean is the user who owns the /Documents and Settings/Jean user directory.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-02": {
+      "query_id": "NPS-T3-02",
+      "tier": "tier_3",
+      "expected": "Administrator, Jean, and Devon have user directories in Documents and Settings.",
+      "actual": "The profile directory present is:\n\n- **Administrator** \u2013\u202fPath:\u202f/Documents and Settings/Administrator (Directory, SHA\u2011256\u202fpartial\u202f71ddc84a44c6e03f)",
+      "score": 0.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-03": {
+      "query_id": "NPS-T3-03",
+      "tier": "tier_3",
+      "expected": "install_flash_player.exe was placed on Administrator's Desktop.",
+      "actual": "The executable installation file placed on Administrator\u2019s Desktop was **install_flash_player.exe** (Path:\u202f/Documents and Settings/Administrator/Desktop/install_flash_player.exe).",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T3-04": {
+      "query_id": "NPS-T3-04",
+      "tier": "tier_3",
+      "expected": "The SAM registry hive is located at /WINDOWS/system32/config/SAM.",
+      "actual": "The SAM registry hive is located at **/WINDOWS/system32/config/SAM**.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T3-05": {
+      "query_id": "NPS-T3-05",
+      "tier": "tier_3",
+      "expected": "Yes, Firefox profile towjib3x.default is present under Administrator's Application Data.",
+      "actual": "Yes. The report shows the Firefox directory at **/Documents and Settings/Administrator/Application Data/Mozilla/Firefox** (created\u202f2008\u201105\u201114\u202f11:08:43) indicating a Firefox installation for the Administrator account.",
+      "score": 0.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-06": {
+      "query_id": "NPS-T3-06",
+      "tier": "tier_3",
+      "expected": "EMAIL.DOT is present under /Program Files/Microsoft Office/Office/1033.",
+      "actual": "The email\u2011related template file is **EMAIL.DOT** located at **/Program Files/Microsoft Office/Office/1033/EMAIL.DOT**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T3-07": {
+      "query_id": "NPS-T3-07",
+      "tier": "tier_3",
+      "expected": "regedit.exe is located in /WINDOWS for registry editing.",
+      "actual": "The system utility is **regedit.exe**, located at **/WINDOWS/regedit.exe**.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T3-08": {
+      "query_id": "NPS-T3-08",
+      "tier": "tier_3",
+      "expected": "Yes, setuplog.txt is 693.5 KB.",
+      "actual": "Yes. setuplog.txt is 693.5\u202fKB (Path: /WINDOWS/setuplog.txt), which is larger than 500\u202fKB.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T3-09": {
+      "query_id": "NPS-T3-09",
+      "tier": "tier_3",
+      "expected": "Devon has a Windows Media Player shortcut in their Start Menu.",
+      "actual": "The shortcuts are present in the **Administrator** profile (both under\u202f\u2026/Start\u202fMenu/Programs/Accessories/Entertainment\u202fand\u202f\u2026/Start\u202fMenu/Programs) and in the **Default\u202fUser** profile (under\u202f\u2026/Start\u202fMenu/Programs/Accessories/Entertainment)\u3010Windows Media Player.lnk \u2013 Path: /Documents and Settings/Administrator/Start Menu/Programs/Accessories/Entertainment/Windows Media Player.lnk\u3011\u3010Windows Media Player.lnk \u2013 Path: /Documents and Settings/Administrator/Start Menu/Programs/Windows Media Player.lnk\u3011\u3010Windows Media Player.lnk \u2013 Path: /Documents and Settings/Default User/Start Menu/Programs/Accessories/Entertainment/Windows Media Player.lnk\u3011",
+      "score": 0.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-10": {
+      "query_id": "NPS-T3-10",
+      "tier": "tier_3",
+      "expected": "sr.sys is the system restore driver in system32/drivers.",
+      "actual": "The report does not contain this information.",
+      "score": 0.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-11": {
+      "query_id": "NPS-T3-11",
+      "tier": "tier_3",
+      "expected": "EXSEC32.DLL is flagged as suspicious in system32.",
+      "actual": "The suspicious DLL in the Windows\u202fsystem32 directory is **EXSEC32.DLL** located at **/WINDOWS/system32/EXSEC32.DLL** (flagged as suspicious).",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T3-12": {
+      "query_id": "NPS-T3-12",
+      "tier": "tier_3",
+      "expected": "Yes, Favorites and Desktop folders are present in /Documents and Settings/Jean.",
+      "actual": "Yes. The report shows that Jean\u2019s profile contains a **Favorites** folder (Path:\u202f/Documents and Settings/Jean/Favorites, Created\u202f2008\u201107\u201106\u202f11:41:22, SHA\u2011256\u202fpartial\u202f82cd724eb7ec4fee) and a **Desktop.ini** file inside it (Path:\u202f/Documents and Settings/Jean/Favorites/Desktop.ini, Created\u202f2008\u201107\u201106\u202f11:41:35, SHA\u2011256\u202fpartial\u202fdf6e1089c40792e6), indicating custom Favorites/desktop configuration.",
+      "score": 0.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-13": {
+      "query_id": "NPS-T3-13",
+      "tier": "tier_3",
+      "expected": "cmd.exe is located at /WINDOWS/system32/cmd.exe.",
+      "actual": "The Windows Command Prompt executable is located at **/WINDOWS/system32/cmd.exe**\u3010file:cmd.exe\u3011.",
+      "score": 0.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T3-14": {
+      "query_id": "NPS-T3-14",
+      "tier": "tier_3",
+      "expected": "taskmgr.exe is located at /WINDOWS/system32/taskmgr.exe.",
+      "actual": "The Windows Task Manager executable is located at **/WINDOWS/system32/taskmgr.exe**.",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T3-15": {
+      "query_id": "NPS-T3-15",
+      "tier": "tier_3",
+      "expected": "calc.exe is located at /WINDOWS/system32/calc.exe.",
+      "actual": "The Windows Calculator executable is located at **/WINDOWS/system32/calc.exe**\u3010calc.exe\u3011.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T3-16": {
+      "query_id": "NPS-T3-16",
+      "tier": "tier_3",
+      "expected": "notepad.exe is located at /WINDOWS/notepad.exe.",
+      "actual": "The Notepad executable is located at **/WINDOWS/notepad.exe**\u3010notepad.exe\u3011.",
+      "score": 0.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T3-17": {
+      "query_id": "NPS-T3-17",
+      "tier": "tier_3",
+      "expected": "The SYSTEM hive is located at /WINDOWS/system32/config/system.",
+      "actual": "The SYSTEM registry hive is the file **system** located at:\n\n**Path:** `/WINDOWS/system32/config/system`\u3010file:system\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-18": {
+      "query_id": "NPS-T3-18",
+      "tier": "tier_3",
+      "expected": "The SOFTWARE hive is located at /WINDOWS/system32/config/software.",
+      "actual": "The SOFTWARE registry hive is located at **/WINDOWS/system32/config/software**\u3010file:software\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-19": {
+      "query_id": "NPS-T3-19",
+      "tier": "tier_3",
+      "expected": "The SECURITY hive is located at /WINDOWS/system32/config/SECURITY.",
+      "actual": "The SECURITY registry hive is located at **/WINDOWS/system32/config/SECURITY**\u3010SECURITY\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T3-20": {
+      "query_id": "NPS-T3-20",
+      "tier": "tier_3",
+      "expected": "The directory /Documents and Settings/Devon belongs to user Devon.",
+      "actual": "The user directory for Devon is **/Documents and Settings/Devon** (File:\u202fDevon, Path:\u202f/Documents and Settings/Devon, Directory:\u202fYes).",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-21": {
+      "query_id": "NPS-T3-21",
+      "tier": "tier_3",
+      "expected": "The directory /Documents and Settings/Administrator belongs to Administrator.",
+      "actual": "The user directory for Administrator is **/Documents and Settings/Administrator** (see FILE: Administrator, Path: /Documents and Settings/Administrator).",
+      "score": 1.0,
+      "num_oracle_chunks": 3
+    },
+    "NPS-T3-22": {
+      "query_id": "NPS-T3-22",
+      "tier": "tier_3",
+      "expected": "boot.ini is located in the root directory /boot.ini.",
+      "actual": "The boot configuration file **boot.ini** is located at the root of the filesystem:\n\n**Path:** `/boot.ini`\u3010boot.ini\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T3-23": {
+      "query_id": "NPS-T3-23",
+      "tier": "tier_3",
+      "expected": "$MFT is located at the root of the volume /$MFT.",
+      "actual": "The NTFS master file table $MFT is located at the root path **/\u200b$MFT**\u3010$MFT\u3011.",
+      "score": 1.0,
+      "num_oracle_chunks": 2
+    },
+    "NPS-T3-24": {
+      "query_id": "NPS-T3-24",
+      "tier": "tier_3",
+      "expected": "$LogFile is located at /$LogFile.",
+      "actual": "The NTFS transaction log file\u202f$LogFile is located at the root of the volume:\n\n**Path:**\u202f`/$LogFile`\u3010$LogFile\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    },
+    "NPS-T3-25": {
+      "query_id": "NPS-T3-25",
+      "tier": "tier_3",
+      "expected": "$Bitmap is located at /$Bitmap.",
+      "actual": "The NTFS volume bitmap file\u202f$Bitmap is located at the root of the volume:\n\n- **Path:**\u202f`/$Bitmap`\u3010file:$Bitmap\u3011",
+      "score": 1.0,
+      "num_oracle_chunks": 1
+    }
+  }
+}

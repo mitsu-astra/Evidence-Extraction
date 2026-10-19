@@ -1,0 +1,50 @@
+{
+  "benchmark_size": 200,
+  "actual_configurations": {
+    "Config A (Dense Only)": {
+      "correct": 101,
+      "accuracy": 0.505
+    },
+    "Config B (Dense+BM25)": {
+      "correct": 114,
+      "accuracy": 0.57
+    }
+  },
+  "oracle_A_answer_aware": {
+    "Oracle(A, B)": {
+      "correct": 118,
+      "accuracy": 0.59
+    },
+    "Oracle(A, C)": {
+      "correct": 101,
+      "accuracy": 0.505
+    },
+    "Oracle(All 4)": {
+      "correct": 118,
+      "accuracy": 0.59
+    },
+    "interpretation": "Theoretical upper ceiling assuming perfect posterior selection of whichever backend answered correctly."
+  },
+  "oracle_B_retrieval_aware": {
+    "retrieval_rank_comparisons": {
+      "B_higher_RR": 26,
+      "A_higher_RR": 12,
+      "tied_RR": 162
+    },
+    "policy_tie_dense": {
+      "correct": 113,
+      "accuracy": 0.565,
+      "description": "Selects backend with higher target chunk rank; falls back to Dense (A) on ties."
+    },
+    "policy_tie_sparse": {
+      "correct": 116,
+      "accuracy": 0.58,
+      "description": "Selects backend with higher target chunk rank; falls back to Hybrid (B) on ties."
+    },
+    "interpretation": "Dispatches purely based on retrieval evidence quality before generation, isolating retrieval effectiveness from answer-aware hindsight."
+  },
+  "decomposition_gap": {
+    "retrieval_gain": 0.075,
+    "router_gap_to_answer_ceiling": 0.01
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": 3,
+  "sha256": "4a08f22100acfb1e6d50e7e66b42c6df876098273ab28463b5f43a50c9674343",
+  "filename": "Author_Response_ICICSCS_2026_Paper_2202_With_Locations.pdf",
+  "pageCount": 5,
+  "textPages": 5,
+  "textBudgetExhausted": false,
+  "pagesWithoutText": [],
+  "renderedPages": [
+    {
+      "page": 1,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 246491,
+      "mime": "image/png",
+      "fileName": "page-001.png"
+    },
+    {
+      "page": 2,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 231015,
+      "mime": "image/png",
+      "fileName": "page-002.png"
+    },
+    {
+      "page": 3,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 213032,
+      "mime": "image/png",
+      "fileName": "page-003.png"
+    },
+    {
+      "page": 4,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 247748,
+      "mime": "image/png",
+      "fileName": "page-004.png"
+    },
+    {
+      "page": 5,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 215833,
+      "mime": "image/png",
+      "fileName": "page-005.png"
+    }
+  ],
+  "renderBudgetExhausted": false
+}

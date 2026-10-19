@@ -1,0 +1,635 @@
+{
+  "metadata": {
+    "paper_id": "2202",
+    "venue": "ICICSCS 2026",
+    "canonical_n": 200,
+    "heldout_n": 50,
+    "total_evaluations": 1000
+  },
+  "canonical_accuracy": {
+    "A": {
+      "config_name": "Config A (Dense Only)",
+      "correct": 101,
+      "total": 200,
+      "accuracy": 0.505,
+      "ci_95": [
+        0.4363,
+        0.5735
+      ]
+    },
+    "B": {
+      "config_name": "Config B (Dense+BM25)",
+      "correct": 114,
+      "total": 200,
+      "accuracy": 0.57,
+      "ci_95": [
+        0.5007,
+        0.6367
+      ]
+    },
+    "C": {
+      "config_name": "Config C (Dense+Graph)",
+      "correct": 100,
+      "total": 200,
+      "accuracy": 0.5,
+      "ci_95": [
+        0.4314,
+        0.5686
+      ]
+    },
+    "D": {
+      "config_name": "Config D (Tri-Modal)",
+      "correct": 111,
+      "total": 200,
+      "accuracy": 0.555,
+      "ci_95": [
+        0.4857,
+        0.6222
+      ]
+    }
+  },
+  "canonical_per_tier": {
+    "A": {
+      "tier_1": {
+        "correct": 23,
+        "total": 40,
+        "accuracy": 0.575,
+        "ci_95": [
+          0.422,
+          0.7149
+        ]
+      },
+      "tier_2": {
+        "correct": 52,
+        "total": 110,
+        "accuracy": 0.4727,
+        "ci_95": [
+          0.3819,
+          0.5654
+        ]
+      },
+      "tier_3": {
+        "correct": 26,
+        "total": 50,
+        "accuracy": 0.52,
+        "ci_95": [
+          0.3851,
+          0.652
+        ]
+      }
+    },
+    "B": {
+      "tier_1": {
+        "correct": 28,
+        "total": 40,
+        "accuracy": 0.7,
+        "ci_95": [
+          0.5457,
+          0.8193
+        ]
+      },
+      "tier_2": {
+        "correct": 56,
+        "total": 110,
+        "accuracy": 0.5091,
+        "ci_95": [
+          0.417,
+          0.6006
+        ]
+      },
+      "tier_3": {
+        "correct": 30,
+        "total": 50,
+        "accuracy": 0.6,
+        "ci_95": [
+          0.4618,
+          0.7239
+        ]
+      }
+    },
+    "C": {
+      "tier_1": {
+        "correct": 23,
+        "total": 40,
+        "accuracy": 0.575,
+        "ci_95": [
+          0.422,
+          0.7149
+        ]
+      },
+      "tier_2": {
+        "correct": 52,
+        "total": 110,
+        "accuracy": 0.4727,
+        "ci_95": [
+          0.3819,
+          0.5654
+        ]
+      },
+      "tier_3": {
+        "correct": 25,
+        "total": 50,
+        "accuracy": 0.5,
+        "ci_95": [
+          0.3664,
+          0.6336
+        ]
+      }
+    },
+    "D": {
+      "tier_1": {
+        "correct": 28,
+        "total": 40,
+        "accuracy": 0.7,
+        "ci_95": [
+          0.5457,
+          0.8193
+        ]
+      },
+      "tier_2": {
+        "correct": 55,
+        "total": 110,
+        "accuracy": 0.5,
+        "ci_95": [
+          0.4082,
+          0.5918
+        ]
+      },
+      "tier_3": {
+        "correct": 28,
+        "total": 50,
+        "accuracy": 0.56,
+        "ci_95": [
+          0.4231,
+          0.6884
+        ]
+      }
+    }
+  },
+  "canonical_per_corpus": {
+    "A": {
+      "2020JimmyWilson.E01": {
+        "correct": 52,
+        "total": 100,
+        "accuracy": 0.52,
+        "ci_95": [
+          0.4232,
+          0.6154
+        ]
+      },
+      "nps-2008-jean.E01": {
+        "correct": 49,
+        "total": 100,
+        "accuracy": 0.49,
+        "ci_95": [
+          0.3942,
+          0.5865
+        ]
+      }
+    },
+    "B": {
+      "2020JimmyWilson.E01": {
+        "correct": 54,
+        "total": 100,
+        "accuracy": 0.54,
+        "ci_95": [
+          0.4426,
+          0.6344
+        ]
+      },
+      "nps-2008-jean.E01": {
+        "correct": 60,
+        "total": 100,
+        "accuracy": 0.6,
+        "ci_95": [
+          0.502,
+          0.6906
+        ]
+      }
+    },
+    "C": {
+      "2020JimmyWilson.E01": {
+        "correct": 52,
+        "total": 100,
+        "accuracy": 0.52,
+        "ci_95": [
+          0.4232,
+          0.6154
+        ]
+      },
+      "nps-2008-jean.E01": {
+        "correct": 48,
+        "total": 100,
+        "accuracy": 0.48,
+        "ci_95": [
+          0.3846,
+          0.5768
+        ]
+      }
+    },
+    "D": {
+      "2020JimmyWilson.E01": {
+        "correct": 53,
+        "total": 100,
+        "accuracy": 0.53,
+        "ci_95": [
+          0.4329,
+          0.6249
+        ]
+      },
+      "nps-2008-jean.E01": {
+        "correct": 58,
+        "total": 100,
+        "accuracy": 0.58,
+        "ci_95": [
+          0.4821,
+          0.672
+        ]
+      }
+    }
+  },
+  "retrieval_metrics": {
+    "A": {
+      "hit_at_1": 0.3,
+      "hit_at_5": 0.44,
+      "mrr": 0.3568,
+      "recall_at_5": 0.3675
+    },
+    "B": {
+      "hit_at_1": 0.345,
+      "hit_at_5": 0.49,
+      "mrr": 0.4027,
+      "recall_at_5": 0.4192
+    },
+    "C": {
+      "hit_at_1": 0.3,
+      "hit_at_5": 0.44,
+      "mrr": 0.3568,
+      "recall_at_5": 0.3675
+    },
+    "D": {
+      "hit_at_1": 0.345,
+      "hit_at_5": 0.49,
+      "mrr": 0.4027,
+      "recall_at_5": 0.4192
+    }
+  },
+  "statistical_tests": {
+    "canonical_contrasts": {
+      "A_vs_B": {
+        "discordant_b": 17,
+        "discordant_c": 4,
+        "raw_p": 0.007197,
+        "holm_p": 0.021591
+      },
+      "A_vs_C": {
+        "discordant_b": 0,
+        "discordant_c": 1,
+        "raw_p": 1.0,
+        "holm_p": 1.0
+      },
+      "A_vs_D": {
+        "discordant_b": 15,
+        "discordant_c": 5,
+        "raw_p": 0.041389,
+        "holm_p": 0.082778
+      }
+    },
+    "heldout_contrasts": {
+      "A_vs_B": {
+        "discordant_b": 15,
+        "discordant_c": 0,
+        "raw_p": 6.1e-05
+      },
+      "A_vs_D": {
+        "discordant_b": 13,
+        "discordant_c": 0,
+        "raw_p": 0.000244
+      }
+    }
+  },
+  "latency_canonical": {
+    "A": {
+      "mean": 0.889,
+      "std": 0.425,
+      "p50": 0.79,
+      "p90": 1.379,
+      "p95": 1.689,
+      "p99": 2.495
+    },
+    "B": {
+      "mean": 0.976,
+      "std": 0.406,
+      "p50": 0.923,
+      "p90": 1.312,
+      "p95": 1.708,
+      "p99": 2.545
+    },
+    "C": {
+      "mean": 1.292,
+      "std": 0.55,
+      "p50": 1.164,
+      "p90": 1.939,
+      "p95": 2.076,
+      "p99": 2.799
+    },
+    "D": {
+      "mean": 2.022,
+      "std": 0.873,
+      "p50": 1.816,
+      "p90": 3.343,
+      "p95": 3.725,
+      "p99": 4.29
+    }
+  },
+  "latency_heldout": {
+    "A": {
+      "mean": 0.832,
+      "std": 0.886,
+      "p50": 0.63,
+      "p90": 1.041,
+      "p95": 1.409,
+      "p99": 4.176
+    },
+    "B": {
+      "mean": 0.926,
+      "std": 0.751,
+      "p50": 0.728,
+      "p90": 1.331,
+      "p95": 1.641,
+      "p99": 4.083
+    },
+    "C": {
+      "mean": 1.212,
+      "std": 0.451,
+      "p50": 1.035,
+      "p90": 1.779,
+      "p95": 2.083,
+      "p99": 2.622
+    },
+    "D": {
+      "mean": 1.731,
+      "std": 0.681,
+      "p50": 1.607,
+      "p90": 2.481,
+      "p95": 3.139,
+      "p99": 3.702
+    }
+  },
+  "error_taxonomy_5stage": {
+    "Config A (Dense Only)": {
+      "counts": {
+        "Routing": 16,
+        "Chunking": 10,
+        "Retrieval": 56,
+        "Generation": 14,
+        "Evaluation": 3
+      },
+      "percentages": {
+        "Routing": 16.2,
+        "Chunking": 10.1,
+        "Retrieval": 56.6,
+        "Generation": 14.1,
+        "Evaluation": 3.0
+      },
+      "total_errors": 99
+    },
+    "Config B (Dense+BM25)": {
+      "counts": {
+        "Routing": 11,
+        "Chunking": 10,
+        "Retrieval": 48,
+        "Generation": 12,
+        "Evaluation": 5
+      },
+      "percentages": {
+        "Routing": 12.8,
+        "Chunking": 11.6,
+        "Retrieval": 55.8,
+        "Generation": 14.0,
+        "Evaluation": 5.8
+      },
+      "total_errors": 86
+    },
+    "Config C (Dense+Graph)": {
+      "counts": {
+        "Routing": 0,
+        "Chunking": 10,
+        "Retrieval": 73,
+        "Generation": 14,
+        "Evaluation": 3
+      },
+      "percentages": {
+        "Routing": 0.0,
+        "Chunking": 10.0,
+        "Retrieval": 73.0,
+        "Generation": 14.0,
+        "Evaluation": 3.0
+      },
+      "total_errors": 100
+    },
+    "Config D (Tri-Modal)": {
+      "counts": {
+        "Routing": 0,
+        "Chunking": 11,
+        "Retrieval": 60,
+        "Generation": 14,
+        "Evaluation": 4
+      },
+      "percentages": {
+        "Routing": 0.0,
+        "Chunking": 12.4,
+        "Retrieval": 67.4,
+        "Generation": 15.7,
+        "Evaluation": 4.5
+      },
+      "total_errors": 89
+    }
+  },
+  "oracle_routing": {
+    "oracle_A_answer_aware": {
+      "A_or_B": {
+        "correct": 118,
+        "total": 200,
+        "accuracy": 0.59
+      },
+      "A_or_C": {
+        "correct": 101,
+        "total": 200,
+        "accuracy": 0.505
+      },
+      "all_4_backends": {
+        "correct": 118,
+        "total": 200,
+        "accuracy": 0.59
+      }
+    },
+    "oracle_B_retrieval_aware": {
+      "tie_break_dense": {
+        "correct": 113,
+        "total": 200,
+        "accuracy": 0.565
+      },
+      "tie_break_sparse": {
+        "correct": 116,
+        "total": 200,
+        "accuracy": 0.58
+      }
+    }
+  },
+  "heldout_accuracy": {
+    "A": {
+      "config_name": "Config A (Dense Only)",
+      "correct": 6,
+      "total": 50,
+      "accuracy": 0.12,
+      "ci_95": [
+        0.0562,
+        0.238
+      ]
+    },
+    "B": {
+      "config_name": "Config B (Dense+BM25)",
+      "correct": 21,
+      "total": 50,
+      "accuracy": 0.42,
+      "ci_95": [
+        0.2938,
+        0.5577
+      ]
+    },
+    "C": {
+      "config_name": "Config C (Dense+Graph)",
+      "correct": 6,
+      "total": 50,
+      "accuracy": 0.12,
+      "ci_95": [
+        0.0562,
+        0.238
+      ]
+    },
+    "D": {
+      "config_name": "Config D (Tri-Modal)",
+      "correct": 19,
+      "total": 50,
+      "accuracy": 0.38,
+      "ci_95": [
+        0.2586,
+        0.5185
+      ]
+    }
+  },
+  "bm25_isolation": {
+    "Dense-20": {
+      "hit_at_1": 0.41,
+      "hit_at_5": 0.58,
+      "recall_at_5": 0.4958,
+      "mrr": 0.4795,
+      "tier_2_hit_at_5": 0.6364
+    },
+    "BM25-20": {
+      "hit_at_1": 0.07,
+      "hit_at_5": 0.395,
+      "recall_at_5": 0.3742,
+      "mrr": 0.2087,
+      "tier_2_hit_at_5": 0.5091
+    },
+    "Dense-40": {
+      "hit_at_1": 0.41,
+      "hit_at_5": 0.58,
+      "recall_at_5": 0.4958,
+      "mrr": 0.4795,
+      "tier_2_hit_at_5": 0.6364
+    },
+    "Dense+BM25 RRF": {
+      "hit_at_1": 0.4,
+      "hit_at_5": 0.65,
+      "recall_at_5": 0.5467,
+      "mrr": 0.492,
+      "tier_2_hit_at_5": 0.6818
+    }
+  },
+  "control_experiments": {
+    "metadata": {
+      "benchmark_n": 200,
+      "generator_model": "openai/gpt-oss-120b",
+      "judge_model": "gpt-4o-mini"
+    },
+    "no_context_control": {
+      "correct": 0.0,
+      "total": 200,
+      "accuracy": 0.0,
+      "ci_95": [
+        0.0,
+        0.0188
+      ],
+      "tiers": {
+        "tier_1": {
+          "correct": 0.0,
+          "total": 40,
+          "accuracy": 0.0,
+          "ci_95": [
+            0.0,
+            0.0876
+          ]
+        },
+        "tier_2": {
+          "correct": 0.0,
+          "total": 110,
+          "accuracy": 0.0,
+          "ci_95": [
+            0.0,
+            0.0337
+          ]
+        },
+        "tier_3": {
+          "correct": 0.0,
+          "total": 50,
+          "accuracy": 0.0,
+          "ci_95": [
+            0.0,
+            0.0713
+          ]
+        }
+      }
+    },
+    "oracle_context_control": {
+      "correct": 163.0,
+      "total": 200,
+      "accuracy": 0.815,
+      "ci_95": [
+        0.7554,
+        0.8627
+      ],
+      "tiers": {
+        "tier_1": {
+          "correct": 40.0,
+          "total": 40,
+          "accuracy": 1.0,
+          "ci_95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "tier_2": {
+          "correct": 89.0,
+          "total": 110,
+          "accuracy": 0.8091,
+          "ci_95": [
+            0.7257,
+            0.8716
+          ]
+        },
+        "tier_3": {
+          "correct": 34.0,
+          "total": 50,
+          "accuracy": 0.68,
+          "ci_95": [
+            0.5419,
+            0.7924
+          ]
+        }
+      }
+    }
+  }
+}

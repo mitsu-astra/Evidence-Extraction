@@ -1,0 +1,84 @@
+{
+  "version": 3,
+  "sha256": "b60f891bbd183986222179e522751f00820121840d3b1f0efa97bed78c94ec8b",
+  "filename": "paper_clean.pdf",
+  "pageCount": 9,
+  "textPages": 9,
+  "textBudgetExhausted": false,
+  "pagesWithoutText": [],
+  "renderedPages": [
+    {
+      "page": 1,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 401765,
+      "mime": "image/png",
+      "fileName": "page-001.png"
+    },
+    {
+      "page": 2,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 422272,
+      "mime": "image/png",
+      "fileName": "page-002.png"
+    },
+    {
+      "page": 3,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 451011,
+      "mime": "image/png",
+      "fileName": "page-003.png"
+    },
+    {
+      "page": 4,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 396318,
+      "mime": "image/png",
+      "fileName": "page-004.png"
+    },
+    {
+      "page": 5,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 436373,
+      "mime": "image/png",
+      "fileName": "page-005.png"
+    },
+    {
+      "page": 6,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 365670,
+      "mime": "image/png",
+      "fileName": "page-006.png"
+    },
+    {
+      "page": 7,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 456366,
+      "mime": "image/png",
+      "fileName": "page-007.png"
+    },
+    {
+      "page": 8,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 495943,
+      "mime": "image/png",
+      "fileName": "page-008.png"
+    },
+    {
+      "page": 9,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 33763,
+      "mime": "image/png",
+      "fileName": "page-009.png"
+    }
+  ],
+  "renderBudgetExhausted": false
+}

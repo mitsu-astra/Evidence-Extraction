@@ -1,0 +1,76 @@
+{
+  "version": 3,
+  "sha256": "480d1d4013ce76e7308233f515d42c2c0b2cf84716bff80ee1778f0fb3e8b7cb",
+  "filename": "An_Empirical_Evaluation_of_Dense__Sparse__and_Graph_Enabled_Retrieval_for_Digital_Forensic_Question_Answering_Revisi.pdf",
+  "pageCount": 8,
+  "textPages": 8,
+  "textBudgetExhausted": false,
+  "pagesWithoutText": [],
+  "renderedPages": [
+    {
+      "page": 1,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 451645,
+      "mime": "image/png",
+      "fileName": "page-001.png"
+    },
+    {
+      "page": 2,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 458754,
+      "mime": "image/png",
+      "fileName": "page-002.png"
+    },
+    {
+      "page": 3,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 501860,
+      "mime": "image/png",
+      "fileName": "page-003.png"
+    },
+    {
+      "page": 4,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 402314,
+      "mime": "image/png",
+      "fileName": "page-004.png"
+    },
+    {
+      "page": 5,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 442841,
+      "mime": "image/png",
+      "fileName": "page-005.png"
+    },
+    {
+      "page": 6,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 399933,
+      "mime": "image/png",
+      "fileName": "page-006.png"
+    },
+    {
+      "page": 7,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 456393,
+      "mime": "image/png",
+      "fileName": "page-007.png"
+    },
+    {
+      "page": 8,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 533151,
+      "mime": "image/png",
+      "fileName": "page-008.png"
+    }
+  ],
+  "renderBudgetExhausted": false
+}

@@ -1,0 +1,28 @@
+{
+  "version": 3,
+  "sha256": "52b07baacb57b63bf5411becdd774bcdc523d6156ec44b9cb6339024f1fa5de2",
+  "filename": "ICICSCS2202.pdf",
+  "pageCount": 8,
+  "textPages": 8,
+  "textBudgetExhausted": false,
+  "pagesWithoutText": [],
+  "renderedPages": [
+    {
+      "page": 1,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 403482,
+      "mime": "image/png",
+      "fileName": "page-001.png"
+    },
+    {
+      "page": 2,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 429970,
+      "mime": "image/png",
+      "fileName": "page-002.png"
+    }
+  ],
+  "renderBudgetExhausted": false
+}

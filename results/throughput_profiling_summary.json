@@ -1,0 +1,66 @@
+{
+  "end_to_end": {
+    "A": {
+      "name": "Config A (Dense Only)",
+      "num_queries": 200,
+      "mean_latency_s": 0.889,
+      "median_latency_s": 0.79,
+      "single_worker_qps": 1.13,
+      "four_worker_qps": 3.84,
+      "concurrency_speedup": 3.41
+    },
+    "B": {
+      "name": "Config B (Dense+BM25)",
+      "num_queries": 200,
+      "mean_latency_s": 0.976,
+      "median_latency_s": 0.923,
+      "single_worker_qps": 1.02,
+      "four_worker_qps": 3.64,
+      "concurrency_speedup": 3.55
+    },
+    "C": {
+      "name": "Config C (Dense+Graph)",
+      "num_queries": 200,
+      "mean_latency_s": 1.292,
+      "median_latency_s": 1.164,
+      "single_worker_qps": 0.77,
+      "four_worker_qps": 2.22,
+      "concurrency_speedup": 2.87
+    },
+    "D": {
+      "name": "Config D (Tri-Modal)",
+      "num_queries": 200,
+      "mean_latency_s": 2.022,
+      "median_latency_s": 1.816,
+      "single_worker_qps": 0.49,
+      "four_worker_qps": 1.46,
+      "concurrency_speedup": 2.96
+    }
+  },
+  "isolated_retrieval": {
+    "A": {
+      "1_worker_qps": 3.96,
+      "2_worker_qps": 7.21,
+      "4_worker_qps": 14.04,
+      "speedup_4w": 3.55
+    },
+    "B": {
+      "1_worker_qps": 2.94,
+      "2_worker_qps": 4.24,
+      "4_worker_qps": 7.21,
+      "speedup_4w": 2.45
+    },
+    "C": {
+      "1_worker_qps": 1.25,
+      "2_worker_qps": 2.41,
+      "4_worker_qps": 3.89,
+      "speedup_4w": 3.11
+    },
+    "D": {
+      "1_worker_qps": 1.25,
+      "2_worker_qps": 2.2,
+      "4_worker_qps": 3.04,
+      "speedup_4w": 2.43
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "sha256": "ea872ded617b53102c51f8d734ab1f662cda39cf0b32885585a1c7b70ff290fa",
+  "filename": "paper_clean.pdf",
+  "pageCount": 8,
+  "textPages": 8,
+  "textBudgetExhausted": false,
+  "pagesWithoutText": [],
+  "renderedPages": [
+    {
+      "page": 1,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 382010,
+      "mime": "image/png",
+      "fileName": "page-001.png"
+    }
+  ],
+  "renderBudgetExhausted": false
+}

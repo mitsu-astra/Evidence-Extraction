@@ -1,0 +1,28 @@
+{
+  "version": 3,
+  "sha256": "ba05652aae0e3f5d3a4cb7248ad02082fa3036af962942ce0ea1df09935c2313",
+  "filename": "paper_clean.pdf",
+  "pageCount": 8,
+  "textPages": 8,
+  "textBudgetExhausted": false,
+  "pagesWithoutText": [],
+  "renderedPages": [
+    {
+      "page": 2,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 422272,
+      "mime": "image/png",
+      "fileName": "page-002.png"
+    },
+    {
+      "page": 8,
+      "width": 1108,
+      "height": 1566,
+      "bytes": 483478,
+      "mime": "image/png",
+      "fileName": "page-008.png"
+    }
+  ],
+  "renderBudgetExhausted": false
+}

@@ -23,6 +23,7 @@
 \usepackage{booktabs}
 \usepackage{cite}
 \usepackage{url}
+\urlstyle{same}
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{balance}
@@ -167,39 +168,42 @@ The pipeline was implemented in Python 3.11.8 on Apple M3 Pro (18\,GB). Key para
 \begin{figure}[!t]
 \centering
 \resizebox{\columnwidth}{!}{
-\begin{tikzpicture}[>=Stealth, node distance=0.5cm and 0.65cm,
-    block/.style={rectangle, draw, rounded corners, minimum height=0.65cm, minimum width=1.5cm, align=center, font=\scriptsize},
-    smallblock/.style={rectangle, draw, rounded corners, minimum height=0.52cm, minimum width=1.45cm, align=center, font=\scriptsize},
-    arrow/.style={->, thick}]
-    \node[block, fill=blue!10] (e01) {E01/RAW\\Disk Image};
-    \node[block, fill=blue!10, right=of e01] (extract) {Forensic\\Extraction};
-    \node[block, fill=green!10, right=of extract] (store) {JSON/Graph\\Store};
-    \node[block, fill=orange!10, below=1.15cm of e01] (query) {Query};
-    \node[block, fill=orange!15, right=of query] (router) {LLM Router\\(gpt-oss-20b)};
-    \node[smallblock, fill=yellow!15, right=1.2cm of router, yshift=0.75cm] (graph) {Graph: NetworkX\\2-hop BFS};
-    \node[smallblock, fill=yellow!15, right=1.2cm of router] (vector) {Dense: ChromaDB\\+ BM25 RRF};
-    \node[smallblock, fill=yellow!15, right=1.2cm of router, yshift=-0.75cm] (hybrid) {Hybrid:\\Graph+Vector};
-    \node[block, fill=red!10, right=1.1cm of vector] (context) {Context Assembly\\\& Compression};
-    \node[block, fill=red!15, right=of context] (llm) {LLM Generator\\(gpt-oss-120b)};
-    \node[block, fill=green!15, right=of llm] (answer) {Answer};
+\begin{tikzpicture}[>=Stealth, font=\fontsize{6.5}{7.5}\selectfont,
+    block/.style={rectangle, draw, rounded corners=1.5pt, fill=blue!8,
+        text width=0.95cm, minimum height=0.70cm, inner sep=1.5pt, align=center},
+    ingest/.style={block, text width=1.20cm},
+    backend/.style={block, fill=green!10, text width=1.85cm, minimum height=0.68cm},
+    arrow/.style={->, semithick}]
+    \node[anchor=west, font=\scriptsize\bfseries] at (0,3.22) {Offline ingestion};
+    \node[ingest] (e01) at (0.66,2.60) {E01/RAW\\disk image};
+    \node[ingest] (extract) at (2.22,2.60) {Forensic\\extraction};
+    \node[ingest] (store) at (3.78,2.60) {JSON/graph\\store};
+
+    \node[anchor=west, font=\scriptsize\bfseries] at (0,1.38) {Online QA};
+    \node[block] (query) at (0.53,0) {Query};
+    \node[block] (router) at (1.86,0) {LLM\\router};
+    \node[align=center] (indexes) at (3.78,1.21) {\textbf{Retrieval backends}\\(graph / text indexes)};
+    \node[backend] (graph) at (3.78,0.50) {\textbf{GRAPH}\\2-hop BFS};
+    \node[backend] (vector) at (3.78,-0.30) {\textbf{VECTOR}\\Dense+BM25/RRF};
+    \node[backend, dashed] (hybrid) at (3.78,-1.10) {\textbf{HYBRID}\\Graph + vector};
+    \node[block] (context) at (5.70,0) {Context\\assembly};
+    \node[block] (llm) at (7.03,0) {LLM\\generator};
+    \node[block] (answer) at (8.36,0) {Answer};
     \begin{scope}[on background layer]
-        \node[draw=gray!60, dashed, rounded corners, fit=(graph) (vector) (hybrid), fill=yellow!5, label={[font=\tiny, text=gray!80, yshift=-1mm]above:Retrieval Backends}] (backends) {};
+        \node[draw, rounded corners=2pt, fill=gray!4, inner sep=4pt,
+            fit=(indexes) (graph) (vector) (hybrid)] (backends) {};
     \end{scope}
-    \draw[arrow] (e01) -- (extract);
-    \draw[arrow] (extract) -- (store);
-    \draw[arrow] (store.south) -- (backends.north);
-    \draw[arrow] (query) -- (router);
-    \draw[arrow] (router) -- (graph.west);
-    \draw[arrow] (router) -- (vector.west);
-    \draw[arrow, dashed] (router) -- (hybrid.west);
-    \draw[arrow] (graph.east) -- (context.west);
-    \draw[arrow] (vector.east) -- (context.west);
-    \draw[arrow, dashed] (hybrid.east) -- (context.west);
-    \draw[arrow] (context) -- (llm);
-    \draw[arrow] (llm) -- (answer);
+    \draw[arrow] (e01.east) -- (extract.west);
+    \draw[arrow] (extract.east) -- (store.west);
+    \draw[arrow] (store.south) -- node[right, inner sep=2pt] {Index build} (backends.north);
+    \draw[arrow] (query.east) -- (router.west);
+    \draw[arrow] (router.east) -- (backends.west |- router.east);
+    \draw[arrow] (backends.east |- context.west) -- (context.west);
+    \draw[arrow] (context.east) -- (llm.west);
+    \draw[arrow] (llm.east) -- (answer.west);
 \end{tikzpicture}
 }
-\caption{End-to-end system architecture. The LLM router classifies query intent and dispatches to the appropriate retrieval backend. Context assembly incorporates sentence-level compression prior to generation. Dashed arrow indicates HYBRID was absent from the primary 250-query benchmark; evaluated separately in an exploratory 24-query cross-modal set.}
+\caption{Offline extraction supplies graph/text indexes. Online QA routes queries to GRAPH, VECTOR (dense with optional BM25/RRF), or HYBRID (graph+vector), then assembles and sentence-compresses context for generation. Dashed HYBRID was unused in the primary 250-query benchmark and explored separately on 24 cross-modal queries.}
 \label{fig:arch}
 \vspace{-3mm}
 \end{figure}
@@ -579,98 +583,147 @@ Under the observed router, the evaluated unpruned two-hop NetworkX BFS path over
 
 \section{Future Work}
 
-Future work includes semantic graph pruning and late-interaction reranking with independent router scoring, domain-adapted embeddings and tokenization for rare identifiers, and evaluation across additional filesystems with a standardized cross-modal benchmark.\newline
+Future work includes semantic graph pruning and late-interaction reranking with independent router scoring, domain-adapted embeddings and tokenization for rare identifiers, and evaluation across additional filesystems with a standardized cross-modal benchmark.
 
 \balance
-\vspace{-8mm}
-\vspace{2mm}
-\par\smallskip
 \bibliographystyle{IEEEtran}
-\begin{thebibliography}{28}\setlength{\baselineskip}{7.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\begin{thebibliography}{28}
 
 \bibitem{lewis2020rag}
-P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal, H.~K\"{u}ttler, M.~Lewis, W.-t.~Yih, T.~Rockt\"{a}schel, S.~Riedel, and D.~Kiela, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~9459--9474.
+P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal, H.~K\"{u}ttler, M.~Lewis, W.-t.~Yih, T.~Rockt\"{a}schel, S.~Riedel, and D.~Kiela,
+``Retrieval-augmented generation for knowledge-intensive NLP tasks,''
+in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~33, 2020, pp.~9459--9474.
 
 \bibitem{peng2024graphragsurvey}
-B.~Peng, Y.~Zhu, Y.~Liu, X.~Bo, H.~Shi, C.~Hong, Y.~Zhang, and S.~Tang, ``Graph retrieval-augmented generation: A survey,'' \emph{ACM Transactions on Information Systems}, vol.~44, no.~2, pp.~1--52, 2026.
+B.~Peng, Y.~Zhu, Y.~Liu, X.~Bo, H.~Shi, C.~Hong, Y.~Zhang, and S.~Tang,
+``Graph retrieval-augmented generation: A survey,''
+\emph{ACM Trans. Inf. Syst.}, vol.~44, no.~2, pp.~1--52, 2026, doi: \url{10.1145/3777378}.
 
 \bibitem{asai2024selfrag}
-A.~Asai, Z.~Wu, Y.~Wang, A.~Sil, and H.~Hajishirzi, ``Self-RAG: Learning to retrieve, generate, and critique through self-reflection,'' in \emph{Proc. International Conference on Learning Representations (ICLR)}, 2024.
+A.~Asai, Z.~Wu, Y.~Wang, A.~Sil, and H.~Hajishirzi,
+``Self-RAG: Learning to retrieve, generate, and critique through self-reflection,''
+in \emph{Proc. ICLR}, 2024.
 
 \bibitem{reimers2019sentencebert}
-N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)}, 2019, pp.~3982--3992.
+N.~Reimers and I.~Gurevych,
+``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,''
+in \emph{Proc. EMNLP-IJCNLP}, 2019, pp.~3982--3992, doi: \url{10.18653/v1/D19-1410}.
 
 \bibitem{gao2022coaretrieval}
-L.~Gao and J.~Callan, ``Unsupervised corpus-aware language model pre-training for dense passage retrieval,'' in \emph{Proc. 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, 2022, pp.~2843--2853.
+L.~Gao and J.~Callan,
+``Unsupervised corpus aware language model pre-training for dense passage retrieval,''
+in \emph{Proc. ACL}, vol.~1, 2022, pp.~2843--2853, doi: \url{10.18653/v1/2022.acl-long.203}.
 
 \bibitem{ma2022span}
-X.~Ma, J.~Guo, R.~Zhang, Y.~Fan, and X.~Cheng, ``Pre-train a discriminative text encoder for dense retrieval via contrastive span prediction,'' in \emph{Proc. 45th International ACM SIGIR Conference on Research and Development in Information Retrieval}, 2022, pp.~848--858.
+X.~Ma, J.~Guo, R.~Zhang, Y.~Fan, and X.~Cheng,
+``Pre-train a discriminative text encoder for dense retrieval via contrastive span prediction,''
+in \emph{Proc. ACM SIGIR}, 2022, pp.~848--858, doi: \url{10.1145/3477495.3531772}.
 
 \bibitem{lei2023relevance}
-Y.~Lei, L.~Ding, Y.~Cao, C.~Zan, A.~Yates, and D.~Tao, ``Unsupervised dense retrieval with relevance-aware contrastive pre-training,'' in \emph{Findings of the Association for Computational Linguistics: ACL 2023}, 2023, pp.~10932--10940.
+Y.~Lei, L.~Ding, Y.~Cao, C.~Zan, A.~Yates, and D.~Tao,
+``Unsupervised dense retrieval with relevance-aware contrastive pre-training,''
+in \emph{Findings ACL}, 2023, pp.~10932--10940, doi: \url{10.18653/v1/2023.findings-acl.695}.
 
 \bibitem{formal2021splade}
-T.~Formal, B.~Piwowarski, and S.~Clinchant, ``SPLADE: Sparse lexical and expansion model for first stage ranking,'' in \emph{Proc. 44th International ACM SIGIR Conference on Research and Development in Information Retrieval}, 2021, pp.~2288--2292.
+T.~Formal, B.~Piwowarski, and S.~Clinchant,
+``SPLADE: Sparse lexical and expansion model for first stage ranking,''
+in \emph{Proc. ACM SIGIR}, 2021, pp.~2288--2292, doi: \url{10.1145/3404835.3463098}.
 
 \bibitem{formal2024sparse}
-T.~Formal, C.~Lassance, B.~Piwowarski, and S.~Clinchant, ``Towards effective and efficient sparse neural information retrieval,'' \emph{ACM Transactions on Information Systems}, vol.~42, no.~5, art.~116, pp.~1--46, 2024.
+T.~Formal, C.~Lassance, B.~Piwowarski, and S.~Clinchant,
+``Towards effective and efficient sparse neural information retrieval,''
+\emph{ACM Trans. Inf. Syst.}, vol.~42, no.~5, Art.~no.~116, 2024, doi: \url{10.1145/3634912}.
 
 \bibitem{robertson2009bm25}
-S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Foundations and Trends in Information Retrieval}, vol.~3, no.~4, pp.~333--389, 2009.
+S.~Robertson and H.~Zaragoza,
+``The probabilistic relevance framework: BM25 and beyond,''
+\emph{Found. Trends Inf. Retr.}, vol.~3, no.~4, pp.~333--389, 2009, doi: \url{10.1561/1500000019}.
 
 \bibitem{thakur2021beir}
-N.~Thakur, N.~Reimers, A.~R\"{u}ckl\'{e}, A.~Srivastava, and I.~Gurevych, ``BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models,'' in \emph{Proc. 35th Conference on Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track}, 2021.
+N.~Thakur, N.~Reimers, A.~R\"{u}ckl\'{e}, A.~Srivastava, and I.~Gurevych,
+``BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models,''
+in \emph{Proc. NeurIPS Datasets Benchmarks Track}, 2021.
 
 \bibitem{cormack2009rrf}
-G.~V.~Cormack, C.~L.~A.~Clarke, and S.~B\"{u}ttcher, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' in \emph{Proc. ACM SIGIR Conference on Research and Development in Information Retrieval}, 2009, pp.~758--759.
+G.~V.~Cormack, C.~L.~A.~Clarke, and S.~B\"{u}ttcher,
+``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,''
+in \emph{Proc. ACM SIGIR}, 2009, pp.~758--759, doi: \url{10.1145/1571941.1572114}.
 
 \bibitem{santhanam2022colbertv2}
-K.~Santhanam, O.~Khattab, J.~Saad-Falcon, C.~Potts, and M.~Zaharia, ``ColBERTv2: Effective and efficient retrieval via lightweight late interaction,'' in \emph{Proc. 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}, 2022.
+K.~Santhanam, O.~Khattab, J.~Saad-Falcon, C.~Potts, and M.~Zaharia,
+``ColBERTv2: Effective and efficient retrieval via lightweight late interaction,''
+in \emph{Proc. NAACL-HLT}, 2022, pp.~3715--3734, doi: \url{10.18653/v1/2022.naacl-main.272}.
 
 \bibitem{yasunaga2021qagnn}
-M.~Yasunaga, H.~Ren, A.~Bosselut, P.~Liang, and J.~Leskovec, ``QA-GNN: Reasoning with language models and knowledge graphs for question answering,'' in \emph{Proc. 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, 2021, pp.~535--546.
+M.~Yasunaga, H.~Ren, A.~Bosselut, P.~Liang, and J.~Leskovec,
+``QA-GNN: Reasoning with language models and knowledge graphs for question answering,''
+in \emph{Proc. NAACL-HLT}, 2021, pp.~535--546, doi: \url{10.18653/v1/2021.naacl-main.45}.
 
 \bibitem{jeong2024adaptiverag}
-S.~Jeong, J.~Baek, S.~Cho, S.~J.~Hwang, and J.~C.~Park, ``Adaptive-RAG: Learning to adapt retrieval-augmented large language models through question complexity,'' in \emph{Proc. 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, 2024, pp.~7036--7050.
+S.~Jeong, J.~Baek, S.~Cho, S.~J.~Hwang, and J.~C.~Park,
+``Adaptive-RAG: Learning to adapt retrieval-augmented large language models through question complexity,''
+in \emph{Proc. NAACL-HLT}, vol.~1, 2024, pp.~7036--7050, doi: \url{10.18653/v1/2024.naacl-long.389}.
 
 \bibitem{saadfalcon2024ares}
-J.~Saad-Falcon, O.~Khattab, C.~Potts, and M.~Zaharia, ``ARES: An automated evaluation framework for retrieval-augmented generation systems,'' in \emph{Proc. 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}, 2024, pp.~338--354.
+J.~Saad-Falcon, O.~Khattab, C.~Potts, and M.~Zaharia,
+``ARES: An automated evaluation framework for retrieval-augmented generation systems,''
+in \emph{Proc. NAACL-HLT}, vol.~1, 2024, pp.~338--354, doi: \url{10.18653/v1/2024.naacl-long.20}.
 
 \bibitem{es2024ragas}
-S.~Es, J.~James, L.~Espinosa-Anke, and S.~Schockaert, ``RAGAs: Automated evaluation of retrieval augmented generation,'' in \emph{Proc. European Chapter of the Association for Computational Linguistics (EACL), System Demonstrations}, 2024, pp.~150--158.
+S.~Es, J.~James, L.~Espinosa Anke, and S.~Schockaert,
+``RAGAs: Automated evaluation of retrieval augmented generation,''
+in \emph{Proc. EACL: Syst. Demonstrations}, 2024, pp.~150--158, doi: \url{10.18653/v1/2024.eacl-demo.16}.
 
 \bibitem{sharma2025forensicllm}
-B.~Sharma, J.~Ghawaly, K.~McCleary, A.~Webb, and I.~Baggili, ``ForensicLLM: A local large language model for digital forensics,'' \emph{Forensic Science International: Digital Investigation}, vol.~52, art.~301872, 2025.
+B.~Sharma, J.~Ghawaly, K.~McCleary, A.~M.~Webb, and I.~Baggili,
+``ForensicLLM: A local large language model for digital forensics,''
+\emph{Forensic Sci. Int.: Digit. Investig.}, vol.~52, Art.~no.~301872, 2025, doi: \url{10.1016/j.fsidi.2025.301872}.
 
 \bibitem{scanlon2023ai}
-M.~Scanlon, F.~Breitinger, C.~Hargreaves, J.-N.~Hilgert, and J.~Sheppard, ``ChatGPT for digital forensic investigation: The good, the bad, and the unknown,'' \emph{Forensic Science International: Digital Investigation}, vol.~46, art.~301609, 2023.
+M.~Scanlon, F.~Breitinger, C.~Hargreaves, J.-N.~Hilgert, and J.~Sheppard,
+``ChatGPT for digital forensic investigation: The good, the bad, and the unknown,''
+\emph{Forensic Sci. Int.: Digit. Investig.}, vol.~46, Art.~no.~301609, 2023, doi: \url{10.1016/j.fsidi.2023.301609}.
 
 \bibitem{chroma2023}
-Chroma Core, ``Chroma: The AI-native open-source embedding database,'' 2023. [Online]. Available: https://docs.trychroma.com/
+Chroma Core, ``Chroma documentation.''
+Accessed: Oct.~19, 2026. [Online]. Available: \url{https://docs.trychroma.com/}.
 
 \bibitem{hagberg2008networkx}
-A.~A.~Hagberg, D.~A.~Schult, and P.~J.~Swart, ``Exploring network structure, dynamics, and function using NetworkX,'' in \emph{Proc. 7th Python in Science Conference (SciPy)}, 2008, pp.~11--15.
+A.~A.~Hagberg, D.~A.~Schult, and P.~J.~Swart,
+``Exploring network structure, dynamics, and function using NetworkX,''
+in \emph{Proc. 7th Python Sci. Conf. (SciPy)}, 2008, pp.~11--15, doi: \url{10.25080/TCWV9851}.
 
 \bibitem{wang2020minilm}
-W.~Wang, F.~Wei, L.~Dong, H.~Bao, N.~Yang, and M.~Zhou, ``MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~5776--5788.
+W.~Wang, F.~Wei, L.~Dong, H.~Bao, N.~Yang, and M.~Zhou,
+``MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers,''
+in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~33, 2020, pp.~5776--5788.
 
 \bibitem{liu2024lostmiddle}
-N.~F.~Liu, K.~Lin, J.~Hewitt, A.~Paranjape, M.~Bevilacqua, F.~Petroni, and P.~Liang, ``Lost in the middle: How language models use long contexts,'' \emph{Transactions of the Association for Computational Linguistics}, vol.~12, pp.~157--173, 2024.
+N.~F.~Liu, K.~Lin, J.~Hewitt, A.~Paranjape, M.~Bevilacqua, F.~Petroni, and P.~Liang,
+``Lost in the middle: How language models use long contexts,''
+\emph{Trans. Assoc. Comput. Linguistics}, vol.~12, pp.~157--173, 2024, doi: \url{10.1162/tacl_a_00638}.
 
 \bibitem{nist2009cfredsJW}
-National Institute of Standards and Technology (NIST), ``Computer forensic reference data sets (CFReDS),'' 2009. [Online]. Available: https://cfreds.nist.gov/
+National Institute of Standards and Technology (NIST), ``Computer forensic reference data sets (CFReDS).''
+Accessed: Oct.~19, 2026. [Online]. Available: \url{https://cfreds.nist.gov/}.
 
 \bibitem{garfinkel2009digitalcorpora}
-S.~L.~Garfinkel, P.~Farrell, V.~Roussev, and G.~Dinolt, ``Bringing science to digital forensics with standardized forensic corpora,'' \emph{Digital Investigation}, vol.~6, pp.~S2--S11, 2009.
+S.~L.~Garfinkel, P.~Farrell, V.~Roussev, and G.~Dinolt,
+``Bringing science to digital forensics with standardized forensic corpora,''
+\emph{Digit. Investig.}, vol.~6, suppl., pp.~S2--S11, 2009, doi: \url{10.1016/j.diin.2009.06.016}.
 
 \bibitem{mudfrl2022heimvision}
-Marshall University Digital Forensics and Information Assurance Research Laboratory (DFRL), ``HeimVision K9604-W 4-channel NVR forensic image and acquisition log,'' 2022.
+Marshall University Digital Forensics and Information Assurance Research Laboratory (DFRL),
+``HeimVision K9604-W 4-channel NVR forensic image and acquisition log,'' 2022.
 
 \bibitem{wilson1927probable}
-E.~B.~Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{Journal of the American Statistical Association}, vol.~22, no.~158, pp.~209--212, 1927.
+E.~B.~Wilson,
+``Probable inference, the law of succession, and statistical inference,''
+\emph{J. Amer. Statist. Assoc.}, vol.~22, no.~158, pp.~209--212, 1927, doi: \url{10.1080/01621459.1927.10502953}.
 
 \bibitem{groqgptoss2026}
-Groq, ``OpenAI GPT-OSS 20B and GPT-OSS 120B model documentation,'' 2026. [Online]. Available: https://console.groq.com/docs/models
+Groq, ``OpenAI GPT-OSS 20B and GPT-OSS 120B model documentation.''
+Accessed: Oct.~19, 2026. [Online]. Available: \url{https://console.groq.com/docs/model/openai/gpt-oss-20b} and \url{https://console.groq.com/docs/model/openai/gpt-oss-120b}.
 
 \end{thebibliography}
 

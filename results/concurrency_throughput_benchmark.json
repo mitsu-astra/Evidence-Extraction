@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "num_queries": 200,
+    "hardware": "macOS M-series / local CPU threads",
+    "benchmark_dataset": "/Users/anuragkrishnavennela/Projects/Evidence-Extraction/Evidence-Extraction/data/eval/benchmark_dataset.json",
+    "timestamp": "2026-09-23 20:08:08"
+  },
+  "configurations": {
+    "A": {
+      "name": "Config A (Dense Only)",
+      "runs": {
+        "1_worker": {
+          "num_queries": 200,
+          "num_workers": 1,
+          "wall_time_seconds": 50.462,
+          "qps": 3.96,
+          "mean_latency_ms": 252.31,
+          "median_latency_ms": 189.51,
+          "p95_latency_ms": 651.21,
+          "std_latency_ms": 209.37,
+          "speedup_vs_1w": 1.0
+        },
+        "2_worker": {
+          "num_queries": 200,
+          "num_workers": 2,
+          "wall_time_seconds": 27.731,
+          "qps": 7.21,
+          "mean_latency_ms": 277.17,
+          "median_latency_ms": 198.69,
+          "p95_latency_ms": 681.6,
+          "std_latency_ms": 242.05,
+          "speedup_vs_1w": 1.82
+        },
+        "4_worker": {
+          "num_queries": 200,
+          "num_workers": 4,
+          "wall_time_seconds": 14.244,
+          "qps": 14.04,
+          "mean_latency_ms": 282.85,
+          "median_latency_ms": 231.75,
+          "p95_latency_ms": 519.24,
+          "std_latency_ms": 179.81,
+          "speedup_vs_1w": 3.55
+        }
+      }
+    },
+    "B": {
+      "name": "Config B (Dense+BM25)",
+      "runs": {
+        "1_worker": {
+          "num_queries": 200,
+          "num_workers": 1,
+          "wall_time_seconds": 68.05,
+          "qps": 2.94,
+          "mean_latency_ms": 340.23,
+          "median_latency_ms": 286.23,
+          "p95_latency_ms": 782.13,
+          "std_latency_ms": 281.26,
+          "speedup_vs_1w": 1.0
+        },
+        "2_worker": {
+          "num_queries": 200,
+          "num_workers": 2,
+          "wall_time_seconds": 47.154,
+          "qps": 4.24,
+          "mean_latency_ms": 471.4,
+          "median_latency_ms": 425.7,
+          "p95_latency_ms": 1108.56,
+          "std_latency_ms": 332.74,
+          "speedup_vs_1w": 1.44
+        },
+        "4_worker": {
+          "num_queries": 200,
+          "num_workers": 4,
+          "wall_time_seconds": 27.752,
+          "qps": 7.21,
+          "mean_latency_ms": 554.18,
+          "median_latency_ms": 597.69,
+          "p95_latency_ms": 877.5,
+          "std_latency_ms": 240.5,
+          "speedup_vs_1w": 2.45
+        }
+      }
+    },
+    "C": {
+      "name": "Config C (Dense+Graph)",
+      "runs": {
+        "1_worker": {
+          "num_queries": 200,
+          "num_workers": 1,
+          "wall_time_seconds": 159.912,
+          "qps": 1.25,
+          "mean_latency_ms": 799.55,
+          "median_latency_ms": 629.64,
+          "p95_latency_ms": 1500.75,
+          "std_latency_ms": 884.36,
+          "speedup_vs_1w": 1.0
+        },
+        "2_worker": {
+          "num_queries": 200,
+          "num_workers": 2,
+          "wall_time_seconds": 83.116,
+          "qps": 2.41,
+          "mean_latency_ms": 829.36,
+          "median_latency_ms": 705.99,
+          "p95_latency_ms": 1481.92,
+          "std_latency_ms": 433.91,
+          "speedup_vs_1w": 1.93
+        },
+        "4_worker": {
+          "num_queries": 200,
+          "num_workers": 4,
+          "wall_time_seconds": 51.469,
+          "qps": 3.89,
+          "mean_latency_ms": 1023.92,
+          "median_latency_ms": 595.95,
+          "p95_latency_ms": 3468.61,
+          "std_latency_ms": 1136.85,
+          "speedup_vs_1w": 3.11
+        }
+      }
+    },
+    "D": {
+      "name": "Config D (Tri-Modal)",
+      "runs": {
+        "1_worker": {
+          "num_queries": 200,
+          "num_workers": 1,
+          "wall_time_seconds": 159.824,
+          "qps": 1.25,
+          "mean_latency_ms": 799.11,
+          "median_latency_ms": 732.51,
+          "p95_latency_ms": 1425.98,
+          "std_latency_ms": 313.26,
+          "speedup_vs_1w": 1.0
+        },
+        "2_worker": {
+          "num_queries": 200,
+          "num_workers": 2,
+          "wall_time_seconds": 90.897,
+          "qps": 2.2,
+          "mean_latency_ms": 906.74,
+          "median_latency_ms": 766.38,
+          "p95_latency_ms": 1792.4,
+          "std_latency_ms": 459.78,
+          "speedup_vs_1w": 1.76
+        },
+        "4_worker": {
+          "num_queries": 200,
+          "num_workers": 4,
+          "wall_time_seconds": 65.819,
+          "qps": 3.04,
+          "mean_latency_ms": 1129.69,
+          "median_latency_ms": 903.04,
+          "p95_latency_ms": 2245.72,
+          "std_latency_ms": 1054.16,
+          "speedup_vs_1w": 2.43
+        }
+      }
+    }
+  }
+}
