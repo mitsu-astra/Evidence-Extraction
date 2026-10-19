@@ -505,7 +505,7 @@ This document presents the results of re-evaluating all 60 Tier-3 forensic queri
 
 ## Judge Model Independence
 
-**Generator Model**: gpt-oss-120b via Groq (quantization not recorded)
+**Generator Model**: gpt-oss-120b via Groq (current Groq documentation lists TruePoint Numerics; per-run serving metadata was not recorded)
 **Judge Model**: {judge_model} ({judge_family})
 
 ### Independence Assessment

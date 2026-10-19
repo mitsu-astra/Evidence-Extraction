@@ -569,7 +569,7 @@ Under the observed router and unpruned two-hop BFS design, graph-enabled configu
 
 \section{Limitations}
 
-Several boundaries qualify the findings. First, the held-out evaluation covers one physical IoT device (150\,GB HeimVision NVR), not all embedded hardware or proprietary filesystems. Second, a shared LLM router means the Tier-2 and oracle analyses only partially isolate components. Third, the graph result is limited to the observed router and unpruned two-hop NetworkX BFS over structural filesystem multigraphs with fixed top-5 context, not graph-augmented RAG generally. Fourth, Tier-3 labels use a legacy verifier that permitted minor correction; the separate strict re-evaluation is a sensitivity analysis, so Tier-1/2 and Tier-3 scores are not identical measurements. Finally, the gpt-oss router and generator are open-weight models served through Groq, but the quantization used in the reported calls was not recorded; the gpt-4o-mini judge is closed and assessed only through outputs. The empty-context probe and retrieval metrics show observed retrieval dependence but cannot exclude memorization outside the probe.
+Several boundaries qualify the findings. First, the held-out evaluation covers one physical IoT device (150\,GB HeimVision NVR), not all embedded hardware or proprietary filesystems. Second, a shared LLM router means the Tier-2 and oracle analyses only partially isolate components. Third, the graph result is limited to the observed router and unpruned two-hop NetworkX BFS over structural filesystem multigraphs with fixed top-5 context, not graph-augmented RAG generally. Fourth, Tier-3 labels use a legacy verifier that permitted minor correction; the separate strict re-evaluation is a sensitivity analysis, so Tier-1/2 and Tier-3 scores are not identical measurements. Finally, the gpt-oss router and generator are open-weight models served through Groq. Current Groq documentation lists Groq's TruePoint Numerics for both model IDs~\cite{groqgptoss2026}, but the experiment logs do not retain a per-run serving snapshot, so the historical serving configuration cannot be independently verified; the gpt-4o-mini judge is closed and assessed only through outputs. The empty-context probe and retrieval metrics show observed retrieval dependence but cannot exclude memorization outside the probe.
 
 \section{Conclusion}
 
@@ -586,7 +586,7 @@ Future work includes semantic graph pruning and late-interaction reranking with 
 \vspace{2mm}
 \par\smallskip
 \bibliographystyle{IEEEtran}
-\begin{thebibliography}{27}\setlength{\baselineskip}{7.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\begin{thebibliography}{28}\setlength{\baselineskip}{7.0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 
 \bibitem{lewis2020rag}
 P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal, H.~K\"{u}ttler, M.~Lewis, W.-t.~Yih, T.~Rockt\"{a}schel, S.~Riedel, and D.~Kiela, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~9459--9474.
@@ -668,6 +668,9 @@ Marshall University Digital Forensics and Information Assurance Research Laborat
 
 \bibitem{wilson1927probable}
 E.~B.~Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{Journal of the American Statistical Association}, vol.~22, no.~158, pp.~209--212, 1927.
+
+\bibitem{groqgptoss2026}
+Groq, ``OpenAI GPT-OSS 20B and GPT-OSS 120B model documentation,'' 2026. [Online]. Available: https://console.groq.com/docs/models
 
 \end{thebibliography}
 
