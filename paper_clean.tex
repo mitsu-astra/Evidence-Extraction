@@ -354,11 +354,11 @@ Table~\ref{tab:canonical} reports accuracy by tier. Config~B achieved 57.0\% ove
 \label{tab:canonical}
 \footnotesize
 \setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccc}
 \toprule
 \textbf{Config} & \textbf{Tier 1 (40)} & \textbf{Tier 2 (110)} & \textbf{Tier 3: Strict / Leg. (50)} & \textbf{Overall: Strict / Leg. (200)} & \textbf{$p$ (Strict / Leg.)} \\
 \midrule
-A (Dense) & 57.5\% [42.2,71.5] & 47.3\% [38.2,56.5] & \textbf{54.0\%} [40.4,67.0] / 52.0\% [38.5,65.2] & \textbf{51.0\%} [44.1,57.8] / 50.5\% [43.6,57.3] & --- \\
+A (Dense) & 57.5\% [42.2,71.5] & 47.3\% [38.2,56.5] & \textbf{54.0\%} [40.4,67.0] / 52.0\% [38.5,65.2] & \textbf{51.0\%} [44.1,57.8] / 50.5\% [43.6,57.3] & N/A \\
 B (+BM25) & 70.0\% [54.6,81.9] & 50.9\% [41.7,60.1] & \textbf{64.0\%} [50.1,75.9] / 60.0\% [46.2,72.4] & \textbf{58.0\%} [51.1,64.6] / 57.0\% [50.1,63.7] & \textbf{0.0043**} / 0.0072** \\
 C (+Graph) & 57.5\% [42.2,71.5] & 47.3\% [38.2,56.5] & \textbf{54.0\%} [40.4,67.0] / 50.0\% [36.6,63.4] & \textbf{51.0\%} [44.1,57.8] / 50.0\% [43.2,56.8] & 1.0000 / 1.0000 \\
 D (All) & 70.0\% [54.6,81.9] & 50.0\% [40.8,59.2] & \textbf{62.0\%} [48.2,74.1] / 56.0\% [42.3,68.8] & \textbf{57.0\%} [50.1,63.7] / 55.5\% [48.6,62.2] & \textbf{0.0118*} / 0.0414* \\
@@ -421,7 +421,7 @@ Table~\ref{tab:discordant} details the paired discordant outcomes across configu
 \toprule
 \textbf{Comparison} & \textbf{Scope} & $b$ & $c$ & \textbf{$p$} & \textbf{Holm} \\
 \midrule
-A vs.\ B & Canon.\ (200) & 17 & 4 & .0072** & --- \\
+A vs.\ B & Canon.\ (200) & 17 & 4 & .0072** & N/A \\
 A vs.\ C & Canon.\ (200) & 0 & 1 & 1.00 & 1.00 \\
 A vs.\ D & Canon.\ (200) & 15 & 5 & .0414 & .1242 \\
 A vs.\ B & Held-out (50) & 15 & 0 & 6.1e-5 & .0004 \\
@@ -521,27 +521,24 @@ Table~\ref{tab:latency} reports wall-clock latency with distributional percentil
 
 \begin{table}[!t]
 \centering
-\caption{Wall-Clock Latency Percentiles and Trade-Off Analysis}
+\caption{Wall-Clock Latency Percentiles and Trade-Off Analysis (ND$\star$: non-dominated; Dom.: dominated)}
 \label{tab:latency}
 \footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{lcccccc}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{llcccccc}
 \toprule
-\textbf{Config} & \textbf{p50} & \textbf{p90} & \textbf{p95} & \textbf{p99} & \textbf{Acc.} & \textbf{Dom.} \\
+\textbf{Source} & \textbf{Config} & \textbf{p50} & \textbf{p90} & \textbf{p95} & \textbf{p99} & \textbf{Acc.} & \textbf{Dom.} \\
 \midrule
-\multicolumn{7}{l}{\emph{Canonical (N=200)}} \\
-A (Dense) & 0.79\,s & 1.38\,s & 1.69\,s & 2.50\,s & 50.5\% & ND$\star$ \\
-B (+BM25) & 0.92\,s & 1.31\,s & 1.71\,s & 2.55\,s & 57.0\% & ND$\star$ \\
-C (+Graph) & 1.16\,s & 1.94\,s & 2.08\,s & 2.80\,s & 50.0\% & Dom. \\
-D (All) & 1.82\,s & 3.34\,s & 3.73\,s & 4.29\,s & 55.5\% & Dom. \\
+Canon. & A (Dense)  & 0.79\,s & 1.38\,s & 1.69\,s & 2.50\,s & 50.5\% & ND$\star$ \\
+Canon. & B (+BM25)  & 0.92\,s & 1.31\,s & 1.71\,s & 2.55\,s & 57.0\% & ND$\star$ \\
+Canon. & C (+Graph) & 1.16\,s & 1.94\,s & 2.08\,s & 2.80\,s & 50.0\% & Dom. \\
+Canon. & D (All)    & 1.82\,s & 3.34\,s & 3.73\,s & 4.29\,s & 55.5\% & Dom. \\
 \midrule
-\multicolumn{7}{l}{\emph{Held-out (N=50)}} \\
-A (Dense) & 0.63\,s & 1.04\,s & 1.41\,s & 4.18\,s & 12.0\% & ND$\star$ \\
-B (+BM25) & 0.73\,s & 1.33\,s & 1.64\,s & 4.08\,s & 42.0\% & ND$\star$ \\
-C (+Graph) & 1.04\,s & 1.78\,s & 2.08\,s & 2.62\,s & 12.0\% & Dom. \\
-D (All) & 1.61\,s & 2.48\,s & 3.14\,s & 3.70\,s & 38.0\% & Dom. \\
+Held-out & A (Dense)  & 0.63\,s & 1.04\,s & 1.41\,s & 4.18\,s & 12.0\% & ND$\star$ \\
+Held-out & B (+BM25)  & 0.73\,s & 1.33\,s & 1.64\,s & 4.08\,s & 42.0\% & ND$\star$ \\
+Held-out & C (+Graph) & 1.04\,s & 1.78\,s & 2.08\,s & 2.62\,s & 12.0\% & Dom. \\
+Held-out & D (All)    & 1.61\,s & 2.48\,s & 3.14\,s & 3.70\,s & 38.0\% & Dom. \\
 \bottomrule
-\multicolumn{7}{l}{\scriptsize ND$\star$: non-dominated; Dom.: dominated.}
 \end{tabular}
 \vspace{-2mm}
 \end{table}
@@ -637,11 +634,11 @@ T.~Formal, C.~Lassance, B.~Piwowarski, and S.~Clinchant,
 \bibitem{robertson2009bm25}
 S.~Robertson and H.~Zaragoza,
 ``The probabilistic relevance framework: BM25 and beyond,''
-\emph{Found. Trends Inf. Retr.}, vol.~3, no.~4, pp.~333--389, 2009, doi: \url{10.1561/1500000019}.
+\emph{Found. Trends Inf. Retr.}, vol.~4, nos.~1--2, pp.~1--174, 2009, doi: \url{10.1561/1500000019}.
 
 \bibitem{thakur2021beir}
 N.~Thakur, N.~Reimers, A.~R\"{u}ckl\'{e}, A.~Srivastava, and I.~Gurevych,
-``BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models,''
+``BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models,''
 in \emph{Proc. NeurIPS Datasets Benchmarks Track}, 2021.
 
 \bibitem{cormack2009rrf}
